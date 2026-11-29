@@ -21,4 +21,22 @@ export default { id: 'palette-hero', name: "Palette's head is the dye: choosing 
   await page.waitForFunction(() => document.querySelector('.palette-hero .page__hero-media--dye canvas'), null, { timeout: 15000 }).catch(() => {});
   const black = await page.evaluate(() => { const c = document.querySelector('.palette-hero .page__hero-media--dye canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 12) n++; return n; });
   must(black === 0, `the dye on a wide window has ${black} black pixels`);
+  // Pointing at the round vat stirs the cover with it; pointing away settles the cover back.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go('/palette/?motion=on#paris');
+  const ball = page.locator('.palette-voyage__vat canvas:not(.is-was)');
+  await ball.waitFor({ timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(2000);
+  // The cover is a live canvas here, so it is read through a copy.
+  const cover = () => page.evaluate(() => { const c = document.querySelector('.palette-hero .page__hero-media--dye').lastElementChild, o = Object.assign(document.createElement('canvas'), { width: c.width, height: c.height }), x = o.getContext('2d'); x.drawImage(c, 0, 0); return o.toDataURL(); });
+  const rest = await cover();
+  await page.mouse.move(1100, 120); // bare cover, clear of its title and the masthead
+  await page.waitForTimeout(1500);
+  must(await cover() === rest, 'the cover answered the pointer itself');
+  await ball.hover();
+  await page.waitForTimeout(1500);
+  must(await cover() !== rest, 'pointing at the round vat did not stir the cover');
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(4000);
+  must(await cover() === rest, 'the cover did not settle back once the pointer left the round vat');
 } };
