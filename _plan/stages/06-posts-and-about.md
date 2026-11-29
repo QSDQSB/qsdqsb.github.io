@@ -84,6 +84,9 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
       sign-off's `h6`) is done with it. Tier 2.
 - [x] Q25, post-paragraphs · The gap between paragraphs kept, the lines closer: 34 px from line to
       line at 20 px, where it is 38. Tier 2.
+      Reversed by the owner, 2026-11-29: "it should be using the-unreachable-bridge's setup for
+      the gap between lines". Every post is at 2.15 (43.5 px at 20 px). Chapter titles too, the
+      same day: 81 px above and 45 below. Tier 2.
 - [x] Q25, post-justify · Every post straight on both edges, long English words broken with a
       hyphen. Paragraphs of prose only: a list, a table, a caption and code keep a loose edge (the
       lead's, tier 1). Hyphens need each language's panel to say its language (`lang`), and are

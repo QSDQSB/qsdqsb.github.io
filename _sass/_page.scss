@@ -224,9 +224,9 @@ body.collection--posts .page__inner-wrap .page__content {
 }
 
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
-// never opens wide gaps, the lines of a paragraph close and the gap between two kept.
+// never opens wide gaps, the lines as open as The Unreachable Bridge's.
 body.collection--posts .page__content {
-  line-height: 1.7;
+  line-height: 2.15;
   text-align: justify;
   -webkit-hyphens: auto;
   hyphens: auto;
@@ -269,7 +269,16 @@ body.collection--posts .page__content :is(h1, h2, h3, h4, h5, h6) {
 
 // Room above a chapter, and a ragged edge; at no weight, so a post's own spacing or centring stays.
 :where(body.collection--posts .page__content) :is(h1, h2, h3, h4, h5, h6) { text-align: left; }
-:where(body.collection--posts .page__content) :is(h1, h2) { margin-top: 2.6rem; }
+:where(body.collection--posts .page__content) h1 { margin-top: 2.6rem; }
+:where(body.collection--posts .page__content) h2 { margin-top: 4.5rem; }
+
+// A chapter's title stands clear of its words, as in The Unreachable Bridge; one with a gloss stays
+// close to it.
+body.collection--posts .page__content h2 {
+  margin-bottom: 2.5rem;
+
+  &:has(+ blockquote.gloss) { margin-bottom: 0.2em; }
+}
 
 // On a wide window (from `ultra`) a post is one spread on the window's centre line: the profile, the
 // text and the contents list side by side, a margin apart, where before the two rails were pinned to
@@ -467,9 +476,6 @@ body.essay .page__content {
   .small {
     font-size: $type-size-6;
   }
-
-  // A quotation a little larger than the text: its hand is smaller on the line.
-  blockquote :is(p, li) { font-size: 1.2rem; }
 
   /* blockquote citations */
   blockquote + .small {
