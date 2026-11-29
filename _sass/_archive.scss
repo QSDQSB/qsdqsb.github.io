@@ -143,12 +143,8 @@
 }
 
 .card {
-  // The multi-layer box-shadow stacks below (rest / hover / active) are
-  // intentional single-use inline values — they do NOT match $shadow-soft
-  // / $shadow-floating in magnitude and should not be auto-swapped to
-  // those tokens. The editorial card mood depends on these specific
-  // depths. If a future refactor wants to tokenize them, validate the
-  // pixel-level drift against this rule's intent first.
+  // A card's one shadow, at rest and lifted, as every card's (the owner, 2026-11-29: "one shadow
+  // everywhere"); its rise under the pointer is its own (2026-11-28).
   //
   // Type rendering (May 2026 Variant E refresh): the photograph reads as
   // a magazine cover. Title and meta sit on a bottom-up gradient scrim
@@ -163,7 +159,7 @@
   @include responsive-up(tablet) {
     aspect-ratio: 3.5;
   }
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+  box-shadow: $shadow-rest;
 	background: rgba(255, 255, 255, 0.05);
 	border-radius: clamp(0.6rem, 1.2vw, 1rem);
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -227,12 +223,7 @@
   &:hover {
     text-decoration: none;
     border-color: $border-color;
-    box-shadow: 0 4px  4px  rgba(0, 0, 0, .35),
-                0 1px  6px  rgba(0, 0, 0, .20),
-                0 8px  8px  rgba(0, 0, 0, .25),
-                0 16px 16px rgba(0, 0, 0, .25),
-                8px 32px 32px rgba(0, 0, 0, .35),
-                8px 64px 64px rgba(0, 0, 0, .35);
+    box-shadow: $shadow-lifted;
   }
 
   .content {

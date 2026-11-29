@@ -255,6 +255,8 @@ owner gave, are [decisions/0009](decisions/0009-how-much.md).
    *An exception by the owner's word of 2026-11-28*: the cover cards of posts and voyages and Home's
    update cards take the old gradual rise instead, 1.03 and a quarter em up with a layered shadow, over a
    second on the covers and half a second on Home's cards ("it was quite pleasing"). Every other card keeps 4 and 5.
+   *The shadow brought into line by the owner on 2026-11-29* ("One shadow everywhere"): those cards rise
+   as above on the one card shadow, at rest and lifted.
 6. **Words arrive over 0.7 s, from 28 px below, one line after another, and settle** (pick B, of as
    built, which is half a second, 12 px, together; this; and the same with a spring at the end). No
    note.

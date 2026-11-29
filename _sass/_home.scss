@@ -784,8 +784,7 @@ body.layout--home { padding-bottom: 0; }
 .wn-card:hover, .wn-card:focus-visible { transform: scale(1.03) translateY(-0.25em); }
 // The deep shadow under the pointer only: the keyboard's mark is the brass ring.
 .wn-card:hover {
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.35), 0 1px 6px rgba(0, 0, 0, 0.2), 0 8px 8px rgba(0, 0, 0, 0.25),
-              0 16px 16px rgba(0, 0, 0, 0.25), 8px 32px 32px rgba(0, 0, 0, 0.35), 8px 64px 64px rgba(0, 0, 0, 0.35);
+  box-shadow: $shadow-lifted; // a card's one shadow, lifted (2026-11-29)
 }
 @include responsive-reduced-motion {
   .wn-card { transition: none; }
