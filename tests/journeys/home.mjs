@@ -20,7 +20,7 @@ export default { id: 'home', name: 'Home opens and its doors lead somewhere', as
   must(order.join() === 'welcome,new,rooms', `Home's panels run ${order.join(', ')}`);
   // The way on from the first screen: named, it leads to Recent updates by a press and by the keyboard,
   // and with motion off it stands still, its words shown.
-  const hint = page.locator('.home__hint');
+  const hint = page.locator('.home__hero .home__hint');
   const arrived = async (how) => {
     await page.waitForFunction(() => Math.abs(document.getElementById('home-new').getBoundingClientRect().top) <= 2, null, { timeout: 4000 }).catch(() => {});
     const at = await page.evaluate(() => ({ top: document.getElementById('home-new').getBoundingClientRect().top, focus: !!document.activeElement?.closest('#home-new') }));
@@ -33,6 +33,9 @@ export default { id: 'home', name: 'Home opens and its doors lead somewhere', as
     hidden: [...document.querySelectorAll('.home__hint-word > span')].filter((s) => getComputedStyle(s).opacity !== '1').length,
   }));
   must(still.running === 0 && still.hidden === 0, `with motion off the way on still moves (${still.running} running) or hides ${still.hidden} letters`);
+  // Each screen names its neighbours: the way on at its foot, the way back up at its head.
+  const ways = await page.$$eval('.home__panel', (ps) => ps.map((p) => [...p.querySelectorAll(':scope > .home__hint')].map((h) => h.getAttribute('href')).join(' ')));
+  must(ways.join(' | ') === '#home-new | #home-welcome #home-enter | #home-new', `Home's ways between its screens run ${ways.join(' | ')}`);
   await hint.click();
   await arrived('a press');
   await go('/');

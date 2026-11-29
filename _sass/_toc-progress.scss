@@ -7,8 +7,7 @@
 // it outranks the plain `.toc__menu a` / `.sidebar a` colour rules without help.
 .toc__menu {
   a {
-    position: relative;
-    transition: color $duration-base $cubic-bezier-standard;
+    position: relative; // its colour and line move as every link's (link-line, _navigation.scss)
     scroll-margin-top: 2rem;
 
     &:hover { color: var(--ink); text-decoration: none; }

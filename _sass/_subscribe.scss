@@ -589,7 +589,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   padding: 0 1.25em 0.875em;
   text-align: left;
 
-  a { color: inherit; text-decoration: underline; }
+  a { color: inherit; @include link-line(rgba($primary-color, 0.45)); }
 }
 .subscribe-mail__quote p {
   // The Didot stack with the site's Song faces before the generic: an iPhone draws Chinese in them.
@@ -615,5 +615,6 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     text-transform: uppercase;
     color: $intriguing-word-color;
     text-decoration: none;
+    background: none; // a button, framed: no line
   }
 }

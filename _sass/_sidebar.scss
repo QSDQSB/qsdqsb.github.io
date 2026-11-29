@@ -327,19 +327,15 @@
   }
 
   a {
-    display: block;
+    display: inline-block; // the line runs under the mark and the words, not the column
     color: darken($primary-color, 0.25);
     margin-bottom: 5px;
     padding-right: 2px;
     padding-top: 2px;
     padding-bottom: 2px;
     font-size: $type-size-7;
-    text-decoration: none;
-    border-radius: $border-radius;
-    &:hover {
-      background-color: $code-background-color;
-      color: #fff;
-    }
+    @include link-line;
+    &:hover { color: #fff; }
   }
 }
 

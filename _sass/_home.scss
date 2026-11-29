@@ -322,59 +322,19 @@ body.layout--home {
   }
 }
 
-/* ===================== SCROLL CUE =====================
-   One quiet animated symbol per panel: a brass spark that falls down a hairline on
-   a constant loop, telling you the page continues. It echoes the site's
-   motion-as-cue language — panels auto-advance rather than carry a positional
-   navigator — so the Home stays consistent instead of sprouting a bespoke pager.
-   What's New points down (more below; the hero has its own way on, below); the index, being
-   the last panel, uses `--up` (a rising spark) so it never gestures at a dead end.
-   Each cue lives inside its panel, so it scrolls with it. */
-// The cue and the first screen's way on share their layer and their entrance.
-.home__scroll-hint, .home__hint {
+// The ways between the screens share their layer and their entrance.
+.home__hint {
   position: absolute;
   z-index: 3;
   opacity: 0;
   animation: home-rise 1s ease 1.5s forwards;
 }
-.home__scroll-hint {
-  left: 50%;
-  margin-left: -0.5px;                 /* centre the 1px track without a transform (frees it for the entrance rise) */
-  bottom: 2.2rem;
-  width: 1px;
-  height: 46px;
-  overflow: hidden;                    /* clip the falling spark to the track */
-  background: linear-gradient(rgba($primary-color, 0) 0%, rgba($primary-color, 0.22) 100%);
-}
-.home__scroll-hint::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 3px;
-  height: 8px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: linear-gradient(rgba($h2-color, 0), $h2-color);
-  box-shadow: 0 0 7px rgba($h2-color, 0.7);
-  animation: home-scroll-fall 2s $cubic-bezier-smooth infinite;
-}
-/* Last panel: the same spark risen — anchored to the top, motion reversed. Reads
-   as "back to top" rather than a false "more below". */
-.home__scroll-hint--up {
-  top: 2.2rem;
-  bottom: auto;
-  background: linear-gradient(rgba($primary-color, 0.22) 0%, rgba($primary-color, 0) 100%);
-}
-.home__scroll-hint--up::after {
-  background: linear-gradient($h2-color, rgba($h2-color, 0));
-  animation-direction: reverse;
-}
 
 /* ===================== THE WAY ON =====================
-   The first screen's hint: three chevrons lit in turn, always, and over them the name of what comes
-   next, which surfaces now and then and goes again, so the landing stays a picture. Under the pointer
-   or the keyboard the name stays. A link to the second panel. */
+   The ways between the screens: three chevrons lit in turn, always, toward the screen they lead to
+   (_components.scss, .chevrons), and the name of that screen, which surfaces now and then and goes
+   again, so each screen stays a picture. Under the pointer or the keyboard the name stays. Down at a
+   screen's foot (Recent updates, Wonders), up at its head (Welcome, Recent updates). */
 .home__hint {
   left: 0;
   right: 0;
@@ -409,31 +369,37 @@ body.layout--home {
   }
 }
 .home__hint:is(:hover, :focus-visible) .home__hint-word > span { opacity: 1; transform: none; animation: none; }
-.home__hint-mark {
-  width: 24px;
-  height: 36px;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.8;
-  // Always plain to see, and always going down: the arrow drifts a few pixels down and back while its
-  // chevrons light in turn, top to bottom.
-  animation: home-hint-catch 16s $cubic-bezier-standard 3s infinite, home-hint-drift 2.4s $cubic-bezier-standard infinite;
+.home__hint--up {
+  flex-direction: column-reverse;
 
-  path { opacity: 0.35; animation: home-hint-light 1.8s $cubic-bezier-standard infinite; }
-  path:nth-child(2) { animation-delay: 0.25s; }
-  path:nth-child(3) { animation-delay: 0.5s; }
+  .home__hint-word > span { animation-name: home-hint-letter-up; }
 }
-@keyframes home-hint-light { 0%, 55%, 100% { opacity: 0.35; } 18% { opacity: 1; } }
-@keyframes home-hint-drift { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+// At a screen's head (stated on both classes, over the foot's `bottom` below a desktop).
+.home__hint.home__hint--up { top: 0.9rem; bottom: auto; }
+@include responsive-up(desktop) {
+  .home__panel--new .home__hint:not(.home__hint--up) { bottom: 0.9rem; }
+}
+// Below a wide window the menu bar reaches the middle of the screen: the way up waits under it, in
+// the narrow form (the chevrons small, the name beside them).
+@include responsive-down(wide) {
+  .home__hint.home__hint--up { top: 4.4rem; }
+  .home__hint--up { padding: 0.4rem 0.6rem; }
+  .home__hint--up .home__hint-mark { width: 16px; height: 24px; }
+  .home__hint--up .home__hint-word { position: absolute; right: 100%; top: 50%; margin-top: -0.6em; }
+}
+.home__hint-mark { animation: home-hint-catch 16s $cubic-bezier-standard 3s infinite, chevrons-drift 2.4s $cubic-bezier-standard infinite; }
+.home__hint--up .home__hint-mark { animation-name: home-hint-catch, chevrons-rise; }
 // On the word's turn, kept in step with it: as the letters fall away the chevrons brighten, as if they
 // caught what was poured.
 @keyframes home-hint-catch { 0%, 40%, 70%, 100% { opacity: 0.8; } 52% { opacity: 1; } }
 // Sixteen seconds a turn: a letter falls in over a second, lit, settles, holds about four, falls away
 // over a second; the word is gone for half the turn and only the chevrons are left.
+@keyframes home-hint-letter-up {
+  0% { opacity: 0; transform: translateY(0.45em); }
+  7% { opacity: 1; transform: none; }
+  14%, 38% { opacity: 0.75; transform: none; }
+  46%, 100% { opacity: 0; transform: translateY(-0.45em); }
+}
 @keyframes home-hint-letter {
   0% { opacity: 0; transform: translateY(-0.45em); }
   7% { opacity: 1; transform: none; }
@@ -521,6 +487,18 @@ body.layout--home { padding-bottom: 0; }
   flex-direction: column;
   padding: clamp(2.5rem, 5vh, 4rem) clamp(1.4rem, 5vw, 4rem) clamp(1.75rem, 3.5vh, 2.75rem);
 }
+// Room for the ways between the screens (.home__hint): the way up at a screen's head, the way on at
+// its foot, clear of what the screen holds. After the panel's own padding, so they hold.
+.home__panel--index,
+.home__panel--new { padding-top: clamp(5.5rem, 10vh, 6.5rem); }
+.home__panel--new { padding-bottom: 5.75rem; }
+@include responsive-down(wide) {
+  .home__panel--index,
+  .home__panel--new { padding-top: 7.25rem; }
+}
+@include responsive-down(desktop) {
+  .home__panel--new { padding-bottom: 3.25rem; }
+}
 .home__panel-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -550,7 +528,7 @@ body.layout--home { padding-bottom: 0; }
 // The board's height follows its width (each tile of a set shape): on a shorter window it is drawn
 // smaller, whole, rather than scrolled inside its panel.
 @include responsive-up(tablet-wide) {
-  .home__panel--new .home__panel-body > .home__whatsnew { max-width: unquote("min(1600px, calc((100svh - 10rem) * 1.75))"); }
+  .home__panel--new .home__panel-body > .home__whatsnew { max-width: unquote("min(1600px, calc((100svh - 17.5rem) * 1.75))"); } // the panel's room, less the ways up and on
 }
 /* the panel owns the vertical rhythm now — drop the sections' own block padding */
 .home__panel .home__index,
@@ -901,13 +879,6 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
 }
 @keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes home-line-up { to { transform: translateY(0); } }
-/* The scroll spark falls the length of the hairline, then repeats. */
-@keyframes home-scroll-fall {
-  0% { transform: translateY(-10px); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(46px); opacity: 0; }
-}
 
 /* ---------------- responsive ---------------- */
 @include responsive-down(tablet-wide) {
@@ -940,13 +911,11 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
 @include responsive-down(tablet) {
   // Below the masthead's mark, which stays over the panels: the panels' heads start clear of it.
   .home__panel--index,
-  .home__panel--new { padding-top: 4.25rem; }
+  .home__panel--new { padding-top: 7.25rem; } // the way up waits under the mark (above)
   // A phone's side margin, the site's one (the Photobook's gutter at this width).
   .home__hero,
   .home__panel--index,
   .home__panel--new { padding-left: 1rem; padding-right: 1rem; }
-  // The cue up, shorter, ends above the panel's head, which now starts lower.
-  .home__scroll-hint--up { top: 1rem; height: 2.25rem; }
   .home__index-grid { grid-template-columns: 1fr; }
   .home__index-stage { display: none; }
   .home__doors:hover .door,
@@ -964,8 +933,8 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
   .home__hero-blobs .blob,
   .home__motto > span, .home__wordmark .ln > span, .home__wordmark .gold,
   .home__plate,
-  .home__scroll-hint, .home__scroll-hint::after,
-  .home__hint, .home__hint-word > span, .home__hint-mark, .home__hint-mark path { animation: none; } // each selector matches its animating rule; later, so it wins
+  .home__hint, .home__hint-word > span, .home__hint-mark, .home__hint-mark path,
+  .home__hint--up .home__hint-word > span, .home__hint--up .home__hint-mark { animation: none; } // each selector matches its animating rule; later, so it wins
   // Still, the hint says it all at once: its name, and the chevrons lit.
   .home__hint, .home__hint-word > span { opacity: 1; }
   .home__hint-word > span { transform: none; }
@@ -973,16 +942,13 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
   .home__hint-mark path { opacity: 0.7; }
   .home__wordmark .ln > span, .home__motto > span { transform: none; }
   .home__plate { opacity: 1; }
-  /* Scroll cue: no fall — a static spark resting at the end of its hairline. */
-  .home__scroll-hint { opacity: 1; }
-  .home__scroll-hint::after { top: auto; bottom: 0; opacity: 0.85; }
-  .home__scroll-hint--up::after { top: 0; bottom: auto; }
 }
 // Motion off (crawlers, screenshots: _motion-off.scss stops every animation): the words the entrance
 // would have brought in are shown where they rest, as for reduced motion above.
 html.motion-off {
   .home__wordmark .ln > span, .home__motto > span { transform: none; }
-  .home__plate, .home__scroll-hint, .home__hint, .home__hint-word > span { opacity: 1; }
+  .home__hint--up .home__hint-word > span, .home__hint--up .home__hint-mark { animation: none; } // more specific than the stop's own rule
+  .home__plate, .home__hint, .home__hint-word > span { opacity: 1; }
   .home__hint-word > span { transform: none; }
   .home__hint-mark { opacity: 1; }
   .home__hint-mark path { opacity: 0.7; }

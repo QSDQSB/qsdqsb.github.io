@@ -33,9 +33,13 @@ a {
   }
   &:hover {
     color: $lighter-gray;
-    text-decoration: underline;
   }
 }
+
+// Every link of words draws its line from the left (_components.scss); at no weight, so a control's
+// own rule wins. A link with a class of its own is a control dressed elsewhere, and a picture's link
+// draws none.
+:where(a:not([class]):not(:has(> img, > svg, > picture, > video))) { @include link-line; }
 
 // Keyboard focus is the brass ring, on everything that takes it: one rule, which a control adjusts
 // (an offset inside a clipped bar, the page's own brass on parchment) but never replaces.

@@ -1,0 +1,5 @@
+{%- comment -%}
+  The way up or down: three chevrons (.chevrons, _components.scss). include.up for the way up;
+  include.class adds the place's own class.
+{%- endcomment -%}
+<svg class="chevrons{% if include.up %} chevrons--up{% endif %}{% if include.class %} {{ include.class }}{% endif %}" viewBox="0 0 24 36" aria-hidden="true">{% if include.up %}<path d="M6 12l6-6 6 6"/><path d="M6 21l6-6 6 6"/><path d="M6 30l6-6 6 6"/>{% else %}<path d="M6 6l6 6 6-6"/><path d="M6 15l6 6 6-6"/><path d="M6 24l6 6 6-6"/>{% endif %}</svg>

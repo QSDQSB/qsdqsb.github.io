@@ -803,7 +803,7 @@ html.is-reordering::view-transition-group(*) {
     text-transform: uppercase;
     color: var(--photobook-ink-3);
     cursor: pointer;
-    transition: color 0.3s $cubic-bezier-smooth;
+    @include link-line($self: false); // the order not chosen draws its line from the left under the pointer
 
     &::after {
       content: "";
@@ -818,6 +818,7 @@ html.is-reordering::view-transition-group(*) {
     }
 
     &:hover { color: var(--photobook-ink); }
+    &:not([aria-pressed="true"]):is(:hover, :focus-visible) { @include link-line-drawn; }
     &[aria-pressed="true"] { color: var(--photobook-ink); }
     &[aria-pressed="true"]::after { opacity: 1; }
   }

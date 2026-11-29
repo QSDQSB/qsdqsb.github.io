@@ -347,19 +347,13 @@ body:not(.jianfei-treatise) .page__content > [data-bilingual] > [data-bilingual-
   a,
   a:visited {
     color: $intriguing-word-color;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: rgba($intriguing-word-color, 0.5);
+    @include link-line(rgba($intriguing-word-color, 0.5));
   }
 
   a:hover,
-  a:focus-visible {
-    color: $lighter-gray;
-    text-decoration-color: currentColor;
-  }
+  a:focus-visible { color: $lighter-gray; }
 
-  a:has(> img) { text-decoration: none; }
+  a:has(> img) { background: none; }
 }
 
 /* ==========================================================================
@@ -1058,7 +1052,40 @@ body.collection--posts .page__ending {
   border-top: 1px solid var(--line);
 }
 
+// The way back to the top: the mark and the sign-off, and over them, under the pointer or the
+// keyboard, the chevrons rising as Home's do. They take no room: the rule above stays where it is.
+.site-colophon__top {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: $border-radius;
+  text-decoration: none;
+
+  &:hover .site-colophon__line,
+  &:focus-visible .site-colophon__line { color: var(--ink-2); }
+  &:focus-visible { @include brass-focus; }
+}
+
+.site-colophon__up {
+  position: absolute;
+  bottom: calc(100% - 0.1rem);
+  left: 50%;
+  width: 16px;
+  height: 24px;
+  margin-left: -8px;
+  color: rgba($intriguing-word-color, 0.85);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity $duration-base $cubic-bezier-standard, visibility 0s $duration-base;
+
+  .site-colophon__top:is(:hover, :focus-visible) & { visibility: visible; opacity: 1; transition-delay: 0s; }
+  html.motion-off & { transition: none; }
+}
+
 .site-colophon__mark {
+  display: block;
   width: 2rem;
   height: 2rem;
   background: rgba($intriguing-word-color, 0.85);

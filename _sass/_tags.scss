@@ -49,10 +49,7 @@
   color: var(--ink-2);
   font: 400 1rem/1.5 $barlow-font-family;
   white-space: nowrap;
-  text-decoration: none;
-  transition: color $duration-fast $cubic-bezier-standard;
-  html.motion-off & { transition: none; }
-  @include responsive-reduced-motion { transition: none; }
+  @include link-line($inset: 0.68rem, $lift: 0.2rem); // where the open tag's brass line is
 }
 
 .tag-page__tags a:hover { @include tag-lit; }

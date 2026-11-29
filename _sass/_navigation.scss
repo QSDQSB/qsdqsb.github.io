@@ -43,7 +43,7 @@
       text-decoration: none;
 
       .pagination__label { color: var(--ink-2); }
-      .title { color: #fff; }
+      .title { color: #fff; @include link-line-drawn; }
     }
     &:focus-visible { @include brass-focus; }
 
@@ -64,10 +64,10 @@
   .title {
     font: 400 1.15rem/1.25 $global-font-family;
     color: var(--ink);
+    @include link-line($self: false);
   }
 
-  &__label,
-  .title {
+  &__label {
     transition: color $duration-base $cubic-bezier-standard;
     html.motion-off & { transition: none; }
   }
@@ -465,7 +465,7 @@
     border-radius: $radius-hair;
     padding: 0.5em 1em;
     line-height: 1.35; // room for a serif's descenders and a second line
-    border-bottom: 1px solid darken($border-color, 0.5);
+    @include link-line(darken($border-color, 0.5)); // the row's hairline at rest, lit from the left
   }
 
   li ul > li a {

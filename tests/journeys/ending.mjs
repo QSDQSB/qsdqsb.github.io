@@ -1,6 +1,6 @@
 import { must } from './_lib.mjs';
 
-export default { id: 'ending', name: 'A post, a voyage, Home and About end with the same mark, line and links, and from Home a reader reaches RSS and Terms', async run({ page, go, ok }) {
+export default { id: 'ending', name: 'A post, a voyage, Home and About end with the same mark, line and links, the mark leads back to the top, and from Home a reader reaches RSS and Terms', async run({ page, go, ok }) {
   const ending = () => page.evaluate(() => {
     const all = document.querySelectorAll('.site-colophon');
     const f = all[0];
@@ -17,6 +17,12 @@ export default { id: 'ending', name: 'A post, a voyage, Home and About end with 
     must(JSON.stringify(e.links) === JSON.stringify(first), `${to}'s ending offers other links: ${e.links.join(' ')}`);
   }
   must(first.includes('/feed.xml') && first.includes('/terms/'), 'the ending does not lead to RSS and Terms');
+  // The mark and the sign-off lead back to the top of the page.
+  await go('/posts/in-the-naming-of-light/');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.locator('.site-colophon__top').click();
+  await page.waitForFunction(() => scrollY < 2, null, { timeout: 4000 }).catch(() => {});
+  must(await page.evaluate(() => scrollY) < 2, 'the ending\'s mark does not lead back to the top');
   // On Home the ending closes the last panel (the rooms), which may scroll inside itself: it must come into view there.
   await go('/');
   const seen = await page.evaluate(async () => {

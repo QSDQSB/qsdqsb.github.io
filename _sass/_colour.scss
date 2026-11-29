@@ -45,7 +45,8 @@
   color: var(--photobook-ink-3);
 
   a,
-  a:visited { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+  a:visited { color: inherit; @include link-line(var(--photobook-line, #{$darker-gray})); }
+  a:hover { color: var(--photobook-ink); }
 }
 
 // The shade at a colour field's foot, as deep as its colour needs (--shade) for ivory words; above
@@ -271,11 +272,15 @@
   font: 400 max(0.84rem, 14px)/1.25 $global-font-family;
   color: var(--photobook-ink-2);
   text-decoration: none;
-  transition: background-color $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
+  background: none; // the name draws the line, not the row
+  transition: color $duration-base $cubic-bezier-smooth;
+
+  span { @include link-line($self: false); } // the name's line, drawn when the row is pointed at
 }
 
 .palette-voyages a:hover,
-.palette-voyages a:focus-visible { color: var(--photobook-ink); background: rgba(255, 255, 255, 0.05); text-decoration: none; }
+.palette-voyages a:focus-visible { color: var(--photobook-ink); text-decoration: none; }
+.palette-voyages a:not([aria-current]):is(:hover, :focus-visible) span { @include link-line-drawn; }
 .palette-voyages a:focus-visible { @include brass-focus; outline-offset: -2px; } // inside: the list's scroll would clip it
 
 .palette-voyages a[aria-current] {
