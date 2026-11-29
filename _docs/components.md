@@ -100,3 +100,5 @@ In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabu
 ## Signatures kept in their page
 
 - **The illuminated initial** (the Bestiary's): a fable's story opens on its first letter two lines deep, Playfair bold in the fable's own brass, English only (`_sass/_bestiary.scss`, `.fable__text`). Not grammar: no other page has one.
+- **The screenplay frame** (The Projector's): a quoted page of a film script typed in Courier Prime inside a hairline, the attribution set into its top edge, speakers, directions and lines each at their own indent (`_sass/_screenplay.scss`, `figure.screenplay`). Not grammar: no other page has one.
+- **The Projector's logo** (that post's): its letters as an inline svg, coming on left to right as the block arrives (`_sass/_screenplay.scss`, `.projector-logo`). Not grammar.
