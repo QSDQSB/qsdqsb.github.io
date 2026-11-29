@@ -334,8 +334,11 @@
     padding-top: 2px;
     padding-bottom: 2px;
     font-size: $type-size-7;
-    @include link-line;
+    background: none; // the line is the name's, not the mark's
     &:hover { color: #fff; }
+
+    span { @include link-line($self: false); }
+    &:is(:hover, :focus-visible) span { @include link-line-drawn; }
   }
 }
 

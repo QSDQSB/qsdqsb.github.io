@@ -243,10 +243,11 @@ line below differs, this holds.
    other word on a control is Barlow.
 2. A number meant to be seen is Didot.
 3. Under the pointer a control answers in place: its ink brightens, or a soft, still fill appears.
-   Nothing moves or grows. Only a card lifts.
+   Nothing moves or grows. Only a card lifts. *A link of words draws its line from the left instead
+   (the owner, 2026-11-29, `PRINCIPLES.md`).*
 4. Where you are, and what is on, is marked by a one-pixel brass hairline.
-5. Everything pressable has 10 px corners. An icon is a hairline in ink. Keyboard focus is the brass
-   ring.
+5. Everything pressable has 10 px corners. An icon is a hairline in ink (the author's links keep
+   their colours, the owner, 2026-11-29). Keyboard focus is the brass ring.
 
 Since the sheets of 2026-11-27 ([0013](decisions/0013-what-the-sheets-settled.md)): there are two
 brasses, the pale for lines and rings and the warm for a thing that is on; a way on carries no

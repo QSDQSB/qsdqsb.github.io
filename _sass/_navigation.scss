@@ -64,8 +64,10 @@
   .title {
     font: 400 1.15rem/1.25 $global-font-family;
     color: var(--ink);
+    justify-self: start; // as wide as its words, so the line is
     @include link-line($self: false);
   }
+  &--pager--right .title { justify-self: end; }
 
   &__label {
     transition: color $duration-base $cubic-bezier-standard;
@@ -161,6 +163,7 @@
     color: $primary-color;
     font-weight: 700; // a room is as strong as the site's name
     text-decoration: none;
+    background-image: none; // a room answers with its fill; "here" is its own hairline (below)
     border-radius: $border-radius;
     position: relative;
     z-index: 1;
@@ -397,7 +400,7 @@
   transition: $cubic-bezier-default;
   max-height: 60vh;
   overflow: hidden;
-  font-family: $global-font-family; // chapter names, in the serif; Chinese in its Song
+  font-family: $barlow-font-family;
   color: $light-gray;
   border: 1px solid $border-color;
   border-radius: $border-radius;
@@ -464,9 +467,13 @@
     display: block;
     border-radius: $radius-hair;
     padding: 0.5em 1em;
-    line-height: 1.35; // room for a serif's descenders and a second line
-    @include link-line(darken($border-color, 0.5)); // the row's hairline at rest, lit from the left
+    line-height: 1.35; // room for a second line
+    border-bottom: 1px solid darken($border-color, 0.5);
+    background: none; // the line is the words' own (.toc__words), not the row's
   }
+
+  .toc__words { @include link-line($self: false); }
+  a:is(:hover, :focus-visible) .toc__words { @include link-line-drawn; }
 
   li ul > li a {
     padding-left: 1rem;

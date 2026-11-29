@@ -74,6 +74,19 @@ writing (least well), and the person (Home strongly, About weakly).
   is four covers at the content's full width ("bring back the previous layout of 'YOU MIGHT ALSO
   ENJOY'"), and beside the text the contents are the framed table, a hairline under each row ("can
   we just revert to the previous design - the table?"), folding to one row only above the text.
+- A thing to press is a button, a card, or a link of words that draws its line (2026-11-29: "The
+  clickables should either be a button, a card, or there should be underline animation or
+  indication"; "hovering animation for underlines, from left to right"). Every link of words, the
+  prose's included, draws a one-pixel line from the left under the pointer and the keyboard, in 0.3 s
+  (`link-line`, `_components.scss`); a line it keeps at rest stays beneath. This replaces "a soft,
+  still fill" for the controls it covered: the author's links and Palette's list of voyages answer
+  with the line, not a fill ("change from changing background colour to the underline"; "retire the
+  background change").
+- The author's links keep their marks in their own colours (2026-11-29: "coloured icon is intentional
+  in author-profiles"): the one exception to icons in ink.
+- Every page's sign-off ("Presented by QSD.") leads back to the top, the chevrons rising over it under
+  the pointer, and each of Home's screens names the one above and below it with the chevrons, where a
+  thin line fell before (2026-11-29).
 - Two voices, by rule ([decisions/0012](decisions/0012-two-voices-one-behaviour.md), 2026-11-27, picked
   on Q20 and Q22): a name is set in the serif (the site, a room in the menu, a title, an author and a
   work) and every other word on a control is Barlow; a number meant to be seen is Didot; under the

@@ -344,14 +344,13 @@ body.collection--posts .page__content h2 {
 body:not(.jianfei-treatise) .page__content > :is(p, ul, ol, blockquote):not(.about__onward),
 body:not(.jianfei-treatise) .page__content > .barlow > :is(p, ul, ol, blockquote),
 body:not(.jianfei-treatise) .page__content > [data-bilingual] > [data-bilingual-lang] > :is(p, ul, ol, blockquote) {
-  a,
-  a:visited {
+  a:not([class]),
+  a:not([class]):visited {
     color: $intriguing-word-color;
     @include link-line(rgba($intriguing-word-color, 0.5));
   }
 
-  a:hover,
-  a:focus-visible { color: $lighter-gray; }
+  a:not([class]):is(:hover, :focus-visible) { color: $lighter-gray; }
 
   a:has(> img) { background: none; }
 }
@@ -1075,7 +1074,7 @@ body.collection--posts .page__ending {
   width: 16px;
   height: 24px;
   margin-left: -8px;
-  color: rgba($intriguing-word-color, 0.85);
+  color: var(--ink-2); // in ink, as Home's chevrons are: an icon is a hairline in ink
   visibility: hidden;
   opacity: 0;
   transition: opacity $duration-base $cubic-bezier-standard, visibility 0s $duration-base;
