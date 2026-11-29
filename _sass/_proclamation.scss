@@ -96,6 +96,7 @@ body.proclamation .page__content {
     scroll-margin-top: 7rem;
     padding: 0 0 0.9rem 0.16em;
     border: 0;
+    text-align: center; // said here: a post's headings are set left unless they name themselves
     background: linear-gradient($intriguing-word-color, $intriguing-word-color) center bottom / 2.5rem 1px no-repeat;
     font: 400 clamp(1.05rem, 4.2vw, 1.9rem)/1.15 $didot-family;
     letter-spacing: 0.14em;
