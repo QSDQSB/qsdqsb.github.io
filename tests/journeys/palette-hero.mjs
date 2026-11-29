@@ -30,6 +30,9 @@ export default { id: 'palette-hero', name: "Palette's head is the dye: choosing 
   // The cover is a live canvas here, so it is read through a copy.
   const cover = () => page.evaluate(() => { const c = document.querySelector('.palette-hero .page__hero-media--dye').lastElementChild, o = Object.assign(document.createElement('canvas'), { width: c.width, height: c.height }), x = o.getContext('2d'); x.drawImage(c, 0, 0); return o.toDataURL(); });
   const rest = await cover();
+  await page.mouse.move(1100, 120); // bare cover, clear of its title and the masthead
+  await page.waitForTimeout(1500);
+  must(await cover() === rest, 'the cover answered the pointer itself');
   await ball.hover();
   await page.waitForTimeout(1500);
   must(await cover() !== rest, 'pointing at the round vat did not stir the cover');

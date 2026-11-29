@@ -204,7 +204,7 @@ async function main() {
     ambience.dataset.g = g;
     crossfade(ambience, v ? glow(v.palette, { seed: seedOf(v.g) }) : document.createElement('i'));
     // A voyage's cover stirs with its round vat (fillVat); the page of every voyage has no vat, so its stays still.
-    if (heroMedia) heroDye = dyeHero(heroMedia, v ? v.palette : door?.sig || railed[0].palette, { seed: seedOf(v ? v.g : doorKey), stir: v ? 'hover' : false });
+    if (heroMedia) heroDye = dyeHero(heroMedia, v ? v.palette : door?.sig || railed[0].palette, { seed: seedOf(v ? v.g : doorKey), stir: v && matchMedia('(hover: hover)').matches ? 'hover' : false }); // where nothing can hover, a still picture: no context to hold or lose
   }
   // A change of voyage is one gesture, one tempo: the palette's blocks take the new dye in a wave
   // from the left, and the vat beside them changes its dye whole in the same time and on the same
