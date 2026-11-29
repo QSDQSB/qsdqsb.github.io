@@ -23,8 +23,13 @@
   const toggle = toc && toc.querySelector(".toc__toggle");
   const count = toc && toc.querySelector(".toc__count");
   if (toggle && count) {
-    const parts = tocMenu.querySelectorAll("li").length;
-    count.textContent = parts + (parts === 1 ? " part" : " parts");
+    // The language being read only: a bilingual post hides the other's rows (bilingual-switch.js).
+    const countParts = () => {
+      const parts = tocMenu.querySelectorAll("li:not([hidden])").length;
+      count.textContent = parts + (parts === 1 ? " part" : " parts");
+    };
+    countParts();
+    window.addEventListener("qsd:bilingual-change", countParts);
     const syncFold = () => {
       const foldable = getComputedStyle(count).display !== "none";
       toggle.disabled = !foldable;

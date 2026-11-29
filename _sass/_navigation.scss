@@ -397,14 +397,16 @@
   transition: $cubic-bezier-default;
   max-height: 60vh;
   overflow: hidden;
-  font-family: $barlow-font-family;
+  font-family: $global-font-family; // chapter names, in the serif; Chinese in its Song
   color: $light-gray;
   border: 1px solid $border-color;
   border-radius: $border-radius;
 
   .nav__title {
-    @include eyebrow;
+    margin: 0;
     padding: 0.3rem; // with the button's own, the label sits 0.8rem by 1rem in
+    color: var(--ink);
+    font: 700 17px/1.3 $global-font-family; // px: one size on every screen (the root steps with width)
   }
 
   // Below a wide window the row alone, from the first frame, until a press opens it (toc-scroll-spy.js).
@@ -442,6 +444,8 @@
 .toc__count {
   margin-left: auto;
   color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 400;
 
   &::after { content: "\00a0\00a0+"; }
   .toc--open &::after { content: "\00a0\00a0\2212"; }
@@ -452,16 +456,15 @@
 .toc__menu {
   transition: opacity 0.5s cubic-bezier(0.39, 0.575, 0.565, 1);
   list-style: none;
-  font-size: $type-code-size - 0.05rem;
+  font-size: 15px;
   font-weight: 400;
-  font-family: $barlow-font-family;
   a {
     color: $light-gray;
     text-decoration: none;
     display: block;
     border-radius: $radius-hair;
     padding: 0.5em 1em;
-    line-height: 1;
+    line-height: 1.35; // room for a serif's descenders and a second line
     border-bottom: 1px solid darken($border-color, 0.5);
   }
 
@@ -483,7 +486,7 @@
 
   li ul li ul li ul li ul li ul > li a {
     padding-left: 3rem;
-    font-size: $type-code-size - 0.25rem;
+    font-size: 14px;
   }
 
   // Above the text, where a finger opens it, a row is tall enough to tap (44 px).
