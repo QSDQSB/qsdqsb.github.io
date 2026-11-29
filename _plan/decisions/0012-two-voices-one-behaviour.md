@@ -43,6 +43,10 @@ instruction, a label or a fact?
 | An action (Subscribe, Copy) | Accurate | Barlow, in the one 10 px box |
 | A tag, a tooltip, a form field, a utility's text | Accurate | Barlow, sentence case |
 
+**One exception (the owner, 2026-11-29):** the author's column is as it was before 2026-11-28: a card
+that lifts and grows under the pointer, the links in the serif, their marks
+filled and coloured. It is not to be brought into line.
+
 ## The picks behind it
 
 | Asked | Picked | The owner's note |
