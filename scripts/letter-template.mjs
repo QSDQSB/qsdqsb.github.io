@@ -31,6 +31,7 @@ const SANS = "Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const SERIF_QUOTE = "Didot, 'Playfair Display', 'Songti SC', STSong, 'Noto Serif SC', 'Source Han Serif SC', SimSun, Georgia, serif";
 
 const INK = "#e4e5e5"; // ivory text
+const PRIMARY = "#E6EEE8"; // the site's $primary-color: the lines a letter carries
 const BRASS = "#c3b498"; // aged brass
 const MUTE = "#8a8d8f"; // quiet gray
 export const GROUND = "#151515"; // near-black (the card picture is flattened on it: letter-card.mjs)
@@ -100,7 +101,7 @@ function houseEmailDocument({ documentTitle, preheader, contentRows, footerNote,
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:0 8px 16px;font-family:${SERIF};font-style:italic;font-size:13px;letter-spacing:1px;color:${MUTE};">
+            <td align="center" style="padding:0 8px 16px;font-family:${SANS};font-size:13px;letter-spacing:1px;color:${MUTE};">
               ${MOTTO}
             </td>
           </tr>
@@ -199,8 +200,8 @@ const HAN = /\p{Script=Han}/u;
 // on the card's own edge.
 const linked = (p, colour) => escapeHtml(p).replace(LINK, (_, words, href) => `<a href="${href}" style="color:${colour};text-decoration:underline;">${words}</a>`);
 const quoteRow = (p, last) => `<tr>
-            <td align="left"${HAN.test(p) ? ' lang="zh-Hans"' : ""} style="padding:0 20px ${last ? 32 : 14}px;font-family:${SERIF_QUOTE};font-size:17px;line-height:1.9;letter-spacing:0.5px;text-align:left;color:${BRASS};">
-              ${linked(p, BRASS)}
+            <td align="left"${HAN.test(p) ? ' lang="zh-Hans"' : ""} style="padding:0 20px ${last ? 32 : 14}px;font-family:${SERIF_QUOTE};font-size:17px;line-height:1.9;letter-spacing:0.5px;text-align:left;color:${PRIMARY};">
+              ${linked(p, PRIMARY)}
             </td>
           </tr>`;
 // Its English, beneath: the house serif in italic, a size down, in the quiet grey.
@@ -242,7 +243,7 @@ export function renderLetterHtml(letter, unsubscribeUrl) {
             </td>
           </tr>` : ""}
           ${quote.length ? [...quote.map((p, i) => quoteRow(p, i === quote.length - 1 && !gloss.length)), ...gloss.map((p, i) => glossRow(p, i === gloss.length - 1))].join("\n          ") : excerpt && !lead ? `<tr>
-            <td align="center" style="padding:0 30px 30px;font-family:${SERIF};font-style:italic;font-size:17px;line-height:1.6;color:${BRASS};">
+            <td align="center" style="padding:0 30px 30px;font-family:${SERIF};font-style:italic;font-size:17px;line-height:1.6;color:${PRIMARY};">
               ${excerpt}
             </td>
           </tr>` : ""}

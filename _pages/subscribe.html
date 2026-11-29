@@ -8,12 +8,12 @@ header:
   overlay_image: QSD_Night_4v1.jpg # About's
   overlay_filter: 0.25
 excerpt: "A letter comes only when something new does."
-seo_description: "Subscribe to QSD's House of Wonders: one email when a new post or voyage is published, and nothing else. Three of the letters already sent."
+seo_description: "Subscribe to QSD's House of Wonders: one email when a new post or voyage is published, and nothing else. Some of the letters already sent."
 ---
 {%- comment -%}
   The subscribe page, a page as every other (single, with the author's profile beside it): the
   subscribe slip, open and still, grown into the page (_includes/subscribe.html
-  page=true), holding three past letters, the owner's choice (_data/letters.yml), each as it arrived
+  page=true), holding past letters, the owner's choice (_data/letters.yml), each as it arrived
   in the mail (scripts/letter-template.mjs, scripts/letter-card.mjs): the letterhead, the kicker,
   the piece's card (cover, title, line; a voyage's vat and bar), the date, the lines the letter
   carried and their English, the way Onward. Styles: _sass/_subscribe.scss, "the subscribe page".
@@ -22,7 +22,14 @@ seo_description: "Subscribe to QSD's House of Wonders: one email when a new post
 <section class="subscribe-letters" aria-labelledby="subscribe-letters-title">
   <h2 class="subscribe-letters__title" id="subscribe-letters-title">Past letters</h2>
   <div class="subscribe-letters__row">
+  <div class="subscribe-letters__column">
+  {%- comment -%} The first half on the left, the rest on the right: one column reads in the same order. {%- endcomment -%}
+  {%- assign half = site.data.letters.size | plus: 1 | divided_by: 2 %}
   {%- for l in site.data.letters %}
+  {%- if forloop.index0 == half %}
+  </div>
+  <div class="subscribe-letters__column">
+  {%- endif %}
   {%- assign doc = site.documents | where: "path", l.piece | first %}
   {%- if doc %}
     {%- assign parent = nil %}
@@ -90,6 +97,7 @@ seo_description: "Subscribe to QSD's House of Wonders: one email when a new post
     </article>
   {%- endif %}
   {%- endfor %}
+  </div>
   </div>
 </section>
 {%- endcapture -%}

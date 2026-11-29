@@ -103,14 +103,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
           mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
 }
 
-.subscribe-slip__invite {
-  margin: 0;
-  font-family: $barlow-font-family;
-  font-weight: 300;
-  font-size: $type-size-8;
-  line-height: 1.5;
-  color: rgba($text-color, 0.72);
-}
+.subscribe-slip__invite { margin: 0; }
 
 .subscribe-slip__form {
   display: flex;
@@ -201,10 +194,18 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   font-family: $global-font-family;
   font-size: $type-size-7;
 
-  &--ok { color: $intriguing-word-color; }
   &--err { color: rgba($danger-color, 0.95); }
   // Focus is handed here when the form goes (subscribe.js): words, not a control, so no ring.
   &--ok:focus { outline: none; }
+}
+// The invitation, and the thanks that answers it: one voice.
+.subscribe-slip__invite,
+.subscribe-slip__note--ok {
+  font-family: $barlow-font-family;
+  font-weight: 300;
+  font-size: $type-size-8;
+  line-height: 1.5;
+  color: $primary-color;
 }
 // The thank-you's cat (assets/js/subscribe.js): it raises its cup over the note; the room above
 // is for what it says.
@@ -212,7 +213,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   display: block;
   width: 5.5rem;
   aspect-ratio: 884 / 876;   // the drawing's own box, held before the script draws it
-  margin: 2.6rem 0 0;        // room for what it says
+  margin: 2.6rem auto 0;     // centred; the room above is for what it says
   font-size: 0.8rem;         // its bubble, kept to the small cat's weight
 }
 
@@ -375,8 +376,10 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   .subscribe-slip__card > :not(.subscribe-letters) { max-width: 36rem; }
   // Its words keep the slip's own sizes inside the page's text (.page__content sets prose's).
   .subscribe-slip__heading { padding: 0; border: 0; font-size: $type-size-3; }
-  .subscribe-slip__invite { margin: 0; font-size: $type-size-8; }
-  .subscribe-slip__note { font-size: $type-size-7; }
+  .subscribe-slip__invite { margin: 0; }
+  .subscribe-slip__invite,
+  .subscribe-slip__note--ok { font-size: $type-size-8; }
+  .subscribe-slip__note--err { font-size: $type-size-7; }
 
   // The page's one task: the field is the first thing the eye takes, framed in brass, at reading size
   // (1rem is 16 px on a phone, so an iPhone never zooms into it).
@@ -414,29 +417,38 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   padding: 0;
   border: 0;
 }
+// Two columns of one width where there is room, each letter under the last, whatever their heights.
+.subscribe-letters__row,
+.subscribe-letters__column { gap: clamp(1.25rem, 2.2vw, 2rem); }
 .subscribe-letters__row {
-  display: grid;
-  grid-template-columns: minmax(0, 37.5rem);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: start; // each letter as long as it was
-  gap: clamp(1.25rem, 2.2vw, 2rem);
-
-  @include responsive-up(desktop) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  align-items: flex-start;
+}
+.subscribe-letters__column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 20rem;
+  max-width: 37.5rem;
 }
 
 // One letter: the mail's ground, its column, its type, scaled to the sheet's width.
 .subscribe-mail { container-type: inline-size; }
 .subscribe-mail__sheet {
+  @include card;
   font-size: clamp(13px, 100cqi / 37.5, 16px);
   padding: 2.5em 0;
-  overflow: hidden;
-  border-radius: $border-radius;
   background: $background-color;
-  box-shadow: $shadow-rest;
   color: #e4e5e5;
   text-align: center;
 
   p { margin: 0; }
+
+  // The keyboard lifts it too, from any link inside.
+  &:has(:focus-visible) { @include card-lifted; }
+  @include responsive-reduced-motion { &:has(:focus-visible) { transform: none; } }
+  html.motion-off &:has(:focus-visible) { transform: none; }
 }
 
 .subscribe-mail__head {
@@ -462,7 +474,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   color: $intriguing-word-color;
 }
 .subscribe-mail__motto {
-  font: italic 400 0.8125em/1.3 $didot-family;
+  font: 400 0.8125em/1.3 $barlow-font-family;
   letter-spacing: 0.077em;
   color: #8a8d8f;
 }
@@ -486,7 +498,10 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 
 // The piece's card, as letter-card.mjs draws it for the mail.
 .subscribe-mail__card {
-  @include card(true);
+  display: block; // still: the whole letter is the card that lifts
+  overflow: hidden;
+  border-radius: $radius-large;
+  box-shadow: $shadow-rest;
   margin: 1em 1.25em 0.875em;
   background: #1a1a1a;
   color: #e4e5e5;
@@ -495,6 +510,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 
   &:hover,
   &:focus-visible { color: #e4e5e5; text-decoration: none; }
+  &:focus-visible { @include brass-focus; }
 }
 .subscribe-mail__cover {
   position: relative;
@@ -576,9 +592,10 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   a { color: inherit; text-decoration: underline; }
 }
 .subscribe-mail__quote p {
-  font: 400 1.0625em/1.9 $didot-family;
+  // The Didot stack with the site's Song faces before the generic: an iPhone draws Chinese in them.
+  font: 400 1.0625em/1.9 "Didot", "CMU Serif", "Playfair Display", $han-serif, serif;
   letter-spacing: 0.03em;
-  color: $intriguing-word-color;
+  color: $primary-color;
 }
 .subscribe-mail__gloss p {
   font: italic 400 0.9375em/1.7 $didot-family;
