@@ -39,10 +39,11 @@ export default { id: 'home', name: 'Home opens and its doors lead somewhere', as
   await hint.focus();
   await page.keyboard.press('Enter');
   await arrived('the keyboard');
-  // Each room's figure is what its page lists; About holds none.
+  // Each room's figure is what its page lists; About holds its one QSD.
   const figures = await page.$$eval('.home__doors .door', (ds) => ds.map((d) => [d.getAttribute('href'), d.querySelector('.door__fig')?.textContent.trim() ?? null]));
   const listed = { '/year-archive/': '#main a.card', '/voyage/': '.container a.card', '/palette/': '.palette-voyages__list a', '/bestiary/': '.bestiary-card' };
   for (const [href, figure] of figures) {
+    if (href === '/about/') { must(figure === '1', `About's door says ${figure}, not its one QSD`); continue; }
     if (!listed[href]) { must(figure === null, `${href}'s door carries a figure, ${figure}`); continue; }
     await go(href);
     await page.waitForSelector(listed[href], { timeout: 8000 }).catch(() => {});   // Palette's list is drawn by its script
