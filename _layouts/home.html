@@ -161,6 +161,11 @@ than the screen scrolls it inside its .home__panel-body. {% endcomment %}
         s.style.backgroundImage = "url('" + ((!dense && s.dataset.plate1x) || s.dataset.plate) + "')";
         delete s.dataset.plate;
       });
+      // A room that opens on a dye: dye-hero.js pours every [data-dye] plate as it arrives, once.
+      if (!paint.dyed && document.querySelector(".door-shot[data-dye]")) {
+        paint.dyed = true;
+        import("{{ '/assets/js/colour/dye-hero.js' | relative_url }}").catch(function () { /* the plate's ground */ });
+      }
     };
     var panel = document.getElementById("home-enter");
     if (panel && "IntersectionObserver" in window) {

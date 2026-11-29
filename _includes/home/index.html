@@ -46,7 +46,7 @@
         <div class="door-plate__frame">
           {% for link in doors %}
           {% assign dp = door_pages | where: "url", link.url | first %}
-          {%- comment -%} door_view: "<background-position> / <background-size>", a crop of the plate's own (Palette's: the lake's reflections). {%- endcomment -%}
+          {%- comment -%} door_view: "<background-position> / <background-size>", a crop of the plate's own (the plate's own focus). {%- endcomment -%}
           {%- assign dv = dp.door_view | split: " / " %}
           {%- comment -%}
             Only the first plate is painted with the page; the others wait in data-plate until the panel
@@ -56,6 +56,20 @@
             (data-plate-1x: a hand-cut hero's from npm run covers, a photograph's on the photo host),
             a denser one the picture as it was.
           {%- endcomment -%}
+          {%- comment -%} A room that opens on a dye (dye_from) shows that dye at its door: the frame's colours, poured by dye-hero.js when the plates are painted. {%- endcomment -%}
+          {%- assign dye = nil -%}
+          {%- if dp.dye_from and dp.door_image == nil -%}
+            {%- assign dye_slug = dp.dye_from | split: "/" | last -%}
+            {%- assign dye_g_size = dp.dye_from.size | minus: dye_slug.size | minus: 1 -%}
+            {%- assign dye_g = dp.dye_from | slice: 0, dye_g_size -%}
+            {%- assign dye_v = site.data.photo_manifests["palettes"].voyages | where: "g", dye_g | first -%}
+            {%- assign dye_p = dye_v.photos | where: "slug", dye_slug | first -%}
+            {%- assign dye = dye_p.sig -%}
+          {%- endif %}
+          {%- if dye %}
+          <div class="door-shot page__hero-media--dye{% if forloop.first %} is-on{% endif %}" data-dye="{{ dye | jsonify | escape }}" data-dye-seed="{{ dp.dye_from | escape }}"></div>
+          {%- continue -%}
+          {%- endif %}
           {%- capture plate %}{% include home/overlay-src.html page=dp %}{% endcapture %}
           {%- assign plate = plate | strip -%}
           {%- assign plate_key = dp.door_image | default: dp.header.overlay_image -%}
