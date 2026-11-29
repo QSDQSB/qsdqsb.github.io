@@ -67,12 +67,17 @@ void main() {
   mat2 lean = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt));
   // Each colour's hold here: its gain (set so its area is its share), fading softly from where it was poured,
   // raised to MIST so the strongest colour leads a spot rather than all five averaging.
-  float ws[5]; float tot = 0.0;
-  for (int k = 0; k < 5; k++) { ws[k] = 0.0; if (k >= n) continue;
+  float far[5]; float lo = 1e9;
+  for (int k = 0; k < 5; k++) { far[k] = 0.0; if (k >= n) continue;
     vec2 d = lean * (pw - pos[k] * vec2(shape == 1 ? aspect : 1.0, 1.0)); // spread along a rectangle's length
     // A layer reaches across the vat; a drop (the accent) stays a drop.
     float layer = calm * (1.0 - drop[k]);
-    ws[k] = pow(gain[k], ${MIST.toFixed(1)}) * exp(-${MIST.toFixed(1)} * (d.x * d.x * (1.0 - 0.94 * layer) + d.y * d.y) / mix(0.26, 0.1, calm)); tot += ws[k]; }
+    far[k] = (d.x * d.x * (1.0 - 0.94 * layer) + d.y * d.y) / mix(0.26, 0.1, calm); lo = min(lo, far[k]); }
+  // Measured from the nearest colour (the same mix): far out on a wide hero every exp() alone would
+  // be 0 on the graphics card, and 0 / 0 is painted black.
+  float ws[5]; float tot = 0.0;
+  for (int k = 0; k < 5; k++) { ws[k] = 0.0; if (k >= n) continue;
+    ws[k] = pow(gain[k], ${MIST.toFixed(1)}) * exp(-${MIST.toFixed(1)} * (far[k] - lo)); tot += ws[k]; }
   for (int k = 0; k < 5; k++) ws[k] /= tot;
   float L = 0.0, C = 0.0; vec2 ab = vec2(0.0);
   for (int k = 0; k < 5; k++) { if (k >= n) continue; L += ws[k] * col[k].x; ab += ws[k] * col[k].yz; C += ws[k] * length(col[k].yz); }

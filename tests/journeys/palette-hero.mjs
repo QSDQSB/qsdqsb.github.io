@@ -15,4 +15,10 @@ export default { id: 'palette-hero', name: "Palette's head is the dye: choosing 
   must(second.opacity === '1', `with motion off the hero's new dye is at ${second.opacity}, not there at once`);
   must(await page.locator('.palette-voyage__vat canvas').count() >= 1, "a voyage's round vat is gone from beside its colours");
   must((await page.locator('.palette-hero .colour-kicker').innerText()).trim().toLowerCase() === 'palette', 'the label over a voyage\'s title does not read "Palette"');
+  // A very wide window puts corners of the dye far from every colour: none may come out black.
+  await page.setViewportSize({ width: 3440, height: 700 });
+  await go('/palette/?wide#paris');
+  await page.waitForFunction(() => document.querySelector('.palette-hero .page__hero-media--dye canvas'), null, { timeout: 15000 }).catch(() => {});
+  const black = await page.evaluate(() => { const c = document.querySelector('.palette-hero .page__hero-media--dye canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 12) n++; return n; });
+  must(black === 0, `the dye on a wide window has ${black} black pixels`);
 } };
