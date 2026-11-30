@@ -81,7 +81,9 @@ writing (least well), and the person (Home strongly, About weakly).
   (`link-line`, `_components.scss`); a line it keeps at rest stays beneath. This replaces "a soft,
   still fill" for the controls it covered: the author's links and Palette's list of voyages answer
   with the line, not a fill ("change from changing background colour to the underline"; "retire the
-  background change").
+  background change"). A row of a table answers as a room of the menu does, with a soft, still fill:
+  the contents beside a post (2026-11-30: "this is a list (tabular) structure, similar to the
+  masthead"), its entries in Barlow.
 - The author's links keep their marks in their own colours (2026-11-29: "coloured icon is intentional
   in author-profiles"): the one exception to icons in ink.
 - Every page's sign-off ("Presented by QSD.") leads back to the top, the chevrons rising over it under

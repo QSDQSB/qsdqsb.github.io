@@ -469,11 +469,13 @@
     padding: 0.5em 1em;
     line-height: 1.35; // room for a second line
     border-bottom: 1px solid darken($border-color, 0.5);
-    background: none; // the line is the words' own (.toc__words), not the row's
-  }
+    // A row of a table, as a room of the menu: under the pointer it answers with a soft, still fill.
+    background: none;
+    transition: color $duration-base $cubic-bezier-standard, background-color $duration-base $cubic-bezier-standard;
+    html.motion-off & { transition: none; }
 
-  .toc__words { @include link-line($self: false); }
-  a:is(:hover, :focus-visible) .toc__words { @include link-line-drawn; }
+    @include responsive-hover { &:hover { background-color: var(--control-soft); } } // a tap would leave it behind
+  }
 
   li ul > li a {
     padding-left: 1rem;
