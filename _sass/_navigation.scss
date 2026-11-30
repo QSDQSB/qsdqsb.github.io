@@ -466,7 +466,7 @@
     text-decoration: none;
     display: block;
     border-radius: $radius-hair;
-    padding: 0.5em 1em;
+    padding: 0.5em 1em 0.5em 1.5em; // the list's indent is in the words, so the row runs to the frame's edge
     line-height: 1.35; // room for a second line
     border-bottom: 1px solid darken($border-color, 0.5);
     // A row of a table, as a room of the menu: under the pointer it answers with a soft, still fill.
@@ -477,24 +477,28 @@
     @include responsive-hover { &:hover { background-color: var(--control-soft); } } // a tap would leave it behind
   }
 
+  // Every row spans the frame (its fill, its hairline, the current chapter's mark); a deeper level
+  // only sets its words further in, half an em a level as the list's own indent did.
+  li { padding-left: 0; }
+
   li ul > li a {
-    padding-left: 1rem;
+    padding-left: calc(1rem + 1em);
   }
 
   li ul li ul > li a {
-    padding-left: 1.5rem;
+    padding-left: calc(1.5rem + 1.5em);
   }
 
   li ul li ul li ul > li a {
-    padding-left: 2rem;
+    padding-left: calc(2rem + 2em);
   }
 
   li ul li ul li ul li ul > li a {
-    padding-left: 2.5rem;
+    padding-left: calc(2.5rem + 2.5em);
   }
 
   li ul li ul li ul li ul li ul > li a {
-    padding-left: 3rem;
+    padding-left: calc(3rem + 3em);
     font-size: 14px;
   }
 
