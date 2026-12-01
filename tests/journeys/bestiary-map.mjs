@@ -7,7 +7,7 @@ export default { id: 'bestiary-map', name: 'The Dolomites, the Bestiary\'s map, 
   await Promise.all([page.waitForURL('**/bestiary/map/'), entry.click()]);
   await page.waitForSelector('.atlas-stage.is-drawn', { timeout: 8000 }).catch(() => {});
   must(await page.locator('.atlas-stage.is-drawn').count() === 1, 'the map was not drawn');
-  const view = () => page.locator('.atlas-lines').getAttribute('viewBox');
+  const view = () => page.locator('.atlas-stage').getAttribute('data-view');
   const before = await view();
   await page.locator('.atlas-stage').focus();
   await page.keyboard.press('+');

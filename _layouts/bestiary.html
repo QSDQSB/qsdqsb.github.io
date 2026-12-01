@@ -24,7 +24,7 @@ layout: default
     {{ content }}
   </section>
   {%- endif %}
-  {%- comment -%} The mount takes a cover's 960 px tier; the hero, a cover whole (data-cover), or its 960 on a small screen. {%- endcomment -%}
+  {%- comment -%} The mount takes a cover's 960 px tier, in colour; the hero, the cover's print (scripts/bestiary-plate.mjs), whole (data-cover) or its 960 on a small screen. {%- endcomment -%}
   <div class="bestiary-map" data-map-frame></div>
   <div class="bestiary-index">
     <ol class="bestiary-index__list" aria-label="The fables">
@@ -32,7 +32,7 @@ layout: default
       {%- assign n = f.number | plus: 0 %}
       {%- if f.cover contains "://" %}{% capture plate %}{{ f.cover }}/960.webp{% endcapture %}{% else %}{% capture plate %}{{ f.cover | append: "-960.webp" | relative_url }}{% endcapture %}{% endif %}
       <li>
-        <a class="bestiary-row" href="{{ f.url | relative_url }}" data-map-at="{{ f.map_window.at }}" data-cover="{% if f.cover contains "://" %}{{ f.cover }}/1920.webp{% else %}{{ f.cover | append: ".webp" | relative_url }}{% endif %}" data-cover-sm="{{ plate }}" data-hero-pos="{{ f.header.overlay_position | default: '50% 50%' }}">
+        <a class="bestiary-row" href="{{ f.url | relative_url }}" data-map-at="{{ f.map_window.at }}" data-cover="{{ f.cover | append: "-print.webp" | relative_url }}" data-cover-sm="{{ f.cover | append: "-print-960.webp" | relative_url }}" data-hero-pos="{{ f.header.overlay_position | default: '50% 50%' }}">
           <span class="bestiary-row__no">{% if n < 10 %}0{% endif %}{{ n }}</span>
           <span class="bestiary-row__title"><span>{{ f.title }}</span></span>
           {%- if f.title_zh != blank %}<span class="bestiary-row__zh" lang="zh">{{ f.title_zh }}</span>{% endif %}

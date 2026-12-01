@@ -8,7 +8,7 @@ place: "Alpe di Siusi"
 place_zh: "休斯高原"
 seo_description: "The Milk Plate, a fable of QSD's Dolomiti Errata Bestiary: a tabby that crosses Alpe di Siusi every day, an old herdsman, and a plate of milk on a grey stone. In English and Chinese."
 header:
-  overlay_image: /images/bestiary/the-milk-plate.webp # its cover plate: the tabby, the plate and the tent in the mist
+  overlay_image: /images/bestiary/the-milk-plate-print.webp # its cover printed as its plate (scripts/bestiary-plate.mjs): the tabby, the plate and the tent in the mist
   overlay_position: "60% 78%" # the tabby and its plate, the peaks in the mist above
 cover: /images/bestiary/the-milk-plate # the plate, committed for now (the owner, 2026-11-24): .webp and -960.webp
 
