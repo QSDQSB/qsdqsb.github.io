@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- comment -%}
+  The Dolomites (/bestiary/map/, _pages/bestiary-map.md): the window is a printed plate on the fables'
+  paper. Its title in the top margin; the map inside a double neat line with a graduated degree border that
+  follows the view; the imprint, the scale and the key in the bottom margin; the compass rose on the sheet.
+  The sheet reaches down to Venice (assets/bestiary/atlas/, the files every Bestiary page's window draws
+  from: contours, relief, paths, and, for this page, the sea, lakes, rivers and a thousand places). The fables' places come from
+  _data/bestiary_atlas.yml and each fable's map_window.at, written here as links so they read without the
+  map. assets/js/bestiary/atlas.js sets them on the sheet and moves it. Styles: _sass/_bestiary.scss, "The map".
+{%- endcomment -%}
+{% include base_path %}
+{% include fable-room.html room=page.room %}
+<main id="main" class="atlas-plate">
+  <header class="atlas-plate__title">
+    <h1>{{ page.title }}</h1>
+    {%- if page.title_zh != blank %}<p lang="zh">{{ page.title_zh }}</p>{% endif %}
+  </header>
+  <div class="atlas-stage" data-atlas="{{ '/assets/bestiary/atlas/' | relative_url }}" tabindex="0" role="region" aria-label="The map: drag or use the arrow keys to move, scroll, pinch or press + and − to zoom">
+    <svg class="atlas-lines" aria-hidden="true"><defs><clipPath id="atlas-sheet-clip"><rect class="atlas-lines__sheet" x="0" y="0"/></clipPath></defs><image class="atlas-lines__relief" href="{{ '/assets/bestiary/atlas/relief.webp' | relative_url }}" x="0" y="0" preserveAspectRatio="none"/><g class="atlas-lines__minor"></g><g class="atlas-lines__index"></g><g clip-path="url(#atlas-sheet-clip)"><g class="atlas-lines__rivers"></g><g class="atlas-lines__lakes"></g></g><g class="atlas-lines__paths"></g></svg>
+    {%- comment -%} The fables' places, as links; atlas.js adds the sheet's other places (places.json) after them. {%- endcomment %}
+    <ul class="atlas-places" aria-label="Places on the map">
+      {%- for p in site.data.bestiary_atlas.places %}
+      {%- assign fable = site.bestiary | where_exp: "f", "f.map_window.at == p.name" | first %}
+      {%- if fable %}
+      {%- assign n = fable.number | plus: 0 %}
+      <li><a class="atlas-mark atlas-mark--{{ p.kind }} atlas-mark--fable" href="{{ fable.url | relative_url }}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" data-kind="{{ p.kind }}"><span class="atlas-mark__no">{% if n < 10 %}0{% endif %}{{ n }}</span><span class="atlas-mark__name">{{ p.name }}</span></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {% include compass-rose.svg class="atlas-rose" %}
+  </div>
+  <svg class="atlas-grat" aria-hidden="true"></svg>
+  <footer class="atlas-plate__foot" aria-label="Map key">
+    <p class="atlas-plate__imprint"><a href="{{ '/bestiary/#notes' | relative_url }}">Notes</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>{% comment %} the data's credits in full are in the door's notes; OpenStreetMap asks for its own beside the map {% endcomment %}
+    <div class="atlas-scale" aria-hidden="true"><span class="atlas-scale__bar"><b></b><b></b><b></b><b></b></span><span class="atlas-scale__ends"><span>0</span><span class="atlas-scale__km"></span></span></div>
+    <ul class="atlas-key">
+      <li><svg class="atlas-key__path" viewBox="0 0 28 8" aria-hidden="true"><path d="M1 4H27"/></svg>Path</li>
+      <li><svg class="atlas-key__ring" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/></svg>Written place</li>
+    </ul>
+  </footer>
+</main>
+<script type="module" src="{{ '/assets/js/bestiary/atlas.js' | relative_url }}"></script>

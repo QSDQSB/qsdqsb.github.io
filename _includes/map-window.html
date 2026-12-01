@@ -1,0 +1,13 @@
+{%- comment -%}
+  A Bestiary page's window on its map of the Dolomites (_layouts/bestiary.html, _layouts/fable.html): the
+  front matter's `map_window:`, `{ at: "<a place in _data/bestiary_atlas.yml>", span_km: 14 }` for the
+  ground round a fable's place (span_km: the ground across the window's width), or
+  `{ span_km: whole }` for the whole region (the door). One fixed layer behind the page, drawn and moved
+  between pages by assets/js/bestiary/map-window.js from the layer files in assets/bestiary/atlas/;
+  its look is _sass/_bestiary.scss, "The map window". Pass window=.
+{%- endcomment -%}
+{%- assign w = include.window -%}
+{%- if w -%}
+<div class="map-window{% if w.span_km == 'whole' %} map-window--whole{% endif %}" aria-hidden="true" data-map-window data-span="{{ w.span_km }}" data-at="{{ w.at }}"{% if w.core %} data-core="{{ w.core | join: ' ' }}"{% endif %} data-atlas="{{ '/assets/bestiary/atlas/' | relative_url }}" data-places="{{ site.data.bestiary_atlas.places | jsonify | escape }}"></div>
+<script type="module" src="{{ '/assets/js/bestiary/map-window.js' | relative_url }}"></script>
+{%- endif -%}

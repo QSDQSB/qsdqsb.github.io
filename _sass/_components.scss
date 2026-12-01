@@ -318,6 +318,16 @@ qsd-cat::part(say) {
   html.motion-off &:focus-visible { transform: none; }
 }
 
+// The Bestiary's paper card: the room's own ground, edged as its bar is (a fine hairline in the first ink,
+// a lighter line of paper inside), casting nothing. The subscribe slip on its pages, and the door's notes.
+@mixin paper-card {
+  border: 1px solid color-mix(in srgb, var(--fable-ink) 30%, transparent);
+  background: var(--fable-ground);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+
 // The glass both controls sit in, darkened behind so their marks keep contrast over a white sky.
 @mixin glass-bar {
   background: var(--photobook-glass);
@@ -357,11 +367,12 @@ qsd-cat::part(say) {
 }
 
 // A layer that crossfades (assets/js/photobook/wash.js): it settles in from a slightly larger scale
-// while the one beneath fades, so a change reads as the light shifting rather than a cut.
-@mixin wash-layer {
+// while the one beneath fades, so a change reads as the light shifting rather than a cut. $duration: the
+// fade's; $grow: the scale it settles from (1: still, as a wide cover under the pointer is).
+@mixin wash-layer($duration: $duration-scene, $grow: 1.06) {
   opacity: 0;
-  scale: 1.06;
-  transition: opacity $duration-scene $cubic-bezier-standard, scale 1.6s $cubic-bezier-smooth;
+  scale: $grow;
+  transition: opacity $duration $cubic-bezier-standard, scale 1.6s $cubic-bezier-smooth;
   will-change: opacity;
 
   &.is-on { opacity: 1; scale: 1; }
