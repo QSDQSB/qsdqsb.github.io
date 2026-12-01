@@ -171,14 +171,15 @@ async function start() {
     grat.innerHTML = rule(0) + rule(gap) + rule(o, 'atlas-grat__rule--outer') + `<path class="atlas-grat__bars" d="${bars}"/>${text}`;
   }
 
-  // The 100 m lines (2.5 MB): fetched and added in small pieces while the page is idle, never in one block
-  // mid-gesture. Where there is no idle callback, a timer with a 6 ms budget stands in.
+  // The 100 m lines (3 MB): fetched and added in small pieces while the page is idle and no gesture is under
+  // way, never in one block. Where there is no idle callback, a timer with a 6 ms budget stands in.
   const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 })
     : setTimeout(() => { const t = performance.now(); f({ timeRemaining: () => Math.max(0, 6 - (performance.now() - t)) }); }, 40));
   let detail = null;
   const loadDetail = () => detail || (detail = fetch(dir + 'contours-detail.svg').then((r) => r.text()).then((text) => new Promise((done) => {
     const ds = pathsOf(text); let i = 0;
     const step = (dl) => {
+      if (svg.style.transform) return idle(step); // never mid-gesture: a new piece would redraw the moving picture
       let html = '';
       while (i < ds.length && (dl.timeRemaining() > 2 || html.length < 4000)) { html += `<path d="${ds[i++].d}"/>`; if (html.length > 16000) break; }
       minorG.insertAdjacentHTML('beforeend', html);

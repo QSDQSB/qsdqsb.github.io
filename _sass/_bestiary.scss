@@ -428,6 +428,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 .map-window {
   position: fixed;
   inset: 0 0 -40vh; // its overhang below the screen, for the gentle scroll (map-window.js, glide)
+  will-change: translate; // a layer of its own from the start: the drift's first frame does not wait for one
   overflow: hidden;
   pointer-events: none;
   color: var(--fable-ink);
@@ -603,11 +604,11 @@ body.fable-page .site-colophon {
    the bar; the graduated double neat line round the map; the imprint, the scale and the key at its foot.
    The map always fills the neat line. Lines in the page's ink, what is written and walked in oxblood. */
 
-html:has(body.bestiary-map) { overflow: hidden; overscroll-behavior: none; }
-body.bestiary-map { padding-bottom: 0; }
+html:has(body.bestiary-sheet) { overflow: hidden; overscroll-behavior: none; }
+body.bestiary-sheet { padding-bottom: 0; }
 
 // #main is a size container (_page.scss), which would hold the fixed sheet to the column.
-body.bestiary-map #main.atlas-plate {
+body.bestiary-sheet #main.atlas-plate {
   container-type: normal;
   max-width: none;
   padding: 0;
@@ -676,6 +677,7 @@ body.bestiary-map #main.atlas-plate {
   height: 100%;
   transform-origin: 0 0;
   will-change: transform;
+  pointer-events: none; // the stage takes the pointer: Safari would otherwise test every line under it on each move
 
   path { fill: none; vector-effect: non-scaling-stroke; }
 }
@@ -722,7 +724,6 @@ body.bestiary-map #main.atlas-plate {
   font: 400 0.82rem/1.25 $didot-family;
   color: var(--fable-ink);
   transform: translate(-5px, -50%);
-  will-change: translate;
 
   &.is-off { visibility: hidden; }
   &.is-up { transform: translate(-5px, -118%); }

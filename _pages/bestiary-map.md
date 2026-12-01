@@ -9,7 +9,7 @@ atlas_sheet: true # the door's index closes with this page (_layouts/bestiary.ht
 colophon: false # the map is the window and does not scroll: no ending
 masthead_back_url: /bestiary/ # the masthead's way back to the door (_layouts/default.html)
 masthead_back_label: Back to Dolomiti Errata Bestiary
-body_class: bestiary fable-page bestiary-map no-opening-scene
+body_class: bestiary fable-page bestiary-sheet no-opening-scene # not bestiary-map: that is the door's map frame (.bestiary-map)
 # The fables' parchment and inks, as the door's.
 room:
   ground: "#efe6d2"
