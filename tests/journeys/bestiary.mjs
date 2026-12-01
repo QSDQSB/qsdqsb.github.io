@@ -5,26 +5,52 @@ export default { id: 'bestiary', name: 'The Bestiary opens from the masthead, a 
   const door = page.locator('.masthead a[href$="/bestiary/"]').first();
   must(await door.count() === 1, 'the masthead has no way to the Bestiary');
   await go('/bestiary/');
-  const cards = page.locator('a.bestiary-card');
-  must(await cards.count() >= 2, `only ${await cards.count()} fable card(s) on the Bestiary`);
+  const cards = page.locator('a.bestiary-row');
+  must(await cards.count() >= 2, `only ${await cards.count()} fable row(s) on the Bestiary`);
   // Each card's photograph arrives (a cover named by an address R2 no longer serves would be blank).
   const blank = await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll('.bestiary-card img')];
+    const imgs = [...document.querySelectorAll('.bestiary-row img')];
     await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
     return imgs.filter((i) => !i.naturalWidth).map((i) => i.currentSrc || i.src);
   });
   must(blank.length === 0, `a fable's cover did not load: ${blank.join(', ')}`);
+  // The door's name and line are on its hero, as every hero page carries them.
+  must(/Dolomiti Errata Bestiary/.test(await page.locator('.page__hero--overlay .page__title').innerText()), 'the door\'s name is not on its hero');
+  // Pointing at a row shows its cover in the hero and rings its place on the map beneath; leaving the
+  // list brings the door's painting back and takes the ring away.
+  await page.waitForSelector('.map-window.is-landed', { timeout: 8000 }).catch(() => {});
+  const hero = () => page.evaluate(() => ({
+    bg: document.querySelector('.page__hero--overlay .page__hero-media').style.backgroundImage,
+    ring: !!document.querySelector('.map-window__lit circle.is-lit'),
+  }));
+  const rest = await hero();
+  await cards.nth(1).hover();
+  const lit = await hero();
+  const cover = await cards.nth(1).getAttribute('data-cover');
+  must(lit.bg.includes(cover.split('/').pop()) && lit.ring, `pointing at the second row left the hero on ${lit.bg} with ${lit.ring ? 'a' : 'no'} ring on the map`);
+  await page.mouse.move(5, 5);
+  const left = await hero();
+  must(left.bg === rest.bg && !left.ring, `leaving the list left the hero on ${left.bg} with ${left.ring ? 'a' : 'no'} ring`);
+  // A story's ring on the map is a link to it, named for its title.
+  const ring = page.locator('.bestiary-map__story').first();
+  must(await ring.count() === 1, 'the map\'s rings are not links to their stories');
+  const ringTo = await ring.getAttribute('href'), ringName = await ring.getAttribute('aria-label');
+  must(!!ringName, 'a ring\'s link has no name');
+  await Promise.all([page.waitForURL(`**${new URL(ringTo, page.url()).pathname}`), ring.click()]);
+  await go('/bestiary/');
+  await page.waitForSelector('.map-window.is-landed', { timeout: 8000 }).catch(() => {});
   const first = await cards.first().getAttribute('href');
-  must(/\/bestiary\/the-pineapple-crown\/$/.test(first), `the first card is ${first}, not the anchor story`);
+  must(/\/bestiary\/the-pineapple-crown\/$/.test(first), `the first row is ${first}, not the anchor story`);
   await Promise.all([page.waitForURL(`**${first}`), cards.first().click()]);
   // It opens as a story: under the title, no record of its creature or its place (the owner, 2026-11-24).
   const head = await page.evaluate(() => document.querySelector('.fable__head')?.innerText || '');
   must(/The Pineapple Crown/.test(head), `the fable's head does not carry its title: ${head.slice(0, 80)}`);
   must(!/Orange Cat|Val di Cenere|橘猫|灰烬谷/.test(head), `the fable names its creature or place before the story: ${head.slice(0, 80)}`);
-  // Its room: the wash poured beside the words, the paper drawn under the cover, and the words in the
-  // room's own ink on its ground.
-  const room = await page.evaluate(() => ({ dye: !!document.querySelector('.fable-room canvas'), sheet: !!document.querySelector('.fable-sheet canvas'), ground: getComputedStyle(document.documentElement).getPropertyValue('--fable-ground').trim() }));
-  must(room.dye && room.sheet && /^#[0-9a-f]{6}$/i.test(room.ground), `the fable's room is not drawn (${JSON.stringify(room)})`);
+  // Three layers: the words bare on the map of its place, the map on the page's plain paper (the
+  // owner, 2026-12-01: no veil, no wash).
+  await page.waitForSelector('.map-window canvas', { state: 'attached', timeout: 8000 }).catch(() => {}); // drawn once its files and its names' face have come
+  const room = await page.evaluate(() => ({ ground: getComputedStyle(document.body).backgroundColor, paper: getComputedStyle(document.documentElement).getPropertyValue('--fable-ground').trim(), map: !!document.querySelector('.map-window canvas'), wash: !!document.querySelector('.fable-room, .fable-sheet'), veil: getComputedStyle(document.querySelector('.fable'), '::before').content }));
+  must(/^#[0-9a-f]{6}$/i.test(room.paper) && room.map && !room.wash && room.veil === 'none', `the fable's layers are not words, map and paper (${JSON.stringify(room)})`);
   // Its two texts: the switch shows the other, and only one is shown at a time.
   const zh = page.locator('.bilingual-switch__button[data-bilingual-option="中"]');
   must(await zh.count() === 1, 'the fable has no switch to its Chinese text');
@@ -42,16 +68,23 @@ export default { id: 'bestiary', name: 'The Bestiary opens from the masthead, a 
   must(await page.locator('.fable__onward a[rel="prev"]').count() === 1, `${nextHref} has no way back to the fable before it`);
   const home = page.locator('.fable__onward a[href$="/bestiary/"]');
   await Promise.all([page.waitForURL('**/bestiary/'), home.click()]);
-  // On a phone there is no room beside the words: no dye, paper edge to edge (the owner, 2026-11-24),
+  // On a phone, paper edge to edge (the owner, 2026-11-24),
   // and the way on in two rows, the fables either side above the Bestiary.
   const size = page.viewportSize();
   await page.setViewportSize({ width: 390, height: 844 });
   await go(nextHref);
   const phone = await page.evaluate(() => {
     const top = (q) => document.querySelector(q)?.getBoundingClientRect().top ?? NaN;
-    return { dye: !!document.querySelector('.fable-room canvas'), sheet: getComputedStyle(document.querySelector('.fable-sheet')).backgroundColor !== 'rgba(0, 0, 0, 0)', prev: top('.fable__onward a[rel="prev"]'), index: top('.fable__onward a[href$="/bestiary/"]') };
+    return { ground: getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)', prev: top('.fable__onward a[rel="prev"]'), index: top('.fable__onward a[href$="/bestiary/"]') };
   });
   if (size) await page.setViewportSize(size);
-  must(!phone.dye && phone.sheet, `on a phone the fable's room is ${JSON.stringify(phone)}, not paper edge to edge`);
+  must(phone.ground, `on a phone the fable is not on paper (${JSON.stringify(phone)})`);
   must(phone.prev < phone.index, `on a phone the way on is not in two rows (${JSON.stringify(phone)})`);
+  // A fable and the map are the Bestiary's second layer: the masthead's way back leads to the door, as a voyage's to its parent.
+  for (const from of [nextHref]) { // the map's own journey takes its way back (bestiary-map.mjs)
+    await go(from);
+    const chevron = page.locator('.masthead .masthead__back');
+    must(await chevron.count() === 1, `${from} has no way back in the masthead`);
+    await Promise.all([page.waitForURL('**/bestiary/'), chevron.click()]);
+  }
 } };

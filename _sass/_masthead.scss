@@ -360,3 +360,62 @@ html.is-resizing {
     height: $nav-brand-mark-size-mobile;
   }
 }
+
+/* The paper masthead
+   ==========================================================================
+   On the Bestiary's pages (body.fable-page, set by its door and its fables) the bar is the room's own
+   paper rather than the site's dark glass: the page's ground, opaque, its edge a fine hairline in the
+   first ink with a lighter line of paper just inside it, casting nothing; its words and marks in the first
+   ink, the room marked "here" by its hairline in the fable's brass. Hover and focus answer as the house's
+   do, in the page's inks. Every other page keeps the glass. */
+
+body.fable-page .masthead {
+  .greedy-nav,
+  .greedy-nav:hover,
+  &.is-nav-collapsed .greedy-nav,
+  &.is-nav-expanded .greedy-nav,
+  &.is-scrolled.is-nav-expanded .greedy-nav,
+  .greedy-nav .hidden-links {
+    border-color: color-mix(in srgb, var(--fable-ink) 30%, transparent);
+    background: var(--fable-ground); // opaque: no line of the page shows through while reading
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); // the paper's own lit edge, inside the hairline
+  }
+
+  .greedy-nav a,
+  .masthead__brand-name,
+  .masthead__back,
+  .search__toggle,
+  .greedy-nav > .greedy-nav__toggle { color: var(--fable-ink); }
+
+  .greedy-nav a:focus-visible,
+  .masthead__back:hover,
+  .search__toggle:focus-visible,
+  .greedy-nav > .greedy-nav__toggle:focus-visible {
+    color: var(--fable-ink);
+    background-color: color-mix(in srgb, var(--fable-ink) 8%, transparent);
+  }
+
+  @include responsive-hover {
+    .greedy-nav a:hover,
+    .search__toggle:hover,
+    .greedy-nav > .greedy-nav__toggle:hover {
+      color: var(--fable-ink);
+      background-color: color-mix(in srgb, var(--fable-ink) 8%, transparent);
+    }
+
+    .greedy-nav a.masthead__brand-logo:hover,
+    .greedy-nav a.masthead__brand-name:hover { background-color: transparent; }
+  }
+
+  :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
+
+  .greedy-nav a[aria-current="page"]::after,
+  .search__toggle.is-active::after { background: var(--fable-brass); }
+
+  // The mark drawn in ink: its own drawing as a mask, filled with the page's first ink.
+  .masthead__brand-mark {
+    background: var(--fable-ink);
+    -webkit-mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") center / contain no-repeat;
+            mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") center / contain no-repeat;
+  }
+}

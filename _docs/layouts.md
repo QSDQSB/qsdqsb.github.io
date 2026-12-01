@@ -195,30 +195,38 @@ screenshot workflow.
   After writing or changing Chinese text run `npm run fonts:essay` (needs
   fonttools and the font's source, see `scripts/essay-font.py`); the gate fails if a character
   is missing from the subset.
-- `bestiary.html` — the Bestiary's door (`/bestiary/`, `_pages/bestiary.md`), on the fables' light
-  parchment (its `room:` in the page's front matter: a ground at its meadow's darkness, a dusk wash of aubergine,
-  plum and madder, ivory inks): the hero dissolving along a wandering line onto watercolour that begins in
-  the painting's own foot colours, column by column, and turns to a dusk over the whole page, words and all, dried in patches
-  and veins of bare paper (`fable-room.html mode="full"`; the door's inks are checked against its deepest wash); its photograph in the house
-  hero (`page__hero.html bare=true`: the picture alone) fading into the paper, its name and one line beneath, any words in two languages behind the
-  switch, then a card for every fable in `_bestiary/`, by `number`.
-- `fable.html` — a fable (`_bestiary/*.md`, the collection's default), in its own room: its cover
-  in the house hero (`page__hero.html bare=true`, `header.overlay_image` and `overlay_position`),
-  dissolving into one paper; where the window leaves at least 160 px beside the words,
-  a room dyed from the cover's lower part by the site's vat beside them (each colour set a step below the
-  ground's lightness, chroma held low, the accent left out), laid as a watercolour wash that dried short
-  of the words, its edge wandering in both axes with a faint broken tide line (a WebGL pass, drawn once;
-  a canvas fallback without WebGL); on a narrower window the paper runs edge to edge and there is no dye. A faint relief over both.
-  The room, sheet and relief are `_includes/fable-room.html` and `assets/js/bestiary/room.js`, shared
-  with the door. On the paper the title, its Chinese title, the story's two texts behind the switch
-  (Playfair, and 宋体 for the Chinese, set on its grid) and the way on. The colours are the front matter's
-  `room:` (ground, four inks, palette), written by `python3 scripts/bestiary-room.py` from the cover in
-  the git-ignored `photos/bestiary/` (palette weighted to the cover's foot; the ground a parchment
-  tinted by the cover; every ink checked against the ground, 7:1 for text and 4.5:1 for labels;
-  `--check` re-checks). The text is brought in from QSDQSB/dolomite-errata-bestiary by
-  `node scripts/bestiary-import.mjs` (never the design notes). A new story: `--new "NN. Title"`, finish
-  the front matter, run it again, then `bestiary-room.py` and `npm run fonts:essay`. Styles:
-  `_sass/_bestiary.scss`, "A fable: its own room".
+- `bestiary.html` — the Bestiary's door (`/bestiary/`, `_pages/bestiary.md`), one screen on a wide window,
+  on the fables' paper (`room:` in the front matter: the ground and inks, written into the page by
+  `_includes/fable-room.html`, which also carries the plate filter). Three layers: the paper, the map and the
+  words. The map is one fixed layer behind the page (`_includes/map-window.html`,
+  `assets/js/bestiary/map-window.js`, from the atlas files in `assets/bestiary/atlas/` and the places in
+  `_data/bestiary_atlas.yml`): the whole region, framed on its `map_window.core`, at a quarter's strength, its
+  relief and its names drawn in, every fable's place ringed in oxblood with its number. The hero is the
+  house's (`page__hero.html`), its painting printed as a plate: a monochrome of the page's warm ink, multiplied
+  onto the map, its ink thinning to nothing toward the hero's foot, the name and line where every hero sets
+  them. Beneath, the index of plates (`door.js`): a row for every fable in `_bestiary/`, by `number`, its
+  cover on a paper mount; pointing at a row shows its cover in the hero (the site's crossfade) and grows its
+  ring. The index closes with the map, The Dolomites, a compass rose on its mount (`_includes/compass-rose.svg`);
+  pointing at it grows every ring. On a phone the page scrolls: hero, map, index.
+- `bestiary-map.html` — The Dolomites, the Bestiary's map (`/bestiary/map/`, `_pages/bestiary-map.md`): the window as a
+  printed plate on the fables' paper, nothing to scroll. Its title in the head margin; the map inside a
+  double neat line with a degree border that follows the view; the imprint, scale and key at its foot; the
+  rose on the sheet. Drag, pinch, scroll or the keys to move and zoom (`assets/js/bestiary/atlas.js`); a
+  fable's place, ringed and numbered as on the door, leads to it. The same atlas files as the door, loaded
+  through `assets/js/bestiary/geo.js`.
+- `fable.html` — a fable (`_bestiary/*.md`, the collection's default): on its own paper and inks
+  (`room:`, written by `python3 scripts/bestiary-room.py` from the cover in the git-ignored
+  `photos/bestiary/`, every ink checked against the ground; `--check` re-checks), its cover in the house hero
+  (`page__hero.html bare=true`, `header.overlay_image` and `overlay_position`) printed as the door's plate, and
+  the map behind the whole page: the ground round its place (`map_window: { at, span_km }`), edge to edge at
+  the same strength everywhere, its paths in oxblood, faded out across the reading column. Arriving from
+  another Bestiary page, the map travels from that page's window to this one's. On the paper the title, its
+  Chinese title, the two texts behind the switch (Playfair, and 宋体 for the Chinese) and the way on. Every
+  fable and the map page carry the masthead's way back to the door (`masthead_back_url`, set for the
+  collection in `_config.yml`). The text is brought in from QSDQSB/dolomite-errata-bestiary by
+  `node scripts/bestiary-import.mjs` (never the design notes). A new story: `--new "NN. Title"`, finish the
+  front matter, run it again, then `bestiary-room.py` and `npm run fonts:essay`. Styles:
+  `_sass/_bestiary.scss`.
 - `splash.html` — hero/landing.
 - `archive.html`, `archive-taxonomy.html` — tag/category archives.
 - `search.html`, `compress.html` — specialised.

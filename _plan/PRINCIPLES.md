@@ -418,6 +418,20 @@ settled"):
 - The tarot cards were a fun easter egg; the site has grown heavy and they need a new purpose. The
   wheel of fortune that spins to a random voyage is liked.
 - The tag pages, for posts and for voyages, are to be redesigned from scratch.
+- 2026-12-01 · **A page one layer down leads back to the page above it from the masthead.** "In all
+  second layer component, we should be able to go back to the first layer (bestiary) via the back
+  button on the masthead menu, same logic as voyage. This should be a consistent ui rule". A voyage's
+  part, a fable and the Bestiary's map each carry the masthead's back chevron (`masthead_back_url`).
+
+### The Bestiary (2026-12-01)
+- **Paper, always.** "the bestiary part should remain this ancient vibe, thus no need for dark mode
+  theme. The bestiary part should be immersive in its vibe." No dark ground or dark chrome on its pages.
+- **An alternate reality inside the site.** On the paper menu bar: "yes the general idea is to encourage
+  a vibe of "alt reality" in bestiary". Its pages may step away from the house's dark chrome on purpose;
+  each such piece is a named variant in that piece's own styles, and every other page keeps the house look.
+- **Readability before age.** "Do not "over-age" the map at the sacrifice of visibility."
+- **The covers are material, not originals.** "These arts are ChatGPT ai generated so they are not that
+  precious per se": upscaled, toned and cropped freely, and judged on the page.
 
 ### Controls (2026-10-01)
 - Hover and focus: **smooth but not heavy; aesthetic but not distracting.**

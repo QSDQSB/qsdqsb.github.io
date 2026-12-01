@@ -1,0 +1,63 @@
+# The Bestiary's places on its map of the Dolomites (_includes/map-window.html, assets/js/bestiary/map-window.js).
+# lat/lon in WGS84. kind: peak or pass (ele: its height in metres), massif, city, town, lake, place, or
+# written (a place the fables invent). A Bestiary page's `map_window.at` names one of these. Their names are
+# drawn into the map at any scale, or only closer than min_mpp metres of ground to a pixel where it is set
+# (from the atlas trial's places.json: what reads at a scale).
+places:
+  - { name: "Sassolungo", kind: peak, lat: 46.52483, lon: 11.73452, ele: 3181 }
+  - { name: "Alpe di Siusi", kind: place, lat: 46.548, lon: 11.625 }
+  - { name: "Monte Paterno", kind: peak, lat: 46.62946, lon: 12.32024, ele: 2744 }
+  - { name: "Marmolada", kind: peak, lat: 46.43506, lon: 11.8503, ele: 3343 }
+  - { name: "Sella", kind: massif, lat: 46.51, lon: 11.81 }
+  - { name: "Civetta", kind: peak, lat: 46.37986, lon: 12.05342, ele: 3220 }
+  - { name: "Pelmo", kind: peak, lat: 46.41951, lon: 12.1345, ele: 3168 }
+  - { name: "Tofane", kind: massif, lat: 46.535, lon: 12.05 }
+  - { name: "Sorapiss", kind: massif, lat: 46.515, lon: 12.215 }
+  - { name: "Cristallo", kind: peak, lat: 46.57647, lon: 12.19953, ele: 3221 }
+  - { name: "Catinaccio", kind: massif, lat: 46.462, lon: 11.63 }
+  - { name: "Pale di San Martino", kind: massif, lat: 46.255, lon: 11.87 }
+  - { name: "Brenta", kind: massif, lat: 46.17, lon: 10.89 }
+  - { name: "Odle", kind: massif, lat: 46.612, lon: 11.752 }
+  - { name: "Antelao", kind: peak, lat: 46.45216, lon: 12.26061, ele: 3264 }
+  - { name: "Latemar", kind: massif, lat: 46.38, lon: 11.57 }
+  - { name: "Cortina d'Ampezzo", kind: town, lat: 46.5405, lon: 12.1357 }
+  - { name: "Bolzano", kind: city, lat: 46.498, lon: 11.354 }
+  - { name: "Belluno", kind: town, lat: 46.14, lon: 12.217 }
+  - { name: "Brunico", kind: town, lat: 46.796, lon: 11.936 }
+  - { name: "Ortisei", kind: town, lat: 46.574, lon: 11.672 }
+  - { name: "Trento", kind: city, lat: 46.067, lon: 11.121 }
+  - { name: "Val di Cenere", kind: written, lat: 46.6492, lon: 12.1473 }
+  - { name: "Bressanone", kind: town, lat: 46.71641, lon: 11.65779 }
+  - { name: "Merano", kind: town, lat: 46.67135, lon: 11.16463 }
+  - { name: "Feltre", kind: town, lat: 46.01638, lon: 11.90625 }
+  - { name: "Lago di Santa Croce", kind: lake, lat: 46.11066, lon: 12.33979, min_mpp: 504 }
+  - { name: "Lago di Caldonazzo", kind: lake, lat: 46.01987, lon: 11.24184, min_mpp: 459 }
+  - { name: "Lago di Molveno", kind: lake, lat: 46.12518, lon: 10.96006, min_mpp: 357 }
+  - { name: "Lago di Santa Giustina", kind: lake, lat: 46.37009, lon: 11.05095, min_mpp: 354 }
+  - { name: "Lago di Corlo", kind: lake, lat: 45.96048, lon: 11.76226, min_mpp: 294 }
+  - { name: "Lago di Centro Cadore", kind: lake, lat: 46.45009, lon: 12.40827, min_mpp: 285 }
+  - { name: "Lago di Alleghe", kind: lake, lat: 46.40461, lon: 12.01639, min_mpp: 138 }
+  - { name: "Lago di Braies", kind: lake, lat: 46.69468, lon: 12.08584, min_mpp: 119 }
+  - { name: "Lago di Misurina", kind: lake, lat: 46.58224, lon: 12.2538, min_mpp: 80 }
+  - { name: "Lago di Landro", kind: lake, lat: 46.63024, lon: 12.23102, min_mpp: 79 }
+  - { name: "Lago di Dobbiaco", kind: lake, lat: 46.70371, lon: 12.21902, min_mpp: 73 }
+  - { name: "Lago Federa", kind: lake, lat: 46.48816, lon: 12.10452, min_mpp: 39 }
+  - { name: "Lago di Sorapis", kind: lake, lat: 46.52056, lon: 12.22348, min_mpp: 36 }
+  - { name: "Lago di Carezza", kind: lake, lat: 46.40928, lon: 11.57584, min_mpp: 30 }
+  - { name: "Passo Giau", kind: pass, lat: 46.48252, lon: 12.05367, ele: 2236, min_mpp: 60 }
+  - { name: "Passo Falzarego", kind: pass, lat: 46.51875, lon: 12.00843, ele: 2105, min_mpp: 60 }
+  - { name: "Passo Pordoi", kind: pass, lat: 46.48755, lon: 11.81219, ele: 2239, min_mpp: 60 }
+  - { name: "Passo Sella", kind: pass, lat: 46.50807, lon: 11.76733, ele: 2240, min_mpp: 60 }
+  - { name: "Passo Gardena", kind: pass, lat: 46.54982, lon: 11.80839, ele: 2121, min_mpp: 60 }
+  - { name: "Passo Tre Croci", kind: pass, lat: 46.55702, lon: 12.20185, ele: 1809, min_mpp: 60 }
+  - { name: "Passo di Costalunga", kind: pass, lat: 46.40428, lon: 11.60899, ele: 1745, min_mpp: 60 }
+  - { name: "Passo Rolle", kind: pass, lat: 46.2963, lon: 11.78632, ele: 1971, min_mpp: 60 }
+  - { name: "Passo Fedaia", kind: pass, lat: 46.46402, lon: 11.86259, ele: 2057, min_mpp: 60 }
+  - { name: "Piz Boè", kind: peak, lat: 46.50892, lon: 11.8283, ele: 3152, min_mpp: 90 }
+  - { name: "Nuvolau", kind: peak, lat: 46.49528, lon: 12.04557, ele: 2574, min_mpp: 90 }
+  - { name: "Croda da Lago", kind: peak, lat: 46.48333, lon: 12.09749, ele: 2701, min_mpp: 90 }
+  - { name: "Sassopiatto", kind: peak, lat: 46.51414, lon: 11.71578, ele: 2958, min_mpp: 90 }
+  - { name: "Seceda", kind: peak, lat: 46.60059, lon: 11.72578, ele: 2519, min_mpp: 90 }
+  - { name: "Monte Piana", kind: peak, lat: 46.61586, lon: 12.24267, ele: 2324, min_mpp: 90 }
+  - { name: "Averau", kind: peak, lat: 46.50055, lon: 12.0374, ele: 2648, min_mpp: 90 }
+  - { name: "Tre Cime di Lavaredo", kind: peak, lat: 46.61944, lon: 12.30254, ele: 2999, min_mpp: 90 }

@@ -16,8 +16,7 @@
   <nav class="site-colophon__links" aria-label="Site">
     {%- for link in site.data.navigation.main %}
     <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
-    {%- endfor %}
-    <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
+    {%- endfor %}{% comment %} the menu's rooms end with Subscribe {% endcomment %}
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     <a href="{{ '/terms/' | relative_url }}">Terms</a>
   </nav>

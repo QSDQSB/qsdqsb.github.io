@@ -3,15 +3,13 @@
    _layouts/bestiary.html) and its fables (_layouts/fable.html).
 
    The whole Bestiary is light, from its door on (the owner, 2026-11-24).
-   The door is the plain parchment sheet, its photograph across the top as a
-   fable's cover is, and its cards made of the grammar (_components.scss):
-   the eyebrow, the display title, the card itself. A fable is its own room,
-   the Bestiary's one signature (the owner, 2026-11-24): its cover across the
-   window dissolving into a parchment tinted by the cover; beside the words,
-   where the window leaves room, a room dyed quietly from the cover's foot by
-   the site's vat, the paper eased into it; the house's surface relief,
-   faint, over both. The Latin in Playfair, the Chinese in 宋体 (the device's
-   Song, else the essays' Noto Serif SC subset).
+   Every page is three layers: the words and pictures, bare; under them the
+   map of the Dolomites at a quarter of its strength; under that the page's
+   plain paper. The door: its painting across the top dissolving into the
+   paper, its name, and its fables as a list of plates. A fable: its cover
+   across the top dissolving into a paper tinted by the cover. The Latin in
+   Playfair, the Chinese in 宋体 (the device's Song, else the essays' Noto
+   Serif SC subset).
    Breakpoints through _responsive-policy.scss only.
    ========================================================================== */
 
@@ -28,19 +26,6 @@
 /* The door
    ========================================================================== */
 
-// Its name under the photograph, as a fable's title stands under its cover, and its one line.
-.bestiary__head {
-  position: relative;
-  margin: clamp(1rem, 3vw, 2rem) auto clamp(3rem, 6vw, 4.5rem);
-  padding: 0 1.75rem;
-}
-
-.bestiary__lede {
-  margin: 0.6rem 0 0;
-  font: italic 400 1.05rem/1.5 "Playfair Display", serif;
-  color: var(--fable-ink-3);
-}
-
 .bestiary__preface {
   position: relative;
   max-width: 38rem;
@@ -50,109 +35,304 @@
   p { color: var(--fable-ink-2); }
 }
 
-// A card for every fable: two to a row where there is room, one on a phone, as many rows as there are.
-.bestiary__fables {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2.4vw, 2rem);
-  position: relative;
-  max-width: 82rem;
-  margin: 0 auto clamp(3rem, 6vw, 5rem);
-  padding: 0 clamp(1rem, 3vw, 2.4rem); // the house's gutter (the Photobook's)
-  list-style: none;
+/* The index of plates
+   ==========================================================================
+   The fables as the front of an old atlas lists its plates (_layouts/bestiary.html): a row for each, its
+   number in Didot, its title, its Chinese title in Song, and its cover small on a paper mount, on the
+   hero's own measure, so the list starts where the title does. The row pointed at or focused shows its
+   cover in the hero and lights its circle on the map (assets/js/bestiary/door.js, map-window.js).
 
-  @include responsive-up(desktop) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   From 1024 px the door is one screen: the hero over the map, the list in a column at the map's left,
+   scrolling in itself when the fables outgrow it, and the whole region fitted into the rest
+   (.bestiary-map, the frame map-window.js fits it into). On a phone the page scrolls: the hero, the map,
+   the list. */
 
-  > li { margin: 0; padding: 0; } // a list item's own inset (_base.scss) would set the card off the words' edge
+// The door on a wide screen: the hero a fixed share of the screen, the rest the list and the map.
+html body.bestiary-door #main.fable-main { // over the fable rule below, which sets the column for both
+  @include responsive-up(desktop) {
+    display: grid;
+    grid-template-columns: clamp(22rem, 34vw, 32rem) minmax(0, 1fr);
+    align-items: stretch; // the shell sets flex-start; the list and the map take the whole height
+    row-gap: 0; // the shell's clearfix takes a further row, of nothing
+    grid-template-rows: 60dvh auto; // the first screen's list and map, then the notes below it
+    // the list's left edge on the hero title's, both on the gutter at every width (less a row's inset)
+    padding-left: calc(clamp(1rem, 3vw, 2.4rem) - 0.75rem);
+  }
 }
 
-// A magazine cover: the fable's cover plate, its number and its title in two languages as the cover
-// line, on a scrim engineered for the worst light (PRINCIPLES, Cards). The card lifts as one object;
-// the picture in it never moves.
-.bestiary-card {
-  @include card(true);
+// The frame the whole region is fitted into (map-window.js): beside the list on a wide screen, between
+// the hero and the list on a phone, at the region's own shape (the atlas's extent, 16.5 by 10.57 km units).
+.bestiary-map {
+  aspect-ratio: 16500 / 10572;
+  margin: 0 clamp(1rem, 3vw, 2.4rem) clamp(1rem, 4vw, 2rem);
+
+  @include responsive-up(desktop) {
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: auto;
+    margin: 0.5rem clamp(1rem, 3vw, 2.4rem) clamp(1rem, 2.5dvh, 2rem) clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+// The rings' links, laid over them in the frame (map-window.js): drawn as nothing, the ring and its words
+// being the svg's; a story's own corners for the keyboard's ring.
+.bestiary-map { position: relative; }
+.bestiary-map__story { position: absolute; border-radius: $border-radius; translate: 0 var(--map-scroll, 0px); } // held on the fixed rings as the page scrolls (map-window.js)
+
+// The hero's wrapper's measure and gutters (_page.scss, .page__hero--overlay .wrapper), less a row's own
+// inset. On a wide screen, a column that scrolls in itself, without a bar where the platform allows,
+// thinning at its foot while there is more below, and at its head once scrolled.
+.bestiary-index {
   position: relative;
-  aspect-ratio: 3 / 2;
-  color: var(--ink);
+  max-width: $x-large;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  padding: 0 calc(clamp(1rem, 3vw, 2.4rem) - clamp(0.5rem, 2vw, 0.75rem));
+
+  @include responsive-up(desktop) {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    max-width: none;
+    margin: -1.7rem 0 0; // up into the hero's foot, so the line and the first row stand a row and a half's gap apart: one column with the name
+    padding: 0.25rem 0 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+
+    // thinning at either edge while there is more beyond it (door.js sets the classes)
+    --fade-top: 0px;
+    --fade-foot: 0px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-foot)), transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-foot)), transparent);
+
+    &.is-scrolled { --fade-top: 2.5rem; }
+    &.is-clipped { --fade-foot: 4rem; }
+  }
+}
+
+.bestiary-index__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 36rem;
+
+  > li { margin: 0; padding: 0; } // a list item's own inset (_base.scss) would set the rows off the words' edge
+}
+
+// A row stands on the map bare, with no fill even under the pointer: the hero and the ring answer it, and
+// the row whose cover the hero shows turns its English title to the brass its number is set in. Its text
+// stands at the top of its picture, the Chinese the same step under the English however the English wraps.
+.bestiary-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-areas: "no title mount" ". zh mount";
+  grid-template-rows: auto 1fr; // a tall picture's room goes under the Chinese, never between the two titles
+  column-gap: 0.75rem;
+  align-items: baseline;
+  @include responsive-up(desktop) { grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: 1rem; }
+  padding: 1rem clamp(0.5rem, 2vw, 0.75rem);
+  border-radius: $border-radius;
+  color: var(--fable-ink);
   text-decoration: none;
-  background: #1d1d1f;
 
   &,
   &:visited,
-  &:hover { color: var(--ink); text-decoration: none; }
+  &:hover { color: var(--fable-ink); text-decoration: none; }
+
+  .bestiary-row__title { transition: color $duration-base $cubic-bezier-standard; }
+  &.is-lit .bestiary-row__title { color: var(--bestiary-number); }
+
+  @include responsive-reduced-motion { .bestiary-row__title { transition: none; } }
+  html.motion-off & { .bestiary-row__title { transition: none; } }
 }
 
-.bestiary-card__cover {
-  position: absolute;
-  inset: 0;
+.bestiary-row__no {
+  grid-area: no;
+  font: 400 1.3rem/1 $didot-family;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--bestiary-number);
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: cover;
-  }
+// The title, and where the list is wide a leader of spaced points from its last word to the mount, as
+// a list of plates runs its titles to their page; on a phone the title wraps and a leader is a stub.
+.bestiary-row__title {
+  grid-area: title;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45em;
+  font: 700 clamp(1.15rem, 5.4vw, 1.3rem)/1.2 $global-font-family;
+  @include responsive-up(desktop) { font-size: clamp(1.15rem, 1.5vw, 1.6rem); }
+  letter-spacing: 0.01em;
+
+  > span { text-wrap: balance; }
+
+  @include responsive-up(desktop) { &::after { content: ""; } }
 
   &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(9, 9, 12, 0) 38%, rgba(9, 9, 12, 0.42) 64%, rgba(9, 9, 12, 0.86) 100%);
+    flex: 1 1 1.2rem;
+    min-width: 1.2rem; // never a lone point: two at the least, else the title wraps
+    height: 0.3em;
+    margin-bottom: 0.28em;
+    background: radial-gradient(circle, color-mix(in srgb, var(--fable-ink) 45%, transparent) 0.05em, transparent 0.07em) left center / 0.5em 0.3em repeat-x;
   }
 }
 
-.bestiary-card__words {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  gap: 0.5rem;
-  padding: clamp(1.1rem, 2.6vw, 2rem);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); // a safety net; the scrim does the work
+.bestiary-row__zh {
+  grid-area: zh;
+  align-self: start;
+  margin-top: 0.4rem;
+  font: 400 0.95rem/1.4 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  letter-spacing: 0.08em;
+  color: var(--fable-ink-2);
 }
 
-.bestiary-card__of {
+// A print on a paper mount: square corners, a neat line round the mount.
+.bestiary-row__mount {
+  grid-area: mount;
+  align-self: start;
+  width: clamp(4.5rem, 24vw, 6rem);
+  @include responsive-up(desktop) { width: clamp(4.5rem, 5.6vw, 6rem); }
+  aspect-ratio: 3 / 2;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--fable-ink) 28%, transparent);
+  background: var(--fable-ground);
+
+  img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+}
+
+// The list's closing entry, the map every story is set on: under a hairline in the mounts' own tone, no
+// number, and on its mount a compass rose engraved in the map's ink.
+.bestiary-row--map {
+  max-width: 36rem; // the list's own measure (.bestiary-index__list)
+  margin-top: 0.5rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: clamp(0.5rem, 2vw, 0.75rem);
+    right: clamp(0.5rem, 2vw, 0.75rem);
+    border-top: 1px solid color-mix(in srgb, var(--fable-ink) 28%, transparent); // the mounts' neat line (.bestiary-row__mount)
+  }
+
+  .bestiary-row__mount { display: grid; place-items: center; }
+  .rose { width: auto; height: 100%; }
+}
+
+// A compass rose (_includes/compass-rose.svg), in the page's ink on its paper.
+.rose {
+  overflow: visible;
+  color: var(--fable-ink);
+
+  .rose__paper { fill: var(--fable-ground); }
+  .rose__ring { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: 0.8; }
+  .rose__ring.rose__paper { fill: var(--fable-ground); }
+  .rose__ring--inner { stroke-width: 0.6; stroke-opacity: 0.6; }
+  .rose__tick { fill: none; stroke: currentColor; stroke-width: 0.5; stroke-opacity: 0.75; }
+  .rose__tick--major { stroke-width: 0.9; }
+  .rose__inked { fill: currentColor; fill-opacity: 0.85; stroke: currentColor; stroke-width: 0.5; }
+  .rose__half { stroke: currentColor; stroke-width: 0.6; }
+  .rose__hub { stroke: currentColor; stroke-width: 0.7; }
+  .rose__n { fill: currentColor; font-family: $didot-family; font-size: 13px; }
+}
+
+// Every fable's place on the door's map, a small ring in oxblood; the row pointed at grows its ring. At full strength over the faint map (map-window.js), once the window
+// has landed. On a phone it scrolls with the map, as the map does.
+.map-window__lit {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--fable-oxblood);
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity $duration-base $cubic-bezier-standard;
+
+  .map-window.is-landed + & { opacity: 1; }
+
+  circle { transform-box: fill-box; transform-origin: center; transition: transform $duration-base $cubic-bezier-standard; }
+  circle.is-lit { transform: scale(1.9); }
+
+  // the story's number at its ring's left, as the list sets it (.bestiary-row__no)
+  text { stroke: none; dominant-baseline: central; }
+  .map-window__no { fill: var(--bestiary-number); font-family: $didot-family; font-variant-numeric: lining-nums tabular-nums; text-anchor: end; }
+  .map-window__place { fill: var(--fable-oxblood); font-family: $global-font-family; } // the story's place, in the oxblood of its ring, roman, a step over the map's names
+
+  @include responsive-down(desktop) { position: absolute; }
+  @include responsive-reduced-motion { &, circle { transition: none; } }
+  html.motion-off & { &, circle { transition: none; } }
+}
+
+
+// On a phone the door's map is a part of the page, between the hero and the list: its layer the page's
+// height, scrolling with it.
+body.bestiary-door {
+  --bestiary-number: color-mix(in srgb, var(--fable-brass) 60%, var(--fable-ink)); // a story's number, in the list and by its ring: the brass deepened, 4.5:1 over the map's darkest line
+  @include responsive-down(desktop) { position: relative; }
+  @include responsive-up(desktop) { padding-bottom: 0; } // the page's foot room (_base.scss): the door's first screen is the hero, the map and the list, its sign-off just below
+}
+.map-window.map-window--whole { @include responsive-down(desktop) { position: absolute; bottom: 0; } } // over the layer's own fixed, set below: it scrolls with the page, no overhang
+
+
+// The door's notes, below its first screen: numbered, small and calm, the words on the map ground.
+// The notes are a card of the room's paper, as the subscribe slip on a fable is, and stand in the middle as it does.
+.bestiary-notes {
+  @include paper-card;
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto clamp(2rem, 5vw, 3rem);
+  padding: 1.35rem 1.5rem 0.4rem;
+  border-radius: $radius-large;
+  color: var(--fable-ink);
+  scroll-margin-top: 6rem; // a Notes link from a fable or the map lands the card clear of the floating menu
+
+  @include responsive-up(desktop) { grid-column: 1 / -1; grid-row: 2; }
+  @include responsive-down(compact) { padding: 1.1rem 1.15rem 0.3rem; }
+}
+
+.bestiary-notes__title {
   @include eyebrow;
-  color: var(--ink-2);
+  margin: 0 0 1rem;
+  color: var(--fable-ink-2);
 }
 
-.bestiary-card__title {
-  @include display-title;
+.bestiary-notes__list {
   margin: 0;
-  text-wrap: balance;
+  padding-left: 1.4rem;
+  font: 400 0.85rem/1.6 $barlow-font-family; // the whole section in the house's UI face, one sans voice
+
+  > li { margin: 0 0 1.2rem; padding-left: 0.3rem; }
+  > li::marker { font-family: $barlow-font-family; font-weight: 500; color: var(--bestiary-number); }
+  p { margin: 0 0 0.5rem; }
+  p[lang="zh"] { font-family: "Barlow", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; color: var(--fable-ink-2); } // Barlow has no Chinese: a sans beside it, not the Song
 }
 
-.bestiary-card__gloss {
-  font: 400 0.92rem/1.5 "Songti SC", "STSong", "Noto Serif SC", serif;
-  letter-spacing: 0.3em;
-  color: var(--ink-2);
-}
+// A link in a note (the map data's licence): the page's ink on a hairline, as the fables' way to the notes.
+.bestiary-notes__list a,
+.bestiary-notes__list a:visited { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 35%, transparent); }
+.bestiary-notes__list a:hover { border-bottom-color: var(--fable-ink); } // a keyboard's focus is the page's brass ring
 
-/* A fable: its own room
+.bestiary-notes__head { margin: 0 0 0.3rem; font: 600 0.85rem/1.4 $barlow-font-family; color: var(--fable-ink); }
+
+/* A fable
    ==========================================================================
-   Painted in the order the elements come (none sets a z-index): the room, fixed behind; the sheet;
-   the relief over both; then #main, which the shell lifts above the page's last line (z-index 8), with
-   the cover and the words. The sheet and the relief stand outside #main, so the site's last line, which
-   comes after them, is drawn over them and on the sheet, not under them. */
+   The paper is the body's ground; the map is fixed over it (none sets a z-index); #main, which the
+   shell lifts (z-index 8), stands over the map with the cover and the words. */
 
 // The page under the page: what an over-scroll or a last half-row shows, parchment and not the site's black.
 html:has(body.fable-page) { background: var(--fable-ground); }
 
 body.fable-page {
-  position: relative; // the sheet's frame: the whole page, so the site's last line stands on paper too
+  --fable-oxblood: #7a2e2a; // what is written and walked: a story's place, its ring and its paths (map-window.js and atlas.js read it)
   background: var(--fable-ground);
   color: var(--fable-ink);
-}
-
-// The room: the cover's dye (assets/js/bestiary/room.js), fixed behind the page.
-.fable-room {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 }
 
 // The words follow the house hero (page__hero.html, bare) at once: no room kept for the bar above them.
@@ -162,67 +342,111 @@ body.fable-page #main.fable-main {
   padding: 0;
 }
 
-// The sheet: the page's own paper under the cover's foot, whole across the width and thinning downward
-// along a wandering line (room.js draws it; beside the words the paper is the room's own, the wash
-// stopping short of them); where the window leaves no room beside the words it is the ground, the whole
-// width and the whole page long (its frame is the body), so
-// the words, the way on and the site's last line all stand on the ground their inks were checked against.
-.fable-sheet {
+// The door's hero is the house's, its name and line on the picture where every hero sets them, the
+// house's distance above its foot. On a wide screen it is two fifths of the screen, so the map below
+// shares the one screen.
+.bestiary-door .page__hero--overlay {
+  @include responsive-up(desktop) {
+    height: 40dvh;
+    min-height: 0;
+  }
+}
+
+// Every Bestiary cover is a plate printed on the map's own sheet: its tones mapped from a light ink (the
+// page's first, let down toward white) to white (fable-room.html, the filter #bestiary-plate), and
+// multiplied onto the map and the paper beneath, so its pale ground is the map itself and only its darker
+// tones add ink. Its ink thins out over the hero's lower two thirds (below), so nothing reads as an edge.
+body.fable-page .page__hero--overlay .page__hero-media { filter: url("#bestiary-plate"); mix-blend-mode: multiply; }
+.bestiary-door .page__hero-media::after { content: none; }
+
+.bestiary-plate {
+  position: absolute;
+
+  .bestiary-plate__light { flood-color: #fff; }
+  .bestiary-plate__dark { flood-color: color-mix(in srgb, color-mix(in srgb, var(--fable-ink) 60%, var(--fable-brass)) 67%, #fff); } // the ink warmed toward the brass, an umber at the grey's own lightness, so the plate prints in the map's hue
+}
+
+// The door's name and line in the page's first ink, flat, as its words are.
+.bestiary-door .page__hero--overlay {
+  .page__title,
+  .page__lead { color: var(--fable-ink); text-shadow: none; opacity: 1; }
+}
+
+// On a wide screen the door's name keeps to the gutter, as the list does and the menu bar, rather than the
+// house's centred measure: one left edge down the page.
+.bestiary-door .page__hero--overlay .wrapper { @include responsive-up(desktop) { max-width: none; } }
+
+// A row's cover laid over the hero's picture (door.js), as the site's crossfade lays a layer: in a print's
+// time, and still, as a wide cover is under the pointer. Under the scrim and the seam's blur.
+.bestiary-door .page__hero-media > .bestiary-hero-layer {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  // The house hero's height (_page.scss). The head comes in only as the cover fades (under the painting it would show as a pale haze with
-  // shoulders), whole by just past the cover's foot, and whole to the very end: the page ends on paper.
-  -webkit-mask-image: linear-gradient(180deg, transparent calc(clamp(24rem, 68svh, 38rem) - 5rem), #000 calc(clamp(24rem, 68svh, 38rem) + 3rem));
-          mask-image: linear-gradient(180deg, transparent calc(clamp(24rem, 68svh, 38rem) - 5rem), #000 calc(clamp(24rem, 68svh, 38rem) + 3rem));
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: var(--hero-pos, center);
+  @include wash-layer($duration-slow, 1);
 
-  // On a phone the hero is half the screen.
-  @include responsive-down(tablet) {
-    -webkit-mask-image: linear-gradient(180deg, transparent calc(50svh - 5rem), #000 calc(50svh + 3rem));
-            mask-image: linear-gradient(180deg, transparent calc(50svh - 5rem), #000 calc(50svh + 3rem));
-  }
+  @include responsive-reduced-motion { transition: none; }
+  html.motion-off & { transition: none; }
 }
 
-// On the door the wash runs up under the hero, so the painting dissolves straight into it: no band of bare
-// paper between the picture and the watercolour.
-.bestiary-door .fable-sheet {
-  overflow: hidden; // the meadow's reflection reaches past the window's sides (room.js), never the page's width
-  -webkit-mask-image: none;
-          mask-image: none;
+// The plate's ink thins out toward the hero's foot along a smoothstep: a long, even fade with nothing to read
+// as a line. On the door from a third of its height, so its name and list sit on the map; on a fable from
+// past half, so the creature low in its plate still reads.
+$plate-fade: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 35.0%, rgba(0, 0, 0, 0.972) 41.5%, rgba(0, 0, 0, 0.896) 48.0%, rgba(0, 0, 0, 0.784) 54.5%, rgba(0, 0, 0, 0.648) 61.0%, rgba(0, 0, 0, 0.5) 67.5%, rgba(0, 0, 0, 0.352) 74.0%, rgba(0, 0, 0, 0.216) 80.5%, rgba(0, 0, 0, 0.104) 87.0%, rgba(0, 0, 0, 0.028) 93.5%, rgba(0, 0, 0, 0.0) 100.0%);
+$plate-fade-fable: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 55.0%, rgba(0, 0, 0, 0.972) 59.5%, rgba(0, 0, 0, 0.896) 64.0%, rgba(0, 0, 0, 0.784) 68.5%, rgba(0, 0, 0, 0.648) 73.0%, rgba(0, 0, 0, 0.5) 77.5%, rgba(0, 0, 0, 0.352) 82.0%, rgba(0, 0, 0, 0.216) 86.5%, rgba(0, 0, 0, 0.104) 91.0%, rgba(0, 0, 0, 0.028) 95.5%, rgba(0, 0, 0, 0.0) 100.0%);
+
+body.fable-page .page__hero--overlay .page__hero-media {
+  -webkit-mask-image: $plate-fade-fable;
+          mask-image: $plate-fade-fable;
 }
 
-// And the door's painting dissolves along an uneven line, not the house hero's ruled one: its fade starts
-// at about 66% of its height, below its figures and fire at every width, and done by 90% so its wander never reaches the box's edge, and wanders with noise (an SVG mask, stretched sideways), so the eye finds no
-// edge where the painting gives way to the watercolour of its own colours below (room.js, seamColours).
-.bestiary-door .page__hero-media {
-  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0.66' stop-color='%23fff'/><stop offset='0.73' stop-color='%23fff' stop-opacity='.8'/><stop offset='0.80' stop-color='%23fff' stop-opacity='.4'/><stop offset='0.86' stop-color='%23fff' stop-opacity='.1'/><stop offset='0.9' stop-color='%23fff' stop-opacity='0'/></linearGradient><filter id='d' filterUnits='userSpaceOnUse' x='-100' y='-100' width='1800' height='1200'><feTurbulence type='fractalNoise' baseFrequency='.004 .02' numOctaves='3' seed='5'/><feDisplacementMap in='SourceGraphic' scale='80' xChannelSelector='G' yChannelSelector='R'/></filter></defs><rect x='-100' y='-100' width='1800' height='1200' fill='url(%23g)' filter='url(%23d)'/></svg>");
-          mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0.66' stop-color='%23fff'/><stop offset='0.73' stop-color='%23fff' stop-opacity='.8'/><stop offset='0.80' stop-color='%23fff' stop-opacity='.4'/><stop offset='0.86' stop-color='%23fff' stop-opacity='.1'/><stop offset='0.9' stop-color='%23fff' stop-opacity='0'/></linearGradient><filter id='d' filterUnits='userSpaceOnUse' x='-100' y='-100' width='1800' height='1200'><feTurbulence type='fractalNoise' baseFrequency='.004 .02' numOctaves='3' seed='5'/><feDisplacementMap in='SourceGraphic' scale='80' xChannelSelector='G' yChannelSelector='R'/></filter></defs><rect x='-100' y='-100' width='1800' height='1200' fill='url(%23g)' filter='url(%23d)'/></svg>");
+// On the door the plate also lets its ink down softly round the name and line, a broad falloff with no
+// edge, so the line holds 4.5:1 over the plate's darkest tones.
+body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule above, at its own weight
+  $under-words: radial-gradient(ellipse 52% 48% at 22% 78%, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.83) 30%, rgba(0, 0, 0, 0.9) 60%, rgba(0, 0, 0, 0.97) 85%, #000);
+  -webkit-mask-image: $plate-fade, $under-words;
+          mask-image: $plate-fade, $under-words;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
 }
 
-// One relief over the room and the sheet alike, as Reverie's wall has it, at a ninth of the wall's
-// strength: on a pale ground the soft light's shadows read far deeper than on a dyed wall, and at the
-// wall's amount the paper turned to stucco (the owner, 2026-11-24: too strong at a half and a quarter). A fixed layer is a group of its own, so the soft light is the
-// layer's (it blends with the page beneath); the piece inside it is drawn plainly, else it would blend
-// with nothing and show as a grey veil.
-.fable-relief {
+/* The map window
+   ==========================================================================
+   A page's window on the Dolomites (_includes/map-window.html, assets/js/bestiary/map-window.js): one
+   fixed layer over the paper and under #main, the whole window at every width, laid into it by its blend:
+   ink lines and the relief's shadows on the paper, at a quarter of their strength so the words stand on
+   it bare. The door: the whole region, its paths in brass. A fable: the ground round its place, its place
+   and paths in oxblood. */
+
+.map-window {
   position: fixed;
-  inset: 0;
+  inset: 0 0 -40vh; // its overhang below the screen, for the gentle scroll (map-window.js, glide)
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: soft-light;
+  color: var(--fable-ink);
+  mix-blend-mode: multiply;
+  opacity: 0.5; // its ground and lines drawn at half again (map-window.js, LINES): a quarter, the words standing on it bare; its names at half, to be read at a glance
 
-  &::after {
-    @include surface-relief;
-    opacity: 1;
-    mix-blend-mode: normal;
-  }
+  // The window's pictures (map-window.js): a still at rest; on the travel, a few moved by their transform.
+  canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+
+  // The still drawn again with the 100 m lines develops over the first, as a print does.
+  .map-window__develop { opacity: 0; transition: opacity $duration-slow $cubic-bezier-smooth; }
+  .map-window__develop.is-on { opacity: 1; }
+
+  @include responsive-reduced-motion { .map-window__develop { transition: none; } }
+  html.motion-off & { .map-window__develop { transition: none; } }
 }
+
 
 .fable {
   position: relative;
   max-width: 36rem;
   margin: clamp(0.5rem, 2vw, 1.5rem) auto 0; // close under the plate, as a caption is
   padding: 0 1.75rem; // clear of the phone's fringe, where the sheet eases out over the first 7% of the width
+
+
 }
 
 .fable__head {
@@ -335,6 +559,19 @@ body.fable-page #main.fable-main {
   }
 }
 
+// A small way to the door's notes, under a fable's way on.
+.fable__notes {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  font: 400 0.72rem/1.35 $barlow-font-family;
+  letter-spacing: 0.06em;
+
+  a,
+  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+}
+
 // Keyboard focus on the page's paper is the page's own brass: the house's is too pale on parchment (1.3:1).
 // The menu bar's dark glass keeps the house's.
 body.fable-page :is(#main, .site-colophon) :focus-visible { outline-color: var(--fable-brass); }
@@ -352,3 +589,321 @@ body.fable-page .site-colophon {
   a:hover,
   a:focus-visible { color: var(--fable-ink); }
 }
+
+/* The map
+   ==========================================================================
+   /bestiary/map/ (_layouts/bestiary-map.html, assets/js/bestiary/atlas.js): the window is a printed plate
+   on the fables' paper, nothing to scroll. A margin of paper round the sheet: the title in its head, under
+   the bar; the graduated double neat line round the map; the imprint, the scale and the key at its foot.
+   The map always fills the neat line. Lines in the page's ink, what is written and walked in oxblood. */
+
+html:has(body.bestiary-map) { overflow: hidden; overscroll-behavior: none; }
+body.bestiary-map { padding-bottom: 0; }
+
+// #main is a size container (_page.scss), which would hold the fixed sheet to the column.
+body.bestiary-map #main.atlas-plate {
+  container-type: normal;
+  max-width: none;
+  padding: 0;
+}
+
+.atlas-plate {
+  --atlas-top: 9rem; // the bar, then the title, then the border's figures
+  --atlas-side: 2.2rem;
+  --atlas-foot: 4.6rem;
+  --atlas-lapis: #3d5a73; // water's names
+
+  @include responsive-down(compact) {
+    --atlas-top: 8rem;
+    --atlas-side: 1.4rem;
+    --atlas-foot: 6.6rem;
+  }
+}
+
+// The title cut into the head of the sheet: the name in spaced capitals, the Chinese beneath in Song.
+.atlas-plate__title {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--atlas-top) - 4.4rem);
+  text-align: center;
+  pointer-events: none;
+
+  h1 {
+    margin: 0;
+    padding-left: 0.42em; // the spacing's last step, so the capitals sit centred
+    font: 400 1.1rem/1.2 $didot-family;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--fable-ink);
+  }
+
+  p {
+    margin: 0.2rem 0 0;
+    font: 400 0.8rem/1.3 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+    letter-spacing: 0.3em;
+    color: var(--fable-ink-2);
+  }
+
+  @include responsive-down(compact) {
+    top: calc(var(--atlas-top) - 3.9rem);
+    h1 { font-size: 0.85rem; letter-spacing: 0.3em; }
+  }
+}
+
+.atlas-stage {
+  position: fixed;
+  inset: var(--atlas-top) var(--atlas-side) var(--atlas-foot);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+  &:focus-visible { @include brass-focus; outline-color: var(--fable-brass); outline-offset: -6px; }
+}
+
+// The lines, stroked here (the files carry none of their own); moved as one picture during a gesture.
+.atlas-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+
+  path { fill: none; vector-effect: non-scaling-stroke; }
+}
+
+.atlas-lines__relief { opacity: 0.6; }
+
+.atlas-lines__index path { stroke: var(--fable-ink); stroke-opacity: 0.42; stroke-width: 1px; }
+.atlas-lines__index path.k { stroke-width: 1.1px; stroke-opacity: 0.6; }
+.atlas-lines.is-far .atlas-lines__index path:not(.k) { visibility: hidden; } // far out, the 1000 m lines alone
+.atlas-lines.is-far .atlas-lines__index path.k { stroke-width: 0.8px; stroke-opacity: 0.45; }
+
+// The 100 m lines, kept laid out when hidden: shown again, never rebuilt.
+.atlas-lines__minor { visibility: hidden; }
+.atlas-lines__minor.is-shown { visibility: visible; }
+.atlas-lines__minor path { stroke: var(--fable-ink); stroke-opacity: 0.42; stroke-width: 0.6px; }
+
+.atlas-lines .atlas-lines__lakes path { fill: color-mix(in srgb, var(--atlas-lapis) 35%, var(--fable-ground)); stroke: var(--atlas-lapis); stroke-opacity: 0.75; stroke-width: 0.8px; } // water in the house lapis, let into the paper; it hides the lines beneath
+.atlas-lines__rivers path { stroke: var(--atlas-lapis); stroke-opacity: 0.7; stroke-width: 1px; stroke-linejoin: round; }
+
+.atlas-lines__paths path { stroke: var(--fable-oxblood); stroke-width: 2.2px; stroke-dasharray: 7 5; stroke-linecap: round; }
+
+// The places: each a name at its point, the lines cut away round its letters by a halo of the paper.
+.atlas-places {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+
+  > li { margin: 0; padding: 0; }
+}
+
+.atlas-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; // its sign and its name
+  white-space: nowrap;
+  font: 400 0.82rem/1.25 $didot-family;
+  color: var(--fable-ink);
+  transform: translate(-5px, -50%);
+  will-change: translate;
+
+  &.is-off { visibility: hidden; }
+  &.is-up { transform: translate(-5px, -118%); }
+  &.is-down { transform: translate(-5px, 18%); }
+  &.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); } // its name to the left of its sign, where the right has no room
+
+  @include responsive-down(compact) { font-size: 0.78rem; }
+}
+
+.atlas-mark__name {
+  padding: 0 3px;
+  text-shadow: 0 0 1px var(--fable-ground), 0 0 2px var(--fable-ground), 0 0 3.5px var(--fable-ground), 0 0 6px color-mix(in srgb, var(--fable-ground) 70%, transparent);
+}
+
+.atlas-mark__no {
+  position: absolute;
+  right: 100%;
+  margin-right: 4px;
+  font-family: $didot-family;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--bestiary-number);
+  text-shadow: 0 0 1px var(--fable-ground), 0 0 2px var(--fable-ground), 0 0 3.5px var(--fable-ground);
+}
+
+.atlas-mark__ele { margin-left: 0.3em; font-size: 0.78em; font-variant-numeric: oldstyle-nums; opacity: 0.7; }
+
+.atlas-mark--peak::before {
+  content: "";
+  display: inline-block;
+  border: 5px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid currentColor;
+}
+
+.atlas-mark--town,
+.atlas-mark--city {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+
+  &::before { content: ""; display: inline-block; width: 7px; height: 7px; border: 2px solid currentColor; border-radius: $radius-round; }
+}
+
+.atlas-mark--city { font-size: 0.95rem; }
+.atlas-mark--place { font-style: italic; }
+.atlas-mark--pass::before { content: ")("; letter-spacing: -0.08em; }
+.atlas-mark--lake { font-size: 0.72rem; font-style: italic; color: var(--atlas-lapis); }
+.atlas-mark--river { font-size: 0.7rem; font-style: italic; letter-spacing: 0.1em; color: var(--atlas-lapis); }
+.atlas-mark--valley { font-size: 0.72rem; font-style: italic; letter-spacing: 0.04em; }
+
+// a group of towers: a cluster of spires
+.atlas-mark--towers::before {
+  content: "";
+  width: 13px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0 9L2.2 2 4.4 9zM4.3 9L6.5 0 8.7 9zM8.6 9L10.8 2.5 13 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0 9L2.2 2 4.4 9zM4.3 9L6.5 0 8.7 9zM8.6 9L10.8 2.5 13 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.atlas-mark--massif {
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  opacity: 0.78;
+  transform: translate(-50%, -50%);
+}
+
+// A fable's place, as the door rings it: its number at the ring's left in the numbers' brass, the ring in
+// oxblood, its name beside it in roman, each on the paper's halo, so the path breaks under them. A link to
+// the fable.
+.atlas-mark--fable {
+  --bestiary-number: color-mix(in srgb, var(--fable-brass) 60%, var(--fable-ink));
+  font: 400 1rem/1.25 $global-font-family;
+  pointer-events: auto;
+  text-decoration: none;
+  transform: translate(-7px, -50%); // the ring's centre on the place
+  &.is-up { transform: translate(-7px, -118%); }
+  &.is-down { transform: translate(-7px, 18%); }
+  &.is-left { transform: translate(calc(-100% + 7px), -50%); }
+
+  &,
+  &:visited,
+  &:hover { color: var(--fable-oxblood); }
+
+  &::before { content: ""; display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border: 1.6px solid currentColor; border-radius: $radius-round; box-sizing: border-box; }
+
+  &:hover .atlas-mark__name,
+  &:focus-visible .atlas-mark__name { text-decoration: underline; text-underline-offset: 3px; }
+
+  &:focus-visible { @include brass-focus; outline-color: var(--fable-brass); }
+
+  @include responsive-down(compact) { font-size: 0.85rem; }
+}
+
+// The rose on the sheet, foot right, north in oxblood.
+.atlas-rose {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 6.5rem;
+  height: auto;
+  pointer-events: none;
+
+  .rose__north { fill: var(--fable-oxblood); stroke: var(--fable-oxblood); }
+
+  @include responsive-down(compact) { right: 0.8rem; bottom: 0.8rem; width: 4.2rem; }
+}
+
+// The graduated border, drawn on the screen round the window (atlas.js).
+.atlas-grat {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  .atlas-grat__rule { fill: none; stroke: var(--fable-ink); stroke-width: 0.75px; }
+  .atlas-grat__rule--outer { stroke-width: 1.5px; }
+  .atlas-grat__bars { fill: var(--fable-ink); }
+  text { fill: var(--fable-ink-2); font: italic 400 11px $didot-family; font-variant-numeric: oldstyle-nums; }
+}
+
+// Below the border, as on a survey sheet: the imprint left, the scale in the middle, the key right.
+.atlas-plate__foot {
+  position: fixed;
+  left: var(--atlas-side);
+  right: var(--atlas-side);
+  bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+  font: 400 0.72rem/1.35 $didot-family;
+  color: var(--fable-ink-2);
+
+  @include responsive-down(compact) {
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.75rem;
+
+    .atlas-plate__imprint { grid-column: 1 / -1; grid-row: 2; }
+  }
+}
+
+.atlas-plate__imprint {
+  margin: 0;
+  font-style: italic;
+
+  a,
+  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+  a + a { margin-left: 0.8em; } // Notes, then OpenStreetMap's own credit, apart with nothing set between them
+}
+
+.atlas-scale {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+
+  @include responsive-down(compact) { justify-items: start; }
+}
+
+.atlas-scale__bar {
+  display: flex;
+  height: 5px;
+  border: 1px solid var(--fable-ink);
+
+  b { flex: 1; }
+  b:nth-child(odd) { background: var(--fable-ink); }
+}
+
+.atlas-scale__ends { display: flex; justify-content: space-between; }
+
+.atlas-key {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+  svg { width: 28px; height: 8px; overflow: visible; }
+}
+
+.atlas-key__path path { fill: none; stroke: var(--fable-oxblood); stroke-width: 2.2; stroke-dasharray: 7 5; stroke-linecap: round; }
+.atlas-key svg.atlas-key__ring { width: 12px; height: 12px; }
+.atlas-key__ring circle { fill: none; stroke: var(--fable-oxblood); stroke-width: 1.5; }

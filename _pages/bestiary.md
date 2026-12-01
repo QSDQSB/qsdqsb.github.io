@@ -8,19 +8,25 @@ body_class: bestiary fable-page bestiary-door no-opening-scene
 header:
   overlay_image: /images/bestiary/the-bestiary.webp # the Bestiary's own cover: the Sassolungo in its afterglow (the owner, 2026-11-24)
   overlay_position: "56% 12%" # the whole mountain, summit to foot
-# The door's dusk (the owner, 2026-11-24: the light page was incoherent with its painting; then "not similar
-# brightness", "the line shouldn't be recognisable... it should blend carried on from the lower part of the
-# hero image"; reviewed, then rebuilt; "no blurred version of the picture, watercolour + transparency mask"):
-# the hero dissolving along a wandering line (_bestiary.scss) onto watercolour that begins in the painting's
-# own colours at its foot, column by column (room.js, seamColours: colours only, never the picture), and
-# drifts to a ground at the meadow's darkness and aubergine, plum shadow, smoke-violet
-# and madder (OKLab L .19 to .27), no contrast at the seam, in over a screen, quieter toward the end; one
-# faint alpenglow glaze. Ivory inks, 12.6:1 and above on the lightest of it.
+# The door on the fables' old paper: the hero dissolving along a wandering line (_bestiary.scss) onto the
+# paper, and the whole region's map over it in ink (_includes/map-window.html). The fables' inks; the third
+# deepened so the one line under the title holds over the map's darkest lines.
+map_window: { span_km: whole, core: [46.35, 11.55, 46.73, 12.45] } # the region, framed on its core (south, west, north, east): Bressanone to Cadore, the Sella to the Civetta
+# The door's notes, below its first screen (_layouts/bestiary.html, #notes): what the Bestiary is, and whose the
+# map's data is. The map page and every fable link here.
+notes:
+  - title: "About the Bestiary"
+    text:
+      - "The Dolomiti Errata Bestiary is a book of stories set in the Dolomites, written by QSD. The mountains, valleys and villages are real, except Val di Cenere, which exists only in these pages. Every character is invented. The animals of the Dolomites, as far as QSD knows, do not speak. The Bestiary is still being written."
+    text_zh:
+      - "《多洛米蒂勘误图鉴》是 QSD 写的一组发生在多洛米蒂中的故事。书里的山峰、山谷与村镇都是真实的地方，唯有 Val di Cenere 只存在于这些书页之中。所有角色皆为虚构。据QSD所知，多洛米蒂的动物并不会说人话。图鉴仍然在撰写阶段。"
+  - title: "Credit of Map Resources"
+    text:
+      - "Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Places, lakes and rivers: © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors, under the Open Database License. The contours, the relief and every path are drawn for this site; any mountain out of place is the author's."
 room:
-  ground: "#211a1f"
-  ink: "#fbf4ed"
-  ink2: "#f0e6dd"
-  ink3: "#ebdcd4"
-  brass: "#eccb9e"
-  palette: [{"hex": "#2a1f28", "pc": 30}, {"hex": "#30222b", "pc": 26}, {"hex": "#2a2431", "pc": 22}, {"hex": "#352524", "pc": 18}, {"hex": "#4e2f35", "pc": 4}]
+  ground: "#efe6d2"
+  ink: "#2b2620"
+  ink2: "#4f483d"
+  ink3: "#3d372e"
+  brass: "#7a5b2b"
 ---
