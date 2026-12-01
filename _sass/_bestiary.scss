@@ -145,11 +145,14 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   &:visited,
   &:hover { color: var(--fable-ink); text-decoration: none; }
 
+  // A row of the index, as a room of the menu: lit, it answers with the soft, still fill, and its title turns brass.
+  transition: background-color $duration-base $cubic-bezier-standard;
+  &.is-lit { background-color: var(--control-soft); }
   .bestiary-row__title { transition: color $duration-base $cubic-bezier-standard; }
   &.is-lit .bestiary-row__title { color: var(--bestiary-number); }
 
-  @include responsive-reduced-motion { .bestiary-row__title { transition: none; } }
-  html.motion-off & { .bestiary-row__title { transition: none; } }
+  @include responsive-reduced-motion { &, .bestiary-row__title { transition: none; } }
+  html.motion-off & { &, .bestiary-row__title { transition: none; } }
 }
 
 .bestiary-row__no {
@@ -332,6 +335,7 @@ body.bestiary-door {
 html:has(body.fable-page) { background: var(--fable-ground); }
 
 body.fable-page {
+  --control-soft: color-mix(in srgb, var(--fable-ink) 7%, transparent); // the soft fill a lit room or row answers with, in ink on paper
   --fable-oxblood: #7a2e2a; // what is written and walked: a story's place, its ring and its paths (map-window.js and atlas.js read it)
   background: var(--fable-ground);
   color: var(--fable-ink);
