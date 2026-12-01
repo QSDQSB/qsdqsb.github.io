@@ -179,17 +179,15 @@
   transition: $cubic-bezier-default, aspect-ratio 1s $cubic-bezier-param;
   text-decoration: none;
 
-  // The scrim, engineered for the worst light under the words wherever they stand: from the left,
-  // where the title, the reading time and the line sit at the cover's head, and from the foot, where
-  // a touch reader's line rests. The picture's right and centre stay as they are.
+  // Bottom-up gradient scrim — engineered contrast under the title /
+  // excerpt / date so type stays legible on bright-bottomed photos
+  // (white tile, deserts, edge-lit subjects) without a heavy text-shadow.
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(100deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.3) 38%, rgba(0,0,0,0) 70%),
-      linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);
     pointer-events: none;
     transition: inherit;
   }
