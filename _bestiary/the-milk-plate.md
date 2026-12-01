@@ -12,6 +12,7 @@ header:
   overlay_position: "60% 78%" # the tabby and its plate, the peaks in the mist above
 cover: /images/bestiary/the-milk-plate # the plate, committed for now (the owner, 2026-11-24): .webp and -960.webp
 
+map_window: { at: "Alpe di Siusi", span_km: 32 } # wide enough for the Sassolungo east of the meadow, and Ortisei and the groups round it
 source: "stories/01. The Milk Plate.md"
 room: # from its cover by scripts/bestiary-room.py: the dye, the ground and the inks (contrast-checked)
   ground: "#f0ebdf"

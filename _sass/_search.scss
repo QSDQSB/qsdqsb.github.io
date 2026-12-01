@@ -124,7 +124,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     // Where the reader is typing: the brass hairline, which is the ring a keyboard would bring.
     &:focus-visible {
       outline: none;
-      border-color: $intriguing-word-color;
+      border-color: var(--search-field-lit, #{$intriguing-word-color}); // the paper search sets its own brass
     }
   }
 
@@ -313,4 +313,38 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
+}
+
+/* The paper search
+   ==========================================================================
+   On the Bestiary's pages (body.fable-page, as the paper masthead, _masthead.scss) the panel is the room's
+   paper: its ground, opaque, its words in the page's inks, edged as the bar is (a fine hairline in the first
+   ink, a lighter line of paper inside), casting nothing; the field's ring in the fable's brass. Every other
+   page keeps the glass. */
+
+body.fable-page .search-content {
+  --ink: var(--fable-ink);
+  --ink-2: var(--fable-ink-2);
+  --ink-3: var(--fable-ink-3);
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent);
+  --control: color-mix(in srgb, var(--fable-ink) 8%, transparent);
+  --search-field-lit: var(--fable-brass); // the field's brass hairline where the reader types (.search-input, above)
+
+  .search-content__inner-wrap { @include paper-card; }
+
+  .search-input {
+    background-color: color-mix(in srgb, #fff 45%, var(--fable-ground));
+    color: var(--fable-ink);
+  }
+
+  .archive__item-title a:hover,
+  .archive__item-title a:focus-visible { color: var(--fable-ink); }
+
+  .archive__item-excerpt,
+  .search-suggestion,
+  .search-suggestion__label { color: var(--fable-ink); }
+
+  .search-suggestion:hover { border-color: color-mix(in srgb, var(--fable-ink) 40%, transparent); }
+
+  :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
 }

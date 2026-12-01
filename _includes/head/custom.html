@@ -46,7 +46,7 @@
   // the masthead across (_sass/_view-transitions.scss), so the bar's own fade-in from nothing
   // stands down (_sass/_masthead.scss).
   window.addEventListener("pagereveal", function (e) {
-    if (e.viewTransition) document.documentElement.classList.add("by-transition");
+    document.documentElement.classList.toggle("by-transition", !!e.viewTransition); // each reveal decides, a page restored from the cache too
   });
 
   window.QSD = window.QSD || {};

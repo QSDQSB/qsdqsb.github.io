@@ -3,9 +3,9 @@ layout: default
 ---
 {%- comment -%}
   A fable of the Bestiary (_bestiary/*.md), in its own room (the owner, 2026-11-24): its cover in the
-  house hero (page__hero.html, bare: the picture alone), dissolving into a parchment tinted by the cover; beside the words, where the window
-  leaves room, a room dyed quietly from the cover's lower part by the site's vat, the paper eased into it;
-  a faint relief over both (_includes/fable-room.html, assets/js/bestiary/room.js). On the paper the
+  house hero (page__hero.html, bare: the picture alone), dissolving into a parchment tinted by the cover,
+  its colours from _includes/fable-room.html; the map of its place beneath the words (map-window.html),
+  the words standing on it bare. On the paper the
   title, its Chinese title, the story in two languages behind the site's switch, and the way on. The
   colours are the front matter's `room:` (scripts/bestiary-room.py), each ink checked against the
   ground. No line under the title and no record of creature or place (the owner, 2026-11-24).
@@ -21,8 +21,8 @@ layout: default
     {%- assign next = fables[forloop.index] -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign room_seed = 'bestiary/' | append: page.slug -%}
-{% include fable-room.html room=page.room seed=room_seed %}
+{% include fable-room.html room=page.room %}
+{% include map-window.html window=page.map_window %}
 {% include page__hero.html bare=true %}
 <div id="main" role="main" class="fable-main">
   <article class="fable" itemscope itemtype="http://schema.org/ShortStory">
@@ -40,5 +40,7 @@ layout: default
       <a href="{{ '/bestiary/' | relative_url }}">The Bestiary</a>
       {%- if next %}<a href="{{ next.url | relative_url }}" rel="next">{{ next.title }}<span aria-hidden="true"> ›</span></a>{% endif %}
     </nav>
+    <p class="fable__notes"><a href="{{ '/bestiary/#notes' | relative_url }}">Notes</a></p>{% comment %} what is real and invented, and the map's credits, in the door's notes {% endcomment %}
+    {%- if page.subscribe != false %}{% include subscribe.html %}{% endif %}
   </article>
 </div>

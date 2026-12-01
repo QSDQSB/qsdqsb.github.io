@@ -618,3 +618,51 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     background: none; // a button, framed: no line
   }
 }
+
+/* ---------- the paper slip ----------
+   On the Bestiary's pages (body.fable-page, as the paper masthead, _masthead.scss) the card is the room's
+   paper: its ground, edged as the bar is (a fine hairline in the first ink, a lighter line of paper inside),
+   casting nothing; its words in the page's inks, its mark and its action in the fable's brass, the field's
+   ring in that brass. Every other page keeps the glass. */
+body.fable-page .subscribe-slip {
+  .subscribe-slip__card { @include paper-card; }
+
+  .subscribe-slip__heading { color: var(--fable-brass); }
+  .subscribe-slip__mark,
+  .subscribe-slip__summary-mark { background-color: var(--fable-brass); }
+  .subscribe-slip__summary-line { background: color-mix(in srgb, var(--fable-brass) 40%, transparent); }
+  .subscribe-slip__invite,
+  .subscribe-slip__note--ok { color: var(--fable-ink); }
+  .subscribe-slip__close { color: var(--fable-ink-2); }
+
+  .subscribe-slip__form {
+    border-color: color-mix(in srgb, var(--fable-ink) 28%, transparent);
+    background: color-mix(in srgb, #fff 45%, var(--fable-ground));
+
+    &:has(.subscribe-slip__input:focus-visible) { outline-color: var(--fable-brass); }
+  }
+
+  .subscribe-slip__input {
+    color: var(--fable-ink);
+    &::placeholder { color: var(--fable-ink-2); }
+  }
+
+  .subscribe-slip__send {
+    border-color: color-mix(in srgb, var(--fable-brass) 60%, transparent);
+    background: color-mix(in srgb, var(--fable-brass) 10%, transparent);
+    color: var(--fable-brass);
+
+    &:hover { color: var(--fable-ink); border-color: var(--fable-ink-2); background: color-mix(in srgb, var(--fable-ink) 8%, transparent); }
+    &:focus-visible { color: var(--fable-ink); background: color-mix(in srgb, var(--fable-ink) 8%, transparent); }
+  }
+
+  .subscribe-slip__privacy a {
+    color: var(--fable-ink-2);
+    border-bottom-color: color-mix(in srgb, var(--fable-ink) 25%, transparent);
+
+    &:hover { color: var(--fable-brass); border-bottom-color: var(--fable-brass); }
+    &:focus-visible { color: var(--fable-brass); }
+  }
+
+  :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
+}

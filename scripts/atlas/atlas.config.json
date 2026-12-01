@@ -1,0 +1,17 @@
+{
+  "region": { "west": 10.75, "south": 45.40, "east": 12.85, "north": 46.85 },
+  "resolution": 30,
+  "contours": { "groundSigma": 60, "interval": 100, "index": 500, "lineSigma": 90, "fitError": 15, "minLength": 400, "unit": 10 },
+  "written": [
+    { "name": "Val di Cenere", "lat": 46.6492, "lon": 12.1473, "length": 2700, "floor": 1800, "wall": 800, "seed": 5 }
+  ],
+  "points": {
+    "Alpe di Siusi": { "lat": 46.548, "lon": 11.625 },
+    "Cortina d'Ampezzo": { "lat": 46.5405, "lon": 12.1357 },
+    "Passo Tre Croci": { "lat": 46.5560, "lon": 12.2055 }
+  },
+  "links": [
+    { "from": "Alpe di Siusi", "to": "Val di Cenere" },
+    { "from": "Cortina d'Ampezzo", "via": ["Passo Tre Croci"], "to": "Val di Cenere" }
+  ]
+}

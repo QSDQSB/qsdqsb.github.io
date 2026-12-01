@@ -13,9 +13,9 @@ export default { id: 'focus-ring', name: 'By keyboard through a post, Home, a vo
           if (!el || el === document.body) return null;
           // A field that clears its own outline hands the ring to its frame (the subscribe slip's).
           const cs = getComputedStyle(el.matches(".subscribe-slip__input") ? el.closest(".subscribe-slip__form") : el);
-          // On a fable's paper the ring is the page's brass, whatever colour the fable gives it.
+          // On a fable's paper, its paper menu bar included, the ring is the page's brass, whatever colour the fable gives it.
           const probe = document.createElement('i'); probe.style.color = 'var(--fable-brass)'; document.body.append(probe);
-          const fable = document.body.classList.contains('fable-page') && !el.closest('.masthead, .skip-link') ? getComputedStyle(probe).color : null; probe.remove();
+          const fable = document.body.classList.contains('fable-page') && !el.closest('.skip-link') ? getComputedStyle(probe).color : null; probe.remove();
           return { what: `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`, style: cs.outlineStyle, colour: cs.outlineColor, width: parseFloat(cs.outlineWidth), fable };
         });
         if (!f) continue;

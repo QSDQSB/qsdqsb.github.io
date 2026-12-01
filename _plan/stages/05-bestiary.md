@@ -6,7 +6,33 @@ to fit it in our site. In this conversation, implement the first two stories". T
 passed over: the Bestiary itself is built, with its first two fables. The owner's merge is the yes
 ([0010](../decisions/0010-the-merge-is-the-yes.md)). **Tier:** 2.
 
-## What is built (2026-11-24)
+## What is built (2026-12-01): the Bestiary on its map
+
+The Bestiary now lies on a contour atlas of the Dolomites drawn for it (`scripts/atlas/` builds the
+layers from Copernicus heights and OpenStreetMap places, lakes and rivers; the calls are in
+[I008](../ideas/I008-bestiary-map-windows-as-page-backgrounds.md) and
+[I005](../ideas/I005-bestiary-creature-profiles-and-a-fantasised-cont.md)). It replaces the watercolour
+wash, the dyed room and `room.js` described further down, which are gone.
+
+- **The door** (`/bestiary/`) is the house hero over an index on the map: on a wide screen one screen,
+  hero above, the numbered list beside the map, the list scrolling inside itself. Each fable is a red ring
+  on the map with its number and place; pointing at a row or a ring swaps the hero's picture and lights
+  the ring; a ring is a link. No paths on the door. Below the fold, the **Notes** card: what is real and
+  invented, that the book is still being written, and the map's credits.
+- **The hero is a one-ink plate printed onto the map** (filter `#bestiary-plate`, multiplied), so no edge
+  is felt between picture and map; the title and its line in the page's dark ink, flat.
+- **The travelling window:** one fixed map layer behind every Bestiary page. Between Bestiary pages it
+  flies from where the last page's window was to this one's; at rest it drifts gently with the scroll.
+- **A fable** has the map of its place under the whole page, the words standing on it bare; it ends
+  with the way on, a small Notes link, and the subscribe card.
+- **The map** (`/bestiary/map/`, "The Dolomites"): the atlas as a plate to pan and zoom, names thinning
+  with distance, a small Notes link and OpenStreetMap's own credit in its margin.
+- **Alternate reality:** the masthead and search are paper on the Bestiary's pages, as named variants in
+  their own styles. Every page one layer down carries the back chevron to the door.
+- **Site-wide with it:** Subscribe is the menu's last item, and the subscribe card says "QSD will email you
+  when something new arrives."
+
+## What was built first (2026-11-24, superseded above)
 
 What the Bestiary is, from its own repository (the questions below, answered by the owner's request
 and the bestiary's `CLAUDE.md`): bilingual fables set in the Dolomites, each one creature through one
