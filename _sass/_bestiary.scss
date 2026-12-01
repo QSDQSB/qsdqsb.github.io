@@ -109,6 +109,8 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 
     &.is-scrolled { --fade-top: 2.5rem; }
     &.is-clipped { --fade-foot: 4rem; }
+
+    .bestiary-row:focus-visible { outline-offset: -2px; } // the house ring inside the row: the scrolling list would clip it outside
   }
 }
 

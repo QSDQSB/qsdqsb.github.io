@@ -87,4 +87,12 @@ export default { id: 'bestiary', name: 'The Bestiary opens from the masthead, a 
     must(await chevron.count() === 1, `${from} has no way back in the masthead`);
     await Promise.all([page.waitForURL('**/bestiary/'), chevron.click()]);
   }
+  // A fable ends with the subscribe card and a way to the door's notes, which carry the map's credits.
+  await go(nextHref);
+  must(await page.locator('.fable .subscribe-slip').count() === 1, `${nextHref} does not end with the subscribe card`);
+  await Promise.all([page.waitForURL(/\/bestiary\/#notes$/), page.locator('.fable__notes a').click()]);
+  const notes = page.locator('#notes');
+  must(await notes.isVisible(), 'the fable\'s Notes link does not land on the door\'s notes');
+  const credit = await notes.innerText();
+  must(/Copernicus/.test(credit) && /OpenStreetMap/.test(credit), `the door's notes do not credit the map's data: ${credit.slice(0, 120)}`);
 } };

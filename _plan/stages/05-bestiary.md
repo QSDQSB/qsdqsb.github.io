@@ -23,7 +23,7 @@ wash, the dyed room and `room.js` described further down, which are gone.
   is felt between picture and map; the title and its line in the page's dark ink, flat.
 - **The travelling window:** one fixed map layer behind every Bestiary page. Between Bestiary pages it
   flies from where the last page's window was to this one's; at rest it drifts gently with the scroll.
-- **A fable** has the map of its place under the whole page, the story on a translucent veil; it ends
+- **A fable** has the map of its place under the whole page, the words standing on it bare; it ends
   with the way on, a small Notes link, and the subscribe card.
 - **The map** (`/bestiary/map/`, "The Dolomites"): the atlas as a plate to pan and zoom, names thinning
   with distance, a small Notes link and OpenStreetMap's own credit in its margin.

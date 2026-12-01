@@ -1,6 +1,6 @@
 # I005 · Bestiary: a contour atlas of the Dolomites, real and written
 
-**Status:** study · **Raised:** 2026-11-24 by the owner · **Stage:** none yet
+**Status:** staged · **Raised:** 2026-11-24 by the owner · **Stage:** [5, Bestiary](../stages/05-bestiary.md)
 
 ## In the owner's words
 

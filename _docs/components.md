@@ -43,6 +43,7 @@ That is what made it look like a different site (2026-09-27).
 | Piece | Mixin | For | Used by |
 |---|---|---|---|
 | Bar glass | `glass-bar` | The darkened glass controls sit in over a photograph | the Photobook's dial and switch |
+| Paper card | `paper-card` | The Bestiary's paper as a surface: its ground, a hairline in its first ink, a lighter line of paper inside, no shadow and no blur; reads `--fable-ink` and `--fable-ground` | the menu bar, search panel and subscribe slip on Bestiary pages; the door's notes |
 | Card | `card($large)` (+ `card-lifted`) | A picture that is a way in: corners of 10 px, or 18 px where it is the scene; a short shadow at rest; under the pointer and focus it lifts as one object in 0.3 s; still where motion is off (0009) | the specimen page; Home's cards in stage 4 |
 | Surface relief | `surface-relief` | A flat colour field given a surface: wall or canvas relief under a raking light (a still SVG tile, soft light) | Reverie's opening, a colour's lightbox frame, Drift's colour |
 | Wash | `wash` (+ `wash-layer($duration, $grow)`) | A room lit by a picture's colour, crossfading layer to layer (`assets/js/photobook/wash.js`) | the lightbox, the palette page's room, Drift's room; the Bestiary door's hero (a cover over the painting, 0.6 s, still) |

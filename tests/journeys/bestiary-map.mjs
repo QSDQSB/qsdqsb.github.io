@@ -17,6 +17,8 @@ export default { id: 'bestiary-map', name: 'The Dolomites, the Bestiary\'s map, 
   const fable = page.locator('a.atlas-mark--fable:not(.is-off)');
   must(await fable.count() >= 1, 'no fable\'s place is named on the map');
   must(await fable.first().isVisible(), 'a fable\'s place is not visible on the map');
+  // OpenStreetMap's credit stands beside the map, linked to its licence; the rest are in the door's notes.
+  must(await page.locator('.atlas-plate__imprint a[href*="openstreetmap.org/copyright"]').count() === 1, 'the map carries no OpenStreetMap credit beside it');
   const back = page.locator('.masthead .masthead__back');
   must(await back.count() === 1, 'the map has no way back in the masthead');
   await Promise.all([page.waitForURL('**/bestiary/'), back.click()]);

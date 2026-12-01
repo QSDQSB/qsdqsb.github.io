@@ -319,7 +319,8 @@ qsd-cat::part(say) {
 }
 
 // The Bestiary's paper card: the room's own ground, edged as its bar is (a fine hairline in the first ink,
-// a lighter line of paper inside), casting nothing. The subscribe slip on its pages, and the door's notes.
+// a lighter line of paper inside), casting nothing. The menu bar, the search panel and the subscribe slip on its
+// pages, and the door's notes. It reads the Bestiary's inks (--fable-ink, --fable-ground), set on its pages.
 @mixin paper-card {
   border: 1px solid color-mix(in srgb, var(--fable-ink) 30%, transparent);
   background: var(--fable-ground);

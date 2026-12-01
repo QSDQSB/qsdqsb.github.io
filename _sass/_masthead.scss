@@ -376,9 +376,7 @@ body.fable-page .masthead {
   &.is-nav-expanded .greedy-nav,
   &.is-scrolled.is-nav-expanded .greedy-nav,
   .greedy-nav .hidden-links {
-    border-color: color-mix(in srgb, var(--fable-ink) 30%, transparent);
-    background: var(--fable-ground); // opaque: no line of the page shows through while reading
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); // the paper's own lit edge, inside the hairline
+    @include paper-card; // opaque: no line of the page shows through while reading
   }
 
   .greedy-nav a,
