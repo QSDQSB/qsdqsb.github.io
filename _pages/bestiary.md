@@ -6,7 +6,7 @@ excerpt: "An errata of creatures."
 seo_description: "QSD's Dolomiti Errata Bestiary: fables set in the Dolomites, each following one creature through one unusual situation, in English and Chinese."
 body_class: bestiary fable-page bestiary-door no-opening-scene
 header:
-  overlay_image: /images/bestiary/the-bestiary.webp # the Bestiary's own cover: the Sassolungo in its afterglow (the owner, 2026-11-24)
+  overlay_image: /images/bestiary/the-bestiary-print.webp # the Bestiary's own cover, printed as its plate (scripts/bestiary-plate.mjs): the Sassolungo in its afterglow (the owner, 2026-11-24)
   overlay_position: "56% 12%" # the whole mountain, summit to foot
 # The door on the fables' old paper: the hero dissolving along a wandering line (_bestiary.scss) onto the
 # paper, and the whole region's map over it in ink (_includes/map-window.html). The fables' inks; the third

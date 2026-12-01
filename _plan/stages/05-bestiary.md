@@ -19,7 +19,7 @@ wash, the dyed room and `room.js` described further down, which are gone.
   on the map with its number and place; pointing at a row or a ring swaps the hero's picture and lights
   the ring; a ring is a link. No paths on the door. Below the fold, the **Notes** card: what is real and
   invented, that the book is still being written, and the map's credits.
-- **The hero is a one-ink plate printed onto the map** (filter `#bestiary-plate`, multiplied), so no edge
+- **The hero is a one-ink plate printed onto the map** (each cover's print, `scripts/bestiary-plate.mjs`, multiplied), so no edge
   is felt between picture and map; the title and its line in the page's dark ink, flat.
 - **The travelling window:** one fixed map layer behind every Bestiary page. Between Bestiary pages it
   flies from where the last page's window was to this one's; at rest it drifts gently with the scroll.

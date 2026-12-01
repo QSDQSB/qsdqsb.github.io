@@ -358,19 +358,13 @@ body.fable-page #main.fable-main {
   }
 }
 
-// Every Bestiary cover is a plate printed on the map's own sheet: its tones mapped from a light ink (the
-// page's first, let down toward white) to white (fable-room.html, the filter #bestiary-plate), and
-// multiplied onto the map and the paper beneath, so its pale ground is the map itself and only its darker
-// tones add ink. Its ink thins out over the hero's lower two thirds (below), so nothing reads as an edge.
-body.fable-page .page__hero--overlay .page__hero-media { filter: url("#bestiary-plate"); mix-blend-mode: multiply; }
+// Every Bestiary cover is a plate printed on the map's own sheet: its tones laid from a light ink (the page's
+// first, warmed toward its brass and let down toward white) to white, once, into the cover's print
+// (scripts/bestiary-plate.mjs), and multiplied onto the map and the paper beneath, so its pale ground is the
+// map itself and only its darker tones add ink. Its ink thins out over the hero's lower two thirds (below),
+// so nothing reads as an edge.
+body.fable-page .page__hero--overlay .page__hero-media { mix-blend-mode: multiply; }
 .bestiary-door .page__hero-media::after { content: none; }
-
-.bestiary-plate {
-  position: absolute;
-
-  .bestiary-plate__light { flood-color: #fff; }
-  .bestiary-plate__dark { flood-color: color-mix(in srgb, color-mix(in srgb, var(--fable-ink) 60%, var(--fable-brass)) 67%, #fff); } // the ink warmed toward the brass, an umber at the grey's own lightness, so the plate prints in the map's hue
-}
 
 // The door's name and line in the page's first ink, flat, as its words are.
 .bestiary-door .page__hero--overlay {
@@ -669,7 +663,8 @@ body.bestiary-sheet #main.atlas-plate {
   &:focus-visible { @include brass-focus; outline-color: var(--fable-brass); outline-offset: -6px; }
 }
 
-// The lines, stroked here (the files carry none of their own); moved as one picture during a gesture.
+// The map's picture (atlas.js draws the relief, the lines, the water and the paths into it at rest), moved
+// as one during a gesture.
 .atlas-lines {
   position: absolute;
   inset: 0;
@@ -677,27 +672,8 @@ body.bestiary-sheet #main.atlas-plate {
   height: 100%;
   transform-origin: 0 0;
   will-change: transform;
-  pointer-events: none; // the stage takes the pointer: Safari would otherwise test every line under it on each move
-
-  path { fill: none; vector-effect: non-scaling-stroke; }
+  pointer-events: none; // the stage takes the pointer
 }
-
-.atlas-lines__relief { opacity: 0.6; }
-
-.atlas-lines__index path { stroke: var(--fable-ink); stroke-opacity: 0.42; stroke-width: 1px; }
-.atlas-lines__index path.k { stroke-width: 1.1px; stroke-opacity: 0.6; }
-.atlas-lines.is-far .atlas-lines__index path:not(.k) { visibility: hidden; } // far out, the 1000 m lines alone
-.atlas-lines.is-far .atlas-lines__index path.k { stroke-width: 0.8px; stroke-opacity: 0.45; }
-
-// The 100 m lines, kept laid out when hidden: shown again, never rebuilt.
-.atlas-lines__minor { visibility: hidden; }
-.atlas-lines__minor.is-shown { visibility: visible; }
-.atlas-lines__minor path { stroke: var(--fable-ink); stroke-opacity: 0.42; stroke-width: 0.6px; }
-
-.atlas-lines .atlas-lines__lakes path { fill: color-mix(in srgb, var(--atlas-lapis) 35%, var(--fable-ground)); stroke: var(--atlas-lapis); stroke-opacity: 0.75; stroke-width: 0.8px; } // water in the house lapis, let into the paper; it hides the lines beneath
-.atlas-lines__rivers path { stroke: var(--atlas-lapis); stroke-opacity: 0.7; stroke-width: 1px; stroke-linejoin: round; }
-
-.atlas-lines__paths path { stroke: var(--fable-oxblood); stroke-width: 2.2px; stroke-dasharray: 7 5; stroke-linecap: round; }
 
 // The places: each a name at its point, the lines cut away round its letters by a halo of the paper.
 .atlas-places {

@@ -18,7 +18,7 @@ layout: default
     {%- if page.title_zh != blank %}<p lang="zh">{{ page.title_zh }}</p>{% endif %}
   </header>
   <div class="atlas-stage" data-atlas="{{ '/assets/bestiary/atlas/' | relative_url }}" tabindex="0" role="region" aria-label="The map: drag or use the arrow keys to move, scroll, pinch or press + and − to zoom">
-    <svg class="atlas-lines" aria-hidden="true"><defs><clipPath id="atlas-sheet-clip"><rect class="atlas-lines__sheet" x="0" y="0"/></clipPath></defs><image class="atlas-lines__relief" href="{{ '/assets/bestiary/atlas/relief.webp' | relative_url }}" x="0" y="0" preserveAspectRatio="none"/><g class="atlas-lines__minor"></g><g class="atlas-lines__index"></g><g clip-path="url(#atlas-sheet-clip)"><g class="atlas-lines__rivers"></g><g class="atlas-lines__lakes"></g></g><g class="atlas-lines__paths"></g></svg>
+    <canvas class="atlas-lines" aria-hidden="true"></canvas>{% comment %} the relief, the lines, the water and the paths, drawn by atlas.js {% endcomment %}
     {%- comment -%} The fables' places, as links; atlas.js adds the sheet's other places (places.json) after them. {%- endcomment %}
     <ul class="atlas-places" aria-label="Places on the map">
       {%- for p in site.data.bestiary_atlas.places %}

@@ -9,8 +9,8 @@
  * (_data/bestiary_atlas.yml), and the sheet's thousand others (places.json), set by their latitude and
  * longitude and thinned so none overlaps; a fable's place leads to it.
  *
- * During a gesture the drawn map is not redrawn: the lines and the names are moved and scaled as one picture,
- * and the real redraw waits until the gesture rests. Only the border and the scale follow live.
+ * The map is drawn into a canvas at rest. During a gesture it is not redrawn: that picture and the names are
+ * moved and scaled as one, and the real redraw waits until the gesture rests. Only the border and the scale follow live.
  */
 import { catmull, loadAtlas } from './geo.js';
 
@@ -19,21 +19,23 @@ if (stage) start();
 
 async function start() {
   const dir = stage.dataset.atlas;
-  const svg = stage.querySelector('.atlas-lines'), idxG = svg.querySelector('.atlas-lines__index'), minorG = svg.querySelector('.atlas-lines__minor');
+  const cv = stage.querySelector('.atlas-lines'), ctx = cv.getContext('2d');
   const marksEl = stage.querySelector('.atlas-places'), grat = document.querySelector('.atlas-grat'), rose = stage.querySelector('.atlas-rose');
   const scaleBar = document.querySelector('.atlas-scale__bar'), scaleEnds = document.querySelector('.atlas-scale__ends'), scaleKm = document.querySelector('.atlas-scale__km');
-  const [{ overview, paths, W, H, unit, project, pathsOf }, others, sea, lakes, rivers] = await Promise.all([
+  const [{ overview, paths, W, H, unit, project, pathsOf }, others, sea, lakes, riverData] = await Promise.all([
     loadAtlas(dir),
     ...['places', 'sea', 'lakes', 'rivers'].map((f) => fetch(dir + f + '.json').then((r) => r.json()).catch(() => [])),
   ]);
 
-  const relief = svg.querySelector('.atlas-lines__relief');
-  relief.setAttribute('width', W); relief.setAttribute('height', H);
-  idxG.innerHTML = pathsOf(overview).map((p) => `<path${p.k ? ' class="k"' : ''} d="${p.d}"/>`).join('');
+  // The map is drawn into one canvas at rest, at the screen's pixels, and that picture is what a gesture
+  // moves: thousands of vector lines redrawn under a moving transform stalled every browser, Safari most.
+  // Each layer is one Path2D, built once: the 500 m and 1000 m lines, the water, the rivers, the paths.
+  const relief = new Image();
+  relief.src = dir + 'relief.webp';
+  const lines = pathsOf(overview);
+  const index = new Path2D(lines.filter((p) => !p.k).map((p) => p.d).join('')), indexK = new Path2D(lines.filter((p) => p.k).map((p) => p.d).join(''));
   // Water: the sea, then the lakes and the lagoon over it, as smooth closed curves filled even-odd (an island
   // stays dry), and the rivers as smooth lines; all clipped to the sheet. Rings and lines are lon/lat.
-  const sheet = svg.querySelector('.atlas-lines__sheet');
-  sheet.setAttribute('width', W); sheet.setAttribute('height', H);
   const curve = (pts, closed) => {
     if (closed && pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts = pts.slice(0, -1);
     const n = pts.length, f = (v) => v.toFixed(1);
@@ -47,10 +49,16 @@ async function start() {
     return d + (closed ? 'Z' : '');
   };
   const onSheet = (ring) => ring.map(([lo, la]) => project(la, lo));
-  svg.querySelector('.atlas-lines__lakes').innerHTML = [...sea, ...lakes].map((l) => `<path fill-rule="evenodd" d="${l.rings.map((r) => curve(onSheet(r), true)).join('')}"/>`).join('');
-  svg.querySelector('.atlas-lines__rivers').innerHTML = rivers.map((rv) => rv.lines.map((l) => `<path d="${curve(onSheet(l), false)}"/>`).join('')).join('');
+  const water = new Path2D([...sea, ...lakes].map((l) => l.rings.map((r) => curve(onSheet(r), true)).join('')).join(''));
+  const rivers = new Path2D(riverData.map((rv) => rv.lines.map((l) => curve(onSheet(l), false)).join('')).join(''));
+  const trails = new Path2D(paths.map((p) => `M${catmull(p.points.map(([la, lo]) => project(la, lo))).map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')}`).join(''));
+  const minor = []; // the 100 m lines, in pieces as they arrive (loadDetail)
 
-  svg.querySelector('.atlas-lines__paths').innerHTML = paths.map((p) => `<path d="M${catmull(p.points.map(([la, lo]) => project(la, lo))).map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')}"/>`).join('');
+  // The inks, from the page's own colours: the lines in its first ink, the water in lapis let into the paper.
+  const css = getComputedStyle(stage), ink = (v) => css.getPropertyValue(v).trim();
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const INK = ink('--fable-ink'), LAPIS = ink('--atlas-lapis'), OXBLOOD = ink('--fable-oxblood');
+  const WATER = `rgb(${rgb(LAPIS).map((v, i) => Math.round(v * 0.35 + rgb(ink('--fable-ground'))[i] * 0.65)).join(',')})`;
 
   // The sheet's other places, after the fables' own: a name, its kind's sign, a peak's height.
   const li = (p) => {
@@ -179,31 +187,49 @@ async function start() {
   const loadDetail = () => detail || (detail = fetch(dir + 'contours-detail.svg').then((r) => r.text()).then((text) => new Promise((done) => {
     const ds = pathsOf(text); let i = 0;
     const step = (dl) => {
-      if (svg.style.transform) return idle(step); // never mid-gesture: a new piece would redraw the moving picture
-      let html = '';
-      while (i < ds.length && (dl.timeRemaining() > 2 || html.length < 4000)) { html += `<path d="${ds[i++].d}"/>`; if (html.length > 16000) break; }
-      minorG.insertAdjacentHTML('beforeend', html);
-      if (i < ds.length) idle(step); else done();
+      let d = '';
+      while (i < ds.length && (dl.timeRemaining() > 2 || d.length < 20000)) { d += ds[i++].d; if (d.length > 80000) break; }
+      minor.push(new Path2D(d));
+      if (i < ds.length) idle(step); else { done(); if (!cv.style.transform) draw(); } // drawn in once they are all here, at rest
     };
     idle(step);
   })));
 
+  // One picture of the view, at the screen's pixels (at most two to a CSS pixel).
+  function draw() {
+    const r = box(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const s = w / vb[2], px = dpr / s, m = mpp(), far = m > 220, o = Math.max(0, Math.min(1, (90 - m) / 40)); // px: a CSS pixel in map units
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(s, 0, 0, s, -vb[0] * s, -vb[1] * s);
+    const stroke = (p, colour, alpha, width, dash) => { ctx.globalAlpha = alpha; ctx.strokeStyle = colour; ctx.lineWidth = width * px; ctx.setLineDash(dash ? dash.map((v) => v * px) : []); ctx.stroke(p); };
+    if (relief.complete && relief.naturalWidth) { ctx.globalAlpha = 0.6; ctx.drawImage(relief, 0, 0, W, H); }
+    if (o > 0) for (const p of minor) stroke(p, INK, 0.42 * o, 0.6); // the 100 m lines: none past 90 m a pixel, all by 50
+    if (!far) stroke(index, INK, 0.42, 1); // far out, the 1000 m lines alone
+    stroke(indexK, INK, far ? 0.45 : 0.6, far ? 0.8 : 1.1);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.lineJoin = 'round'; stroke(rivers, LAPIS, 0.7, 1); ctx.lineJoin = 'miter';
+    ctx.globalAlpha = 1; ctx.fillStyle = WATER; ctx.fill(water, 'evenodd'); stroke(water, LAPIS, 0.75, 0.8); // water hides the lines beneath
+    ctx.restore();
+    ctx.lineCap = 'round'; stroke(trails, OXBLOOD, 1, 2.2, [7, 5]); ctx.lineCap = 'butt';
+    ctx.globalAlpha = 1;
+  }
+  relief.decode().then(() => { if (!cv.style.transform) draw(); }).catch(() => {});
+
   let vb = homeView(), vbC = vb.slice(), commitT = 0;
   function apply() {
-    vbC = vb.slice(); svg.setAttribute('viewBox', vb.join(' ')); drawGrat();
-    const m = mpp(), far = m > 220;
-    svg.classList.toggle('is-far', far); place(far); scale(m);
-    const o = Math.max(0, Math.min(1, (90 - m) / 40)); // the 100 m lines: none past 90 m a pixel, all by 50
-    if (o > 0) loadDetail();
-    minorG.style.opacity = o; minorG.classList.toggle('is-shown', o > 0); // kept laid out when hidden: shown again, never rebuilt
+    vbC = vb.slice(); stage.dataset.view = vb.map((v) => Math.round(v)).join(' '); draw(); drawGrat();
+    const m = mpp();
+    place(m > 220); scale(m);
+    if (m < 90) loadDetail();
   }
   function move() {
     const s = box().width / vbC[2], k = vbC[2] / vb[2];
-    svg.style.transform = marksEl.style.transform = `translate(${(vbC[0] - vb[0]) * s * k}px, ${(vbC[1] - vb[1]) * s * k}px) scale(${k})`;
+    cv.style.transform = marksEl.style.transform = `translate(${(vbC[0] - vb[0]) * s * k}px, ${(vbC[1] - vb[1]) * s * k}px) scale(${k})`;
     drawGrat(); scale(mpp());
     clearTimeout(commitT); commitT = setTimeout(commit, 160);
   }
-  function commit() { clearTimeout(commitT); svg.style.transform = marksEl.style.transform = ''; apply(); }
+  function commit() { clearTimeout(commitT); cv.style.transform = marksEl.style.transform = ''; apply(); }
   function zoomAt(cx, cy, k) {
     const r = box(), s = r.width / vb[2], mx = vb[0] + (cx - r.left) / s, my = vb[1] + (cy - r.top) / s, w = vb[2] / k;
     vb = clampView([mx - (mx - vb[0]) / k, my - (my - vb[1]) / k, w, w / aspect()]); move();
@@ -214,7 +240,7 @@ async function start() {
   stage.addEventListener('dblclick', (e) => zoomAt(e.clientX, e.clientY, 2));
   const pts = new Map(); let last = null;
   stage.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); last = null; }); // a name that leads to a fable keeps its click
-  ['pointerup', 'pointercancel'].forEach((t) => stage.addEventListener(t, (e) => { pts.delete(e.pointerId); last = null; if (!pts.size && svg.style.transform) commit(); }));
+  ['pointerup', 'pointercancel'].forEach((t) => stage.addEventListener(t, (e) => { pts.delete(e.pointerId); last = null; if (!pts.size && cv.style.transform) commit(); }));
   stage.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, e); const p = [...pts.values()];
