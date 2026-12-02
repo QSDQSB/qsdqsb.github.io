@@ -274,7 +274,7 @@ html.is-resizing {
   color: $primary-color;
   transition: background-color 0.3s $cubic-bezier-smooth;
 
-  svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg { @include line-icon(16px); }
 
   &:hover { background: var(--control-soft); }
 }

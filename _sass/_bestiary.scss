@@ -42,12 +42,12 @@
    hero's own measure, so the list starts where the title does. The row pointed at or focused shows its
    cover in the hero and lights its circle on the map (assets/js/bestiary/door.js, map-window.js).
 
-   From 1024 px the door is one screen: the hero over the map, the list in a column at the map's left,
-   scrolling in itself when the fables outgrow it, and the whole region fitted into the rest
+   From 1024 px the door is the hero at every room's height, then a band of 60dvh: the list in a column
+   at the map's left, scrolling in itself when the fables outgrow it, and the whole region fitted into the rest
    (.bestiary-map, the frame map-window.js fits it into). On a phone the page scrolls: the hero, the map,
    the list. */
 
-// The door on a wide screen: the hero a fixed share of the screen, the rest the list and the map.
+// The door on a wide screen: the hero at every room's height, then the list and the map.
 html body.bestiary-door #main.fable-main { // over the fable rule below, which sets the column for both
   @include responsive-up(desktop) {
     display: grid;
@@ -349,14 +349,8 @@ body.fable-page #main.fable-main {
 }
 
 // The door's hero is the house's, its name and line on the picture where every hero sets them, the
-// house's distance above its foot. On a wide screen it is two fifths of the screen, so the map below
-// shares the one screen.
-.bestiary-door .page__hero--overlay {
-  @include responsive-up(desktop) {
-    height: 40dvh;
-    min-height: 0;
-  }
-}
+// house's distance above its foot, at the one height every room's head takes (_components.scss,
+// room-head): the list and the map begin beneath it, in the first screen's last third.
 
 // Every Bestiary cover is a plate printed on the map's own sheet: its tones laid from a light ink (the page's
 // first, warmed toward its brass and let down toward white) to white, once, into the cover's print

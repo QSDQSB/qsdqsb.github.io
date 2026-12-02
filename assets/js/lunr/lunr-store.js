@@ -278,14 +278,19 @@ function searchTrimExcerpt(text, limit) {
 function searchRenderTags(entry) {
   if (!entry || !Array.isArray(entry.search_tags) || !entry.search_tags.length) return "";
 
+  // As a post's tags are (_includes/tag-list.html): the emoji (the tag's first character) for the eye,
+  // the bare name for the ear, in the one ink every tag wears; no frame round them and no mark before.
   var items = entry.search_tags.map(function(tag) {
-    var styleAttribute = tag.color ? ' style="--tag-color: ' + searchEscapeHtml(tag.color) + ';"' : "";
-    return '<a href="' + searchEscapeHtml(tag.url) + '" class="page__taxonomy-item"' + styleAttribute + ' rel="tag">' +
-      searchEscapeHtml(tag.label) +
+    var chars = Array.from(String(tag.label || ""));
+    var emoji = chars.shift() || "";
+    var name = chars.join("").replace(/\uFE0F/g, "").trim();
+    return '<a href="' + searchEscapeHtml(tag.url) + '" class="page__taxonomy-item" rel="tag">' +
+      '<span class="page__taxonomy-emoji" aria-hidden="true">' + searchEscapeHtml(emoji) + '\uFE0F</span>' +
+      searchEscapeHtml(name) +
       '</a>';
   }).join('<span class="sep"> </span>');
 
-  return '<div class="page__taxonomy translucent_border"><i class="fa fa-fw fa-tags" aria-hidden="true"></i><span itemprop="keywords">' +
+  return '<div class="page__taxonomy"><span itemprop="keywords">' +
     items +
     '</span></div>';
 }

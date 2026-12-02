@@ -509,12 +509,9 @@ body.essay .page__content {
   &--overlay {
     position: relative;
     margin-bottom: 0;
-    padding: clamp(5rem, 10vw, 6rem) 0 clamp(1.4rem, 4vw, 2.4rem);
+    padding-inline: 0;
     @include clearfix;
-    display: flex;
-    align-items: flex-end;
-    min-height: clamp(24rem, 68vh, 38rem);
-    min-height: clamp(24rem, 68svh, 38rem);
+    @include room-head; // one height on every room, the words at its foot (_components.scss)
     overflow: hidden;
     animation: intro 0.3s both;
     animation-delay: 0.25s;
@@ -711,15 +708,9 @@ body.essay .page__content {
 }
 
 @include responsive-down(tablet) {
-  .page__hero--overlay {
-    // Half the screen, as a voyage's cover is: one height for every page's picture (Home keeps the
-    // whole screen). A height, not an aspect-ratio: with a min-height above it Safari keeps a ratio by
-    // widening the band past the screen, and the whole page zooms out.
-    min-height: 50vh;
-    min-height: 50svh;
-    padding: clamp(3.35rem, 10vw, 4.35rem) 0 clamp(0.85rem, 3vw, 1.1rem);
-    align-items: flex-end;
-  }
+  // Half the screen, as a voyage's cover is: one height for every page's picture (Home keeps the
+  // whole screen), from `room-head`. A height, not an aspect-ratio: with a min-height above it Safari
+  // keeps a ratio by widening the band past the screen, and the whole page zooms out.
 
   .page__hero--overlay .page__hero-media,
   .page__hero--overlay .page__hero-media::before {

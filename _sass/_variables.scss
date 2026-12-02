@@ -119,6 +119,8 @@ $tracking-caption: 0.18em; // @keep — a scale step: a caption's capitals
 $type-ui: 0.86rem; // @keep — a scale step: a control's words
 $type-ui-small: 0.72rem; // @keep — a scale step: the small print beside a control
 $tracking-small: 0.06em; // @keep — a scale step: the small print's spacing, with $type-ui-small
+// The one line every interface mark is drawn with, whatever its drawing's scale (`line-icon`).
+$icon-line: 1.5px; // @keep — a scale step (the owner, 2026-12-02): a chevron, a cross, a viewer's tool, the search mark
 // Glass: the default anything new is made of (pick 11, B), and the thin one for a small mark over a
 // picture or over code (pick 11, A). The tint and the edge stay at the callsite.
 $glass-blur: blur(14px) saturate(1.2); // @keep — a scale step (0009, pick 11): the default glass

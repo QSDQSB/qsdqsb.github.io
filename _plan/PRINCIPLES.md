@@ -450,6 +450,14 @@ settled"):
 - 2026-12-02 · **A colour has two marks, each with its meaning:** a round blurred vat for a set of
   colours (a palette), a flat dot for one exact colour (a hex). Asked to choose a rule or one form:
   "Write a rule".
+- 2026-12-02 · **Picked from prototypes** (pictures against today, in chat): the tag pages' line is
+  "fit and fold" (A: framed chips, "All" first, as many as fit, "+N" unfolding the rest beneath it,
+  over B, an unframed line with chevrons); a room's head stands "on the reading column" (B: its title
+  on the left edge of what is read next, at two thirds as before, one label at most, over A, the
+  page's edge); every interface mark is drawn at **1.5 px** (over 1.1 and 1.3); a cover card's
+  corners are **18 px at every width** (over 10 px and the fluid 10 to 17 px); the viewer's hover label
+  and phone sheet take a control's 10 px and its frame preview a picture's 8 px ("Move all three").
+- 2026-12-02 · The comment system, never switched on, is retired ("Retire it"), as sharing was.
 - 2026-12-02 · The tag pages keep their titles ("Posts by Tags", "Categorised Voyages"); their links
   may say "Posts by tag" and "Voyages by tag". Asked: "Keep the titles".
 - A link inside a page's text is brass, with a hairline underline (Q9, option B, picked from three

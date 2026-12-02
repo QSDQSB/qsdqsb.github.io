@@ -40,6 +40,7 @@ export const GROUPS = [
   ['Fills', /^--control-[\w-]+$/],
   ['Shadows', /^\$shadow-[\w-]+$/],
   ['Glass', /^\$glass-[\w-]+$/],
+  ['Lines', /^\$icon-line$/],
 ];
 
 const STEP_RE = /^\s*(\$[\w-]+|--[\w-]+)\s*:\s*([^;]+);\s*\/\/\s*(?:@keep\s*—\s*)?a scale step(?:\s*\(([^)]*)\))?(?:\s*:\s*(.+))?\s*$/;

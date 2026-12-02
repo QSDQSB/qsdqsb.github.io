@@ -137,9 +137,9 @@ test('the awake map never traps page scroll (no scrollWheelZoom) but pans, pinch
 test('atlas map frame drops the hard 2px widget border for the on-system glass card language', () => {
   // The old widget frame was `border: 2px solid $border-color` — gone now.
   assert.doesNotMatch(mapStylesheet, /border:\s*2px solid \$border-color/);
-  // Replaced by the borderless-glass card language: fluid radius, hairline,
-  // shared soft-depth shadow.
-  assert.match(mapStylesheet, /border-radius:\s*clamp\(0\.6rem, 1\.2vw, 1rem\);/);
+  // Replaced by the borderless-glass card language: a cover's corner (18 px at every width since
+  // 2026-12-02, the owner's pick), hairline, shared soft-depth shadow.
+  assert.match(mapStylesheet, /border-radius:\s*\$radius-large;/);
   assert.match(mapStylesheet, /box-shadow:\s*\$shadow-soft;/);
 });
 

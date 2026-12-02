@@ -7,64 +7,81 @@
 
 /* ── the tags ────────────────────────────────────────────────────────── */
 
-// One line, never a second row: what does not fit runs on sideways, with no bar, fading at the edge
-// that has more (assets/js/tag-page.js says which). Set into the page's own padding, so the first
-// name stands over the list's edge.
+// One line, never a second row. assets/js/tag-page.js fits it (.is-fitted): "All" first, then as many
+// as fit, fullest first, and when not all do, "+N" in the last place, which unfolds the rest right
+// under the line. Without script the line runs on sideways instead.
+.tag-page__tags { margin: 0 0 1.4rem; }
+
 .tag-page__tags ol {
-  --fade-start: 0rem;
-  --fade-end: 2.4rem;
-  position: relative; // the open tag's offset is measured from here
   display: flex;
-  margin: 0 -0.5rem 1.4rem;
-  padding: 0.2rem 0; // room for the focus ring, which the scroll would clip
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.2rem 0; // room for the focus ring
   list-style: none;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: 2.4rem; // a tag reached by Tab stops clear of the fade
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-
-  &::-webkit-scrollbar { display: none; }
-
-  &.is-scrolled { --fade-start: 2.4rem; }
-  &.is-at-end { --fade-end: 0rem; }
 }
+
+.tag-page__tags:not(.is-fitted) ol { overflow-x: auto; }
 
 .tag-page__tags li {
   flex: none;
+  min-width: 0;
   margin: 0;
 }
 
-// A tag is set as a room of the menu is (_navigation.scss): its size, its padding, and for the open
-// one its brass hairline; in regular Barlow, and answering the pointer as the tag a post carries does,
-// its ink brightening in the same time (_components.scss, `tag`).
-.tag-page__tags a,
-.tag-page__tags a:visited {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 0.35em;
-  padding: 0.36rem 0.68rem;
-  color: var(--ink-2);
-  font: 400 1rem/1.5 $barlow-font-family;
-  white-space: nowrap;
-  @include link-line($inset: 0.68rem, $lift: 0.2rem); // where the open tag's brass line is
+// The open tag stays in the line even where it alone is nearly as wide as the line (a long name on a
+// phone): it gives way, its name ending in an ellipsis; its list's heading names it in full.
+.tag-page__tags:not(.is-measuring) li:has(> [aria-current]) { flex-shrink: 1; }
+
+.tag-page__tags a { max-width: 100%; }
+
+.tag-page__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.tag-page__tags a:hover { @include tag-lit; }
-.tag-page__tags a:focus-visible { @include tag-lit; outline-offset: -2px; } // the ring is the site's own (_base.scss), set inside so the line's edge cannot cut it
+// Every tag is the one piece a post's tags are (_components.scss, `tag`): ink, a one-pixel line, and
+// under the pointer it only brightens. The open one carries the menu's brass hairline under its name
+// (_navigation.scss), its words in the first ink.
+.tag-page__tags a,
+.tag-page__tags a:visited,
+.tag-page__more button {
+  @include tag;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tag-page__more button { cursor: pointer; }
+.tag-page__more button[aria-expanded="true"] { @include tag-lit; }
 .tag-page__tags a[aria-current] { color: var(--ink); }
 
 .tag-page__tags a[aria-current]::after {
   content: "";
   position: absolute;
-  left: 0.68rem;
-  right: 0.68rem;
-  bottom: 0.2rem;
+  left: 0.7em;
+  right: 0.7em;
+  bottom: 0.16em;
   height: 1px;
   background: rgba($intriguing-word-color, 0.7);
   pointer-events: none;
+}
+
+// The tags that did not fit, under the line and over the list: the same pieces, as many to a row as
+// the column holds. It arrives as a panel does, at once where motion is off.
+.tag-page__tags .tag-page__fold {
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+  padding: 0.8rem 0 0.2rem;
+  border-top: 1px solid var(--line);
+  animation: tag-fold-open $duration-base $cubic-bezier-standard;
+
+  &[hidden] { display: none; }
+  html.motion-off & { animation: none; }
+  @include responsive-reduced-motion { animation: none; }
+}
+
+@keyframes tag-fold-open {
+  from { opacity: 0; transform: translateY(-0.4rem); }
 }
 
 // The corner's tarot card, while the tags pass beneath it (assets/js/tag-page.js), as while search is open.
@@ -72,7 +89,9 @@
 
 /* ── a tag's list ────────────────────────────────────────────────────── */
 
-.tag-page { padding: 0 0.5rem 0.5rem; }
+// No inset of its own: a cover's edge and its room's name are the page's column, level with the
+// page's title (_components.scss, room-head-column), as on Posts and Voyage.
+.tag-page { padding: 0 0 0.5rem; }
 
 // A tag's list shows when the address names it; with no tag named, every entry. Its first cover's
 // margin stays inside it. Arriving at one, the line of tags above it stays in sight, under the menu.

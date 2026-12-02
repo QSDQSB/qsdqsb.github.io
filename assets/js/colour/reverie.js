@@ -159,7 +159,7 @@ async function main() {
       chipEl.style.background = hex;
       const named = nameOf(hex);
       namedEl.textContent = named; // its line kept, named or not, so the hex never moves between colours
-      near.innerHTML = nearRow(around);
+      near.innerHTML = nearRow(around, { label: false }); // the row is its own label, named for a screen reader (its nav's aria-label)
       // The photographs, bare: the print and its words; the first, where the colour was found, ringed.
       body.innerHTML = `
         <p class="reverie__count">${countLine(found.length, all)}</p>

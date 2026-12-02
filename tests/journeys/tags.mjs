@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { must } from './_lib.mjs';
 
-export default { id: 'tags', name: 'A tag page lists its tags in one line over every entry, a tag opens its list with the tags still in sight and each taking its own click, the address names the tag, Back retraces, and a tag in the address opens its list', async run({ page, go }) {
+export default { id: 'tags', name: 'A tag page lists its tags in one line over every entry, a tag opens its list with the tags still in sight and each taking its own click, the address names the tag, Back retraces, and a tag in the address opens its list, and what does not fit unfolds from "+N"', async run({ page, go }) {
   for (const at of ['/voyage-by-tags/', '/tags/']) {
     await go(at);
     const rows = page.locator('.tag-page__tags a');
@@ -74,11 +74,40 @@ export default { id: 'tags', name: 'A tag page lists its tags in one line over e
     const r = await page.evaluate(() => {
       const ol = document.querySelector('.tag-page__tags ol');
       const a = ol.querySelector('[aria-current]').getBoundingClientRect(), o = ol.getBoundingClientRect();
-      return { rows: new Set([...ol.children].map((li) => li.offsetTop)).size, inside: a.left >= o.left - 1 && a.right <= o.right + 1 };
+      return { rows: new Set([...ol.children].filter((li) => !li.hidden).map((li) => li.offsetTop)).size, inside: a.left >= o.left - 1 && a.right <= o.right + 1 };
     });
     must(r.rows === 1, `${at}: the tags run onto ${r.rows} rows`);
     must(r.inside, `${at}: arriving at #${last}, its tag is not brought into the line`);
   }
+  // What does not fit is folded behind "+N", the line's last place: it unfolds the rest right under
+  // the line, Escape folds it and gives the keyboard back to "+N", and a folded tag, chosen, opens its
+  // list, folds the rest away and takes its place in the line, "All" still first.
+  await page.goto('about:blank');
+  await go('/voyage-by-tags/');
+  const more = page.locator('.tag-page__more button');
+  must(await more.isVisible(), '/voyage-by-tags/: every tag fits at 1440 px, so the fold is not walked; widen the test or narrow the window');
+  const fold = page.locator('.tag-page__fold');
+  const folded = await fold.locator('a').count();
+  must((await more.textContent()).trim() === `+${folded}`, `/voyage-by-tags/: "+N" reads "${(await more.textContent()).trim()}" over ${folded} folded tags`);
+  await more.click();
+  await fold.waitFor({ state: 'visible' });
+  must(await more.getAttribute('aria-expanded') === 'true', '/voyage-by-tags/: the open fold is not announced (aria-expanded)');
+  await page.keyboard.press('Escape');
+  await fold.waitFor({ state: 'hidden' });
+  must(await page.evaluate(() => document.activeElement?.matches('.tag-page__more button')), '/voyage-by-tags/: Escape left the keyboard elsewhere than "+N"');
+  await more.click();
+  const pick = fold.locator('a').last();
+  const slug = (await pick.getAttribute('href')).slice(1);
+  await pick.click();
+  await page.locator(`.tag-page__room[id="${slug}"]`).waitFor({ state: 'visible' });
+  await fold.waitFor({ state: 'hidden' });
+  const placed = await page.evaluate((s) => {
+    const ol = document.querySelector('.tag-page__tags ol'), o = ol.getBoundingClientRect();
+    const a = ol.querySelector(`a[href="#${s}"][aria-current]`), b = a?.getBoundingClientRect();
+    return { inLine: !!a && b.right <= o.right + 1, first: ol.querySelector('a')?.getAttribute('href') };
+  }, slug);
+  must(placed.inLine, `/voyage-by-tags/: #${slug}, chosen from the fold, is not marked in the line`);
+  must(placed.first === '#all', `/voyage-by-tags/: "All" is no longer first (${placed.first})`);
   // At a width between a phone and a laptop (an iPad held sideways, a small laptop), the tags stand
   // above the list and scroll away with it, never over it.
   const size = page.viewportSize();

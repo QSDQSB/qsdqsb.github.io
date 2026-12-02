@@ -14,9 +14,9 @@
   position: relative;
   background-color: $obsidian-gray;
   // On-system framing: the borderless-glass language of the voyage cards — a
-  // fluid radius, a single hairline, and the shared soft-depth shadow — in
-  // place of the old hard 2px border + flat $box-shadow "widget" frame.
-  border-radius: clamp(0.6rem, 1.2vw, 1rem);
+  // cover's corner (18 px, as theirs since 2026-12-02), a single hairline, and the shared soft-depth
+  // shadow — in place of the old hard 2px border + flat $box-shadow "widget" frame.
+  border-radius: $radius-large;
   border: 1px solid rgba($lighter-gray, 0.09);
   box-shadow: $shadow-soft;
   // The site's viewer tools (round-tool) on the map's own glass: near-black, darker than the
@@ -339,7 +339,7 @@ html.map-unfolded { overflow: hidden; }
   @include backdrop-blur($glass-blur);
   color: $lighter-gray;
 
-  svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+  svg { @include line-icon(15px); }
 
   &.is-active { background: var(--photobook-button-hover); }
 

@@ -58,7 +58,7 @@
   padding: 0.38rem 0.62rem;
   // The inks' values stand in where a page has not set them (the masthead's glosses, on any page).
   border: 1px solid var(--photobook-glass-edge, rgba(255, 255, 255, 0.12));
-  border-radius: 6px;
+  border-radius: $border-radius; // a control's corner, as the tools it names (the owner, 2026-12-02)
   @include dark-glass-fill;
   color: var(--photobook-ink, #{$lighter-gray});
   font: 500 max(0.6rem, 11px)/1 $barlow-font-family;
@@ -310,11 +310,11 @@
     &[data-act="screen"]::after { bottom: -7px; }
   }
 
-  svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+  svg { @include line-icon(13px); }
 
   // Screening is an act, not a view: set off from the two views by a hairline; the thumb never rests there.
   [data-act="screen"] { border-top: 1px solid var(--photobook-glass-edge); }
-  [data-act="screen"] svg { width: 12px; height: 12px; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  [data-act="screen"] svg { @include line-icon(12px); }
 }
 
 .photobook-switch__thumb {
@@ -1429,7 +1429,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   width: 168px;
   aspect-ratio: 16 / 9;
   translate: calc(-50% + var(--px, 0px)) 6px;   // --px keeps it on screen (lightbox.js)
-  border-radius: 6px;
+  border-radius: $radius-picture; // a picture's corner (the owner, 2026-12-02)
   background: $background-color center / cover;
   box-shadow: $shadow-floating;
   opacity: 0;
@@ -1842,7 +1842,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     right: 0;
     width: auto;
     max-height: $height;
-    border-radius: 14px 14px 0 0;
+    border-radius: $border-radius $border-radius 0 0; // a panel's corner (the owner, 2026-12-02)
     transform: translateY(100%);
     --sheet: 1;   // lightbox.js leaves a sheet where it is (placeSpecs)
   }

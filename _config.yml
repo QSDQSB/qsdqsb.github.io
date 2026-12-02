@@ -21,34 +21,6 @@ cjk_chars_per_minute     : 400 # Chinese reading pace, counted in characters
 future                   : false
 toc                      : true
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-comments:
-  provider               : # false (default), "disqus", "discourse", "facebook", "staticman", "custom"
-                            # ("google-plus" provider partial was removed — Google+ was permanently
-                            # discontinued in 2019, so that branch could never render anything again)
-  disqus:
-    shortname            :
-  discourse:
-    server               : # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
-  facebook:
-    appid                :
-    num_posts            : # 5 (default)
-    colorscheme          : "dark"
-staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "gh-pages" # "master", "gh-pages"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "_data/comments/{options.slug}"
-  requiredFields         : ['name', 'email', 'message']
-  transforms:
-    email                : "md5"
-  generatedFields:
-    date:
-      type               : "date"
-      options:
-        format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
   path                   : # blank (default) uses feed.xml
 
@@ -216,7 +188,6 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: true
       related: true
       toc: true
       toc_sticky: true
@@ -236,14 +207,12 @@ defaults:
     values:
       layout: gallery
       author_profile: true
-      comment: false
   - scope:
       path: ""
       type: voyage
     values:
       layout: gallery
       author_profile: false
-      comment: false
       subgalleries: false
   - scope:
       path: ""
@@ -251,7 +220,6 @@ defaults:
     values:
       layout: gallery
       author_profile: false
-      comment: false 
 
 image_position: "left center"
 
