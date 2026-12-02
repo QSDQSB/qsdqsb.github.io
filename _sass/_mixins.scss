@@ -131,10 +131,9 @@
    Type-badge pill (shared shell)
    ==========================================================================
    The "Post / Voyage / Portfolio / Other" shell (size, padding, a small
-   rectangle's corners) under `.type-badge` (_type-badge.scss, Home's Recent
-   Updates) and `.search-result__type` (_search.scss). Since 2026-12-02 they
-   differ on purpose: search marks each type in its colour (I009); Home keeps
-   its quiet label, as the owner chose.
+   rectangle's corners) of `.search-result__type` (_search.scss), which marks
+   each type in its colour (I009). Home's Recent Updates names the type in a
+   plain word (`.wn-kind`, the owner, 2026-12-02).
 */
 
 @mixin type-badge-shell {
@@ -155,8 +154,3 @@
   letter-spacing: 0.015em;
 }
 
-@mixin type-badge-variant($border-color, $background-color, $text-color) {
-  border-color: $border-color;
-  background-color: $background-color;
-  color: $text-color;
-}

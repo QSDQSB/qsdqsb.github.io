@@ -721,11 +721,6 @@ body.layout--home { padding-bottom: 0; }
 .wn-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 9, 12, 0.28) 0%, rgba(9, 9, 12, 0.55) 45%, rgba(9, 9, 12, 0.9) 100%); }
 
 .wn-body { position: relative; display: flex; flex-direction: column; }
-/* Type badge, quietened for the card — no pill, just a muted grey meta line
-   that recedes into the photo (design note: "fit into the background's
-   narrative"). The shared .type-badge pill still serves the search panel. */
-.wn-card .type-badge { align-self: flex-start; margin-bottom: 0.55rem; padding: 0; min-width: 0; min-height: 0; gap: 0.4rem; border: 0; background: none; color: rgba($primary-color, 0.6); }
-.wn-card .type-badge__label { font-weight: 400; }
 // A card's title in the voyage cards' own face, Playfair bold (the owner, 2026-10-17); Didot is for the Reverie's hex alone.
 .wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: 1.15rem; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
 .wn-ex { display: none; font-family: $sans-serif; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
@@ -821,8 +816,9 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   margin-bottom: 0.15rem;
   font: 400 0.8rem $barlow-font-family;
   color: rgba($primary-color, 0.72);
-  i { font-size: 0.72rem; }
 }
+// Over a cover, the word stands clear of the title as the badge it replaced did.
+.wn-card .wn-body > .wn-kind { align-self: flex-start; margin-bottom: 0.55rem; }
 .wn-named {
   @include eyebrow;
   color: rgba($primary-color, 0.86);

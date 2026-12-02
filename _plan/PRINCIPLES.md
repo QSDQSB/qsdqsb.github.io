@@ -463,6 +463,9 @@ settled"):
   type's colour, a hairline in it, **no fill** (B, over ink alone and a faint tint), in **search
   results** only. Post oxblood and a cup, Voyage verdigris and a cable car, Fable smoke-violet and a
   feather, Portfolio lapis and a plane, Other ink and the cat.
+- 2026-12-02 · **Home's Recent Updates names a page's type in a plain word**: "The colour and page type
+  box shouldn't show in recent updates . Only a word suffices." No box, no colour, no mark there; the
+  word as the Reverie card names itself.
 - 2026-12-02 · **A small rectangle takes 6 px corners** (a tag, a type mark, a small button: anything
   under about 32 px tall): "the tag border radius is too round compare to the length". Picked 6 px over
   3 and 4.
