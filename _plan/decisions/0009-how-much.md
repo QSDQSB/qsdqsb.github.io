@@ -116,7 +116,7 @@ Two curves, as 0002: standard and smooth; `$cubic-bezier-param` for `cover` only
 | Depth | Value | For | From |
 |---|---|---|---|
 | `glass` | `blur(14px) saturate(1.2)`, over `rgba(21, 21, 21, 0.42)`, a hairline edge at 0.16 | The default: the glass anything new is made of | Pick 11 (B), as drawn. The blur is in code already (`dark-glass-fill`, `_sass/_mixins.scss`), under a darker tint (0.82) |
-| `thin` | `blur(6px)`, over `rgba(21, 21, 21, 0.26)`, an edge at 0.14 | Equally the owner's. Which goes where is **the lead's**: thin on a small mark over a picture or over code, where it is built at 6 px today (the type badge on a cover, `_sass/_type-badge.scss:38`; the copy button, `_sass/_code-copy.scss:26`), because a mark that small does not need the picture behind it blurred away; `glass` everywhere else | Pick 11, the note: "A B Both OK". A is 6 px |
+| `thin` | `blur(6px)`, over `rgba(21, 21, 21, 0.26)`, an edge at 0.14 | Equally the owner's. Which goes where is **the lead's**: thin on a small mark over a picture or over code, where it is built at 6 px today (the copy button, `_sass/_code-copy.scss:26`; the type badge on a cover was retired on 2026-12-02, its type now a plain word), because a mark that small does not need the picture behind it blurred away; `glass` everywhere else | Pick 11, the note: "A B Both OK". A is 6 px |
 | `bar`, `panel` | 18 px at 140%; 24 px at 130% | The Photobook's pill, dial and specs; the masthead | Inherited as built; not drawn in round 2. See "Not settled" |
 
 0002's `control` depth (12 px) folds into `glass`. The thick option (26 px, "the picture a blur of
