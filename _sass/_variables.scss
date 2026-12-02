@@ -111,6 +111,14 @@ $duration-scene: 1.1s; // @keep — a scale step (0002)
 // Spaced capitals: a label above a title, an onward link, a button set in capitals. One spacing, so
 // they read as one voice wherever they stand (2026-12-02; the eyebrow had 0.24em, the onward links 0.22em).
 $tracking-caps: 0.22em; // @keep — a scale step
+// A caption's small capitals under a print or a card (a place, a date): a little closer than a label's.
+$tracking-caption: 0.18em; // @keep — a scale step
+// The words of the interface in Barlow: a control's (a pill, a tag, a text button, the contents) and
+// the small print beside a control (a privacy note, a language switch). Two steps, so a control's words
+// are one size wherever they stand (2026-12-02; there were six, 13 to 16 px).
+$type-ui: 0.86rem; // @keep — a scale step
+$type-ui-small: 0.72rem; // @keep — a scale step
+$tracking-small: 0.06em; // @keep — a scale step (the small print's spacing, with $type-ui-small)
 // Glass: the default anything new is made of (pick 11, B), and the thin one for a small mark over a
 // picture or over code (pick 11, A). The tint and the edge stay at the callsite.
 $glass-blur: blur(14px) saturate(1.2); // @keep — a scale step (0009, pick 11)

@@ -62,7 +62,7 @@
   @include dark-glass-fill;
   color: var(--photobook-ink, #{$lighter-gray});
   font: 500 max(0.6rem, 11px)/1 $barlow-font-family;
-  letter-spacing: 0.14em;
+  letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
@@ -727,7 +727,7 @@ html.is-reordering::view-transition-group(*) {
   align-items: center;
   gap: 0.45rem;
   font: 500 max(0.6rem, 11px) $barlow-font-family;
-  letter-spacing: 0.18em;
+  letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--photobook-ink-3);
@@ -826,7 +826,7 @@ html.is-reordering::view-transition-group(*) {
 
 .photobook-sheet__frame-no {
   font: 500 max(0.6rem, 11px) $barlow-font-family;
-  letter-spacing: 0.18em;
+  letter-spacing: $tracking-caption;
   color: var(--photobook-ink-3);
 }
 
@@ -1261,7 +1261,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   display: flex;
   align-items: baseline;
   white-space: nowrap;
-  font: 500 max(0.68rem, 11px) $barlow-font-family;
+  font: 500 max(#{$type-ui-small}, 11px) $barlow-font-family;
   letter-spacing: 0.2em;
   color: var(--photobook-ink-3);
   font-variant-numeric: tabular-nums;
@@ -1307,7 +1307,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 
 .photobook-lightbox__city {
   font: 500 max(0.6rem, 11px) $barlow-font-family;
-  letter-spacing: $tracking-caps;
+  letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--photobook-ink-3);
@@ -1321,7 +1321,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   gap: 1.1rem;
   min-width: 0;
   margin-left: auto;
-  font: 400 0.7rem $barlow-font-family;
+  font: 400 $type-ui-small $barlow-font-family;
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--photobook-ink-3);
@@ -1506,7 +1506,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   .photobook-specs__highlights { gap: 0.55rem 0.5rem; > div { gap: 0.25rem; } }
   .photobook-specs__highlights b { font-size: 1.12rem; }
   .photobook-specs__print { padding: 0.42rem 0.6rem; font-size: max(0.6rem, 11px); }
-  .photobook-specs__gear { font-size: max(0.68rem, 11px); }
+  .photobook-specs__gear { font-size: max(#{$type-ui-small}, 11px); }
   .photobook-specs__settings { gap: 0.45rem 0.4rem; > div { gap: 0.15rem; } dd { font-size: max(0.66rem, 11px); } }
 }
 
@@ -1565,7 +1565,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   align-items: start;
   gap: 0.3rem 0.8rem;
 
-  h3 { grid-column: 1; margin: 0; font: 300 1.3rem/1.15 $barlow-font-family; letter-spacing: 0.01em; color: $lighter-gray; }
+  h3 { grid-column: 1; margin: 0; font: 300 1.3rem/1.15 $barlow-font-family; color: $lighter-gray; }
 }
 
 .photobook-specs__no {
@@ -1578,7 +1578,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 .photobook-specs__city {
   grid-column: 1;
   font: 500 max(0.58rem, 11px) $barlow-font-family;
-  letter-spacing: $tracking-caps;
+  letter-spacing: $tracking-caption;
   text-transform: uppercase;
   color: var(--photobook-ink-3);
 }
@@ -1595,11 +1595,11 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   > div { display: grid; align-content: start; gap: 0.4rem; min-width: auto; }
 
   b { font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1 $didot-family; white-space: nowrap; } // smaller with a narrower panel
-  b small { margin-left: 0.1rem; font: 400 0.7rem $barlow-font-family; color: var(--photobook-ink-3); }
+  b small { margin-left: 0.1rem; font: 400 $type-ui-small $barlow-font-family; color: var(--photobook-ink-3); }
 
   > div > span {
     font: 500 max(0.55rem, 11px) $barlow-font-family;
-    letter-spacing: 0.18em;
+    letter-spacing: $tracking-caption;
     text-transform: uppercase;
     color: var(--photobook-ink-3);
   }
@@ -1688,7 +1688,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 
   span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
   b { margin-left: 0.15rem; font-weight: 400; color: var(--photobook-ink-3); }
-  small { margin-left: 0.2rem; font: 500 max(0.5rem, 11px) $barlow-font-family; letter-spacing: 0.18em; text-transform: uppercase; color: var(--photobook-ink-3); }
+  small { margin-left: 0.2rem; font: 500 max(0.5rem, 11px) $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--photobook-ink-3); }
   i { width: 5px; height: 5px; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); } // a hairline, so a near-black chip still shows
 }
 
@@ -1755,7 +1755,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 .photobook-specs__gear {
-  font: 400 0.74rem $barlow-font-family;
+  font: 400 $type-ui-small $barlow-font-family;
   color: var(--photobook-ink-2);
 
   b { font-weight: 500; color: $lighter-gray; }
@@ -1768,7 +1768,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   padding-top: 0.7rem;
   border-top: 1px solid var(--photobook-line);
   font: 500 max(0.56rem, 11px)/1.3 $barlow-font-family;
-  letter-spacing: 0.18em;
+  letter-spacing: $tracking-caption;
   text-transform: uppercase;
   color: var(--photobook-ink-3);
 }
@@ -1781,8 +1781,8 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   > div { display: grid; gap: 0.3rem; min-width: 0; }
   > div.is-wide { grid-column: 1 / -1; }
 
-  dt { font: 500 max(0.52rem, 11px) $barlow-font-family; letter-spacing: 0.16em; text-transform: uppercase; color: var(--photobook-ink-3); }
-  dd { margin: 0; font: 400 0.7rem $barlow-font-family; color: $lighter-gray; overflow-wrap: anywhere; }
+  dt { font: 500 max(0.52rem, 11px) $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--photobook-ink-3); }
+  dd { margin: 0; font: 400 $type-ui-small $barlow-font-family; color: $lighter-gray; overflow-wrap: anywhere; }
 }
 
 .photobook-specs__id {

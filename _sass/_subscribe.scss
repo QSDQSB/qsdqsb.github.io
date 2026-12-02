@@ -171,7 +171,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   cursor: pointer;
   font-family: $barlow-font-family;
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: $type-ui-small;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: $intriguing-word-color;
@@ -289,10 +289,8 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   margin: 0;
   text-align: right;
   cursor: auto;
-  font-family: $barlow-font-family;
-  font-weight: 300;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font: 400 $type-ui-small $barlow-font-family; // the small print beside a control, as the fable's Notes
+  letter-spacing: $tracking-small;
 
   a {
     display: inline-block;

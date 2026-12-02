@@ -147,6 +147,7 @@ qsd-cat::part(say) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 40px; // the round tools' height, beside which it stands in the lightbox (and a finger's size)
   padding: 0.36rem 0.8rem 0.36rem 0.6rem;
   border: 1px solid var(--photobook-glass-edge);
   border-radius: $border-radius;
@@ -154,11 +155,16 @@ qsd-cat::part(say) {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   color: $primary-color;
-  font: 500 0.86rem $barlow-font-family;
+  font: 500 $type-ui $barlow-font-family;
   letter-spacing: 0.02em;
   cursor: pointer;
+  transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
 
-  svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  // Under the pointer it answers as the round tool beside it does (a glass control's fill).
+  @include responsive-hover { &:hover { background: var(--photobook-button-hover); color: #fff; } }
+
+  // 1.2 on its 16-unit chevron drawn at 14 px is the round tools' line (1.4 on 24 at 18 px): 1.05 px.
+  svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 }
 
 // The keyboard's mark on a swatch that may be any colour, pale or deep: the house's brass hairline
@@ -177,7 +183,7 @@ qsd-cat::part(say) {
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-edge);
   border-radius: $border-radius;
   background: var(--photobook-button);
   @include backdrop-blur($glass-blur);
@@ -226,10 +232,10 @@ qsd-cat::part(say) {
   svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
 
   &:visited { color: var(--ink-3); }
-  &:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+  &:focus-visible { color: var(--ink); background: var(--control-soft); text-decoration: none; }
   // Only under a real pointer: a tap would leave the fill behind.
   @include responsive-hover {
-    &:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+    &:hover { color: var(--ink); background: var(--control-soft); text-decoration: none; }
   }
 }
 
@@ -247,7 +253,7 @@ qsd-cat::part(say) {
   border-radius: $border-radius;
   background: none;
   color: var(--ink-2);
-  font: 500 0.82rem/1.2 $barlow-font-family;
+  font: 500 #{$type-ui}/1.2 $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: color $duration-fast $cubic-bezier-standard, border-color $duration-fast $cubic-bezier-standard;
@@ -274,7 +280,7 @@ qsd-cat::part(say) {
   border-radius: $border-radius;
   background: if($quiet, transparent, var(--control));
   color: if($quiet, var(--ink-2), var(--ink));
-  font: 500 0.9rem/1.2 $barlow-font-family;
+  font: 500 #{$type-ui}/1.2 $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;

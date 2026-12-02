@@ -1,5 +1,5 @@
 ---
-id: 2026-12-02-the-journey-fails-on-master-as-well
+id: 2026-12-02-palette-hero-cover-does-not-settle
 date: 2026-12-02
 status: waiting
 ---

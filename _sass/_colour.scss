@@ -149,7 +149,6 @@
 
 .palette-page__menu {
   @include pill;
-  min-height: 2.5rem; // a finger's size
 
   &:focus-visible { @include brass-focus; }
 

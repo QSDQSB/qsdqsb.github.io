@@ -17,7 +17,7 @@ layout: compress
 
   <body id="top" class="{% if page.url == "/" %}layout--home {% endif %}{% if has_overlay_hero %}has-overlay-hero {% endif %}{% if page.collection == "posts" %}collection--posts {% endif %}{% if page.body_class %}{{ page.body_class }} {% endif %}">
     {% include_cached skip-link.html %}
-    {% include_cached masthead.html back_url=page.masthead_back_url back_label=page.masthead_back_label %}
+    {% include_cached masthead.html back_url=page.masthead_back_url back_label=page.masthead_back_label back_hidden=page.masthead_back_hidden %}
     {{ content }}
     {%- assign colophon_in_column = "single,archive,about,home" | split: "," -%}
     {% unless page.colophon == false or colophon_in_column contains page.layout %}{% include_cached colophon.html line=page.signoff %}{% endunless %}{% comment %} these layouts set it in their own column (Home in its last panel); a viewer that does not scroll sets colophon: false {% endcomment %}
