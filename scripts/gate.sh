@@ -65,6 +65,7 @@ check "Unit tests"               npm test --silent
 check "JS bundle in sync"        python3 scripts/check-js-sync.py
 check "!important ratchet"       python3 scripts/check-important-ratchet.py
 check "Vocabulary ratchet"       python3 scripts/check-vocabulary-ratchet.py
+check "Catalogue's scales"       node scripts/components-scales.mjs --check
 check "Breakpoint policy"        bash scripts/check-responsive-policy.sh
 check "Single-use variables"     python3 scripts/check-single-use-variables.py --new-only
 check "House style"              python3 scripts/check-house-style.py --new-only

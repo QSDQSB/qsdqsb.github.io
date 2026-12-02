@@ -68,6 +68,7 @@
     "check:house-style": "python3 scripts/check-house-style.py",
     "check:important": "python3 scripts/check-important-ratchet.py",
     "check:vocabulary": "python3 scripts/check-vocabulary-ratchet.py",
+    "check:scales": "node scripts/components-scales.mjs --check",
     "check:js-sync": "python3 scripts/check-js-sync.py",
     "check:frontmatter": "node scripts/check-frontmatter.js",
     "check:image-privacy": "node scripts/check-image-privacy.mjs",

@@ -86,14 +86,24 @@ The sun's gold (`--photobook-gold`) stays the book's own.
 In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabulary.md) amended by
 [0009](../_plan/decisions/0009-how-much.md). A new value takes a step; a literal is a step not yet named.
 
+<!-- scales:begin (made by scripts/components-scales.mjs: edit the steps, not this table) -->
 | Scale | Steps |
 |---|---|
-| Corners | `$radius-none` 0 (a print) · `$radius-hair` 3px · `$radius-picture` 8px (a picture inside an article) · `$border-radius` 10px (a control, a card, a panel) · `$radius-large` 18px (a card that is the scene) · `$radius-pill` 999px · `$radius-round` 50% (dots and discs, never a control: 0012) |
-| Words (2026-12-02) | `$type-ui` 0.86rem (a control's words) · `$type-ui-small` 0.72rem (the small print beside a control) · `$tracking-caps` 0.22em (spaced capitals) · `$tracking-caption` 0.18em (a caption's capitals) · `$tracking-small` 0.06em (the small print). `check-vocabulary-ratchet.py` refuses a new spaced capital written by hand |
-| Durations | `$duration-fast` 0.15s · `$duration-base` 0.3s (a hover, a card's lift) · `$duration-slow` 0.6s (a print developing, a panel moving) · `$duration-arrive` 0.7s (words arriving) · `$duration-cover` 1s (the wide cover's words, fading in on `$cubic-bezier-smooth`) · `$duration-scene` 1.1s and over (a room's light, an opening) |
-| Fills | `--control-hover` (a glass control under the pointer: the round tool, the pill, the text button) · `--control-soft` (a bare control: the menu's rooms, the quiet icon button, search) |
-| Shadows | `$shadow-rest` (a card at rest) · `$shadow-lifted` (a card under the pointer) |
-| Glass | `$glass-blur` 14px at 120% (the default) · `$glass-blur-thin` 6px (a small mark over a picture or code). 0002's `control` depth (12px) is folded into the default: the masthead's two buttons, the round tool and the hover tip are on `$glass-blur`. The Photobook's bar and panel (18px, 24px) are inherited as built |
+| Corners | `$border-radius` `10px` a control, a card, a panel (0009, pick 2) · `$radius-none` `0` a print (0009, pair 1) · `$radius-hair` `3px` (0002) · `$radius-picture` `8px` a picture inside an article (0009, pick 7) · `$radius-large` `18px` a card that is the scene (0009, pick 1) · `$radius-pill` `999px` (0002) · `$radius-round` `50%` dots and discs, never a control (0002; 0012) |
+| Words | `$tracking-caps` `0.22em` spaced capitals (a label, an onward link, a button in capitals) · `$tracking-caption` `0.18em` a caption's capitals · `$type-ui` `0.86rem` a control's words · `$type-ui-small` `0.72rem` the small print beside a control · `$tracking-small` `0.06em` the small print's spacing, with $type-ui-small |
+| Durations | `$duration-fast` `0.15s` (0002) · `$duration-base` `0.3s` a hover, a card's lift (0009, pick 5) · `$duration-slow` `0.6s` a print developing, a panel moving (0002) · `$duration-arrive` `0.7s` words arriving (0009, pick 6) · `$duration-cover` `1s` the wide cover's words, on $cubic-bezier-smooth (0002, narrowed by 0009) · `$duration-scene` `1.1s` a room's light, an opening, and over (0002) |
+| Fills | `--control-hover` `rgba(255, 255, 255, 0.16)` a glass control under the pointer (the round tool, the pill, the text button) · `--control-soft` `rgba(255, 255, 255, 0.1)` a bare control under the pointer (the menu's rooms, the quiet icon button, search) |
+| Shadows | `$shadow-rest` `0 6px 18px rgba(0, 0, 0, 0.45)` a card at rest (0009, pick 3) · `$shadow-lifted` `0 14px 32px rgba(0, 0, 0, 0.5)` a card under the pointer (0009, the lead's) |
+| Glass | `$glass-blur` `blur(14px) saturate(1.2)` the default glass (0009, pick 11) · `$glass-blur-thin` `blur(6px)` a small mark over a picture or code (0009, pick 11) |
+<!-- scales:end -->
+
+The table is written from the steps' own comments in `_sass/_variables.scss` and `_sass/_tokens.scss`
+(`node scripts/components-scales.mjs`; the gate's "Catalogue's scales" fails when they part). Beside it:
+
+- `check-vocabulary-ratchet.py` refuses a new corner, curve, blur, focus ring, layer or spaced capital
+  written by hand.
+- 0002's `control` glass depth (12px) is folded into `$glass-blur`: the masthead's two buttons, the round
+  tool and the hover tip are on it. The Photobook's bar and panel (18px, 24px) are inherited as built.
 
 ## Motion
 
