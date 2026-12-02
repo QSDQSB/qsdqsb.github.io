@@ -23,12 +23,10 @@ export default { id: 'ending', name: 'A post, a voyage, Home and About end with 
   await page.locator('.site-colophon__top').click();
   await page.waitForFunction(() => scrollY < 2, null, { timeout: 4000 }).catch(() => {});
   must(await page.evaluate(() => scrollY) < 2, 'the ending\'s mark does not lead back to the top');
-  // On Home the ending closes the last panel (the rooms), which may scroll inside itself: it must come into view there.
+  // On Home the ending closes the last panel (the rooms), which grows to hold it: the page's scroll brings it into view.
   await go('/');
   const seen = await page.evaluate(async () => {
-    const body = document.querySelector('.home__panel--index .home__panel-body');
-    body.scrollIntoView({ behavior: 'instant' });
-    body.scrollTop = body.scrollHeight;
+    window.scrollTo(0, document.documentElement.scrollHeight);
     await new Promise((r) => setTimeout(r, 300));
     return ['/feed.xml', '/terms/'].every((href) => {
       const a = document.querySelector(`.site-colophon a[href="${href}"]`); const r = a.getBoundingClientRect();

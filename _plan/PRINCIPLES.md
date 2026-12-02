@@ -422,6 +422,12 @@ settled"):
   second layer component, we should be able to go back to the first layer (bestiary) via the back
   button on the masthead menu, same logic as voyage. This should be a consistent ui rule". A voyage's
   part, a fable and the Bestiary's map each carry the masthead's back chevron (`masthead_back_url`).
+- 2026-12-02 · **The chevron only inside a section; a section's own door has none.** Asked whether
+  Palette (a room of the menu bar) keeps its ‹ while the Bestiary's door has none: "Only inside a
+  section". Palette's index hides it; a voyage's palette, Reverie and Drift keep it. With it, a phone's
+  menu bar always shows the room the page belongs to (a fault, fixed the same day).
+- 2026-12-02 · Palette's Voyages control may differ by width (a spaced-capital label on a wide screen,
+  a glass pill on a phone): "Keep the difference".
 
 ### The Bestiary (2026-12-01)
 - **Paper, always.** "the bestiary part should remain this ancient vibe, thus no need for dark mode
@@ -441,6 +447,32 @@ settled"):
   a shortcut the browser owns. Said of those two; taken as the rule for any page's keys unless the owner
   says otherwise.
 - A colour no photograph holds shows the most adjacent match. It never shows nothing.
+- 2026-12-02 · **A colour has two marks, each with its meaning:** a round blurred vat for a set of
+  colours (a palette), a flat dot for one exact colour (a hex). Asked to choose a rule or one form:
+  "Write a rule".
+- 2026-12-02 · **Picked from prototypes** (pictures against today, in chat): the tag pages' line is
+  "fit and fold" (A: framed chips, "All" first, as many as fit, "+N" unfolding the rest beneath it,
+  over B, an unframed line with chevrons); a room's head stands "on the reading column" (B: its title
+  on the left edge of what is read next, at two thirds as before, one label at most, over A, the
+  page's edge; the Bestiary's door keeps its two-fifths head on a wide screen, so it stays one screen
+  as I008 asked); every interface mark is drawn at **1.5 px** (over 1.1 and 1.3); a cover card's
+  corners are **18 px at every width** (over 10 px and the fluid 10 to 17 px); the viewer's hover label
+  and phone sheet take a control's 10 px and its frame preview a picture's 8 px ("Move all three").
+- 2026-12-02 · **A page's type has a mark and a colour where types mix** (I009): "I think we should
+  assign the logo and colour for each page type". Picked from mockups: the mark and its word in the
+  type's colour, a hairline in it, **no fill** (B, over ink alone and a faint tint), in **search
+  results** only. Post oxblood and a cup, Voyage verdigris and a cable car, Fable smoke-violet and a
+  feather, Portfolio lapis and a plane, Other ink and the cat.
+- 2026-12-02 · **Home's Recent Updates names a page's type in a plain word**: "The colour and page type
+  box shouldn't show in recent updates . Only a word suffices." No box, no colour, no mark there; the
+  word as the Reverie card names itself. Then: "Attach the logo as well for page type" (the mark
+  search draws, in the word's ink, no colour) and "No need for reverie page type to display".
+- 2026-12-02 · **A small rectangle takes 6 px corners** (a tag, a type mark, a small button: anything
+  under about 32 px tall): "the tag border radius is too round compare to the length". Picked 6 px over
+  3 and 4.
+- 2026-12-02 · The comment system, never switched on, is retired ("Retire it"), as sharing was.
+- 2026-12-02 · The tag pages keep their titles ("Posts by Tags", "Categorised Voyages"); their links
+  may say "Posts by tag" and "Voyages by tag". Asked: "Keep the titles".
 - A link inside a page's text is brass, with a hairline underline (Q9, option B, picked from three
   prototypes on the command centre). Blue leaves the text.
 

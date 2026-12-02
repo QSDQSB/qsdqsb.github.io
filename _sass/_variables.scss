@@ -51,17 +51,13 @@ $text-color                 : $lighter-gray;
 $border-color               : $darker-gray;
 $primary-color              : #E6EEE8;
 $h2-color                   : hsl(29, 65%, 70%); // the warm brass: a thing that is on (a tool switched on, the rail's tick)
-$success-color              : #3c8287;
-$warning-color              : #db580c;
 $danger-color               : #a74f4c;
 $info-color                 : #2d5b86;
 
 /* brands */
-$linkedin-color             : #007bb6;
 $intriguing-word-color    : #c3b498; // the pale brass: lines, rings and links
 
 /* links */
-$link-color                 : #6fcdff;
 $link-color-hover           : #cbf5dd;
 
 
@@ -89,34 +85,48 @@ $right-sidebar-width: 15rem !default;
    ========================================================================== */
 
 
-$border-radius: 10px;
+$border-radius: 10px; // @keep — a scale step (0009, pick 2): a control, a card, a panel
 // The scales the owner's amounts set (decisions/0009, amending 0002). A step is a step whether one
 // rule or ten use it, so each is kept. Corners: a control, a card and a panel are $border-radius
 // (10 px); a card that is itself the scene is large. A print is square; a picture inside an article
 // is 8 px; a pill and a circle are dots and discs, not a control's shape. The controls still built so
 // (the nav buttons, the quiet icon button) wait for the corner sorting (0009, "Not settled").
-$radius-none: 0; // @keep — a scale step (0009, pair 1)
+$radius-none: 0; // @keep — a scale step (0009, pair 1): a print
 $radius-hair: 3px; // @keep — a scale step (0002)
-$radius-picture: 8px; // @keep — a scale step (0009, pick 7)
-$radius-large: 18px; // @keep — a scale step (0009, pick 1)
+$radius-picture: 8px; // @keep — a scale step (0009, pick 7): a picture inside an article
+$radius-large: 18px; // @keep — a scale step (0009, pick 1): a card that is the scene
+$radius-small: 6px; // @keep — a scale step (the owner, 2026-12-02): a small rectangle under 32 px tall (a tag, a type mark, the site's small buttons; the e-mail's own look keeps its own)
 $radius-pill: 999px; // @keep — a scale step (0002)
-$radius-round: 50%; // @keep — a scale step (0002)
+$radius-round: 50%; // @keep — a scale step (0002; 0012): dots and discs, never a control
 // Durations: a control answering; a control's hover and a card's lift; a print developing, a panel
 // moving; words arriving; the wide cover's one second; a room's light, an opening (and longer).
 $duration-fast: 0.15s; // @keep — a scale step (0002)
-$duration-base: 0.3s; // @keep — a scale step (0009, pick 5)
-$duration-slow: 0.6s; // @keep — a scale step (0002)
-$duration-arrive: 0.7s; // @keep — a scale step (0009, pick 6)
-$duration-cover: 1s; // @keep — a scale step (0002, narrowed by 0009)
-$duration-scene: 1.1s; // @keep — a scale step (0002)
+$duration-base: 0.3s; // @keep — a scale step (0009, pick 5): a hover, a card's lift
+$duration-slow: 0.6s; // @keep — a scale step (0002): a print developing, a panel moving
+$duration-arrive: 0.7s; // @keep — a scale step (0009, pick 6): words arriving
+$duration-cover: 1s; // @keep — a scale step (0002, narrowed by 0009): the wide cover's words, on $cubic-bezier-smooth
+$duration-scene: 1.1s; // @keep — a scale step (0002): a room's light, an opening, and over
+// Spaced capitals: a label above a title, an onward link, a button set in capitals. One spacing, so
+// they read as one voice wherever they stand (2026-12-02; the eyebrow had 0.24em, the onward links 0.22em).
+$tracking-caps: 0.22em; // @keep — a scale step: spaced capitals (a label, an onward link, a button in capitals)
+// A caption's small capitals under a print or a card (a place, a date): a little closer than a label's.
+$tracking-caption: 0.18em; // @keep — a scale step: a caption's capitals
+// The words of the interface in Barlow: a control's (a pill, a tag, a text button, the contents) and
+// the small print beside a control (a privacy note, a language switch). Two steps, so a control's words
+// are one size wherever they stand (2026-12-02; there were six, 13 to 16 px).
+$type-ui: 0.86rem; // @keep — a scale step: a control's words
+$type-ui-small: 0.72rem; // @keep — a scale step: the small print beside a control
+$tracking-small: 0.06em; // @keep — a scale step: the small print's spacing, with $type-ui-small
+// The one line every interface mark is drawn with, whatever its drawing's scale (`line-icon`).
+$icon-line: 1.5px; // @keep — a scale step (the owner, 2026-12-02): a chevron, a cross, a viewer's tool, the search mark
 // Glass: the default anything new is made of (pick 11, B), and the thin one for a small mark over a
 // picture or over code (pick 11, A). The tint and the edge stay at the callsite.
-$glass-blur: blur(14px) saturate(1.2); // @keep — a scale step (0009, pick 11)
-$glass-blur-thin: blur(6px); // @keep — a scale step (0009, pick 11)
+$glass-blur: blur(14px) saturate(1.2); // @keep — a scale step (0009, pick 11): the default glass
+$glass-blur-thin: blur(6px); // @keep — a scale step (0009, pick 11): a small mark over a picture or code
 // A card at rest stands just off the page (pick 3); lifted, its shadow is the lead's value between
 // the two the owner was shown.
-$shadow-rest: 0 6px 18px rgba(0, 0, 0, 0.45); // @keep — a scale step (0009, pick 3)
-$shadow-lifted: 0 14px 32px rgba(0, 0, 0, 0.5); // @keep — a scale step (0009, the lead's)
+$shadow-rest: 0 6px 18px rgba(0, 0, 0, 0.45); // @keep — a scale step (0009, pick 3): a card at rest
+$shadow-lifted: 0 14px 32px rgba(0, 0, 0, 0.5); // @keep — a scale step (0009, the lead's): a card under the pointer
 $box-shadow: 0 1px 1px rgba(50, 50, 50, 0.25);
 $navicon-width: 1.5rem;
 $navicon-height: 0.25rem;

@@ -17,7 +17,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     });
-    if (best) best.setAttribute("aria-current", "page");
+    if (best) {
+      best.setAttribute("aria-current", "page");
+      // The bar keeps the current room in sight on a narrow screen (jquery.greedy-navigation.js).
+      window.dispatchEvent(new CustomEvent("qsd:nav-current"));
+    }
   })();
 
   const nav = masthead.querySelector(".greedy-nav");

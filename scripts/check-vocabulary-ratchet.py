@@ -23,6 +23,9 @@ What is counted, in _sass/** (vendor exempt):
              where brass-focus is defined). A block that only colours, as a hover-and-focus pair
              does, is not a ring and is not counted
   z-index    a z-index written as a number, not a $token or a var()
+  tracking   a letter-spacing of 0.1em or more (spaced capitals) written as a number, not a $token:
+             $tracking-caps, $tracking-caption (added 2026-12-02, when there were nine such values).
+             Closer spacing (a face's own tuning, under 0.1em) is not counted
 
 The counts are totals per kind, so moving rules between files (splitting a partial) never fails;
 a rise is reported with the files that grew.
@@ -46,7 +49,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KINDS = ("radius", "curve", "overshoot", "blur", "focus", "z-index")
+KINDS = ("radius", "curve", "overshoot", "blur", "focus", "z-index", "tracking")
 
 BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
 RADIUS_RE = re.compile(r"(?<![\w-])border(?:-[a-z]+)*-radius\s*:\s*([^;{}]+)")
@@ -56,6 +59,8 @@ EASE_DECL_RE = re.compile(r"(?<![\w-])(?:transition|animation)(?:-timing-functio
 BARE_EASE_RE = re.compile(r"(?<![\w-])ease(?:-in-out|-in|-out)?(?![\w-])")
 BLUR_RE = re.compile(r"(?<![\w-])backdrop-filter\s*:|@include\s+backdrop-blur\(\s*(?!none\s*\))")
 ZINDEX_RE = re.compile(r"(?<![\w-])z-index\s*:\s*(-?\d+)")
+TRACKING_RE = re.compile(r"(?<![\w-])letter-spacing\s*:\s*([^;{}]+)")
+EM_RE = re.compile(r"(?<![\w.$-])(\d*\.?\d+)em\b")
 FOCUS_SELECTOR_RE = re.compile(r":focus(?:-visible|-within)?\b")
 RING_RE = re.compile(r"(?<![\w-])(?:outline|box-shadow|border(?:-[\w-]+)?)\s*:")
 
@@ -143,6 +148,12 @@ def scan_scss(rel: str, raw: str) -> dict[str, list[tuple[int, str]]]:
 
     for m in ZINDEX_RE.finditer(text):
         hit("z-index", m.start())
+
+    if name != "_variables.scss":
+        for m in TRACKING_RE.finditer(text):
+            value = TOKEN_RE.sub("", m.group(1))
+            if any(float(e.group(1)) >= 0.1 for e in EM_RE.finditer(value)):
+                hit("tracking", m.start())
     return hits
 
 
@@ -223,6 +234,11 @@ def self_test() -> int:
         ("a z-index number", "a { z-index: 40; }", "z-index", 1),
         ("a z-index token", "a { z-index: $z-masthead; }", "z-index", 0),
         ("url with // is not a comment", "a { background: url(https://x/y.png); border-radius: 4px; }", "radius", 1),
+        ("spaced capitals by hand", "a { letter-spacing: 0.24em; }", "tracking", 1),
+        ("spaced capitals through the scale", "a { letter-spacing: $tracking-caps; }", "tracking", 0),
+        ("a face's own tuning", "a { letter-spacing: 0.02em; }", "tracking", 0),
+        ("tracking in a font shorthand line", "a { font: 500 11px x; letter-spacing: .3em; }", "tracking", 1),
+        ("the scale's own steps", "$tracking-caps: 0.22em;", "tracking", 0, "_sass/_variables.scss"),
     ]
     js_probes = [
         ("js overshoot", 'el.animate(k, { easing: "cubic-bezier(0.34, 1.5, 0.64, 1)" });', 1),

@@ -12,9 +12,19 @@ export default { id: 'home', name: 'Home opens and its doors lead somewhere', as
   await page.evaluate(() => document.getElementById('home-enter').scrollIntoView({ behavior: 'instant' }));
   await page.waitForFunction(() => !document.querySelector('.door-shot[data-plate]'), null, { timeout: 4000 }).catch(() => {});
   must(await waiting() === 0, 'the door plates were not painted when their panel came into view');
-  // Three panels, each a screen: nothing below the last for the scroll to snap back from.
-  const tail = await page.evaluate(() => document.documentElement.scrollHeight - document.querySelectorAll('.home__panel').length * innerHeight);
+  // Nothing below the last panel for the scroll to snap back from. The index, the last, may be taller than
+  // a screen (it grows to hold the colophon, the owner, 2026-12-02): the page ends where it ends.
+  const tail = await page.evaluate(() => { const last = [...document.querySelectorAll('.home__panel')].pop(); return Math.round(document.documentElement.scrollHeight - (last.offsetTop + last.offsetHeight)); });
+  // And none of it scrolls in a box of its own inside the index.
+  must(await page.evaluate(() => { const b = document.querySelector('#home-enter .home__panel-body'); return b.scrollHeight <= b.clientHeight + 1; }), 'the index scrolls inside its own box');
   must(Math.abs(tail) <= 2, `Home runs ${tail} px past its last panel`);
+  // From the index's head the keyboard reaches its foot: End lands on the colophon (the snap point at its foot).
+  await page.evaluate(() => scrollTo({ top: document.getElementById('home-enter').offsetTop, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await page.keyboard.press('End');
+  await page.waitForFunction(() => Math.abs(document.documentElement.scrollHeight - innerHeight - scrollY) <= 2, null, { timeout: 3000 }).catch(() => {});
+  const short = await page.evaluate(() => Math.round(document.documentElement.scrollHeight - innerHeight - scrollY));
+  must(Math.abs(short) <= 2, `End from the index's head stops ${short} px short of the foot`);
   // What is new comes straight after the welcome; the rooms close the page as its index.
   const order = await page.$$eval('.home__panel', (ps) => ps.map((p) => (p.matches('.home__panel--new') ? 'new' : p.matches('.home__panel--index') ? 'rooms' : 'welcome')));
   must(order.join() === 'welcome,new,rooms', `Home's panels run ${order.join(', ')}`);

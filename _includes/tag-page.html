@@ -2,13 +2,15 @@
   A tag page, page.tag_page "voyage" (/voyage-by-tags/) or "posts" (/tags/): both are this and
   nothing else, so the two cannot drift apart.
 
-  The tags in one line at the head of the list, the fullest first after "All": each its emoji and its
-  name, in the ink every tag wears; what does not fit runs on sideways, never onto a second row. Under
-  them, the open tag's list, the covers /voyage/ and /posts/ show. A tag is the address's #slug (the
-  one the tags under a post already link to), and the address opens that list by itself (:target,
-  _sass/_tags.scss); with no tag in it, every entry. assets/js/tag-page.js marks the open tag and
-  brings it to the middle of the line. A post tag's list carries its line from _data/tag_lines.yml
-  under its name, where it has one.
+  The tags in one line at the head of the list, each the `tag` piece every tag wears (a post's, a
+  voyage's): "All" first and always, then the fullest first, as many as fit. When they do not all fit,
+  the line's last place is "+N", the same piece, which unfolds the rest in a panel right under the
+  line; choosing a tag or Escape folds it again. Without script the line runs on sideways instead.
+  Under them, the open tag's list, the covers /voyage/ and /posts/ show. A tag is the address's #slug
+  (the one the tags under a post already link to), and the address opens that list by itself
+  (:target, _sass/_tags.scss); with no tag in it, every entry. assets/js/tag-page.js fits the line,
+  marks the open tag and keeps it in the line. A post tag's list carries its line from
+  _data/tag_lines.yml under its name, where it has one.
 
   shortcut: takes the emoji to be the tag's first character, upgrade if a tag ever starts with a
   joined sequence (a flag, a family).
@@ -41,9 +43,11 @@
       <li><a href="#all">All</a></li>
       {%- for tag_row in tag_rows -%}
         {%- assign t = tag_row | split: "|" %}
-      <li><a href="#{{ t[2] }}"><span class="tag-page__emoji" aria-hidden="true">{{ t[4] }}&#xFE0F;</span>{{ t[1] | replace: "--", "-&#8288;-" }}</a></li>
+      <li><a href="#{{ t[2] }}"><span class="tag-page__emoji" aria-hidden="true">{{ t[4] }}&#xFE0F;</span><span class="tag-page__name">{{ t[1] | replace: "--", "-&#8288;-" }}</span></a></li>
       {%- endfor %}
+      <li class="tag-page__more" hidden><button type="button" aria-expanded="false" aria-controls="tag-page-fold"></button></li>
     </ol>
+    <ol class="tag-page__fold" id="tag-page-fold" aria-label="More tags" hidden></ol>
   </nav>
 
   <section class="tag-page__room tag-page__room--all" id="all" aria-labelledby="all-name">

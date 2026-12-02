@@ -1,6 +1,6 @@
 import { must } from './_lib.mjs';
 
-export default { id: 'search', name: 'Search opens, finds a voyage, and Escape closes it', async run({ page, go }) {
+export default { id: 'search', name: 'Search opens, finds a voyage, marks each result with its type and its tags as a post shows them, and Escape closes it', async run({ page, go }) {
   await go('/year-archive/');
   // Search's scripts and its store are fetched when it is first opened, not with every page.
   must(await page.evaluate(() => typeof window.lunr === 'undefined' && typeof window.store === 'undefined'), 'search came with the page: lunr or its store is loaded before the panel is opened');
@@ -30,6 +30,14 @@ export default { id: 'search', name: 'Search opens, finds a voyage, and Escape c
   const passage = () => page.evaluate(() => [...document.querySelectorAll('#results .search-result__snapshot mark')].some((m) => /venice/i.test(m.textContent)));
   await page.waitForFunction(() => [...document.querySelectorAll('#results .search-result__snapshot mark')].some((m) => /venice/i.test(m.textContent)), null, { timeout: 20000 }).catch(() => {});
   must(await passage(), 'searching "venice" showed no passage with the word marked in it');
+  // Each result says its type with the type's mark and word (I009), and its tags as a post shows them:
+  // the emoji hidden from a screen reader, the bare name, a way to that tag's list.
+  const typed = await page.evaluate(() => [...document.querySelectorAll('#results .search-result__type')].map((t) => ({ svg: !!t.querySelector('svg[aria-hidden="true"]'), label: t.getAttribute('aria-label') })));
+  must(typed.length >= 1 && typed.every((t) => t.svg && t.label), `a result's type has no mark or no name: ${JSON.stringify(typed.slice(0, 2))}`);
+  const resultTag = page.locator('#results .page__taxonomy-item').first();
+  must(await resultTag.count() === 1, 'searching "venice" showed no result with a tag');
+  must(await resultTag.locator('.page__taxonomy-emoji[aria-hidden="true"]').count() === 1, "a result's tag does not keep its emoji apart from its name");
+  must(/\/(tags|voyage-by-tags)\/#./.test(await resultTag.getAttribute('href') || ''), `a result's tag does not lead to its list: ${await resultTag.getAttribute('href')}`);
   // A tag picked from the suggestions finds the pages that carry it, its emoji ("🐮Ox") and all.
   await page.locator('#search').fill('ox');
   await page.waitForSelector('.search-suggestion.is-tag', { timeout: 5000 }).catch(() => {});

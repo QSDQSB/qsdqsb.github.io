@@ -17,7 +17,7 @@ import { vat, seedOf, oklab, glow, stillness as still } from './vat.js';
 import { crossfade } from '../photobook/wash.js';
 import { dyeHero } from './dye-hero.js';
 import { develop } from '../photobook/develop.js';
-import { esc, blocks, bar, card, kindred, dripper, reverieOf, ESSAY, place, ownScroll, cameFrom, backLabel, measureCards, json } from './cards.js';
+import { esc, blocks, bar, card, kindred, dripper, reverieOf, ESSAY, place, ownScroll, cameFrom, measureCards, json } from './cards.js';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* this visit only */ } } };
 
@@ -32,10 +32,22 @@ const status = document.getElementById('palette-status');
 const kicker = hero?.querySelector('.palette-page__home');
 const railNav = root?.querySelector('.palette-rail');
 const back = document.querySelector('.masthead__back');
+// The owner, 2026-12-02: a ‹ only inside a section. The index of every palette is a section's own door,
+// as the Bestiary's is, so it has none (the page renders it hidden: masthead_back_hidden); a voyage's
+// palette is inside it, and has one.
+const backNav = back?.closest('.greedy-nav');
+const showBack = (on) => {
+  if (!back || back.hidden === !on) return;
+  back.hidden = !on;
+  backNav?.classList.toggle('greedy-nav--has-back', on);
+  window.dispatchEvent(new CustomEvent('qsd:nav-changed'));
+};
 const menu = root?.querySelector('.palette-voyages'), menuList = menu?.querySelector('.palette-voyages__list');
 const fold = menu?.querySelector('.palette-voyages__fold'), menuButton = root?.querySelector('.palette-page__menu');
 
 async function main() {
+  // Shown at once where the address already names a voyage, before the palettes arrive; route() corrects it.
+  showBack(location.hash.length > 1);
   ownScroll();
   let data = null;
   try { data = await json(new URL('../../palettes.json', import.meta.url)); } catch { /* shown below */ }
@@ -45,9 +57,8 @@ async function main() {
   const nameOf = (v) => pages[v.g].title;
   const sig = (v) => v.palette.map((c) => [c.hex, c.pc, c.accent ? 1 : 0]);
   let order = store.get('palette-order') === 'colour' ? 'colour' : 'sequence';
-  // The masthead's way back (_layouts/default.html, from the page's masthead_back_*): to the voyages
-  // on the page of every palette, to the book on a voyage's.
-  if (back) { back.dataset.home = back.getAttribute('href'); back.dataset.homeLabel = back.getAttribute('aria-label'); }
+  // The masthead's way back (_layouts/default.html, from the page's masthead_back_*): none on the page
+  // of every palette (showBack), to the book on a voyage's.
   const backTo = (href, label) => { if (!back || !href) return; back.href = href; back.setAttribute('aria-label', label); back.dataset.tip = label; delete back.dataset.along; };
   // Back the way the reader came, when that is where ‹ leads (the voyage's own book, or the page they
   // came in from): through the history, so the page is found as they left it, over the voyages taken
@@ -76,7 +87,7 @@ async function main() {
     document.title = document.title.replace(/^[^·]*·/, 'QSD’s Palette ·');
     titleText.textContent = "QSD's Palette";
     lead.hidden = false;
-    if (came) along(backLabel(came)); else backTo(back?.dataset.home, back?.dataset.homeLabel);
+    showBack(false);
     kicker.textContent = 'From the voyages';
     // By place, as the list beside it: a trip's parts under its name, the voyages between trips
     // together. Each a way to its palette: its vat (poured as it nears the screen), name and bar.
@@ -94,6 +105,7 @@ async function main() {
     document.title = document.title.replace(/^[^·]*·/, `QSD’s Palette for ${name} ·`);
     // The masthead's ‹ goes back to the voyage's book, to the frame the reader came from when there was one.
     backTo(`${page.url}${at ? `#${encodeURIComponent(at)}` : ''}`, `Back to ${name}`);
+    showBack(true);
     if (came?.pathname === new URL(page.url, location.href).pathname) along(`Back to ${name}`);
     else if (prevShown === '') along("Back to QSD's Palette", location.pathname, 1); // opened from the overview
     titleText.textContent = `QSD's Palette for ${name}`;

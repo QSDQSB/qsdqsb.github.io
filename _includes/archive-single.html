@@ -49,17 +49,13 @@
 {% endif %}
 
 <a class="card"{% unless include.anchor == false %} id="{{ title | slugify }}"{% endunless %} href={{ post_link }} style="{{ ovl_address }}{% if card_pos %}; --bg-pos: {{ card_pos }}{% endif %}"{% if covers_list != "" %} data-covers="{{ covers_list }}"{% endif %}>
-    <div class="content">
-      <h3>{{ title }}</h3>
-          {% if post.read_time %}
-            <p class="readtime"> {% include read-time.html %}</p>
-          {% endif %}
-      <div class="sci">
-        {% if post.excerpt %}
-        <p itemprop="description">{{ post.excerpt | markdownify }}</p>
-        {% endif %}
-      </div>
-    </div>
+    <h3>{{ title }}</h3>
+    {%- if post.read_time %}
+    <p class="readtime"> {% include read-time.html %}</p>
+    {%- endif %}
+    {%- if post.excerpt %}
+    <div class="card__excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
+    {%- endif %}
 
     <div class="date">
       {% if post.date %}

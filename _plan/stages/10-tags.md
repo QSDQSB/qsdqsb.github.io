@@ -112,6 +112,12 @@ shows its photograph. Without script the list opens by `:target`.
   tags scroll when the screen is short; below 1152 px the tags alone stand above the list. The left tarot
   card takes no click while the tags are under it.
 
+**2026-12-02.** Asked again, with the line hiding most tags (10 of 15 at 1440 px, about 3 on a
+phone, "All" scrolled away once a tag is open), the owner picked from two prototypes "A: fit and fold":
+each tag the framed chip a post's tags are, "All" first, as many as fit, and "+N" unfolding the rest
+beneath the line; the open tag always in the line. Built on PR #165 with the tags under posts, voyages
+and search results on the same piece.
+
 Still open, the owner's: whether a tag's list should say what it is, or live on its index instead
 (I007, "IS IT REALLY THE BEST WAY TO DISPLAY TAG COLLECTIONS?", being shaped).
 Three people brainstormed the reader's experience; what was not built is in the pull request's note. The

@@ -95,7 +95,7 @@ export function stirring(hero) {
 }
 
 /** The row of colours nearby: each a way to its own Reverie, the colour here marked among them. */
-export const nearRow = (around) => `<p class="reverie__near-label">Nearby</p><ol>${around.map((c) => `<li>${c.here
+export const nearRow = (around, { label = true } = {}) => `${label ? '<p class="reverie__near-label">Nearby</p>' : ''}<ol>${around.map((c) => `<li>${c.here
   ? `<span class="is-here" style="--c:${c.hex}" aria-current="true"><span class="visually-hidden">${c.hex.toUpperCase()}, here</span></span>`
   : `<a href="${reverieOf(c.f.g, c.f.slug, c.hex)}" style="--c:${c.hex}" data-tip="${c.hex.toUpperCase()}" data-tip-side="top" aria-label="${c.hex.toUpperCase()}"></a>`}</li>`).join('')}</ol>`;
 

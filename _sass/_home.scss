@@ -453,10 +453,11 @@ body.layout--home {
 
 /* ============ Magnetic full-screen panels (native CSS scroll-snap) ============ */
 /* The snap container is <html.home-snap> (set in default.html), so window scroll —
-   and masthead-intent.js — keeps driving the page. Every panel is exactly one
-   screen, so the magnet never meets a panel it can't hold: content taller than
-   the screen scrolls inside its panel (.home__panel-body) instead of stretching
-   it. Reading down a long panel is free; at its top, the page takes over again. */
+   and masthead-intent.js — keeps driving the page. The hero is one screen. Recent
+   Updates is one screen on a wide window, its body scrolling inside when the board
+   is taller; on a narrow one it grows. The index, the last, grows at every width to
+   hold its doors and the colophon. A snap area taller than the screen scrolls freely,
+   so the page reads down a grown panel and the magnet takes over at its edges. */
 html.home-snap { scroll-snap-type: y mandatory; }
 
 /* The reel is a full-bleed stack; the 1180px measure moves onto each panel's own
@@ -467,8 +468,8 @@ html.home-snap { scroll-snap-type: y mandatory; }
   padding: 0;
 }
 
-/* Three panels, each one screen, and no footer: the body's tail (_base.scss) would be a strip the
-   magnet pulls the reader back from. */
+/* Three panels and no footer of the body's own: its tail (_base.scss) would be a strip the
+   magnet pulls the reader back from. The colophon closes the index instead. */
 body.layout--home { padding-bottom: 0; }
 
 .home__panel {
@@ -477,12 +478,28 @@ body.layout--home { padding-bottom: 0; }
   position: relative;                  /* anchors each panel's absolute scroll cue */
 }
 
-/* index + What's New: one screen each; the body inside scrolls when its content
-   is taller, so the panel's corner marks and scroll cue stay put on the screen. */
-.home__panel--index,
+/* What's New is one screen: its body scrolls inside when the board is taller, so the panel's
+   corner marks and scroll cue stay put on the screen (a narrow screen lets it grow, below).
+   The index grows to hold its doors and the colophon beneath them, and the page scrolls on to
+   them: no box of its own scrolls inside it, at any width (the owner, 2026-12-02). */
 .home__panel--new {
   height: 100vh;
   height: 100svh;
+}
+.home__panel--index .home__panel-body { overflow: visible; }
+// A snap point at the index's foot: in a snap area taller than the screen, PageDown, Space and End
+// otherwise find nowhere to land when the panel's height rounds down (1440x900), and do nothing.
+.home__panel--index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  scroll-snap-align: end;
+}
+.home__panel--index,
+.home__panel--new {
   display: flex;
   flex-direction: column;
   padding: clamp(2.5rem, 5vh, 4rem) clamp(1.4rem, 5vw, 4rem) clamp(1.75rem, 3.5vh, 2.75rem);
@@ -543,7 +560,9 @@ body.layout--home { padding-bottom: 0; }
   margin-bottom: clamp(0.7rem, 1.8vw, 1.3rem);
 }
 .home__section-head .home__plate { margin: 0; }   /* the plate mark heads the section here — no stacked gap */
-.home__note { font-family: $line-serif-family; font-size: $type-size-6; color: rgba($primary-color, 0.58); }
+// The plate's words in Chinese: its size, ink and spacing, so the two read as one label (the owner, 2026-12-02:
+// "this new-folder Chinese note should follow the size / colour of the recent release text").
+.home__note { @include eyebrow; color: rgba($h2-color, 0.72); }
 
 /* ---------------- The destination index ---------------- */
 .home__index { padding: clamp(4rem, 10vh, 9rem) 0 clamp(3.5rem, 8vh, 6rem); }
@@ -721,11 +740,6 @@ body.layout--home { padding-bottom: 0; }
 .wn-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 9, 12, 0.28) 0%, rgba(9, 9, 12, 0.55) 45%, rgba(9, 9, 12, 0.9) 100%); }
 
 .wn-body { position: relative; display: flex; flex-direction: column; }
-/* Type badge, quietened for the card — no pill, just a muted grey meta line
-   that recedes into the photo (design note: "fit into the background's
-   narrative"). The shared .type-badge pill still serves the search panel. */
-.wn-card .type-badge { align-self: flex-start; margin-bottom: 0.55rem; padding: 0; min-width: 0; min-height: 0; gap: 0.4rem; border: 0; background: none; color: rgba($primary-color, 0.6); }
-.wn-card .type-badge__label { font-weight: 400; }
 // A card's title in the voyage cards' own face, Playfair bold (the owner, 2026-10-17); Didot is for the Reverie's hex alone.
 .wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: 1.15rem; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
 .wn-ex { display: none; font-family: $sans-serif; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
@@ -819,10 +833,20 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.15rem;
-  font: 400 0.8rem $barlow-font-family;
-  color: rgba($primary-color, 0.72);
-  i { font-size: 0.72rem; }
+  // The small print's step: a quiet word over a title, not a second heading (the owner, 2026-12-02:
+  // "the font should be smaller for the page type").
+  // Regular Barlow that reads as regular over a photograph: nearly opaque and unspaced, so the small
+  // word does not thin out (the owner, 2026-12-02: "it shouldn't use thin font, regular Barlow is ok").
+  font: 400 $type-ui-small $barlow-font-family;
+  color: rgba($primary-color, 0.92);
+
+  // The type's mark (_data/type_marks.yml), in the word's ink. 14 px beside a 13 px word: its line about
+  // the site's 1.5 px.
+  svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
 }
+// The word belongs to its title: the smallest gap on the card, as the Reverie card's (the owner, 2026-12-02:
+// "the page-type distance to title is too long").
+.wn-card .wn-body > .wn-kind { align-self: flex-start; }
 .wn-named {
   @include eyebrow;
   color: rgba($primary-color, 0.86);

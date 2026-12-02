@@ -179,26 +179,40 @@ function searchExtractCjkTerms(text) {
   return terms;
 }
 
+// A page type's mark, as a search result shows it beside its word (the owner, 2026-12-02, I009).
+// The marks (_data/type_marks.yml, shared with Home's Recent Updates) are Phosphor Icons, bold weight (https://phosphoricons.com), under the MIT licence:
+// MIT License
+//
+// Copyright (c) 2023 Phosphor Icons
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+// Drawn at 16 px, their line is the site's 1.5 px ($icon-line).
+var searchTypeMarks = {{ site.data.type_marks | jsonify }};
+
 function searchGetResultTypeMeta(collection) {
   var normalizedCollection = String(collection || "").toLowerCase();
 
-  if (normalizedCollection === "posts") {
-    return { label: "Post", className: "post", iconClass: "fa-solid fa-mug-hot" };
-  }
-
-  if (normalizedCollection === "voyage" || normalizedCollection === "subvoyage") {
-    return { label: "Voyage", className: "voyage", iconClass: "fa-solid fa-cable-car" };
-  }
-
-  if (normalizedCollection === "bestiary") {
-    return { label: "Fable", className: "fable", iconClass: "fa-solid fa-feather" };
-  }
-
-  if (normalizedCollection === "portfolio") {
-    return { label: "Portfolio", className: "portfolio", iconClass: "fa-solid fa-helicopter" };
-  }
-
-  return { label: "Other", className: "other", iconClass: "fa-solid fa-cat" };
+  if (normalizedCollection === "posts") return { label: "Post", className: "post" };
+  if (normalizedCollection === "voyage" || normalizedCollection === "subvoyage") return { label: "Voyage", className: "voyage" };
+  if (normalizedCollection === "bestiary") return { label: "Fable", className: "fable" };
+  if (normalizedCollection === "portfolio") return { label: "Portfolio", className: "portfolio" };
+  return { label: "Other", className: "other" };
 }
 
 function searchDecodeEntities(text) {
@@ -278,14 +292,19 @@ function searchTrimExcerpt(text, limit) {
 function searchRenderTags(entry) {
   if (!entry || !Array.isArray(entry.search_tags) || !entry.search_tags.length) return "";
 
+  // As a post's tags are (_includes/tag-list.html): the emoji (the tag's first character) for the eye,
+  // the bare name for the ear, in the one ink every tag wears; no box round them (each keeps its hairline) and no mark before.
   var items = entry.search_tags.map(function(tag) {
-    var styleAttribute = tag.color ? ' style="--tag-color: ' + searchEscapeHtml(tag.color) + ';"' : "";
-    return '<a href="' + searchEscapeHtml(tag.url) + '" class="page__taxonomy-item"' + styleAttribute + ' rel="tag">' +
-      searchEscapeHtml(tag.label) +
+    var chars = Array.from(String(tag.label || ""));
+    var emoji = chars.shift() || "";
+    var name = chars.join("").replace(/\uFE0F/g, "").trim();
+    return '<a href="' + searchEscapeHtml(tag.url) + '" class="page__taxonomy-item" rel="tag">' +
+      '<span class="page__taxonomy-emoji" aria-hidden="true">' + searchEscapeHtml(emoji) + '\uFE0F</span>' +
+      searchEscapeHtml(name) +
       '</a>';
   }).join('<span class="sep"> </span>');
 
-  return '<div class="page__taxonomy translucent_border"><i class="fa fa-fw fa-tags" aria-hidden="true"></i><span itemprop="keywords">' +
+  return '<div class="page__taxonomy"><span itemprop="keywords">' +
     items +
     '</span></div>';
 }

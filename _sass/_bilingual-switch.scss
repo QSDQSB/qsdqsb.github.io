@@ -57,8 +57,8 @@
   color: mix($text-color, #fff, 56%);
   border-radius: $radius-picture; // inside the switch's own 10 px
   padding: 0.06rem 0.46rem;
-  font: 500 0.72rem/1.35 $barlow-font-family;
-  letter-spacing: 0.06em;
+  font: 500 #{$type-ui-small}/1.35 $barlow-font-family;
+  letter-spacing: $tracking-small;
   cursor: pointer;
   transition: background-color $duration-fast $cubic-bezier-standard, color $duration-fast $cubic-bezier-standard, box-shadow $duration-fast $cubic-bezier-standard;
 

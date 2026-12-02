@@ -14,9 +14,10 @@ That is what made it look like a different site (2026-09-27).
 
 | Piece | Mixin | For | Used by |
 |---|---|---|---|
-| Eyebrow | `eyebrow` | The spaced-capital label above a title or section (never under 11px) | `.photobook-kicker`, `.colour-kicker` |
+| Eyebrow | `eyebrow` | The spaced-capital label above a title or section (never under 11px), spaced `$tracking-caps` (0.22em) as every spaced capital is: onward links, a button in capitals | `.photobook-kicker`, `.colour-kicker` |
 | Display title | `display-title` | A page's title, as every hero page and book cover sets it | `.photobook-cover__title h1`, `.colour-head h1` |
 | Lede | `lede` | The line under a title, in Playfair upright as every hero's line is (font only; the page sets width and colour). No page sets a line in Didot italic (Q24, 2026-11-27) | `.colour-lede`, `.utils-list p`, a gloss's Latin line, the 404's line, a proclamation's subject |
+| Room head | `room-head` (+ `room-head-column($rail, $gap)`) | How a room opens: one height on every room (two thirds of a laptop's screen, half a phone's), the title and its line at its foot, at most one eyebrow above the title and none where the title already says it. The words stand on the left edge of what is read next: a room with a rail beside its column (a list of voyages, a profile) lays its head's row out as its own, an empty box holding the rail open, from the same numbers | `.page__hero--overlay` (every overlay hero), Reverie's opening (`.reverie > .reverie__dye`), the Bestiary's door (its words on the column, its height two fifths on a wide screen so the door stays one screen: the owner's I008); `room-head-column` on Palette's head; the archive's flex row (`_archive.scss`) is the same rule for the profile's shell |
 | Onward links | `onward-links` | Spaced-capital links over hairlines, in a wrapping row; no arrow after one | `.photobook-colophon__onward`, `.colour-next`, `.site-colophon__links` |
 | Gloss | class `blockquote.gloss` (`_page.scss`) | A heading's translation, set beneath it in two lines as an inscription is: the first small and widely spaced, the Latin-script one the `lede` in brass. Written `> 中文 *English*` then `{: .gloss}` | a post whose chapters are named in another language |
 | Colour code | `_includes/colour-code.html` (`.colour-code`) | A hex named in a line of prose, a dot of the exact colour before it | posts |
@@ -35,7 +36,10 @@ That is what made it look like a different site (2026-09-27).
 | Segmented toggle | class `.photobook-sheet__order` | Two or three exclusive choices in spaced capitals (Sequence / Colour) | the book's sheet, the palette page |
 | Tooltip | `data-tip` (+ `data-tip-side`), `assets/js/photobook/tip.js` | Naming an icon control after a pause; pointer only | masthead ‹, lightbox, colophon, rail |
 | Palette strip | class `.palette-strip` | A palette as a thin bar with its hex codes | specs panel, colophon |
-| Tag | `tag` (+ `tag-lit`) | One look for every tag: ink, a one-pixel line, no fill and no colour; under the pointer it only brightens (0009) | the specimen page; a post's tags in stage 6; the tag pages' line of tags (`_includes/tag-page.html`) |
+| Colour mark | `vat()` (`assets/js/colour/vat.js`) / a flat dot | **The rule (the owner, 2026-12-02):** a round, blurred vat stands for a set of colours (a voyage's or a photograph's palette); a flat dot stands for one exact colour (a hex). Never the other way round | Palette's rail, list and cards (vats); Reverie's Nearby and Drift's colour (dots) |
+| Tag | `tag` (+ `tag-lit`) | One look for every tag: ink, a one-pixel line, no fill and no colour, a small rectangle's 6 px corners (2026-12-02); under the pointer it only brightens (0009). Its emoji in its own span, hidden from a screen reader, then the bare name | the specimen page; a post's and a voyage's tags (`_includes/tag-list.html`); search results (`lunr-store.js`); the tag pages' line, "All" first, as many as fit, then "+N" unfolding the rest beneath it (`_includes/tag-page.html`, `tag-page.js`; the owner's pick A, 2026-12-02) |
+| Line icon | `line-icon($size)` | Every interface mark (a chevron, a cross, a viewer's tool, the search mark) drawn at `$icon-line` (1.5 px, the owner, 2026-12-02) whatever its drawing's scale (`vector-effect: non-scaling-stroke`) | the pill, the round tool, the quiet icon button, the masthead's ‹ and search, the Photobook's dial, the map's tools |
+| Type mark | class `.search-result__type` (`_search.scss`), marks in `lunr-store.js` (`searchTypeMarks`) | A page's type where types mix: its mark (Phosphor, bold, 16 px, so a 1.5 px line) and its word in the type's colour (`--type-post`, `--type-voyage`, `--type-fable`, `--type-portfolio`, `--type-other`, in `_tokens.scss`; darker on the Bestiary's paper), a hairline in it, no fill, a small rectangle's 6 px corners (the owner, 2026-12-02, I009). The marks live in `_data/type_marks.yml` | search results, in colour; Home's Recent Updates, in the word's ink (`.wn-kind`) |
 | Text button | `text-button($quiet)` (+ `text-button-lit`, `-pressed`, `-unavailable`) | A button with words: a rounded rectangle of 10 px, solid (a glass-white fill) or quiet (none until the pointer); never a pill (0009, pick 2) | the specimen page; the chrome's buttons as they move onto it (stage 2) |
 
 ## Surfaces
@@ -61,6 +65,18 @@ Every piece is drawn in every state on the specimen page (`_specimen/`, built by
 `npm run visual:build` only and shot by the pixel harness as `specimen`), so a change to a piece
 shows there before any page adopts it.
 
+## The way back
+
+The masthead's ‹ stands only inside a section (the owner, 2026-12-02): a voyage's part, a voyage's
+palette, Reverie, Drift, a fable, the Bestiary's map. A section's own door (Palette's index, the
+Bestiary's, Posts, Voyage) has none; the browser's Back serves there. On a narrow screen the bar keeps
+the room the page belongs to in sight and lets the others go into the overflow menu first
+(`jquery.greedy-navigation.js`).
+
+Palette's Voyages control is a spaced-capital label with a fold button beside the list on a wide
+screen and a glass pill (`pill`) on a phone, where the list folds away: a difference the owner kept
+(2026-12-02).
+
 ## Inks and glass
 
 On `:root`, in `_sass/_tokens.scss`: `--ink`, `--ink-2`, `--ink-3` and `--line`; `--glass` and
@@ -73,12 +89,25 @@ The sun's gold (`--photobook-gold`) stays the book's own.
 In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabulary.md) amended by
 [0009](../_plan/decisions/0009-how-much.md). A new value takes a step; a literal is a step not yet named.
 
+<!-- scales:begin (made by scripts/components-scales.mjs: edit the steps, not this table) -->
 | Scale | Steps |
 |---|---|
-| Corners | `$radius-none` 0 (a print) · `$radius-hair` 3px · `$radius-picture` 8px (a picture inside an article) · `$border-radius` 10px (a control, a card, a panel) · `$radius-large` 18px (a card that is the scene) · `$radius-pill` 999px · `$radius-round` 50% (dots and discs, never a control: 0012) |
-| Durations | `$duration-fast` 0.15s · `$duration-base` 0.3s (a hover, a card's lift) · `$duration-slow` 0.6s (a print developing, a panel moving) · `$duration-arrive` 0.7s (words arriving) · `$duration-cover` 1s (the wide cover's words, fading in on `$cubic-bezier-smooth`) · `$duration-scene` 1.1s and over (a room's light, an opening) |
-| Shadows | `$shadow-rest` (a card at rest) · `$shadow-lifted` (a card under the pointer) |
-| Glass | `$glass-blur` 14px at 120% (the default) · `$glass-blur-thin` 6px (a small mark over a picture or code). 0002's `control` depth (12px) is folded into the default: the masthead's two buttons, the round tool and the hover tip are on `$glass-blur`. The Photobook's bar and panel (18px, 24px) are inherited as built |
+| Corners | `$border-radius` `10px` a control, a card, a panel (0009, pick 2) · `$radius-none` `0` a print (0009, pair 1) · `$radius-hair` `3px` (0002) · `$radius-picture` `8px` a picture inside an article (0009, pick 7) · `$radius-large` `18px` a card that is the scene (0009, pick 1) · `$radius-small` `6px` a small rectangle under 32 px tall (a tag, a type mark, the site's small buttons; the e-mail's own look keeps its own) (the owner, 2026-12-02) · `$radius-pill` `999px` (0002) · `$radius-round` `50%` dots and discs, never a control (0002; 0012) |
+| Words | `$tracking-caps` `0.22em` spaced capitals (a label, an onward link, a button in capitals) · `$tracking-caption` `0.18em` a caption's capitals · `$type-ui` `0.86rem` a control's words · `$type-ui-small` `0.72rem` the small print beside a control · `$tracking-small` `0.06em` the small print's spacing, with $type-ui-small |
+| Durations | `$duration-fast` `0.15s` (0002) · `$duration-base` `0.3s` a hover, a card's lift (0009, pick 5) · `$duration-slow` `0.6s` a print developing, a panel moving (0002) · `$duration-arrive` `0.7s` words arriving (0009, pick 6) · `$duration-cover` `1s` the wide cover's words, on $cubic-bezier-smooth (0002, narrowed by 0009) · `$duration-scene` `1.1s` a room's light, an opening, and over (0002) |
+| Fills | `--control-hover` `rgba(255, 255, 255, 0.16)` a glass control under the pointer (the round tool, the pill, the text button) · `--control-soft` `rgba(255, 255, 255, 0.1)` a bare control under the pointer (the menu's rooms, the quiet icon button, search) |
+| Shadows | `$shadow-rest` `0 6px 18px rgba(0, 0, 0, 0.45)` a card at rest (0009, pick 3) · `$shadow-lifted` `0 14px 32px rgba(0, 0, 0, 0.5)` a card under the pointer (0009, the lead's) |
+| Glass | `$glass-blur` `blur(14px) saturate(1.2)` the default glass (0009, pick 11) · `$glass-blur-thin` `blur(6px)` a small mark over a picture or code (0009, pick 11) |
+| Lines | `$icon-line` `1.5px` a chevron, a cross, a viewer's tool, the search mark (the owner, 2026-12-02) |
+<!-- scales:end -->
+
+The table is written from the steps' own comments in `_sass/_variables.scss` and `_sass/_tokens.scss`
+(`node scripts/components-scales.mjs`; the gate's "Catalogue's scales" fails when they part). Beside it:
+
+- `check-vocabulary-ratchet.py` refuses a new corner, curve, blur, focus ring, layer or spaced capital
+  written by hand.
+- 0002's `control` glass depth (12px) is folded into `$glass-blur`: the masthead's two buttons, the round
+  tool and the hover tip are on it. The Photobook's bar and panel (18px, 24px) are inherited as built.
 
 ## Motion
 

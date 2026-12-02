@@ -130,10 +130,10 @@
 /*
    Type-badge pill (shared shell)
    ==========================================================================
-   The "Post / Voyage / Portfolio / Other" pill shell, duplicated verbatim
-   between `.type-badge` (_type-badge.scss) and `.search-result__type`
-   (_search.scss) because the search panel renders its own markup client-side
-   and can't reuse the Liquid include. Shared here so the two can't drift.
+   The "Post / Voyage / Portfolio / Other" shell (size, padding, a small
+   rectangle's corners) of `.search-result__type` (_search.scss), which marks
+   each type in its colour (I009). Home's Recent Updates names the type in a
+   word with its mark (`.wn-kind`, the owner, 2026-12-02).
 */
 
 @mixin type-badge-shell {
@@ -145,7 +145,7 @@
   min-height: 1.32rem;
   min-width: 2rem;
   border: 1px solid rgba($primary-color, 0.18);
-  border-radius: $radius-pill;
+  border-radius: $radius-small; // a small rectangle (2026-12-02)
   background-color: rgba($primary-color, 0.07);
   color: mix(#fff, $primary-color, 22%);
   font-size: $type-size-8;
@@ -154,8 +154,3 @@
   letter-spacing: 0.015em;
 }
 
-@mixin type-badge-variant($border-color, $background-color, $text-color) {
-  border-color: $border-color;
-  background-color: $background-color;
-  color: $text-color;
-}

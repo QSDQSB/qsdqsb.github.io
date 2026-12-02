@@ -42,8 +42,9 @@
    hero's own measure, so the list starts where the title does. The row pointed at or focused shows its
    cover in the hero and lights its circle on the map (assets/js/bestiary/door.js, map-window.js).
 
-   From 1024 px the door is one screen: the hero over the map, the list in a column at the map's left,
-   scrolling in itself when the fables outgrow it, and the whole region fitted into the rest
+   From 1024 px the door is one screen (the owner, 2026-12-01, I008: "page doesnt' need to be
+   scrollable"): the hero over the map, the list in a column at the map's left, scrolling in itself when
+   the fables outgrow it, and the whole region fitted into the rest
    (.bestiary-map, the frame map-window.js fits it into). On a phone the page scrolls: the hero, the map,
    the list. */
 
@@ -337,6 +338,12 @@ html:has(body.fable-page) { background: var(--fable-ground); }
 body.fable-page {
   --control-soft: color-mix(in srgb, var(--fable-ink) 7%, transparent); // the soft fill a lit room or row answers with, in ink on paper
   --fable-oxblood: #7a2e2a; // what is written and walked: a story's place, its ring and its paths (map-window.js and atlas.js read it)
+  // The types' hues on paper (search's panel here is paper): the same families, darkened to 5.6:1 or more.
+  --type-post: var(--fable-oxblood);
+  --type-voyage: #2f5f55;
+  --type-fable: #5a4a72;
+  --type-portfolio: #3d5a73;
+  --type-other: var(--fable-ink);
   background: var(--fable-ground);
   color: var(--fable-ink);
 }
@@ -349,8 +356,9 @@ body.fable-page #main.fable-main {
 }
 
 // The door's hero is the house's, its name and line on the picture where every hero sets them, the
-// house's distance above its foot. On a wide screen it is two fifths of the screen, so the map below
-// shares the one screen.
+// house's distance above its foot, its words on the column as every room's (room-head). On a wide
+// screen it is two fifths of the screen, not a room's two thirds, so the map below shares the one
+// screen: the door is the one room whose head gives way (the owner's I008, kept 2026-12-02).
 .bestiary-door .page__hero--overlay {
   @include responsive-up(desktop) {
     height: 40dvh;
@@ -516,7 +524,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
     background: none;
     color: var(--fable-ink-3);
     font-size: max(0.7rem, 11px);
-    letter-spacing: 0.22em;
+    letter-spacing: $tracking-caps;
     box-shadow: none;
 
     &:hover { background: none; color: var(--fable-ink); }
@@ -564,8 +572,8 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
-  font: 400 0.72rem/1.35 $barlow-font-family;
-  letter-spacing: 0.06em;
+  font: 400 #{$type-ui-small}/1.35 $barlow-font-family;
+  letter-spacing: $tracking-small;
 
   a,
   a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }

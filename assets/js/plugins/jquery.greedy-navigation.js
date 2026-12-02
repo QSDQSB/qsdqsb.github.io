@@ -5,6 +5,9 @@
  * - Uses intrinsic width checks (scrollWidth/clientWidth) for flex+clipped nav.
  * - Pins brand item in visible links.
  * - Shows overflow toggle only when hidden links exist.
+ * - Keeps the room this page belongs to (the link masthead-intent.js marks aria-current) in the bar:
+ *   the others give way first, so a phone always shows where the reader is.
+ * - Every room keeps its place in the order, in the bar and in the overflow menu.
  */
 (function () {
   "use strict";
@@ -57,21 +60,40 @@
     }
   }
 
+  // Each room's place in the bar as written, so a room moved either way goes back to it.
+  visibleLinks.querySelectorAll(":scope > li").forEach(function (li, i) { li.dataset.navOrder = i; });
+
+  function order(li) { return Number(li.dataset.navOrder) || 0; }
+
+  function insertInOrder(list, item) {
+    var next = Array.prototype.find.call(list.querySelectorAll(":scope > li"), function (li) {
+      return order(li) > order(item);
+    });
+    list.insertBefore(item, next || null);
+  }
+
+  function isCurrent(li) {
+    return !!li.querySelector('a[aria-current="page"]');
+  }
+
   function moveLastVisibleToHidden() {
-    var items = visibleLinks.querySelectorAll(":scope > li:not(.masthead__menu-item--brand)");
+    var items = Array.prototype.slice.call(visibleLinks.querySelectorAll(":scope > li:not(.masthead__menu-item--brand)"));
     if (!items.length) return false;
 
-    var candidate = items[items.length - 1];
-    // Prepend preserves original nav order when items are restored.
-    hiddenLinks.prepend(candidate);
+    // The current room gives way last: only when it alone stands beside the brand and still does not fit.
+    var others = items.filter(function (li) { return !isCurrent(li); });
+    var candidate = (others.length ? others : items)[(others.length ? others : items).length - 1];
+    insertInOrder(hiddenLinks, candidate);
     return true;
   }
 
   function moveFirstHiddenToVisible() {
-    var item = hiddenLinks.querySelector(":scope > li");
-    if (!item) return false;
+    var hidden = Array.prototype.slice.call(hiddenChildren());
+    if (!hidden.length) return false;
 
-    visibleLinks.append(item);
+    // The current room comes back first; then the rest in their order.
+    var item = hidden.filter(isCurrent)[0] || hidden[0];
+    insertInOrder(visibleLinks, item);
     return true;
   }
 
@@ -206,6 +228,11 @@
     closeOverflowMenu();
     requestRebalance("viewport-" + phase);
   }, { passive: true });
+
+  // The current room is marked on DOMContentLoaded (masthead-intent.js): weigh the bar again then.
+  window.addEventListener("qsd:nav-current", function () { requestRebalance("current-marked"); });
+  // A page that shows or hides its ‹ (palette.js) changes the room the rooms have.
+  window.addEventListener("qsd:nav-changed", function () { requestRebalance("nav-changed"); });
 
   window.addEventListener("load", function () {
     requestRebalance("load");

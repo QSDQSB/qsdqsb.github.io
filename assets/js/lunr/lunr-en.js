@@ -340,8 +340,10 @@ function searchRenderResultsFound(resultdiv, totalCount, renderedCount) {
       var resultType = entry.result_type || searchGetResultTypeMeta(entry.collection);
       var resultTypeLabel = searchEscapeHtml(resultType.label || "Other");
       var resultTypeClass = String(resultType.className || "other").replace(/[^a-z0-9_-]/gi, "").toLowerCase();
-      // The word alone, in ink: no filled icon beside it.
+      // The type's mark and word, in the type's colour (lunr-store.js, searchTypeMarks; _search.scss).
+      var typeMark = (typeof searchTypeMarks !== "undefined" && searchTypeMarks[resultTypeClass]) || "";
       var typeMarkup = '<span class="search-result__type search-result__type--' + resultTypeClass + '" title="' + resultTypeLabel + '" aria-label="' + resultTypeLabel + '">' +
+        (typeMark ? '<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">' + typeMark + '</svg>' : '') +
         '<span class="search-result__type-label">' + resultTypeLabel + '</span>' +
       '</span>';
       // Shown only where it says more than the result's own line.

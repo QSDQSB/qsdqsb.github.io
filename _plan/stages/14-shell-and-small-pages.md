@@ -159,7 +159,7 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       navigation, the unused button and form classes, the modal, eight faces of a font no rule
       names, the unused utilities and gradients. With A05 in stage 2, whose note on three draft
       pull requests of August is read first.
-      *Built (picks-shell) but `_notices.scss`'s unused colours (stage 6's file), `$link-color` (Home's type badge) and `$link-color-hover` (the notices).*
+      *Built (picks-shell) but `_notices.scss`'s unused colours (stage 6's file), and `$link-color-hover` (the notices). `$link-color` went with Home's type badge on 2026-12-02.*
 
 ## What needs the owner
 

@@ -18,9 +18,16 @@
   --glass: rgba(10, 10, 12, 0.44);
   --glass-edge: rgba(255, 255, 255, 0.1);
   --control: rgba(255, 255, 255, 0.07);
-  --control-hover: rgba(255, 255, 255, 0.16);
+  --control-hover: rgba(255, 255, 255, 0.16); // a scale step: a glass control under the pointer (the round tool, the pill, the text button)
   // The soft, still fill a quiet control takes under the pointer (the menu's rooms and marks).
-  --control-soft: rgba(255, 255, 255, 0.1);
+  --control-soft: rgba(255, 255, 255, 0.1); // a scale step: a bare control under the pointer (the menu's rooms, the quiet icon button, search)
+  // A page's type, as its mark in search results says (the owner, 2026-12-02: the mark and its word in the
+  // colour, a hairline in it, no fill). Muted house hues, each 6:1 or more on the panel's ground.
+  --type-post: #c9897d; // oxblood, lifted for the dark
+  --type-voyage: #7fb3a6; // verdigris
+  --type-fable: #b3a2c9; // smoke-violet
+  --type-portfolio: #8ea9c8; // lapis
+  --type-other: var(--ink-2);
   // The site's two curves, for scripts too (the palette page reads them), so one vocabulary of motion.
   --ease-standard: #{$cubic-bezier-standard};
   --ease-smooth: #{$cubic-bezier-smooth};
