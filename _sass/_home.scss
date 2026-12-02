@@ -814,7 +814,10 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.15rem;
-  font: 400 0.8rem $barlow-font-family;
+  // The small print's step: a quiet word over a title, not a second heading (the owner, 2026-12-02:
+  // "the font should be smaller for the page type").
+  font: 400 $type-ui-small $barlow-font-family;
+  letter-spacing: $tracking-small;
   color: rgba($primary-color, 0.72);
 }
 // The word belongs to its title: the smallest gap on the card, as the Reverie card's (the owner, 2026-12-02:
