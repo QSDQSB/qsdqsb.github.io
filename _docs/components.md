@@ -89,7 +89,9 @@ In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabu
 | Scale | Steps |
 |---|---|
 | Corners | `$radius-none` 0 (a print) · `$radius-hair` 3px · `$radius-picture` 8px (a picture inside an article) · `$border-radius` 10px (a control, a card, a panel) · `$radius-large` 18px (a card that is the scene) · `$radius-pill` 999px · `$radius-round` 50% (dots and discs, never a control: 0012) |
+| Words (2026-12-02) | `$type-ui` 0.86rem (a control's words) · `$type-ui-small` 0.72rem (the small print beside a control) · `$tracking-caps` 0.22em (spaced capitals) · `$tracking-caption` 0.18em (a caption's capitals) · `$tracking-small` 0.06em (the small print). `check-vocabulary-ratchet.py` refuses a new spaced capital written by hand |
 | Durations | `$duration-fast` 0.15s · `$duration-base` 0.3s (a hover, a card's lift) · `$duration-slow` 0.6s (a print developing, a panel moving) · `$duration-arrive` 0.7s (words arriving) · `$duration-cover` 1s (the wide cover's words, fading in on `$cubic-bezier-smooth`) · `$duration-scene` 1.1s and over (a room's light, an opening) |
+| Fills | `--control-hover` (a glass control under the pointer: the round tool, the pill, the text button) · `--control-soft` (a bare control: the menu's rooms, the quiet icon button, search) |
 | Shadows | `$shadow-rest` (a card at rest) · `$shadow-lifted` (a card under the pointer) |
 | Glass | `$glass-blur` 14px at 120% (the default) · `$glass-blur-thin` 6px (a small mark over a picture or code). 0002's `control` depth (12px) is folded into the default: the masthead's two buttons, the round tool and the hover tip are on `$glass-blur`. The Photobook's bar and panel (18px, 24px) are inherited as built |
 

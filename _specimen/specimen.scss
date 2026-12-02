@@ -24,6 +24,10 @@
 .specimen__lede,
 .spec-lede { @include lede; }
 .spec-onward { @include onward-links; }
+.spec-caps { @include eyebrow; }
+.spec-caption { margin: 0; font: 500 max(0.6rem, 11px) $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--ink-3); }
+.spec-ui { margin: 0; font: 500 $type-ui $barlow-font-family; letter-spacing: 0.02em; color: var(--ink-2); }
+.spec-ui-small { margin: 0; font: 400 $type-ui-small $barlow-font-family; letter-spacing: $tracking-small; color: var(--ink-3); }
 
 .specimen__part { margin-top: 3.5rem; }
 .specimen__h { margin: 0 0 1.2rem; color: var(--ink); font: 600 1.1rem/1.3 $barlow-font-family; }
