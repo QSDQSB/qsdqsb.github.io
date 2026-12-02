@@ -816,9 +816,10 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   margin-bottom: 0.15rem;
   // The small print's step: a quiet word over a title, not a second heading (the owner, 2026-12-02:
   // "the font should be smaller for the page type").
+  // Regular Barlow that reads as regular over a photograph: nearly opaque and unspaced, so the small
+  // word does not thin out (the owner, 2026-12-02: "it shouldn't use thin font, regular Barlow is ok").
   font: 400 $type-ui-small $barlow-font-family;
-  letter-spacing: $tracking-small;
-  color: rgba($primary-color, 0.72);
+  color: rgba($primary-color, 0.92);
 }
 // The word belongs to its title: the smallest gap on the card, as the Reverie card's (the owner, 2026-12-02:
 // "the page-type distance to title is too long").
