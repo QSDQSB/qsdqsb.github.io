@@ -459,7 +459,9 @@
 .toc__menu {
   transition: opacity 0.5s cubic-bezier(0.39, 0.575, 0.565, 1);
   list-style: none;
-  font-size: 15px;
+  // As dense as it was on 2026-11-27, which the owner asked back (2026-12-02: "we didn't have this extra
+  // padding and the font was not this thin"): Barlow at 0.8rem, rows one line tall.
+  font-size: 0.8rem;
   font-weight: 400;
   a {
     color: $light-gray;
@@ -467,7 +469,7 @@
     display: block;
     border-radius: $radius-hair;
     padding: 0.5em 1em 0.5em 1.5em; // the list's indent is in the words, so the row runs to the frame's edge
-    line-height: 1.35; // room for a second line
+    line-height: 1.2; // a second line, where a name needs one, still clears the first
     border-bottom: 1px solid darken($border-color, 0.5);
     // A row of a table, as a room of the menu: under the pointer it answers with a soft, still fill.
     background: none;
@@ -499,12 +501,7 @@
 
   li ul li ul li ul li ul li ul > li a {
     padding-left: calc(3rem + 3em);
-    font-size: 14px;
-  }
-
-  // Above the text, where a finger opens it, a row is tall enough to tap (44 px).
-  @include responsive-down(wide) {
-    a { padding-top: 0.95rem; padding-bottom: 0.95rem; }
+    font-size: 0.75rem;
   }
 }
 
