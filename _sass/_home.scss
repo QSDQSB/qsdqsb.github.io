@@ -543,7 +543,9 @@ body.layout--home { padding-bottom: 0; }
   margin-bottom: clamp(0.7rem, 1.8vw, 1.3rem);
 }
 .home__section-head .home__plate { margin: 0; }   /* the plate mark heads the section here — no stacked gap */
-.home__note { font-family: $line-serif-family; font-size: $type-size-6; color: rgba($primary-color, 0.58); }
+// The plate's words in Chinese: its size, ink and spacing, so the two read as one label (the owner, 2026-12-02:
+// "this new-folder Chinese note should follow the size / colour of the recent release text").
+.home__note { @include eyebrow; color: rgba($h2-color, 0.72); }
 
 /* ---------------- The destination index ---------------- */
 .home__index { padding: clamp(4rem, 10vh, 9rem) 0 clamp(3.5rem, 8vh, 6rem); }
