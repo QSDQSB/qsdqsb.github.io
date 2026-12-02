@@ -171,8 +171,7 @@
 	background: rgba(255, 255, 255, 0.05);
 	border-radius: $radius-large; // a cover is the scene: 18 px at every width (the owner, 2026-12-02)
   padding: clamp(1.25rem, 3vw, 2rem);
-  align-items: flex-start;
-  display: flex;
+  display: block; // the words in plain flow: title, read time, excerpt (a column on touch, below)
   box-sizing: border-box;
   --bg-filter-opacity: 0.32;
   background-size: cover;
@@ -200,7 +199,7 @@
     transition: inherit;
   }
 
-  * p {
+  p {
     transition: inherit;
     text-shadow: 0 1px 4px rgba(0,0,0,0.45); // safety net against edge-case photos; scrim above does most of the contrast work
     font-size: $type-size-8;
@@ -216,10 +215,10 @@
       aspect-ratio: 3.3;
     }
     transform: scale(1.03) translateY(-0.25em);
-    .content h3 {
+    h3 {
       transform: translateY(-0.25em);
     }
-    .content .sci,
+    .card__excerpt,
     .readtime,
     .date {
       opacity: 1;
@@ -232,64 +231,57 @@
     box-shadow: $shadow-lifted;
   }
 
-  .content {
-    position: relative; // stack above the ::before scrim
-    transform: translateY(0);
+  // The words stand above the ::before scrim: each is lifted by its own position (the date by its absolute one).
+  h3 {
+    position: relative;
     transition: inherit;
+    transform: translateY(0);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5); // safety net; scrim above does most of the contrast work
+    text-align: left;
+    margin-bottom: 0;
+    margin-top: clamp(0rem, 1vw, 0.5em);
+    font-size: clamp(1.3em, 2.4vw, 1.7em);
+    color: $text-color;
+    font-family: $global-font-family;
+  }
 
-    h3 {
-      transition: inherit;
-      transform: translateY(0);
-      text-shadow: 0 1px 4px rgba(0,0,0,0.5); // safety net; scrim above does most of the contrast work
-      text-align: left;
-      margin-bottom: 0;
-      margin-top: clamp(0rem, 1vw, 0.5em);
-      font-size: clamp(1.3em, 2.4vw, 1.7em);
-      color: $text-color;
-      font-family: $global-font-family;
-    }
+  // The excerpt: serif, hidden until the cover rises.
+  .card__excerpt {
+    position: relative;
+    font-family: $line-serif-family;
+    transition: inherit;
+    opacity: 0;
+    margin: 0;
+    // Touch has no hover to reveal it, so the excerpt rests at the foot of the
+    // cover: at most two upright lines, kept clear of the date in the right-hand
+    // corner, with no rule above them (the owner, 2026-12-02). Desktop keeps the hover reveal.
+    @include responsive-coarse-pointer {
+      opacity: 1;
+      margin-top: auto;
+      padding: 0.9rem 5.5rem 0 0;
 
-    .sci {
-      font-family: $line-serif-family;
-      transition: inherit;
-      opacity: 0;
-      margin: 0;
-      // Touch has no hover to reveal it, so the excerpt rests at the foot of the
-      // cover: at most two upright lines, kept clear of the date in the right-hand
-      // corner, with no rule above them (the owner, 2026-12-02). Desktop keeps the hover reveal.
-      @include responsive-coarse-pointer {
-        opacity: 1;
-        margin-top: auto;
-        padding: 0.9rem 5.5rem 0 0;
-
-        p {
-          display: -webkit-box;
-          -webkit-box-orient: vertical;
-          -webkit-line-clamp: 2;
-          overflow: hidden;
-          margin: 0;
-          font-size: 0.8rem;
-          line-height: 1.45;
-          color: rgba($text-color, 0.84);
-        }
+      p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: rgba($text-color, 0.84);
       }
     }
   }
 
   // The cover grows a quiet foot for the excerpt on touch: a little taller,
-  // the content spanning it top to bottom, and a deeper scrim under the words.
+  // the words a column spanning it top to bottom, and a deeper scrim under them.
   @include responsive-coarse-pointer {
     min-height: 9.5rem;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
 
     &::before {
       background: linear-gradient(180deg, rgba(0,0,0,0) 22%, rgba(0,0,0,0.62) 100%);
-    }
-
-    .content {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
     }
   }
   .date {
@@ -311,6 +303,7 @@
     padding: 0;
     // Revealed with the excerpt on hover, so the cover at rest is title alone.
     // Touch has no hover, and the excerpt is the one line it keeps: no read time there.
+    position: relative;
     opacity: 0;
     @include responsive-coarse-pointer {
       display: none;
@@ -591,21 +584,20 @@ a.word_card--link {
 // Still for a reader who asked: the cover's words still appear, nothing rises or grows.
 @include responsive-reduced-motion {
   .card,
-  .card .content,
-  .card .content h3 { transition: none; }
+  .card h3 { transition: none; }
   :is(.card:hover, .card:focus-within) {
     transform: none;
     @include responsive-up(tablet) { aspect-ratio: 3.5; } // its resting shape: nothing changes shape
   }
-  :is(.card:hover, .card:focus-within) .content h3 { transform: none; }
+  :is(.card:hover, .card:focus-within) h3 { transform: none; }
 }
 html.motion-off {
-  .card, .card .content, .card .content h3 { transition: none; }
+  .card, .card h3 { transition: none; }
   :is(.card:hover, .card:focus-within) {
     transform: none;
     @include responsive-up(tablet) { aspect-ratio: 3.5; }
   }
-  :is(.card:hover, .card:focus-within) .content h3 { transform: none; }
+  :is(.card:hover, .card:focus-within) h3 { transform: none; }
 }
 @include responsive-reduced-motion {
   .wheel_of_fortune:hover,
