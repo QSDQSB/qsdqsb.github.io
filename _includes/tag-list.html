@@ -12,21 +12,20 @@
   {% assign tag_hashes = (page_tags | split: ',' | sort:0) %}
   {% if page.collection == "posts" %}
     {% assign path_to_tag = site.tag_archive.path %}
-    {% assign tag_palettes = site.data.tag_colours.post_tag_colours %}
   {% else %}
     {% assign path_to_tag = site.tag_voyage.path %}
-    {% assign tag_palettes = site.data.tag_colours.voyage_tag_colours %}
   {% endif %}
-  <div class="page__taxonomy translucent_border">
-    <i class="fa fa-fw fa-tags" aria-hidden="true"></i>
+  {%- comment -%} The tags as the tag pages set them: each its emoji, a space, its name, in the one
+  ink every tag wears (_components.scss `tag`). No frame round them and no mark before them: a tag
+  says what it is. The emoji is the tag's first character, as tag-page.html takes it. {%- endcomment %}
+  <div class="page__taxonomy">
     <span itemprop="keywords">
     {% for hash in tag_hashes %}
       {% assign keyValue = hash | split: '#' %}
       {% capture tag_word %}{{ keyValue[1] | strip_newlines }}{% endcapture %}
-      <!-- Fetch tag colour -->
-        {% assign tag_colour = tag_palettes[tag_word] %}
+      {%- assign tag_name = tag_word | slice: 1, 200 | url_encode | remove: "%EF%B8%8F" | url_decode | strip -%}
       <a href="{{ base_path }}{{ tag_word | slugify | prepend: path_type | prepend: path_to_tag }}"
-          class="page__taxonomy-item" style="{% if tag_colour %} --tag-color: {{ tag_colour | append: 'bf' }}; {% endif %}" rel="tag">{{ tag_word }}</a>{% unless forloop.last %}<span class="sep"> </span>{% endunless %}
+          class="page__taxonomy-item" rel="tag"><span class="page__taxonomy-emoji" aria-hidden="true">{{ tag_word | slice: 0, 1 }}&#xFE0F;</span>{{ tag_name }}</a>{% unless forloop.last %}<span class="sep"> </span>{% endunless %}
     {% endfor %}
     </span>
   </div>

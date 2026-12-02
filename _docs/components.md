@@ -14,7 +14,7 @@ That is what made it look like a different site (2026-09-27).
 
 | Piece | Mixin | For | Used by |
 |---|---|---|---|
-| Eyebrow | `eyebrow` | The spaced-capital label above a title or section (never under 11px) | `.photobook-kicker`, `.colour-kicker` |
+| Eyebrow | `eyebrow` | The spaced-capital label above a title or section (never under 11px), spaced `$tracking-caps` (0.22em) as every spaced capital is: onward links, a button in capitals | `.photobook-kicker`, `.colour-kicker` |
 | Display title | `display-title` | A page's title, as every hero page and book cover sets it | `.photobook-cover__title h1`, `.colour-head h1` |
 | Lede | `lede` | The line under a title, in Playfair upright as every hero's line is (font only; the page sets width and colour). No page sets a line in Didot italic (Q24, 2026-11-27) | `.colour-lede`, `.utils-list p`, a gloss's Latin line, the 404's line, a proclamation's subject |
 | Onward links | `onward-links` | Spaced-capital links over hairlines, in a wrapping row; no arrow after one | `.photobook-colophon__onward`, `.colour-next`, `.site-colophon__links` |
@@ -35,6 +35,7 @@ That is what made it look like a different site (2026-09-27).
 | Segmented toggle | class `.photobook-sheet__order` | Two or three exclusive choices in spaced capitals (Sequence / Colour) | the book's sheet, the palette page |
 | Tooltip | `data-tip` (+ `data-tip-side`), `assets/js/photobook/tip.js` | Naming an icon control after a pause; pointer only | masthead ‹, lightbox, colophon, rail |
 | Palette strip | class `.palette-strip` | A palette as a thin bar with its hex codes | specs panel, colophon |
+| Colour mark | `vat()` (`assets/js/colour/vat.js`) / a flat dot | **The rule (the owner, 2026-12-02):** a round, blurred vat stands for a set of colours (a voyage's or a photograph's palette); a flat dot stands for one exact colour (a hex). Never the other way round | Palette's rail, list and cards (vats); Reverie's Nearby and Drift's colour (dots) |
 | Tag | `tag` (+ `tag-lit`) | One look for every tag: ink, a one-pixel line, no fill and no colour; under the pointer it only brightens (0009) | the specimen page; a post's tags in stage 6; the tag pages' line of tags (`_includes/tag-page.html`) |
 | Text button | `text-button($quiet)` (+ `text-button-lit`, `-pressed`, `-unavailable`) | A button with words: a rounded rectangle of 10 px, solid (a glass-white fill) or quiet (none until the pointer); never a pill (0009, pick 2) | the specimen page; the chrome's buttons as they move onto it (stage 2) |
 
@@ -60,6 +61,18 @@ That is what made it look like a different site (2026-09-27).
 Every piece is drawn in every state on the specimen page (`_specimen/`, built by
 `npm run visual:build` only and shot by the pixel harness as `specimen`), so a change to a piece
 shows there before any page adopts it.
+
+## The way back
+
+The masthead's ‹ stands only inside a section (the owner, 2026-12-02): a voyage's part, a voyage's
+palette, Reverie, Drift, a fable, the Bestiary's map. A section's own door (Palette's index, the
+Bestiary's, Posts, Voyage) has none; the browser's Back serves there. On a narrow screen the bar keeps
+the room the page belongs to in sight and lets the others go into the overflow menu first
+(`jquery.greedy-navigation.js`).
+
+Palette's Voyages control is a spaced-capital label with a fold button beside the list on a wide
+screen and a glass pill (`pill`) on a phone, where the list folds away: a difference the owner kept
+(2026-12-02).
 
 ## Inks and glass
 

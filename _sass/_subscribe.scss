@@ -172,7 +172,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   font-family: $barlow-font-family;
   font-weight: 500;
   font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: $intriguing-word-color;
   transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
@@ -396,8 +396,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     &::placeholder { color: rgba($text-color, 0.55); font-size: 1rem; }
   }
   .subscribe-slip__send {
-    padding: 0.75rem 1.4rem;
-    font-size: 0.78rem;
+    padding: 0.75rem 1.4rem; // larger on its own page; its words the slip's size (2026-12-02)
   }
 }
 

@@ -422,6 +422,12 @@ settled"):
   second layer component, we should be able to go back to the first layer (bestiary) via the back
   button on the masthead menu, same logic as voyage. This should be a consistent ui rule". A voyage's
   part, a fable and the Bestiary's map each carry the masthead's back chevron (`masthead_back_url`).
+- 2026-12-02 · **The chevron only inside a section; a section's own door has none.** Asked whether
+  Palette (a room of the menu bar) keeps its ‹ while the Bestiary's door has none: "Only inside a
+  section". Palette's index hides it; a voyage's palette, Reverie and Drift keep it. With it, a phone's
+  menu bar always shows the room the page belongs to (a fault, fixed the same day).
+- 2026-12-02 · Palette's Voyages control may differ by width (a spaced-capital label on a wide screen,
+  a glass pill on a phone): "Keep the difference".
 
 ### The Bestiary (2026-12-01)
 - **Paper, always.** "the bestiary part should remain this ancient vibe, thus no need for dark mode
@@ -441,6 +447,11 @@ settled"):
   a shortcut the browser owns. Said of those two; taken as the rule for any page's keys unless the owner
   says otherwise.
 - A colour no photograph holds shows the most adjacent match. It never shows nothing.
+- 2026-12-02 · **A colour has two marks, each with its meaning:** a round blurred vat for a set of
+  colours (a palette), a flat dot for one exact colour (a hex). Asked to choose a rule or one form:
+  "Write a rule".
+- 2026-12-02 · The tag pages keep their titles ("Posts by Tags", "Categorised Voyages"); their links
+  may say "Posts by tag" and "Voyages by tag". Asked: "Keep the titles".
 - A link inside a page's text is brass, with a hairline underline (Q9, option B, picked from three
   prototypes on the command centre). Blue leaves the text.
 

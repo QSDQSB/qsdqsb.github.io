@@ -48,6 +48,15 @@ async function main() {
   // The masthead's way back (_layouts/default.html, from the page's masthead_back_*): to the voyages
   // on the page of every palette, to the book on a voyage's.
   if (back) { back.dataset.home = back.getAttribute('href'); back.dataset.homeLabel = back.getAttribute('aria-label'); }
+  // The owner, 2026-12-02: a ‹ only inside a section. The index of every palette is a section's own
+  // door, as the Bestiary's is, so it has none; a voyage's palette is inside it, and has one.
+  const nav = back?.closest('.greedy-nav');
+  const showBack = (on) => {
+    if (!back || back.hidden === !on) return;
+    back.hidden = !on;
+    nav?.classList.toggle('greedy-nav--has-back', on);
+    window.dispatchEvent(new CustomEvent('qsd:nav-changed'));
+  };
   const backTo = (href, label) => { if (!back || !href) return; back.href = href; back.setAttribute('aria-label', label); back.dataset.tip = label; delete back.dataset.along; };
   // Back the way the reader came, when that is where ‹ leads (the voyage's own book, or the page they
   // came in from): through the history, so the page is found as they left it, over the voyages taken
@@ -77,6 +86,7 @@ async function main() {
     titleText.textContent = "QSD's Palette";
     lead.hidden = false;
     if (came) along(backLabel(came)); else backTo(back?.dataset.home, back?.dataset.homeLabel);
+    showBack(false);
     kicker.textContent = 'From the voyages';
     // By place, as the list beside it: a trip's parts under its name, the voyages between trips
     // together. Each a way to its palette: its vat (poured as it nears the screen), name and bar.
@@ -94,6 +104,7 @@ async function main() {
     document.title = document.title.replace(/^[^·]*·/, `QSD’s Palette for ${name} ·`);
     // The masthead's ‹ goes back to the voyage's book, to the frame the reader came from when there was one.
     backTo(`${page.url}${at ? `#${encodeURIComponent(at)}` : ''}`, `Back to ${name}`);
+    showBack(true);
     if (came?.pathname === new URL(page.url, location.href).pathname) along(`Back to ${name}`);
     else if (prevShown === '') along("Back to QSD's Palette", location.pathname, 1); // opened from the overview
     titleText.textContent = `QSD's Palette for ${name}`;

@@ -278,6 +278,8 @@ html.is-resizing {
 
   &:hover { background: var(--control-soft); }
 }
+// Hidden where a page is a section's own door (palette.js on the index of every palette).
+.masthead__back[hidden] { display: none; }
 
 .masthead__brand-logo {
   display: inline-flex;

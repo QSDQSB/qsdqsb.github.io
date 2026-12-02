@@ -15,7 +15,7 @@
 @mixin eyebrow {
   margin: 0;
   font: 500 max(0.62rem, 11px)/1 $barlow-font-family;
-  letter-spacing: 0.24em;
+  letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: var(--photobook-ink-2);
 }
@@ -109,7 +109,7 @@ html.motion-off .chevrons path { opacity: 0.7; animation: none; }
     // rest, lit from the left under the pointer.
     @include link-line(var(--photobook-line, #{$darker-gray}));
     font: 500 max(0.62rem, 11px) $barlow-font-family;
-    letter-spacing: 0.22em;
+    letter-spacing: $tracking-caps;
     text-transform: uppercase;
     color: var(--photobook-ink-2, #{$light-gray});
   }

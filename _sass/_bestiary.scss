@@ -516,7 +516,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
     background: none;
     color: var(--fable-ink-3);
     font-size: max(0.7rem, 11px);
-    letter-spacing: 0.22em;
+    letter-spacing: $tracking-caps;
     box-shadow: none;
 
     &:hover { background: none; color: var(--fable-ink); }

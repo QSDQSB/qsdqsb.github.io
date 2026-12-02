@@ -196,7 +196,7 @@
 
   dt {
     font: 500 max(0.6rem, 11px) $barlow-font-family;
-    letter-spacing: 0.22em;
+    letter-spacing: $tracking-caps;
     text-transform: uppercase;
     color: var(--photobook-ink-2);
   }
@@ -222,7 +222,7 @@
   border-block: 1px solid rgba(233, 229, 219, 0.09);
   color: var(--film);
   font: 500 max(0.56rem, 11px)/1 $barlow-font-family;
-  letter-spacing: 0.22em;
+  letter-spacing: $tracking-caps;
   text-transform: uppercase;
   white-space: nowrap;
 
@@ -799,7 +799,7 @@ html.is-reordering::view-transition-group(*) {
     border: 0;
     background: none;
     font: 500 max(0.62rem, 11px) $barlow-font-family;
-    letter-spacing: 0.22em;
+    letter-spacing: $tracking-caps;
     text-transform: uppercase;
     color: var(--photobook-ink-3);
     cursor: pointer;
@@ -1307,7 +1307,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 
 .photobook-lightbox__city {
   font: 500 max(0.6rem, 11px) $barlow-font-family;
-  letter-spacing: 0.22em;
+  letter-spacing: $tracking-caps;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--photobook-ink-3);
@@ -1578,7 +1578,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 .photobook-specs__city {
   grid-column: 1;
   font: 500 max(0.58rem, 11px) $barlow-font-family;
-  letter-spacing: 0.22em;
+  letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: var(--photobook-ink-3);
 }
