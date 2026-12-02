@@ -817,8 +817,9 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   font: 400 0.8rem $barlow-font-family;
   color: rgba($primary-color, 0.72);
 }
-// Over a cover, the word stands clear of the title as the badge it replaced did.
-.wn-card .wn-body > .wn-kind { align-self: flex-start; margin-bottom: 0.55rem; }
+// The word belongs to its title: the smallest gap on the card, as the Reverie card's (the owner, 2026-12-02:
+// "the page-type distance to title is too long").
+.wn-card .wn-body > .wn-kind { align-self: flex-start; }
 .wn-named {
   @include eyebrow;
   color: rgba($primary-color, 0.86);
