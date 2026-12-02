@@ -255,21 +255,12 @@
       opacity: 0;
       margin: 0;
       // Touch has no hover to reveal it, so the excerpt rests at the foot of the
-      // cover: a brass hairline, then at most two upright lines, kept clear of
-      // the date in the right-hand corner. Desktop keeps the hover reveal.
+      // cover: at most two upright lines, kept clear of the date in the right-hand
+      // corner, with no rule above them (the owner, 2026-12-02). Desktop keeps the hover reveal.
       @include responsive-coarse-pointer {
         opacity: 1;
         margin-top: auto;
         padding: 0.9rem 5.5rem 0 0;
-
-        &::before {
-          content: "";
-          display: block;
-          width: 1.25rem;
-          height: 1px;
-          margin-bottom: 0.5rem;
-          background: rgba($intriguing-word-color, 0.7);
-        }
 
         p {
           display: -webkit-box;
