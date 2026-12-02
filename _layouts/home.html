@@ -7,7 +7,7 @@ layout: default
 {% comment %} Three scroll-snap panels (hero · What's New · index), each exactly one
 screen. The snap container is <html.home-snap> (set in default.html) so window
 scroll — and masthead-intent.js — keeps working; a panel whose content is taller
-than the screen scrolls it inside its .home__panel-body. {% endcomment %}
+than the screen scrolls it inside its .home__panel-body, but the index grows and the page scrolls on to it. {% endcomment %}
 <div id="main" role="main" class="home home--reel">
 
   {%- capture hero_src %}{% include home/hero-src.html %}{% endcapture %}
