@@ -820,6 +820,10 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   // word does not thin out (the owner, 2026-12-02: "it shouldn't use thin font, regular Barlow is ok").
   font: 400 $type-ui-small $barlow-font-family;
   color: rgba($primary-color, 0.92);
+
+  // The type's mark (_data/type_marks.yml), in the word's ink. 14 px beside a 13 px word: its line about
+  // the site's 1.5 px.
+  svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
 }
 // The word belongs to its title: the smallest gap on the card, as the Reverie card's (the owner, 2026-12-02:
 // "the page-type distance to title is too long").

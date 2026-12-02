@@ -465,7 +465,8 @@ settled"):
   feather, Portfolio lapis and a plane, Other ink and the cat.
 - 2026-12-02 · **Home's Recent Updates names a page's type in a plain word**: "The colour and page type
   box shouldn't show in recent updates . Only a word suffices." No box, no colour, no mark there; the
-  word as the Reverie card names itself.
+  word as the Reverie card names itself. Then: "Attach the logo as well for page type" (the mark
+  search draws, in the word's ink, no colour) and "No need for reverie page type to display".
 - 2026-12-02 · **A small rectangle takes 6 px corners** (a tag, a type mark, a small button: anything
   under about 32 px tall): "the tag border radius is too round compare to the length". Picked 6 px over
   3 and 4.

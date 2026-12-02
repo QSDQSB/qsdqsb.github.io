@@ -44,9 +44,10 @@
         <div class="wn-media"></div>
         <div class="wn-scrim"></div>
         <div class="wn-body">
-          {%- comment -%} The type in a word, as the Reverie card names itself: no box, no colour, no mark (the owner, 2026-12-02). {%- endcomment -%}
-          {%- case doc.collection -%}{%- when 'posts' -%}{%- assign kind = 'Post' -%}{%- when 'voyage', 'subvoyage' -%}{%- assign kind = 'Voyage' -%}{%- when 'bestiary' -%}{%- assign kind = 'Fable' -%}{%- when 'portfolio' -%}{%- assign kind = 'Portfolio' -%}{%- else -%}{%- assign kind = '' -%}{%- endcase -%}
-          {%- if kind != '' %}<span class="wn-kind">{{ kind }}</span>{% endif %}
+          {%- comment -%} The type in a word with its mark (_data/type_marks.yml, as search's results draw it), in the
+          word's own ink: no box, no colour (the owner, 2026-12-02). {%- endcomment -%}
+          {%- case doc.collection -%}{%- when 'posts' -%}{%- assign kind = 'Post' -%}{%- assign mark = 'post' -%}{%- when 'voyage', 'subvoyage' -%}{%- assign kind = 'Voyage' -%}{%- assign mark = 'voyage' -%}{%- when 'bestiary' -%}{%- assign kind = 'Fable' -%}{%- assign mark = 'fable' -%}{%- when 'portfolio' -%}{%- assign kind = 'Portfolio' -%}{%- assign mark = 'portfolio' -%}{%- else -%}{%- assign kind = '' -%}{%- endcase -%}
+          {%- if kind != '' %}<span class="wn-kind"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">{{ site.data.type_marks[mark] }}</svg>{{ kind }}</span>{% endif %}
           <h3>{{ doc.title }}</h3>
           {% if doc.excerpt and doc.excerpt != "" %}<p class="wn-ex">{{ doc.excerpt | strip_html | strip_newlines | truncatewords: 16 }}</p>{% endif %}
         </div>
@@ -60,7 +61,6 @@
       <div class="wn-dye" aria-hidden="true"></div>
       <div class="wn-scrim"></div>
       <div class="wn-body">
-        <span class="wn-kind">Reverie</span>
         <p class="wn-named">{{ pick[0] }}</p>
         <h3 class="wn-hex">#{{ pick[1] | upcase }}</h3>
       </div>

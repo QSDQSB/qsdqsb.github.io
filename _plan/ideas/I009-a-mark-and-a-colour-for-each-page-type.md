@@ -30,7 +30,7 @@ Where: search results; search's suggestions; Home's Recent Updates; a page's own
 |---|---|---|---|
 | Search results | The type's word in ink, in a 10 px frame | The type's mark and word in its colour, a hairline in it, no fill, 6 px corners | small: one label per result |
 | `_tokens.scss` | No type hues | `--type-post`, `--type-voyage`, `--type-fable`, `--type-portfolio`, `--type-other`; darker on the Bestiary's paper | small: five tokens |
-| Home's Recent Updates | A quiet label with a filled icon | The type in a plain word, no box, colour or mark (the owner, 2026-12-02) | small |
+| Home's Recent Updates | A quiet label with a filled icon | The type's mark and word in the word's ink, no box, no colour; the Reverie card without a type word (the owner, 2026-12-02) | small |
 | Search's suggestions, a page's head | Their quiet labels | Unchanged (not picked) | none |
 
 ## Can it be delivered
