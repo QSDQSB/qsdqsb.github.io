@@ -301,7 +301,7 @@ qsd-cat::part(say) {
   gap: 0.35em;
   padding: 0.32em 0.7em;
   border: 1px solid var(--ink-3);
-  border-radius: $border-radius;
+  border-radius: $radius-small; // a small rectangle (the owner, 2026-12-02: 6 px, over 3 and 4)
   background: none;
   color: var(--ink-2);
   font: 500 #{$type-ui}/1.2 $barlow-font-family;

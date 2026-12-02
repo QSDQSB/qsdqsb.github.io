@@ -454,9 +454,18 @@ settled"):
   "fit and fold" (A: framed chips, "All" first, as many as fit, "+N" unfolding the rest beneath it,
   over B, an unframed line with chevrons); a room's head stands "on the reading column" (B: its title
   on the left edge of what is read next, at two thirds as before, one label at most, over A, the
-  page's edge); every interface mark is drawn at **1.5 px** (over 1.1 and 1.3); a cover card's
+  page's edge; the Bestiary's door keeps its two-fifths head on a wide screen, so it stays one screen
+  as I008 asked); every interface mark is drawn at **1.5 px** (over 1.1 and 1.3); a cover card's
   corners are **18 px at every width** (over 10 px and the fluid 10 to 17 px); the viewer's hover label
   and phone sheet take a control's 10 px and its frame preview a picture's 8 px ("Move all three").
+- 2026-12-02 · **A page's type has a mark and a colour where types mix** (I009): "I think we should
+  assign the logo and colour for each page type". Picked from mockups: the mark and its word in the
+  type's colour, a hairline in it, **no fill** (B, over ink alone and a faint tint), in **search
+  results** only. Post oxblood and a cup, Voyage verdigris and a cable car, Fable smoke-violet and a
+  feather, Portfolio lapis and a plane, Other ink and the cat.
+- 2026-12-02 · **A small rectangle takes 6 px corners** (a tag, a type mark, a small button: anything
+  under about 32 px tall): "the tag border radius is too round compare to the length". Picked 6 px over
+  3 and 4.
 - 2026-12-02 · The comment system, never switched on, is retired ("Retire it"), as sharing was.
 - 2026-12-02 · The tag pages keep their titles ("Posts by Tags", "Categorised Voyages"); their links
   may say "Posts by tag" and "Voyages by tag". Asked: "Keep the titles".

@@ -30,6 +30,7 @@ re-shape the Photobook's built pieces (see "Not settled").
 |---|---|---|---|
 | `none` | 0 | A print | Pair 1, score 1 |
 | `hair` | 3 px | As 0002 | Not asked |
+| `small` | 6 px | A small rectangle: a tag, a type mark, the site's small buttons (under about 32 px tall) | The owner, 2026-12-02, from pictures of 10, 6, 4 and 3 px: "the tag border radius is too round compare to the length". New step |
 | `picture` | 8 px | A picture inside an article | Pick 7 (B, of square, 8 and 16 px). New step |
 | `soft` | 10 px | A control. A card. A panel of glass (0002) | Pick 2 (B, "A rounded rectangle, soft: 10 px", over one of 4 px and over "A pill, and a round tool"). Pick 1 (B, of 4, 10 and 18 px) |
 | `large` | 18 px | A card, where the scenario wants it | Pick 1, the note: "B or C depend on the scenario". C is 18 px. New step |

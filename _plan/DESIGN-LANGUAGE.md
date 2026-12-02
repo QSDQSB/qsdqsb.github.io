@@ -23,7 +23,7 @@ page's own ordering of the two: every rule with no date, score, pick or "built" 
 **After two rounds.**
 
 - **The owner's:** the test below; no block of colour in the interface, brass as the one accent,
-  tags and icons in ink, glass and not a solid plate; the corners of a print, a card, a control and
+  tags and icons in ink (but a page type's mark, in its colour without fill, 2026-12-02), glass and not a solid plate; the corners of a print, a card, a control and
   an article's picture; a card's shadow, the range of its lift and how long it takes; the wide
   cover that does nothing; how words arrive; that nothing springs (but for the bubbles, section 5);
   the ornament and where it stands; how much glass; Playfair bold titles; captions in spaced
@@ -117,7 +117,7 @@ attention.
 | Film hues | A film carries its own hue, as a tick or a dot, nowhere larger. | the dial, the colophon |
 | Headings | **White by default.** The owner, 2026-10-01: "Titles should be default white coloured"; "retire the overly colourful H1 to H6 font colour". Never a gradient, never a glow (6: 1). Which white (the ivory ink, or pure white) is shown before it is built. | Not yet built: `_sass/_base.scss:63-85` still colours h2 to h5 |
 | A link in a page's text | **Brass, with a hairline underline.** The owner, 2026-10-01 (Q9, option B, picked from three prototypes). Hover brightens to ivory. | Not yet built: `_sass/_base.scss:31-41` still colours every link `$link-color` #6fcdff. A task in [stage 2](stages/02-foundations-plumbing.md) |
-| Refused | Neon. A saturated block of colour that is not a photograph (the owner, above). The lead's reading carries that to the type badges and to About's gradient notice, which no pair drew. | |
+| Refused | Neon. A saturated block of colour that is not a photograph (the owner, above). The lead's reading carried that to the type badges and to About's gradient notice, which no pair drew; for the type marks the owner has since chosen colour without fill (2026-12-02, I009). | |
 
 ## 2. Type
 
@@ -164,6 +164,7 @@ The corners are the owner's ([0009](decisions/0009-how-much.md)).
 | A picture inside an article | **8 px** (r2: 7). "We sometimes use rounded rectangle for pictures in the middle of article to make it more smooth". Built at 10 px and at 1em |
 | A card | **10 px; 18 px where the scenario wants it** (r2: 1: "B or C depend on the scenario"). The lead's reading of the scenario: 18 px where the card is itself the scene, as wide as its column or the largest thing on its screen |
 | A cover on a card | Takes the card's corners. Built |
+| A small rectangle | **6 px** (the owner, 2026-12-02: "the tag border radius is too round compare to the length"; 6 over 3 and 4): a tag, a type mark, the site's small buttons under about 32 px tall |
 | A control | **A rounded rectangle of 10 px** (r2: 2, chosen over "A pill, and a round tool"). The lead's reading: the built pill and round tool are inherited as they are, and nothing new is drawn as a pill |
 | A panel of glass | 10 px (0002; not asked) |
 | A line | One pixel, in the line ink. It organises |
@@ -246,8 +247,9 @@ line below differs, this holds.
    Nothing moves or grows. Only a card lifts. *A link of words draws its line from the left instead
    (the owner, 2026-11-29, `PRINCIPLES.md`).*
 4. Where you are, and what is on, is marked by a one-pixel brass hairline.
-5. Everything pressable has 10 px corners. An icon is a hairline in ink (the author's links keep
-   their colours, the owner, 2026-11-29). Keyboard focus is the brass ring.
+5. Everything pressable has 10 px corners, a small rectangle 6 px (2026-12-02). An icon is a hairline
+   in ink, at one 1.5 px line (the author's links keep their colours, the owner, 2026-11-29; a page
+   type's mark in search results takes its type's colour, 2026-12-02). Keyboard focus is the brass ring.
 
 Since the sheets of 2026-11-27 ([0013](decisions/0013-what-the-sheets-settled.md)): there are two
 brasses, the pale for lines and rings and the warm for a thing that is on; a way on carries no

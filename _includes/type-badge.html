@@ -1,6 +1,6 @@
 {% comment %}
-  Page-type badge — the same visual language the search results use
-  (assets/js/lunr/lunr-store.js › searchGetResultTypeMeta + _sass/_type-badge.scss).
+  Page-type badge on Home's Recent Updates (_sass/_type-badge.scss). Search marks a type its own way,
+  in the type's colour (lunr-store.js › searchTypeMarks, _search.scss; I009).
   Reuse anywhere a document's collection should read as Post / Voyage / Portfolio / Other.
 
     {% include type-badge.html collection=doc.collection %}

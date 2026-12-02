@@ -203,16 +203,24 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     }
   }
 
-  // What a result is, in ink, as every tag is.
+  // What a result is: its type's mark and word in the type's own colour, a hairline in it, no fill
+  // (the owner, 2026-12-02, I009: B). The marks are Phosphor's (lunr-store.js), drawn at 16 px so their
+  // line is the site's 1.5 px.
   .search-result__type {
     @include type-badge-shell;
-    border-color: var(--ink-3);
-    border-radius: $border-radius;
+    --type: var(--type-other);
+    border-color: color-mix(in srgb, var(--type) 55%, transparent);
     background: none;
-    color: var(--ink-2);
+    color: var(--type);
     font-family: $barlow-font-family;
     font-weight: 500;
+
+    svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
   }
+  .search-result__type--post { --type: var(--type-post); }
+  .search-result__type--voyage { --type: var(--type-voyage); }
+  .search-result__type--fable { --type: var(--type-fable); }
+  .search-result__type--portfolio { --type: var(--type-portfolio); }
 
   .archive__item-excerpt {
     margin-top: 0;

@@ -1,9 +1,8 @@
 /* ==========================================================================
    Type badge — shared page-type pill (Post / Voyage / Portfolio / Other)
-   The canonical home of the design language the search results use. Search
-   still styles its own `.search-result__type` (scoped under `.search-content`);
-   this component carries the same tokens for reuse outside the search panel
-   (e.g. the Home "What's New" cards).
+   Home's Recent Updates label (whats-new.html). Search's own type mark is
+   `.search-result__type` (_search.scss), in its type's colour since
+   2026-12-02 (I009); this one stays quiet, as the owner chose.
    ========================================================================== */
 
 .type-badge {
