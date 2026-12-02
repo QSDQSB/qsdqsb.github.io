@@ -1,6 +1,6 @@
 # I009 · A mark and a colour for each page type
 
-**Status:** study · **Raised:** 2026-12-02 by the owner · **Stage:** none yet
+**Status:** staged · **Raised:** 2026-12-02 by the owner · **Stage:** none yet
 
 ## In the owner's words
 
