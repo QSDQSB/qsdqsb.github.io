@@ -35,7 +35,7 @@ const END = '<!-- scales:end -->';
 // The table's rows, in this order; a step joins the first group whose pattern its name matches.
 export const GROUPS = [
   ['Corners', /^\$(border-radius|radius-[\w-]+)$/],
-  ['Words', /^\$(type-ui[\w-]*|tracking-[\w-]+)$/],
+  ['Words', /^\$(type-[\w-]+|tracking-[\w-]+)$/],
   ['Durations', /^\$duration-[\w-]+$/],
   ['Fills', /^--control-[\w-]+$/],
   ['Shadows', /^\$shadow-[\w-]+$/],

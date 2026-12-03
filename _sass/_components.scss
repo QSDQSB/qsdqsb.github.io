@@ -20,7 +20,7 @@
 // A label above a title or a section: the UI face in spaced capitals. Never under 11px.
 @mixin eyebrow {
   margin: 0;
-  font: 500 max(0.62rem, 11px)/1 $barlow-font-family;
+  font: 500 list.slash($type-label, 1) $barlow-font-family;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: var(--photobook-ink-2);
@@ -30,16 +30,13 @@
 @mixin display-title {
   margin: 1rem 0 0;
   color: $lighter-gray;
-  font: 700 clamp(1.75rem, 2.8vw, 2.85rem)/1 $global-font-family;
+  font: 700 list.slash($type-title, 1) $global-font-family;
   letter-spacing: 0.015em;
-  @include responsive-up(desktop) { font-size: clamp(1.95rem, 2.6vw, 3rem); }
-  @include responsive-up(wide) { font-size: clamp(2.1rem, 2.35vw, 3.1rem); }
-  @include responsive-down(tablet) { font-size: clamp(1.2rem, 5vw, 1.65rem); }
 }
 
 // The line beneath a title: Playfair upright, as every hero's line (0012).
 @mixin lede {
-  font: 400 clamp(1.02rem, 1.34vw, 1.34rem)/1.26 $line-serif-family;
+  font: 400 list.slash($type-lede, 1.26) $line-serif-family;
 }
 
 // A room's head: the overlay hero (_page.scss), Reverie's dye, the Bestiary's door. One height on
@@ -169,7 +166,7 @@ html.motion-off .chevrons path { opacity: 0.7; animation: none; }
     // The Photobook's inks, or their values where a page has not set them (About): the hairline at
     // rest, lit from the left under the pointer.
     @include link-line(var(--photobook-line, #{$darker-gray}));
-    font: 500 max(0.62rem, 11px) $barlow-font-family;
+    font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
     color: var(--photobook-ink-2, #{$light-gray});
@@ -231,7 +228,7 @@ qsd-cat::part(say) {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   color: $primary-color;
-  font: 500 $type-ui $barlow-font-family;
+  font: 500 $type-text $barlow-font-family;
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
@@ -328,7 +325,7 @@ qsd-cat::part(say) {
   border-radius: $radius-small; // a small rectangle (the owner, 2026-12-02: 6 px, over 3 and 4)
   background: none;
   color: var(--ink-2);
-  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
+  font: 500 list.slash($type-text, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: color $duration-fast $cubic-bezier-standard, border-color $duration-fast $cubic-bezier-standard;
@@ -355,7 +352,7 @@ qsd-cat::part(say) {
   border-radius: $border-radius;
   background: if(sass($quiet): transparent; else: var(--control));
   color: if(sass($quiet): var(--ink-2); else: var(--ink));
-  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
+  font: 500 list.slash($type-text, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;

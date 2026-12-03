@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 // The pages' heads are the site's pieces (_components.scss), as a book's cover sets them.
@@ -14,7 +15,7 @@
 
 // On a phone Ridgway's line is the size of a hero's line there (_page.scss, .page__lead).
 .ridgway-page .colour-lede {
-  @include responsive-down(tablet) { font-size: clamp(0.86rem, 3.15vw, 1.04rem); line-height: 1.22; }
+  @include responsive-down(tablet) { font-size: $type-lede-phone; line-height: 1.22; }
 }
 
 // The pages end as the site's do, a book's among them: the mark and the sign-off (presented-by-qsd).
@@ -25,14 +26,14 @@
 
 .colour-empty {
   margin: 3rem 0;
-  font: italic 400 1.1rem $didot-family;
+  font: italic 400 $type-prose $didot-family;
   color: var(--photobook-ink-2);
 }
 
 // A source, credited small beneath what it gave (Ridgway's colours, on their own page).
 .colour-source {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
-  font: 400 max(0.72rem, 12px)/1.5 $barlow-font-family;
+  font: 400 list.slash($type-small, 1.5) $barlow-font-family;
   color: var(--photobook-ink-3);
 
   a,

@@ -43,7 +43,7 @@
     padding: 0.35rem 0;
     border: 0;
     background: none;
-    font: 500 max(0.62rem, 11px) $barlow-font-family;
+    font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
     color: var(--photobook-ink-3);
@@ -70,7 +70,7 @@
 }
 
 .photobook-sheet__frame-no {
-  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
   color: var(--photobook-ink-3);
 }
@@ -79,7 +79,7 @@
   max-width: 40rem;
   margin: 0 auto;
   padding: 4rem var(--photobook-gutter);
-  font: italic 400 1.1rem $didot-family;
+  font: italic 400 $type-prose $didot-family;
   color: var(--photobook-ink-2);
   text-align: center;
 }

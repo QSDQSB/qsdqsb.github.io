@@ -91,7 +91,7 @@ body.colour-page--drift { padding-bottom: 0; }
 }
 
 .colour-drift__caption p { margin: 0; }
-.colour-drift__name { font: 500 clamp(0.95rem, 1.2vw, 1.1rem) $barlow-font-family; color: var(--photobook-ink); }
+.colour-drift__name { font: 500 clamp($type-body, 1.2vw, $type-prose) $barlow-font-family; color: var(--photobook-ink); }
 
 // The place, then the sun's line, kept whole: on a phone it takes a line of its own rather than break.
 .colour-drift__meta {
@@ -100,7 +100,7 @@ body.colour-page--drift { padding-bottom: 0; }
   line-height: 1.5;
   color: var(--photobook-ink-3);
 
-  span { display: inline-block; margin-left: 1.2rem; letter-spacing: 0.08em; text-transform: none; font-size: 0.72rem; color: var(--photobook-ink-2); white-space: nowrap; }
+  span { display: inline-block; margin-left: 1.2rem; letter-spacing: 0.08em; text-transform: none; font-size: $type-small; color: var(--photobook-ink-2); white-space: nowrap; }
 }
 
 .colour-drift__retry {

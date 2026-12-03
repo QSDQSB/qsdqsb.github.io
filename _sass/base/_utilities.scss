@@ -83,7 +83,7 @@ body:hover .visually-hidden button {
   border-radius: $border-radius;
   background: rgba(10, 10, 12, 0.9);
   color: $lighter-gray;
-  font: 500 max(0.62rem, 11px) $barlow-font-family; // the eyebrow's size and spacing
+  font: 500 $type-label $barlow-font-family; // the eyebrow's size and spacing
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   text-decoration: none;
@@ -322,7 +322,7 @@ body:hover .visually-hidden button {
 
   ol, li, p {
     margin-bottom: 0;
-    font-size: $type-size-6;
+    font-size: $type-prose;
   }
 }
 
@@ -370,7 +370,7 @@ a.reversefootnote {
   overflow: hidden;
   // One-line viewport for the scrolling typewriter: must track THIS element's
   // own font-size (it lives inside an <h1>), so it stays em — not the rem
-  // $type-size-4 token, which would size the window to the root, not the h1.
+  // $type-heading token, which would size the window to the root, not the h1.
   height: 1.3em;
   }
 }
@@ -503,7 +503,7 @@ html.motion-off .text-type-writer span span { animation: none; }
   }
   &-en, &-cn {
     color: $gray;
-    font-size: $type-size-8;
+    font-size: $type-text;
   }
   &-cn {
     font-family: $didot-family;

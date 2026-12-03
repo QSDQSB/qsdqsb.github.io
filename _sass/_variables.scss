@@ -25,17 +25,20 @@ $font-path                  : "../fonts"; // the self-hosted faces (_custom.scss
 $line-serif-family          : "Playfair Display", "Songti SC", "STSong", serif; // a post's or voyage's line: its Chinese in Song, not the system sans
 
 /* type scale — rem-based (root-relative), so sizes never compound through
-   nesting. Root font-size is 16px on mobile / 18px from tablet up (see
-   _reset.scss); a rem value is that multiple of it (1.5rem → 27px at 18px). */
-$type-size-1                : 2.2rem; // @keep — part of the shared $type-size-1..8 scale
-$type-size-2                : 1.7rem;
-$type-size-3                : 1.5rem;
-$type-size-4                : 1.3rem;
-$type-size-5                : 1.2rem;
-$type-size-6                : 1.1rem;
-$type-size-7                : 1.0rem;
-$type-size-8                : 0.9rem;
-$type-code-size             : 0.85rem;
+   nesting. Root font-size is 16px on mobile / 17px from tablet up (see
+   _reset.scss); a rem value is that multiple of it (1.3rem → 22.1px at 17px). */
+$type-label: max(0.62rem, 11px); // @keep — a scale step: spaced capitals (an eyebrow, a frame's number, a spec's name), never under 11 px
+$type-small: max(0.72rem, 12px); // @keep — a scale step: the small print (a caption under a print, a value in the specs, a note)
+$type-text: 0.9rem; // @keep — a scale step: a control's words (a pill, a tag, a text button), a date, a table, a card's line
+$type-body: 1rem; // @keep — a scale step: words at rest outside a post
+$type-prose: 1.125rem; // @keep — a scale step: a post's text
+$type-heading: 1.3rem; // @keep — a scale step: a small heading, a card's title, an h3
+$type-section: 1.5rem; // @keep — a scale step: an h1 and an h2
+$type-display: 2.2rem; // @keep — a scale step: the largest fixed heading
+$type-display-l: 2.75rem; // @keep — a scale step: only as the top of a fluid size
+$type-title: clamp(1.45rem, 1.1rem + 1.25vw, 2.75rem); // @keep — a scale step: every page's title
+$type-lede: clamp(1.02rem, 1.34vw, 1.34rem); // @keep — a scale step: the line under a title
+$type-lede-phone: clamp(0.9rem, 3.15vw, 1.04rem); // @keep — a scale step: the line under a title, on a phone
 
 /*
    Colors
@@ -110,12 +113,7 @@ $duration-scene: 1.1s; // @keep — a scale step (0002): a room's light, an open
 $tracking-caps: 0.22em; // @keep — a scale step: spaced capitals (a label, an onward link, a button in capitals)
 // A caption's small capitals under a print or a card (a place, a date): a little closer than a label's.
 $tracking-caption: 0.18em; // @keep — a scale step: a caption's capitals
-// The words of the interface in Barlow: a control's (a pill, a tag, a text button, the contents) and
-// the small print beside a control (a privacy note, a language switch). Two steps, so a control's words
-// are one size wherever they stand (2026-12-02; there were six, 13 to 16 px).
-$type-ui: 0.86rem; // @keep — a scale step: a control's words
-$type-ui-small: 0.72rem; // @keep — a scale step: the small print beside a control
-$tracking-small: 0.06em; // @keep — a scale step: the small print's spacing, with $type-ui-small
+$tracking-small: 0.06em; // @keep — a scale step: the small print's spacing, with $type-small
 // The one line every interface mark is drawn with, whatever its drawing's scale (`line-icon`).
 $icon-line: 1.5px; // @keep — a scale step (the owner, 2026-12-02): a chevron, a cross, a viewer's tool, the search mark
 // Glass: the default anything new is made of (pick 11, B), and the thin one for a small mark over a

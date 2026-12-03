@@ -162,7 +162,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 
 .bestiary-row__no {
   grid-area: no;
-  font: 400 1.3rem/1 $didot-family;
+  font: 400 list.slash($type-heading, 1) $didot-family;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--bestiary-number);
 }
@@ -174,9 +174,9 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   display: flex;
   align-items: flex-end;
   gap: 0.45em;
-  font: 700 clamp(1.15rem, 5.4vw, 1.3rem)/1.2 $global-font-family;
+  font: 700 list.slash(clamp($type-prose, 5.4vw, $type-heading), 1.2) $global-font-family;
   letter-spacing: 0.01em;
-  @include responsive-up(desktop) { font-size: clamp(1.15rem, 1.5vw, 1.6rem); }
+  @include responsive-up(desktop) { font-size: clamp($type-prose, 1.5vw, $type-section); }
 
   > span { text-wrap: balance; }
 
@@ -195,7 +195,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   grid-area: zh;
   align-self: start;
   margin-top: 0.4rem;
-  font: 400 0.95rem/1.4 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font: 400 list.slash($type-body, 1.4) "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   letter-spacing: 0.08em;
   color: var(--fable-ink-2);
 }
@@ -316,7 +316,7 @@ body.bestiary-door {
 .bestiary-notes__list {
   margin: 0;
   padding-left: 1.4rem;
-  font: 400 0.85rem/1.6 $barlow-font-family; // the whole section in the house's UI face, one sans voice
+  font: 400 list.slash($type-text, 1.6) $barlow-font-family; // the whole section in the house's UI face, one sans voice
 
   > li { margin: 0 0 1.2rem; padding-left: 0.3rem; }
   > li::marker { font-family: $barlow-font-family; font-weight: 500; color: var(--bestiary-number); }
@@ -329,7 +329,7 @@ body.bestiary-door {
 .bestiary-notes__list a:visited { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 35%, transparent); }
 .bestiary-notes__list a:hover { border-bottom-color: var(--fable-ink); } // a keyboard's focus is the page's brass ring
 
-.bestiary-notes__head { margin: 0 0 0.3rem; font: 600 0.85rem/1.4 $barlow-font-family; color: var(--fable-ink); }
+.bestiary-notes__head { margin: 0 0 0.3rem; font: 600 list.slash($type-text, 1.4) $barlow-font-family; color: var(--fable-ink); }
 
 /* A fable
    ==========================================================================
@@ -527,12 +527,12 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
     border-bottom: 1px solid transparent;
     background: none;
     color: var(--fable-ink-3);
-    font-size: max(0.7rem, 11px);
+    font-size: $type-small;
     letter-spacing: $tracking-caps;
     box-shadow: none;
 
     &:hover { background: none; color: var(--fable-ink); }
-    &[lang="zh"] { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; font-size: 14px; letter-spacing: 0; } // a Song glyph at 11px is a smudge
+    &[lang="zh"] { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; font-size: $type-small; letter-spacing: 0; } // a Song glyph at 11px is a smudge
   }
 
   .bilingual-switch__button.is-active {
@@ -576,7 +576,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
-  font: 400 list.slash($type-ui-small, 1.35) $barlow-font-family;
+  font: 400 list.slash($type-small, 1.35) $barlow-font-family;
   letter-spacing: $tracking-small;
 
   a,

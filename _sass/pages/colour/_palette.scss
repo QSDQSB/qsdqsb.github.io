@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ── QSD's Palette ──────────────────────────────────────────────────── */
@@ -194,7 +195,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   gap: 0.6rem;
   padding: 0.32rem 0.45rem;
   border-radius: $border-radius;
-  font: 400 max(0.84rem, 14px)/1.25 $global-font-family;
+  font: 400 list.slash($type-text, 1.25) $global-font-family;
   color: var(--photobook-ink-2);
   text-decoration: none;
   background: none; // the name draws the line, not the row
@@ -325,7 +326,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 .palette-index__name {
   display: block;
   align-self: end;
-  font: 700 1.05rem/1.2 $global-font-family;
+  font: 700 list.slash($type-body, 1.2) $global-font-family;
 }
 
 // The rail, above the title: every voyage's dye vat, by colour; the one on the page ringed, a step
@@ -382,7 +383,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
 .palette-rail__step {
   @include icon-button-quiet(2.5rem); // a target the size of a vat
-  font: 400 1.3rem/1 $barlow-font-family;
+  font: 400 list.slash($type-heading, 1) $barlow-font-family;
 
   &[hidden] { visibility: hidden; } // keeps the rail where it is on the page of every palette
 }
@@ -462,7 +463,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
     height: 1.6rem;
     background: var(--c);
     color: var(--on);
-    font: 500 max(0.62rem, 11px) $barlow-font-family;
+    font: 500 $type-label $barlow-font-family;
     font-style: normal;
     letter-spacing: 0.06em;
   }
@@ -470,7 +471,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   b {
     display: block;
     margin-top: 0.3rem;
-    font: 400 max(0.68rem, 11px) $barlow-font-family;
+    font: 400 $type-small $barlow-font-family;
     color: var(--photobook-ink-2);
     font-variant-numeric: tabular-nums;
   }
@@ -555,7 +556,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
   h3 {
     margin: 0.8rem 0 0;
-    font: 500 0.9rem $barlow-font-family;
+    font: 500 $type-text $barlow-font-family;
     color: var(--photobook-ink); // the site colours its h3
   }
 

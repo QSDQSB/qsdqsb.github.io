@@ -225,6 +225,15 @@ body.collection--posts .page__inner-wrap .page__content {
   margin-right: auto;
 }
 
+// A line of Latin prose about 68 characters long, set from the column's left edge; Chinese keeps the
+// 44-glyph measure; a list (its indent already narrows it), a picture, a figure and a table keep the
+// column's width.
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > .barlow > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > [data-bilingual] > [data-bilingual-lang] > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)) {
+  max-width: 60ch; // a ch is a zero, wider than the run of letters: 60 of them hold about 68
+}
+
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
 // never opens wide gaps, the lines as open as The Unreachable Bridge's.
 body.collection--posts .page__content {
@@ -376,7 +385,7 @@ body.essay .page__content {
     color: $lighter-gray;
     text-wrap: balance;
 
-    @include responsive-up(desktop) { font-size: 1.85rem; } // the inscription leads its translation
+    @include responsive-up(desktop) { font-size: $type-section; } // the inscription leads its translation
   }
 
   // A title with its gloss is one inscription: no rule between the motto and what it says.
@@ -403,12 +412,12 @@ body.essay .page__content {
 
 .page__lead {
   font-family: $line-serif-family;
-  font-size: $type-size-7;
+  font-size: $type-body;
   @include responsive-up(desktop) {
-    font-size: $type-size-5;
+    font-size: $type-prose;
   }    
   @include responsive-up(wide) {
-    font-size: $type-size-4;
+    font-size: $type-heading;
   }
 }
 
@@ -435,7 +444,7 @@ body.essay .page__content {
   }
 
   p, li, dl {
-    font-size: 1.125rem;
+    font-size: $type-prose;
   }
 
   /* paragraph indents */
@@ -464,11 +473,11 @@ body.essay .page__content {
   dd {
     margin-left: 1em;
     font-family: $global-font-family;
-    font-size: $type-size-6;
+    font-size: $type-prose;
   }
 
   .small {
-    font-size: $type-size-6;
+    font-size: $type-prose;
   }
 
   /* blockquote citations */
@@ -488,7 +497,7 @@ body.essay .page__content {
     font-style: normal;
     text-align: left;
 
-    p { font-size: 0.92rem; line-height: 1.7; letter-spacing: 0.3em; color: $lighter-gray; text-wrap: balance; }
+    p { font-size: $type-text; line-height: 1.7; letter-spacing: 0.3em; color: $lighter-gray; text-wrap: balance; }
 
     em {
       display: block;
@@ -666,7 +675,7 @@ body.essay .page__content {
       width: min(100%, #{$overlay-hero-excerpt-max-width});
       max-width: $overlay-hero-excerpt-max-width;
       margin-top: clamp(0.72rem, 1.5vw, 1.08rem);
-      font-size: clamp(1.02rem, 1.34vw, 1.34rem);
+      font-size: $type-lede;
       line-height: 1.26;
       letter-spacing: 0.015em;
       white-space: normal;
@@ -677,16 +686,10 @@ body.essay .page__content {
     .page__title {
       max-width: none;
       margin-bottom: 0;
-      font-size: clamp(1.75rem, 2.8vw, 2.85rem);
+      font-size: $type-title;
       line-height: 1;
       letter-spacing: 0.015em;
       white-space: nowrap;
-      @include responsive-up(desktop) {
-        font-size: clamp(1.95rem, 2.6vw, 3rem);
-      }    
-      @include responsive-up(wide) {
-        font-size: clamp(2.1rem, 2.35vw, 3.1rem);
-      }
     }
   }
 }
@@ -716,7 +719,7 @@ body.essay .page__content {
   .page__hero--overlay .page__title {
     width: 100%;
     max-width: none;
-    font-size: clamp(1.45rem, 6.4vw, 1.9rem);
+    font-size: $type-title;
     line-height: 1.06;
     white-space: normal;
     text-wrap: balance;
@@ -729,7 +732,7 @@ body.essay .page__content {
 
   .page__hero--overlay .page__lead {
     margin-top: clamp(0.5rem, 2.8vw, 0.82rem);
-    font-size: clamp(0.86rem, 3.15vw, 1.04rem);
+    font-size: $type-lede-phone;
     line-height: 1.22;
     letter-spacing: 0.015em;
     white-space: normal;
@@ -827,7 +830,7 @@ html.is-resizing {
   padding: 0.18rem 0.48rem;
   color: $text-color;
   font-family: $global-font-family; // an author and a work: the serif
-  font-size: $type-size-8;
+  font-size: $type-text;
   background: rgba(10, 10, 12, 0.1);
   text-align: right;
   z-index: 5;
@@ -851,7 +854,7 @@ html.is-resizing {
     bottom: 0.9rem;
     padding: 0;
     background: none;
-    font-size: 0.74rem;
+    font-size: $type-small;
     color: rgba($text-color, 0.8);
   }
 
@@ -870,14 +873,14 @@ html.is-resizing {
   margin-bottom: 1em;
   clear: both;
   color: $text-color;
-  font-size: $type-size-7;
+  font-size: $type-body;
   text-align: center;
   p {
     margin: 0 auto;
   }
   .page__date {
     font-family: $barlow-font-family;
-    font-size: $type-size-8;
+    font-size: $type-text;
     opacity: 0.65;
     margin-top: 0.6em;
     letter-spacing: 0.04em;
@@ -959,7 +962,7 @@ html.is-resizing {
 
 .page__related-title {
   margin-bottom: 0.3rem;
-  font-size: $type-size-6;
+  font-size: $type-prose;
   text-transform: uppercase;
 }
 
@@ -1091,7 +1094,7 @@ body.collection--posts .page__ending {
   width: clamp(9rem, 16vw, 11.5rem);
   aspect-ratio: 884 / 876;   // the drawing's own box, held before the script draws it
   margin-top: 3rem;          // room for what it says
-  font-size: 1rem;           // its bubble's size
+  font-size: $type-body;     // its bubble's size
 }
 
 .notfound-way__line {

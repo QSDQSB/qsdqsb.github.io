@@ -10,7 +10,7 @@
 
   h3 {
     margin: 0 0 1rem;
-    font: 600 1.1rem $didot-family;
+    font: 600 $type-prose $didot-family;
     color: $lighter-gray;
   }
 }
@@ -77,7 +77,7 @@
   display: flex;
   justify-content: space-between;
   margin: -0.55rem 0 0.9rem;
-  font: 400 max(0.6rem, 11px) $barlow-font-family;
+  font: 400 $type-label $barlow-font-family;
   letter-spacing: 0.08em;
   color: var(--photobook-ink-3);
   font-variant-numeric: tabular-nums;
@@ -88,7 +88,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 0.55rem 0.8rem;
-  font: 400 0.74rem $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   color: var(--photobook-ink-2);
   font-variant-numeric: tabular-nums;
 
@@ -189,7 +189,7 @@
 .photobook-end__more { margin-top: 0; }
 
 .photobook-end__title {
-  font: 600 1.1rem $didot-family;
+  font: 600 $type-prose $didot-family;
   color: $lighter-gray;
 }
 
