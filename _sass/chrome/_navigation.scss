@@ -249,13 +249,18 @@ $-nav-overflow-icon-height: 1.5px;
       &:after { bottom: -6px; }
     }
 
+    // Open, its cross is the search's: as long (its stroke, 9 of the mark's 16 units on the diagonal at 17 px, with
+    // its round caps, is 15.1 px: 0.84 of the bars) and as round at the ends.
     &.close .navicon {
       &:before,
       &:after {
         top: 0;
         bottom: auto;
         width: $-nav-overflow-icon-width;
+        border-radius: $-nav-overflow-icon-height;
       }
+      &:before { transform: rotate(45deg) scaleX(0.84); }
+      &:after { transform: rotate(-45deg) scaleX(0.84); }
     }
 
     &:focus-visible {

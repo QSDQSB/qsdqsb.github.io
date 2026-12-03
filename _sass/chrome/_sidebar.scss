@@ -227,11 +227,7 @@
   position: relative;
   cursor: pointer;
 
-  li:last-child {
-    a {
-      margin-bottom: 0;
-    }
-  }
+  li:last-child { margin-bottom: 0; }
 
   @include responsive-up(desktop) {
     display: block;
@@ -297,18 +293,18 @@
     }
   }
 
+  // Each line spaced and sized on itself, so one that is not a link (the place) sits as the links do.
   li {
+    margin-bottom: 5px;
+    padding-block: 2px;
     white-space: nowrap;
+    font-size: $type-body;
   }
 
   a {
     display: inline-block; // the line runs under the mark and the words, not the column
     color: color.adjust($primary-color, $lightness: -0.25%);
-    margin-bottom: 5px;
     padding-right: 2px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    font-size: $type-body;
     background: none; // the line is the name's, not the mark's
     &:hover { color: #fff; }
 
