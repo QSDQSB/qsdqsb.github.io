@@ -2,6 +2,7 @@
 title: "9 Reasons Why You Are a Loser"
 date: 2022-03-06
 permalink: /posts/nine-reasons-to-be-a-loser/
+body_class: list-post # its headings are entries: a chapter's size, close to their words
 redirect_from:
   - /posts/2022/03/nine-reasons-to-be-a-loser/
 excerpt: "好耶！全中！我是废物！"

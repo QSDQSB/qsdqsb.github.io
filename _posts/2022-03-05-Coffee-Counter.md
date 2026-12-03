@@ -2,6 +2,7 @@
 title: "How Many Javas"
 date: 2022-03-02
 permalink: /posts/coffee-counter/
+body_class: list-post # its headings are entries: a chapter's size, close to their words
 redirect_from:
   - /posts/2022/03/coffee-counter/
 excerpt: "A faithful counter of QSD's coffee consumption since Feb 2, 2021."

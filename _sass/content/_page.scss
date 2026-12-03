@@ -282,6 +282,8 @@ body.collection--posts .page__content h2 {
 
   &:has(+ blockquote.gloss) { margin-bottom: 0.2em; }
 }
+// A post that is a list (`body_class: list-post`): its entries keep a chapter's size, close to their words.
+body.collection--posts.list-post .page__content h2 { margin-top: 0.5em; margin-bottom: 0.5em; }
 
 // On a wide window (from `ultra`) a post is one spread on the window's centre line: the profile, the
 // text and the contents list side by side, a margin apart, where before the two rails were pinned to
