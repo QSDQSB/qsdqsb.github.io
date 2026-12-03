@@ -62,7 +62,7 @@ function check(sass) {
     const me = placeOf(sass, file);
     if (me.rank === null) { found.push(`${rel}: a partial lives in base/, chrome/, content/ or pages/, or is the design layer or the frame`); continue; }
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-      const m = line.match(/^\s*@(use|forward)\s+["']([^"']+)["']/);
+      const m = line.match(/^\s*@(use|forward|import)\s+["']([^"']+)["']/);
       if (!m || m[2].startsWith('sass:')) return;
       const target = resolve(sass, file, m[2]);
       const at = `${rel}:${i + 1}`;
@@ -95,6 +95,7 @@ function selfTest() {
     ['pages/other/_a.scss', '@use "../book/shared";\n', 'a page never loads another page'],
     ['chrome/_bar.scss', '@use "pages/home";\n', 'chrome and content never load a page'],
     ['chrome/_menu.scss', '@use "content/page";\n', 'its own folder and lower layers'],
+    ['chrome/_old.scss', '@import "pages/home";\n', 'chrome and content never load a page'],
     ['base/_type.scss', '@use "chrome/nav";\n', 'its own folder and lower layers'],
     ['_mixins.scss', '@use "base/reset";\n', 'the design layer loads nothing outside itself'],
     ['_stray.scss', '', 'a partial lives in'],
