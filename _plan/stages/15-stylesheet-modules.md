@@ -135,7 +135,10 @@ should change no byte is never mixed with one that changes the text.
       are not where the weight is. Kept: `.proclamation--intelligence` (a variant the include offers) and
       `.nocturne-silence` (stage 6's dead-styles task). Proved by the UI check: the bytes change, the
       resolved styles do not.
-- [ ] M09 · The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
+- [x] M09 · Done 2026-12-03 by `cda6763a` (♻️ Read the shared inks, line and glass in place of the
+      Photobook's aliases): no `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` or `-glass` remains in `_sass/`;
+      the last outside it, in `scripts/letter-card.mjs`'s overlay, reads `--ink-3` now, and the catalogue's
+      line on the aliases goes. As first written: The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
       2026-12-03) of `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` and `-glass` take `--ink`, `--ink-2`,
       `--ink-3`, `--line` and `--glass`, and the alias lines go from the Photobook's head. First, find every
       rule that sets one of the five: where a scope gives one a value of its own, it is not an alias there,

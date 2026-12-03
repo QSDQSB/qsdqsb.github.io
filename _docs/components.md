@@ -82,9 +82,8 @@ screen and a glass pill (`pill`) on a phone, where the list folds away: a differ
 ## Inks and glass
 
 On `:root`, in `_sass/_tokens.scss`: `--ink`, `--ink-2`, `--ink-3` and `--line`; `--glass` and
-`--glass-edge`; a control's fill, `--control` and `--control-hover`. New work uses these names. The
-Photobook's (`--photobook-ink` and the rest) are aliases of them, kept until each use has moved.
-The sun's gold (`--photobook-gold`) stays the book's own.
+`--glass-edge`; a control's fill, `--control` and `--control-hover`. Every page uses these names; the
+Photobook's old aliases are gone. The sun's gold (`--photobook-gold`) stays the book's own.
 
 ## Scales
 
