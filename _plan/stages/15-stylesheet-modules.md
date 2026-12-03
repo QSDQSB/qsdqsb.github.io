@@ -180,6 +180,21 @@ should change no byte is never mixed with one that changes the text.
       `CLAUDE.md`'s Guards table. With it: the build's output holds no Sass deprecation warning, read once
       now; any found are mended here. **Done when** the tree passes, a planted duplicate property fails, and
       the fast gate runs it. Tooling: held for a session the owner opens.
+- [x] M14 · Done 2026-12-03 (the owner, in session: "whats the next step for scss improvement"): the three
+      largest partials split along their section banners into folders, as M04 and M05 split theirs: each an
+      `_index.scss` that loads its parts in the old order and a `_shared.scss` that emits nothing.
+      `content/page/`: `_single` 198, `_reading` 214, `_text` 105, `_hero` 353, `_meta` 121, `_ending` 125
+      (`_shared`: `$post-measure`, which the reading measure and a post's ending both use, so it is no
+      longer private). `pages/home/`: `_hero` 325, `_way-on` 114, `_panels` 123, `_destinations` 143,
+      `_updates` 158, `_reveal` 45, `_phones` 76 (`_shared`: the board's `wn()`, which the phones' rules also
+      use). `pages/bestiary/`: `_door` 307, `_fable` 271 (the map window stays inside it, in its run),
+      `_atlas` 300 (/bestiary/map/) (`_shared`: `bestiary-reading-face`). The compiled stylesheet hashes the
+      same (377,172 bytes); `check:layers` passes; the paths in `_docs/`, the templates' and scripts' notes,
+      the feature files, the open findings and open stage tasks name the folder, or the part where a note
+      names its section. As first written: Split `_sass/content/_page.scss` (about 1,100 lines),
+      `_sass/pages/_home.scss` (990) and `_sass/pages/_bestiary.scss` (900) into folders of parts along their
+      section banners, same rules in the same order. **Done when** the hash is the same or the UI check is
+      clean, and `check:layers` passes. Site only.
 
 **Not in this stage**
 - Prettier (0015 §6, and what would bring it back).

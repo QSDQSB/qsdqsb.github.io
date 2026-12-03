@@ -1,0 +1,6 @@
+// The faces a fable's two languages are read in: Playfair for the Latin, and for the Chinese the
+// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_noto-serif-sc.scss).
+@mixin bestiary-reading-face {
+  font-family: "Playfair Display", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-variant-numeric: lining-nums;
+}

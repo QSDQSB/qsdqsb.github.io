@@ -66,7 +66,7 @@ def wanted(ch):
 
 def essays():
     """Every file the site's words come from: the posts, the Bestiary's fables (set in the same Song
-    by _sass/pages/_bestiary.scss), the pages, the voyages and their parts, and the text in _data."""
+    by _sass/pages/bestiary/), the pages, the voyages and their parts, and the text in _data."""
     for pattern in ("_posts/*.md", "_bestiary/*.md", "_pages/*", "_voyage/*.md", "_subvoyage/**/*.md", "_data/*.yml"):
         for path in sorted(ROOT.glob(pattern)):
             if path.is_file():

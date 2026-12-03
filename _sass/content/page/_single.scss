@@ -1,0 +1,198 @@
+@use "sass:string";
+@use "design" as *;
+
+/* ==========================================================================
+   SINGLE PAGE/POST
+   ========================================================================== */
+
+
+#main {
+  // Single-column block flow is the baseline (mobile + tablet). Below the
+  // left-rail breakpoint there is no sidebar to sit beside the article, so the
+  // shell must NOT be a flex container: a `width:auto`/`100%` flex child is
+  // sized from its own content in Safari (collapses toward min-content), which
+  // strands the article in a narrow left column with a dead gutter on the right
+  // — the same WebKit flex-child collapse noted in _archive.scss. The flex
+  // rail-shell is engaged only from the width where the rail actually renders,
+  // so on phones/tablets the article is a plain block and always fills.
+  display: block;
+  @include clearfix;
+  // margin-top: 1rem;
+  margin-left: 0;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  animation: intro $duration-base both;
+  container-type: inline-size;
+  html.motion-off & { animation: none; }
+  // animation-delay: 0.15s;
+
+  @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
+    display: flex;
+    align-items: flex-start;
+    gap: $responsive-single-shell-gap;
+  }
+}
+
+#main > .page,
+#main > .page-no-right-sidebar {
+  float: none;
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+@include responsive-up($responsive-single-left-rail-compact-breakpoint) {
+  #main.has-left-sidebar > .page,
+  #main.has-left-sidebar > .page-no-right-sidebar {
+    flex-basis: calc(100% - #{$responsive-single-left-rail-width-compact} - #{$responsive-single-shell-gap});
+  }
+}
+
+@include responsive-up($responsive-single-left-rail-full-breakpoint) {
+  #main.has-left-sidebar > .page,
+  #main.has-left-sidebar > .page-no-right-sidebar {
+    flex-basis: calc(100% - #{$responsive-single-left-rail-width-full} - #{$responsive-single-shell-gap});
+  }
+}
+
+@include responsive-up($responsive-single-dual-rail-min-width) {
+  #main.has-left-sidebar.has-right-toc > .page {
+    min-width: $responsive-single-min-content-width;
+  }
+}
+
+.article-image {
+  display: block;
+  text-align: center;
+  img {
+    // Display logic: authors express a desired width via the `--img-max`
+    // custom property in markup (e.g. `style="--img-max: 880px"`); default
+    // is the historical 80% of the column. The `min(…, 100%)` clamp lives
+    // here in CSS, so the image can never exceed its container — no inline
+    // value can defeat it. This is what prevents mobile viewport breach.
+    // (unquote keeps Ruby Sass 3.7 from trying to evaluate the CSS min().)
+    max-width: string.unquote("min(var(--img-max, 80%), 100%)");
+    height: auto;
+    margin: 0.5em auto;
+    align-self: center;
+    // A picture in the text keeps still under the pointer: only a card lifts.
+    border-radius: $radius-picture;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, .35),
+        0 1px 6px rgba(0, 0, 0, .20);
+  }
+}
+
+body {
+  display: -webkit-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+          flex-direction: column;
+}
+
+.search-content {
+  flex: 1 0 auto;
+}
+
+// A page with no hero starts under the masthead, which floats and takes no room of its own: its
+// content (the title, the profile beside it) begins clear of the bar, as a hero page's begins below
+// its hero. The bar ends 68 px down on a laptop, 56 on a phone.
+#main.no-hero {
+  padding-top: calc(3.8rem + clamp(1.25rem, 3vw, 2.5rem));
+}
+
+// The page begins in the picture's fade, as a fable does: 24 px under it, 8 on a phone. Nothing
+// above the first thing adds to it.
+body.has-overlay-hero {
+  #main {
+    position: relative;
+    z-index: 8;
+    padding-top: 24px;
+
+    @include responsive-down(tablet) { padding-top: 8px; }
+  }
+
+  #main .page__inner-wrap {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  #main > .sidebar > :first-child,
+  #main > .archive > :first-child,
+  #main > .archive > .container > :first-child,
+  #main > :is(.page, .page-no-right-sidebar) > :first-child,
+  #main .sidebar__right > :first-child,
+  #main .page__inner-wrap > :first-child,
+  #main .page__content > :first-child {
+    margin-top: 0;
+  }
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  float: left;
+  margin-left: 0;
+  margin-right: 0;
+  transition: $transition-settle-quick;
+  @include responsive-up(wide) {
+    float: right;
+    padding-right: $right-sidebar-width;
+  }
+
+
+
+  .page__inner-wrap {
+    float: left;
+    position: inherit;
+    margin: 0.5em 0em 0em 0em;
+    padding: 0.5em;
+    border-radius: 0.5em;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    clear: both;
+    @include responsive-up(desktop) {
+      padding: 1.5em 2em 2em 2em;
+      border-radius: 1.5em;
+      margin: 0.5em 0em 0.2em;
+    }
+    .page__content,
+    .page__meta {
+      // align in center
+      position: relative;
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
+      clear: both;
+    }
+  }
+}
+
+.page-no-right-sidebar {
+  width: 100%;
+  @include responsive-up(desktop) {
+    float: right;
+    padding-right: 0;
+  }
+
+  .page__inner-wrap {
+    float: left;
+    width: 100%;
+    clear: both;
+    flex: none;
+    // A phone's one margin, a post's: 24 px from the screen's edge.
+    @include responsive-down(tablet) { padding-left: 0.5em; padding-right: 0.5em; }
+    .page__content,
+    .page__meta {
+      position: relative;
+      float: left;
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
+      clear: both;
+    }
+  }
+}

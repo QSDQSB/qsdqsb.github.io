@@ -1,0 +1,76 @@
+@use "design" as *;
+@use "shared" as *;
+
+/* ---------------- responsive ---------------- */
+@include responsive-down(tablet-wide) {
+  /* Stacked, one column; each tile carries its own height. */
+  .wn-grid { grid-template-columns: 1fr; }
+  /* A stacked board is taller than a screen: the panel grows to hold it and the page scrolls it,
+     rather than a box of its own scrolling inside the snapping page. */
+  .home__panel--new { height: auto; min-height: 100svh; }
+  .home__panel--new .home__panel-body { overflow: visible; }
+  .wn-card--2, .wn-card--3, .wn-card--reverie { aspect-ratio: auto; }
+  .wn-card--1, .wn-card--2, .wn-card--3, .wn-card--4, .wn-card--word, .wn-card--reverie { grid-column: auto; grid-row: auto; }
+  /* Stacked single-column, the cards carry their own weight — drop the excerpts
+     (feature + banner) so each reads as a compact cover: badge + title only,
+     matching the touch treatment on the archive/voyage cards. Match the
+     `.wn-card--N .wn-ex` show-rules' specificity so this reliably wins. */
+  .wn-card--1 .wn-ex,
+  .wn-card--4 .wn-ex { display: none; }
+  .wn-card--1 { min-height: wn(13rem); }
+  .wn-card--2, .wn-card--3 { min-height: wn(10rem); }
+  .wn-card--4 { aspect-ratio: 16 / 9; }
+  .wn-card--4 .wn-body { max-width: 100%; }
+  .wn-card--reverie { min-height: wn(10rem); }
+  /* One inset for every tile in the column, and one title size after the first. */
+  .wn-card--1, .wn-card--4 { padding: wn(1.3rem); }
+  .wn-card--4 h3 { font-size: wn(1.15rem); }
+  /* The word, its lines beneath one another again: a column is too narrow to set them side by side. */
+  .wn-card--word { padding: wn(1.2rem) wn(1.3rem) wn(2.1rem); }
+  .wn-card--word p { font-size: wn(0.9rem); }
+}
+@include responsive-down(tablet) {
+  // Below the masthead's mark, which stays over the panels: the panels' heads start clear of it.
+  .home__panel--index,
+  .home__panel--new { padding-top: 7.25rem; } // the way up waits under the mark (above)
+  // A phone's side margin, the site's one (the Photobook's gutter at this width).
+  .home__hero,
+  .home__panel--index,
+  .home__panel--new { padding-left: 1rem; padding-right: 1rem; }
+  .home__index-grid { grid-template-columns: 1fr; }
+  .home__index-stage { display: none; }
+  .home__doors:hover .door,
+  html.home-reveal-ready .home__index.is-in .home__doors:hover .door { opacity: 1; }
+}
+
+/* Auto-snapping is itself motion — let reduced-motion users scroll plainly. */
+@include responsive-reduced-motion {
+  html.home-snap { scroll-snap-type: none; }
+}
+
+@include responsive-reduced-motion {
+  .home__hero-media::before, .home__hero-media::after, .home__hero-veil,
+  .home__hero-depth,
+  .home__hero-blobs .blob,
+  .home__motto > span, .home__wordmark .ln > span, .home__wordmark .gold,
+  .home__plate,
+  .home__hint, .home__hint-word > span, .home__hint-mark, .home__hint-mark path,
+  .home__hint--up .home__hint-word > span, .home__hint--up .home__hint-mark { animation: none; } // each selector matches its animating rule; later, so it wins
+  // Still, the hint says it all at once: its name, and the chevrons lit.
+  .home__hint, .home__hint-word > span { opacity: 1; }
+  .home__hint-word > span { transform: none; }
+  .home__hint-mark { opacity: 1; }
+  .home__hint-mark path { opacity: 0.7; }
+  .home__wordmark .ln > span, .home__motto > span { transform: none; }
+  .home__plate { opacity: 1; }
+}
+// Motion off (crawlers, screenshots: _motion-off.scss stops every animation): the words the entrance
+// would have brought in are shown where they rest, as for reduced motion above.
+html.motion-off {
+  .home__wordmark .ln > span, .home__motto > span { transform: none; }
+  .home__hint--up .home__hint-word > span, .home__hint--up .home__hint-mark { animation: none; } // more specific than the stop's own rule
+  .home__plate, .home__hint, .home__hint-word > span { opacity: 1; }
+  .home__hint-word > span { transform: none; }
+  .home__hint-mark { opacity: 1; }
+  .home__hint-mark path { opacity: 0.7; }
+}

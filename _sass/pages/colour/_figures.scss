@@ -6,7 +6,7 @@
 // The Palette's and Reverie's own pieces where a post speaks of them (_includes/colour-figure.html,
 // assets/js/colour/figures.js): a voyage's palette, its frames as cards, colours as Ridgway's plates
 // set them, a colour's Reverie as a card. They bring the book's inks with them, and set aside the
-// post's reading measure (_page.scss: its leading and tracking are for prose).
+// post's reading measure (content/page/: its leading and tracking are for prose).
 .colour-figure {
   --photobook-gold: #{$photobook-gold};
   margin: 2.4rem 0;
@@ -14,7 +14,7 @@
   letter-spacing: normal;
   text-align: left;
 
-  // A post sets its every p and li (_page.scss, later and as specific as a piece's own class): the
+  // A post sets its every p and li (content/page/, later and as specific as a piece's own class): the
   // pieces' own are stated again here, one class deeper.
   .reverie__near-label { @include eyebrow; }
   .palette-card__place { @include eyebrow; margin: 0.8rem 0 0; color: var(--ink-3); }

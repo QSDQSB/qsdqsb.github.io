@@ -1,0 +1,105 @@
+@use "design" as *;
+
+.page__title {
+  margin-top: 0;
+  line-height: 1;
+
+  & + .page__meta {
+    margin-top: -0.5em;
+  }
+}
+
+.page__lead {
+  font-family: $line-serif-family;
+  font-size: $type-body;
+  @include responsive-up(desktop) {
+    font-size: $type-prose;
+  }    
+  @include responsive-up(wide) {
+    font-size: $type-heading;
+  }
+}
+
+.page__content {
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+
+  // Responsive embeds (replaces FitVids jQuery plugin)
+  iframe,
+  embed,
+  object {
+    max-width: 100%;
+  }
+
+  h1 {
+    border-bottom: 2px dashed $border-color;
+    margin-bottom: 0.4em;
+    padding-bottom: 0.1em;
+  }
+  h2 {
+    margin-bottom: 0.2em;
+    padding-bottom: 0.1em;
+    border-bottom: 1px dotted $border-color;
+  }
+
+  p, li, dl, pre {
+    font-size: $type-prose;
+  }
+
+  /* paragraph indents */
+  p {
+    margin: 0 0 0.8em;
+  }
+
+  /* last-child margin reset — prevents asymmetric padding in containers */
+  blockquote,
+  .notice,
+  .paragraph-center-wrapper,
+  .word-card,
+  section[data-bilingual-lang] {
+    > p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+
+  dt {
+    margin-top: 1em;
+    font-family: $global-font-family;
+    font-weight: bold;
+  }
+
+  dd {
+    margin-left: 1em;
+    font-family: $global-font-family;
+    font-size: $type-prose;
+  }
+
+  .small {
+    font-size: $type-prose;
+  }
+
+  // A heading's gloss: what it says in the reader's languages, set beneath it as an inscription is, in
+  // two lines (a post whose chapters are named in Latin: `> 中文 *English*` then `{: .gloss}`). The
+  // first line small and widely spaced, as letters cut in stone are; the second, the Latin-script one,
+  // the line beneath a title (lede) in the house's brass. No box and no rule: it belongs to the heading.
+  blockquote.gloss {
+    margin: 0.7rem 0 2.6rem;
+    padding: 0;
+    border: 0; // not a quotation: no mark
+    font-style: normal;
+    text-align: left;
+
+    p { font-size: $type-text; line-height: 1.7; letter-spacing: 0.3em; color: $lighter-gray; text-wrap: balance; }
+
+    em {
+      display: block;
+      margin-top: 0.2rem;
+      @include lede;
+      font-size: 1.22em; // beneath the title's size: the motto leads, its translation follows
+      line-height: 1.35; // room for an italic's descenders
+      letter-spacing: 0.01em;
+      color: $brass;
+    }
+  }
+}

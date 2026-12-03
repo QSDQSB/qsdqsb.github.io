@@ -29,7 +29,7 @@ tag is not a word in a list. Picked from prototypes (the choice page `tag-pages`
   photograph is never fetched. The vat thereby becomes grammar on a second kind of page, by the owner's call.
 - Then, of the built vats: "Each selected tag should also follow the overlay design" and "we don't need to use
   a bold barlow, just a regular barlow should work." So a room opens under the site's overlay hero (the same
-  classes and rules as a page's, `_sass/content/_page.scss`), the tag's own photograph laid where the page's hero
+  classes and rules as a page's, `_sass/content/page/`), the tag's own photograph laid where the page's hero
   stood, with the way back and the tag's name on it; tag names are Barlow regular.
 - Then, of that build: "i think we don't need darker mask on the tag-dry-vat. Right now the page looks slightly
   off and inconsistent , the layout is not aesthetically pleasing". The vats had been dimmed for their palest
@@ -166,7 +166,7 @@ the owner chose and named.
 | Where | What it colours | Code |
 |---|---|---|
 | `/tags/`, `/voyage-by-tags/` | Every tile of the dock, as a gradient; a dot beside each tag's heading. A tile also grows by a tenth under the pointer | `_pages/tag-archive.html:22-41`, `_pages/tag-voyage.html:24-46`, `_sass/content/_archive.scss:389-417` |
-| The foot of a post, the end of a book | The pill's words and line; its fill under the pointer | `_includes/tag-list.html`, `_sass/content/_page.scss:807-823` ([stage 6](06-posts-and-about.md)) |
+| The foot of a post, the end of a book | The pill's words and line; its fill under the pointer | `_includes/tag-list.html`, `_sass/content/page/` ([stage 6](06-posts-and-about.md)) |
 | A search result | Its tags, the same pill | `assets/js/lunr/lunr-store.js:39-56`, `101-114`, `255-260`, `299` |
 | The atlas | A marker's fill, the legend's dots, the line round a tag in a popup | `scripts/geocode-maps.js:178-181`, `assets/js/map.js`, `_sass/pages/_map.scss:627` |
 | A voyage's card | Nothing. The rule is there (`_sass/content/_archive.scss:196-199`) and no card emits a tag | Dead: deleted with A05 in [stage 2](02-foundations-plumbing.md) |

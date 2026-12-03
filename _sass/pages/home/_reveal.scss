@@ -1,0 +1,45 @@
+@use "design" as *;
+
+/* ============================ SCROLL REVEAL ============================ */
+/* Gated on `.home-reveal-ready` (added by the observer in home.html only when
+   motion is allowed + JS runs) — reduced-motion / no-JS keep everything visible. */
+html.home-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity $duration-arrive $cubic-bezier-smooth, transform 0.9s $cubic-bezier-smooth;
+  will-change: opacity, transform;
+}
+html.home-reveal-ready .reveal.is-in { opacity: 1; transform: none; }
+
+/* stagger the door rows once the index reveals */
+html.home-reveal-ready .home__doors .door { opacity: 0; transform: translateY(20px); transition: opacity $duration-arrive $cubic-bezier-smooth, transform $duration-arrive $cubic-bezier-smooth; }
+html.home-reveal-ready .home__index.is-in .door { opacity: 1; transform: none; }
+/* Motion off (automated renderers): the observer may still arm; nothing glides. */
+html.motion-off.home-reveal-ready .reveal,
+html.motion-off.home-reveal-ready .home__doors .door { transition: none; }
+/* The stagger is the reveal's alone: once it has settled (is-settled, _layouts/home.html) the
+   delays are gone, so a row under the pointer answers at once. One delay a door. */
+html.home-reveal-ready .home__index:not(.is-settled) .home__doors li:nth-child(1) .door { transition-delay: 0.05s; }
+html.home-reveal-ready .home__index:not(.is-settled) .home__doors li:nth-child(2) .door { transition-delay: 0.13s; }
+html.home-reveal-ready .home__index:not(.is-settled) .home__doors li:nth-child(3) .door { transition-delay: 0.21s; }
+html.home-reveal-ready .home__index:not(.is-settled) .home__doors li:nth-child(4) .door { transition-delay: 0.29s; }
+html.home-reveal-ready .home__index:not(.is-settled) .home__doors li:nth-child(5) .door { transition-delay: 0.37s; }
+/* The hover's dim, said again beside the reveal's `opacity: 1`, which outranks the plain
+   rules above; and the dim shouldn't fight the reveal transform. */
+html.home-reveal-ready .home__index.is-in .home__doors:hover .door { opacity: 0.4; transform: none; }
+html.home-reveal-ready .home__index.is-in .home__doors .door:hover,
+html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opacity: 1; }
+
+@keyframes home-bg-zoom { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+/* On load the background settles: the QSD photo is glimpsed, then darkens and
+   blurs into the distance. */
+@keyframes home-darken {
+  from { filter: brightness(1) saturate(1) blur(3px); }
+  to { filter: brightness(0.88) saturate(0.98) blur(7px); }
+}
+@keyframes home-bg-drift {
+  from { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.78; }
+  to { transform: translate3d(2.5%, -2%, 0) scale(1.06); opacity: 1; }
+}
+@keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes home-line-up { to { transform: translateY(0); } }

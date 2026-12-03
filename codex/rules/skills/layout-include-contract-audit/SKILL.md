@@ -52,7 +52,7 @@ description: Audit Jekyll layout/include/frontmatter contracts and verify existi
   - Reduced-motion users bypass animated opening flow.
 - Essential components map:
   - `_includes/page__hero.html`
-  - `_sass/content/_page.scss`
+  - `_sass/content/page/`
   - `assets/js/overlay-opening-scene.js`
 - Runtime hooks note:
   - `overlay-opening-scene.js` emits `qsd:overlay-opening` (`start`, `finish`, `cancel`) and toggles `overlay-opening-*` classes.

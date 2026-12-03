@@ -54,7 +54,7 @@ Return a structured report:
 
 ## Single-use variables by component family
 - $nav-action-* — N variables, all single-use, all in _navigation.scss
-- $overlay-hero-* — N variables, single-use across _page.scss
+- $overlay-hero-* — N variables, single-use across content/page/
 - ...
 
 ## Top offenders (by file)

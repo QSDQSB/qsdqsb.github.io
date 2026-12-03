@@ -153,7 +153,7 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
       the title and the first line share an edge. The move is 8 px, so it is shown at 390 and 320.
 - [ ] Tap sizes on a phone, where a post owns them: a tag (34 px high), a contents row (M22).
 - [ ] Dead styles in a post's files, deleted (tier 0; S, G): the comments and share blocks and four
-      orphans in `_page.scss`, `.nocturne-silence`, the duplicate face in `_tables.scss` (S, A1.6),
+      orphans in `content/page/`, `.nocturne-silence`, the duplicate face in `_tables.scss` (S, A1.6),
       the unitless shadow that is dropped (S, H14). Goes with A05 in stage 2.
 
 ## Still open: the owner's

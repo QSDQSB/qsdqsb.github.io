@@ -1,0 +1,300 @@
+@use "design" as *;
+
+/* The map
+   ==========================================================================
+   /bestiary/map/ (_layouts/bestiary-map.html, assets/js/bestiary/atlas.js): the window is a printed plate
+   on the fables' paper, nothing to scroll. A margin of paper round the sheet: the title in its head, under
+   the bar; the graduated double neat line round the map; the imprint, the scale and the key at its foot.
+   The map always fills the neat line. Lines in the page's ink, what is written and walked in oxblood. */
+
+html:has(body.bestiary-sheet) { overflow: hidden; overscroll-behavior: none; }
+body.bestiary-sheet { padding-bottom: 0; }
+
+// #main is a size container (_page.scss), which would hold the fixed sheet to the column.
+body.bestiary-sheet #main.atlas-plate {
+  container-type: normal;
+  max-width: none;
+  padding: 0;
+}
+
+.atlas-plate {
+  --atlas-top: 9rem; // the bar, then the title, then the border's figures
+  --atlas-side: 2.2rem;
+  --atlas-foot: 4.6rem;
+  --atlas-lapis: #3d5a73; // water's names
+
+  @include responsive-down(compact) {
+    --atlas-top: 8rem;
+    --atlas-side: 1.4rem;
+    --atlas-foot: 6.6rem;
+  }
+}
+
+// The title cut into the head of the sheet: the name in spaced capitals, the Chinese beneath in Song.
+.atlas-plate__title {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--atlas-top) - 4.4rem);
+  text-align: center;
+  pointer-events: none;
+
+  h1 {
+    margin: 0;
+    padding-left: 0.42em; // the spacing's last step, so the capitals sit centred
+    font: 400 1.1rem/1.2 $didot-family;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--fable-ink);
+  }
+
+  p {
+    margin: 0.2rem 0 0;
+    font: 400 0.8rem/1.3 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+    letter-spacing: 0.3em;
+    color: var(--fable-ink-2);
+  }
+
+  @include responsive-down(compact) {
+    top: calc(var(--atlas-top) - 3.9rem);
+    h1 { font-size: 0.85rem; letter-spacing: 0.3em; }
+  }
+}
+
+.atlas-stage {
+  position: fixed;
+  inset: var(--atlas-top) var(--atlas-side) var(--atlas-foot);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+  &:focus-visible { @include brass-focus; outline-color: var(--fable-brass); outline-offset: -6px; }
+}
+
+// The map's picture (atlas.js draws the relief, the lines, the water and the paths into it at rest), moved
+// as one during a gesture.
+.atlas-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none; // the stage takes the pointer
+}
+
+// The places: each a name at its point, the lines cut away round its letters by a halo of the paper.
+.atlas-places {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+
+  > li { margin: 0; padding: 0; }
+}
+
+.atlas-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; // its sign and its name
+  white-space: nowrap;
+  font: 400 0.82rem/1.25 $didot-family;
+  color: var(--fable-ink);
+  transform: translate(-5px, -50%);
+
+  &.is-off { visibility: hidden; }
+  &.is-up { transform: translate(-5px, -118%); }
+  &.is-down { transform: translate(-5px, 18%); }
+  &.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); } // its name to the left of its sign, where the right has no room
+
+  @include responsive-down(compact) { font-size: 0.78rem; }
+}
+
+.atlas-mark__name {
+  padding: 0 3px;
+  text-shadow: 0 0 1px var(--fable-ground), 0 0 2px var(--fable-ground), 0 0 3.5px var(--fable-ground), 0 0 6px color-mix(in srgb, var(--fable-ground) 70%, transparent);
+}
+
+.atlas-mark__no {
+  position: absolute;
+  right: 100%;
+  margin-right: 4px;
+  font-family: $didot-family;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--bestiary-number);
+  text-shadow: 0 0 1px var(--fable-ground), 0 0 2px var(--fable-ground), 0 0 3.5px var(--fable-ground);
+}
+
+.atlas-mark__ele { margin-left: 0.3em; font-size: 0.78em; font-variant-numeric: oldstyle-nums; opacity: 0.7; }
+
+.atlas-mark--peak::before {
+  content: "";
+  display: inline-block;
+  border: 5px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid currentColor;
+}
+
+.atlas-mark--town,
+.atlas-mark--city {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+
+  &::before { content: ""; display: inline-block; width: 7px; height: 7px; border: 2px solid currentColor; border-radius: $radius-round; }
+}
+
+.atlas-mark--city { font-size: 0.95rem; }
+.atlas-mark--place { font-style: italic; }
+.atlas-mark--pass::before { content: ")("; letter-spacing: -0.08em; }
+.atlas-mark--lake { font-size: 0.72rem; font-style: italic; color: var(--atlas-lapis); }
+.atlas-mark--river { font-size: 0.7rem; font-style: italic; letter-spacing: 0.1em; color: var(--atlas-lapis); }
+.atlas-mark--valley { font-size: 0.72rem; font-style: italic; letter-spacing: 0.04em; }
+
+// a group of towers: a cluster of spires
+.atlas-mark--towers::before {
+  content: "";
+  width: 13px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0 9L2.2 2 4.4 9zM4.3 9L6.5 0 8.7 9zM8.6 9L10.8 2.5 13 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0 9L2.2 2 4.4 9zM4.3 9L6.5 0 8.7 9zM8.6 9L10.8 2.5 13 9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.atlas-mark--massif {
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  opacity: 0.78;
+  transform: translate(-50%, -50%);
+}
+
+// A fable's place, as the door rings it: its number at the ring's left in the numbers' brass, the ring in
+// oxblood, its name beside it in roman, each on the paper's halo, so the path breaks under them. A link to
+// the fable.
+.atlas-mark--fable {
+  --bestiary-number: color-mix(in srgb, var(--fable-brass) 60%, var(--fable-ink));
+  font: 400 1rem/1.25 $global-font-family;
+  pointer-events: auto;
+  text-decoration: none;
+  transform: translate(-7px, -50%); // the ring's centre on the place
+  &.is-up { transform: translate(-7px, -118%); }
+  &.is-down { transform: translate(-7px, 18%); }
+  &.is-left { transform: translate(calc(-100% + 7px), -50%); }
+
+  &,
+  &:visited,
+  &:hover { color: var(--fable-oxblood); }
+
+  &::before { content: ""; display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border: 1.6px solid currentColor; border-radius: $radius-round; box-sizing: border-box; }
+
+  &:hover .atlas-mark__name,
+  &:focus-visible .atlas-mark__name { text-decoration: underline; text-underline-offset: 3px; }
+
+  &:focus-visible { @include brass-focus; outline-color: var(--fable-brass); }
+
+  @include responsive-down(compact) { font-size: 0.85rem; }
+}
+
+// The rose on the sheet, foot right, north in oxblood.
+.atlas-rose {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 6.5rem;
+  height: auto;
+  pointer-events: none;
+
+  .rose__north { fill: var(--fable-oxblood); stroke: var(--fable-oxblood); }
+
+  @include responsive-down(compact) { right: 0.8rem; bottom: 0.8rem; width: 4.2rem; }
+}
+
+// The graduated border, drawn on the screen round the window (atlas.js).
+.atlas-grat {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  .atlas-grat__rule { fill: none; stroke: var(--fable-ink); stroke-width: 0.75px; }
+  .atlas-grat__rule--outer { stroke-width: 1.5px; }
+  .atlas-grat__bars { fill: var(--fable-ink); }
+  text { fill: var(--fable-ink-2); font: italic 400 11px $didot-family; font-variant-numeric: oldstyle-nums; }
+}
+
+// Below the border, as on a survey sheet: the imprint left, the scale in the middle, the key right.
+.atlas-plate__foot {
+  position: fixed;
+  left: var(--atlas-side);
+  right: var(--atlas-side);
+  bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+  font: 400 0.72rem/1.35 $didot-family;
+  color: var(--fable-ink-2);
+
+  @include responsive-down(compact) {
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.75rem;
+
+    .atlas-plate__imprint { grid-column: 1 / -1; grid-row: 2; }
+  }
+}
+
+.atlas-plate__imprint {
+  margin: 0;
+  font-style: italic;
+
+  a,
+  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+  a + a { margin-left: 0.8em; } // Notes, then OpenStreetMap's own credit, apart with nothing set between them
+}
+
+.atlas-scale {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+
+  @include responsive-down(compact) { justify-items: start; }
+}
+
+.atlas-scale__bar {
+  display: flex;
+  height: 5px;
+  border: 1px solid var(--fable-ink);
+
+  b { flex: 1; }
+  b:nth-child(odd) { background: var(--fable-ink); }
+}
+
+.atlas-scale__ends { display: flex; justify-content: space-between; }
+
+.atlas-key {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+  svg { width: 28px; height: 8px; overflow: visible; }
+}
+
+.atlas-key__path path { fill: none; stroke: var(--fable-oxblood); stroke-width: 2.2; stroke-dasharray: 7 5; stroke-linecap: round; }
+.atlas-key svg.atlas-key__ring { width: 12px; height: 12px; }
+.atlas-key__ring circle { fill: none; stroke: var(--fable-oxblood); stroke-width: 1.5; }

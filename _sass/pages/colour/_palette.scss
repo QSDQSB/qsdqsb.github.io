@@ -8,7 +8,7 @@ $-palette-rail-folded: 2.5rem;
 $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
 // The head: a hero made of the dye (_components.scss .page__hero-media--dye), laid out as every
-// overlay hero is (_page.scss), its kicker over the title. Above the page's own layer, so the room's
+// overlay hero is (content/page/), its kicker over the title. Above the page's own layer, so the room's
 // light lies under its dissolve rather than over its dye. Where the list of voyages stands beside the
 // page, the head's words stand over the page's main column, beside the list as the frames are
 // (room-head-column), and follow it when the list folds away.
@@ -18,7 +18,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
   .colour-kicker { margin-bottom: 0.2rem; text-shadow: 1px 1px 4px rgba($darker-gray, 0.5); }
 
-  &.page__hero--overlay .wrapper { // over the overlay hero's own row (_page.scss, later)
+  &.page__hero--overlay .wrapper { // over the overlay hero's own row (content/page/, later)
     @include responsive-up($responsive-left-rail-breakpoint) {
       max-width: 96rem;
       margin-inline: auto;

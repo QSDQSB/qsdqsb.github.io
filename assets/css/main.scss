@@ -20,7 +20,7 @@
 // phones). The characters the site's text uses and no others, in slices of about 60, each asked for
 // by the characters it holds, so a page fetches only the slices it draws (scripts/essay-font.py cuts
 // them and writes the rules; the gate checks they still cover the text). Only a stack that names it
-// after the device's own Song faces asks for it ($global-font-family; _bestiary.scss), so a Mac, or a
+// after the device's own Song faces asks for it ($global-font-family; pages/bestiary/), so a Mac, or a
 // phone with Source Han Serif, never fetches it.
 @use "base/noto-serif-sc";
 @use "base/scroll-animations";

@@ -13,7 +13,7 @@
   color: var(--ink-2);
 }
 
-// On a phone Ridgway's line is the size of a hero's line there (_page.scss, .page__lead).
+// On a phone Ridgway's line is the size of a hero's line there (content/page/, .page__lead).
 .ridgway-page .colour-lede {
   @include responsive-down(tablet) { font-size: $type-lede-phone; line-height: 1.22; }
 }

@@ -257,7 +257,7 @@ _sass/content/_archive.scss:615 - tarot link opacity:0 until :hover — keyboard
 
 ## Tensions
 
-_sass/pages/_home.scss:141 - hero blobs loop >5s with no pause; the only stop is reduced motion — a pause control would make the hero a player. Author's call.
+_sass/pages/home/_hero.scss:138 - hero blobs loop >5s with no pause; the only stop is reduced motion — a pause control would make the hero a player. Author's call.
 ```
 
 A fix that changes what the page looks like at all — even a focus-only

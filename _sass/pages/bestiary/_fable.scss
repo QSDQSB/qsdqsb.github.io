@@ -1,0 +1,271 @@
+@use "sass:list";
+@use "design" as *;
+@use "shared" as *;
+
+/* A fable
+   ==========================================================================
+   The paper is the body's ground; the map is fixed over it (none sets a z-index); #main, which the
+   shell lifts (z-index 8), stands over the map with the cover and the words. */
+
+// The page under the page: what an over-scroll or a last half-row shows, parchment and not the site's black.
+html:has(body.fable-page) { background: var(--fable-ground); }
+
+body.fable-page {
+  --control-soft: color-mix(in srgb, var(--fable-ink) 7%, transparent); // the soft fill a lit room or row answers with, in ink on paper
+  --fable-oxblood: #7a2e2a; // what is written and walked: a story's place, its ring and its paths (map-window.js and atlas.js read it)
+  // The types' hues on paper (search's panel here is paper): the same families, darkened to 5.6:1 or more.
+  --type-post: var(--fable-oxblood);
+  --type-voyage: #2f5f55;
+  --type-fable: #5a4a72;
+  --type-portfolio: #3d5a73;
+  --type-other: var(--fable-ink);
+  background: var(--fable-ground);
+  color: var(--fable-ink);
+}
+
+// The words follow the house hero (page__hero.html, bare) at once: no room kept for the bar above them.
+body.fable-page #main.fable-main {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+
+// The door's hero is the house's, at the house's height. On a wide screen the map's layer lies on the page
+// and scrolls with it, so past the hero the whole region comes into view with the list beside it.
+@include responsive-up(desktop) {
+  body.bestiary-door { position: relative; }
+  body.bestiary-door :is(.map-window--whole, .map-window__lit) { position: absolute; inset: 0; } // the map and its rings
+}
+
+// Every Bestiary cover is a plate printed on the map's own sheet: its tones laid from a light ink (the page's
+// first, warmed toward its brass and let down toward white) to white, once, into the cover's print
+// (scripts/bestiary-plate.mjs), and multiplied onto the map and the paper beneath, so its pale ground is the
+// map itself and only its darker tones add ink. Its ink thins out over the hero's lower two thirds (below),
+// so nothing reads as an edge.
+body.fable-page .page__hero--overlay .page__hero-media { mix-blend-mode: multiply; }
+.bestiary-door .page__hero-media::after { content: none; }
+
+// The door's name and line in the page's first ink, flat, as its words are.
+.bestiary-door .page__hero--overlay {
+  .page__title,
+  .page__lead { color: var(--fable-ink); text-shadow: none; opacity: 1; }
+}
+
+// On a wide screen the door's name keeps to the gutter, as the list does and the menu bar, rather than the
+// house's centred measure: one left edge down the page.
+.bestiary-door .page__hero--overlay .wrapper { @include responsive-up(desktop) { max-width: none; } }
+
+// A row's cover laid over the hero's picture (door.js), as the site's crossfade lays a layer: in a print's
+// time, and still, as a wide cover is under the pointer. Under the scrim and the seam's blur.
+.bestiary-door .page__hero-media > .bestiary-hero-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: var(--hero-pos, center);
+  @include wash-layer($duration-slow, 1);
+
+  @include responsive-reduced-motion { transition: none; }
+  html.motion-off & { transition: none; }
+}
+
+// The plate's ink thins out toward the hero's foot along a smoothstep: a long, even fade with nothing to read
+// as a line. On the door from a third of its height, so its name and list sit on the map; on a fable from
+// past half, so the creature low in its plate still reads.
+$-plate-fade: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 35.0%, rgba(0, 0, 0, 0.972) 41.5%, rgba(0, 0, 0, 0.896) 48.0%, rgba(0, 0, 0, 0.784) 54.5%, rgba(0, 0, 0, 0.648) 61.0%, rgba(0, 0, 0, 0.5) 67.5%, rgba(0, 0, 0, 0.352) 74.0%, rgba(0, 0, 0, 0.216) 80.5%, rgba(0, 0, 0, 0.104) 87.0%, rgba(0, 0, 0, 0.028) 93.5%, rgba(0, 0, 0, 0.0) 100.0%);
+$-plate-fade-fable: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 55.0%, rgba(0, 0, 0, 0.972) 59.5%, rgba(0, 0, 0, 0.896) 64.0%, rgba(0, 0, 0, 0.784) 68.5%, rgba(0, 0, 0, 0.648) 73.0%, rgba(0, 0, 0, 0.5) 77.5%, rgba(0, 0, 0, 0.352) 82.0%, rgba(0, 0, 0, 0.216) 86.5%, rgba(0, 0, 0, 0.104) 91.0%, rgba(0, 0, 0, 0.028) 95.5%, rgba(0, 0, 0, 0.0) 100.0%);
+
+body.fable-page .page__hero--overlay .page__hero-media {
+  -webkit-mask-image: $-plate-fade-fable;
+          mask-image: $-plate-fade-fable;
+}
+
+// On the door the plate also lets its ink down softly round the name and line, a broad falloff with no
+// edge, so the line holds 4.5:1 over the plate's darkest tones.
+body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule above, at its own weight
+  $under-words: radial-gradient(ellipse 52% 48% at 22% 78%, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.83) 30%, rgba(0, 0, 0, 0.9) 60%, rgba(0, 0, 0, 0.97) 85%, #000);
+  -webkit-mask-image: $-plate-fade, $under-words;
+          mask-image: $-plate-fade, $under-words;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+
+/* The map window
+   ==========================================================================
+   A page's window on the Dolomites (_includes/map-window.html, assets/js/bestiary/map-window.js): one
+   layer over the paper and under #main (fixed on a fable, on the page on the door), the whole window at every width, laid into it by its blend:
+   ink lines and the relief's shadows on the paper, at a quarter of their strength so the words stand on
+   it bare. The door: the whole region, its paths in brass. A fable: the ground round its place, its place
+   and paths in oxblood. */
+
+.map-window {
+  position: fixed;
+  inset: 0 0 -40vh; // its overhang below the screen, for the gentle scroll (map-window.js, glide)
+  will-change: translate; // a layer of its own from the start: the drift's first frame does not wait for one
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--fable-ink);
+  mix-blend-mode: multiply;
+  opacity: 0.5; // its ground and lines drawn at half again (map-window.js, LINES): a quarter, the words standing on it bare; its names at half, to be read at a glance
+
+  // The window's pictures (map-window.js): a still at rest; on the travel, a few moved by their transform.
+  canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+
+  // The still drawn again with the 100 m lines develops over the first, as a print does.
+  .map-window__develop { opacity: 0; transition: opacity $duration-slow $cubic-bezier-smooth; }
+  .map-window__develop.is-on { opacity: 1; }
+
+  @include responsive-reduced-motion { .map-window__develop { transition: none; } }
+  html.motion-off & { .map-window__develop { transition: none; } }
+}
+
+
+.fable {
+  position: relative;
+  max-width: 36rem;
+  margin: clamp(0.5rem, 2vw, 1.5rem) auto 0; // close under the plate, as a caption is
+  padding: 0 1.75rem; // clear of the phone's fringe, where the sheet eases out over the first 7% of the width
+
+
+}
+
+.fable__head {
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.fable__title {
+  margin: 0;
+  color: var(--fable-ink);
+  font: 700 clamp(2.1rem, 4vw, 3rem)/1.1 $global-font-family;
+  text-wrap: balance;
+}
+
+// The Chinese title, a pair to the Latin and not its footnote; the tracking's trailing space taken back so
+// it stands on the centre.
+.fable__zh {
+  margin: 0.7rem -0.2em 0 0;
+  font: 400 1.3rem/1.5 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  letter-spacing: 0.2em;
+  color: var(--fable-ink-2);
+}
+
+.fable__text {
+  @include bestiary-reading-face;
+  color: var(--fable-ink);
+
+  p { margin-bottom: 1.1em; color: var(--fable-ink); }
+  strong { color: var(--fable-ink); }
+  // The Latin set as a book is, not a blog: the paragraphs told apart by their gap, not lost in the leading.
+  [lang="en"] p { margin-bottom: 0.9em; line-height: 1.7; }
+  // The story opens on an illuminated initial, as a bestiary's page does: two lines deep, in the fable's
+  // own brass. The English only; the Chinese has no such letter.
+  [data-bilingual-lang="EN"] > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.08em 0.1em 0 0;
+    font: 700 3.4em/0.8 $global-font-family; // a cap 2.41em tall: from the first line's cap to the second line's foot
+    color: var(--fable-brass);
+  }
+  // The Chinese on its grid: no tracking, justified character by character, no lone character on a last line.
+  [lang="zh"] p {
+    font-size: 1.04em;
+    letter-spacing: 0;
+    text-align: justify;
+    text-justify: inter-character;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+
+  // The site's switch, as two words in the page's inks: the one being read underlined in brass.
+  .bilingual-switch {
+    justify-self: center;
+    margin-bottom: 2.4rem;
+    gap: 1.25rem;
+    border: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    @include backdrop-blur(none);
+  }
+
+  .bilingual-switch__button {
+    border-radius: 0;
+    padding: 0.3rem 0.15rem;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: var(--fable-ink-3);
+    font-size: $type-small;
+    letter-spacing: $tracking-caps;
+    box-shadow: none;
+
+    &:hover { background: none; color: var(--fable-ink); }
+    &[lang="zh"] { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; font-size: $type-small; letter-spacing: 0; } // a Song glyph at 11px is a smudge
+  }
+
+  .bilingual-switch__button.is-active {
+    background: none;
+    color: var(--fable-ink);
+    border-bottom-color: var(--fable-brass);
+    box-shadow: none;
+  }
+}
+
+// The way on: the Bestiary always in the middle, the fable before on the left and the one after on the right.
+.fable__onward {
+  @include onward-links;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding: 1.4rem 0 clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--fable-ink) 16%, transparent);
+
+  a,
+  a:visited { grid-row: 1; grid-column: 2; justify-self: center; color: var(--fable-ink-2); border-bottom-color: transparent; }
+  a[rel="prev"] { grid-column: 1; justify-self: start; }
+  a[rel="next"] { grid-column: 3; justify-self: end; }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+
+  // On a phone a third of the width will not hold a title in tracked capitals: the fable before and the
+  // one after share the first row, the Bestiary below them in the middle.
+  @include responsive-down(compact) {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+
+    a, a:visited { grid-row: 2; grid-column: 1 / -1; line-height: 1.45; }
+    a[rel="prev"] { grid-row: 1; grid-column: 1; text-align: left; }
+    a[rel="next"] { grid-row: 1; grid-column: 2; text-align: right; }
+  }
+}
+
+// A small way to the door's notes, under a fable's way on.
+.fable__notes {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  font: 400 list.slash($type-small, 1.35) $barlow-font-family;
+  letter-spacing: $tracking-small;
+
+  a,
+  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+}
+
+// Keyboard focus on the page's paper is the page's own brass: the house's is too pale on parchment (1.3:1).
+// The menu bar's dark glass keeps the house's.
+body.fable-page :is(#main, .site-colophon) :focus-visible { outline-color: var(--fable-brass); }
+
+// The site's last line, in the page's inks.
+body.fable-page .site-colophon {
+  position: relative;
+  border-top-color: color-mix(in srgb, var(--fable-ink) 16%, transparent);
+
+  .site-colophon__mark { background: var(--fable-brass); }
+  .site-colophon__line { color: var(--fable-ink-3); }
+
+  a,
+  a:visited { color: var(--fable-ink-2); border-bottom-color: color-mix(in srgb, var(--fable-ink) 22%, transparent); }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+}

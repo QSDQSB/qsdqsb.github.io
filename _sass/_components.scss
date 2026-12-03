@@ -26,7 +26,7 @@
   color: var(--ink-2);
 }
 
-// A page's title, as every hero page and every book sets it (_page.scss, the cover's).
+// A page's title, as every hero page and every book sets it (content/page/, the cover's).
 @mixin display-title {
   margin: 1rem 0 0;
   color: $lighter-gray;
@@ -39,7 +39,7 @@
   font: 400 list.slash($type-lede, 1.26) $line-serif-family;
 }
 
-// A room's head: the overlay hero (_page.scss), Reverie's dye, the Bestiary's door. One height on
+// A room's head: the overlay hero (content/page/), Reverie's dye, the Bestiary's door. One height on
 // every room, two thirds of a laptop's screen and half a phone's (Q25: "two thirds everywhere", "half
 // the screen, as a voyage has"), its title and line at its foot. At most one eyebrow above the title,
 // and none where the title already says it. The words stand on the reading column: see

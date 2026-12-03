@@ -155,7 +155,7 @@ local, not in git). What that changes here:
       (#56, #57, #64), which are the owner's to merge or close first. As first written: Among it, found
       2026-10-01: `.card .tags .tag` and `.card .hidden_item` (`_sass/content/_archive.scss:192-199`,
       `213-218`, `288-302`). No include emits either: `_includes/archive-single.html` writes no tag.
-      And the transition on `.page-no-right-sidebar` (`_sass/content/_page.scss:208-211`), on a curve that
+      And the transition on `.page-no-right-sidebar` (`_sass/content/page/`), on a curve that
       overshoots (`cubic-bezier(0.175, 0.885, 0.32, 1.275)`): read 2026-10-01, nothing in `_sass/`,
       the layouts, the includes or the scripts ever sets a transform or an opacity on that element,
       so it never runs and no reader sees it. Confirm in the build, then delete.

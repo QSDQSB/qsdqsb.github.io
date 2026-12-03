@@ -43,7 +43,7 @@ body {
   line-height: 1.5;
 }
 
-// A link is the pale brass, ivory under the pointer (the prose's own dress is in _page.scss).
+// A link is the pale brass, ivory under the pointer (the prose's own dress is in content/page/).
 a {
   color: $brass;
   text-decoration: none;
@@ -211,7 +211,7 @@ td > code {
 
 /* horizontal rule */
 
-// A rule is one pixel, in the line's ink (between passages of prose, the ornament: _page.scss).
+// A rule is one pixel, in the line's ink (between passages of prose, the ornament: content/page/).
 hr {
   display: block;
   margin: 0.25em auto;

@@ -1,0 +1,3 @@
+// The board keeps the size it was drawn at when the root was 18 px above a phone: its lengths are that
+// drawing's, times the root's change (1 below 768 px, where the root did not move).
+@function wn($v) { @return calc(#{$v} * var(--wn-k)); }

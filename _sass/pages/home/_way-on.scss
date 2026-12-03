@@ -1,0 +1,114 @@
+@use "design" as *;
+
+/* ===================== THE WAY ON =====================
+   The ways between the screens: three chevrons lit in turn, always, toward the screen they lead to
+   (_components.scss, .chevrons), and the name of that screen, which surfaces now and then and goes
+   again, so each screen stays a picture. Under the pointer or the keyboard the name stays. Down at a
+   screen's foot (Recent updates, Wonders), up at its head (Welcome, Recent updates). */
+.home__hint {
+  left: 0;
+  right: 0;
+  bottom: 1.6rem;
+  width: max-content;
+  margin: 0 auto;                      /* centred without a transform, which the entrance rise needs */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: $radius-soft;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color $duration-base $cubic-bezier-standard;
+
+  &:hover, &:focus-visible { color: var(--ink); }
+  &:focus-visible { @include brass-focus; }
+}
+.home__hint-word {
+  @include eyebrow;
+  color: inherit;
+  white-space: nowrap;
+
+  // Each letter its own turn: it drifts down into place and lights, settles, then, in the same order,
+  // goes on down and out, as if poured toward the panel below.
+  > span {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+    animation: home-hint-letter 16s $cubic-bezier-standard calc(3s + var(--i) * 0.08s) infinite;
+  }
+}
+.home__hint:is(:hover, :focus-visible) .home__hint-word > span { opacity: 1; transform: none; animation: none; }
+.home__hint--up {
+  flex-direction: column-reverse;
+
+  .home__hint-word > span { animation-name: home-hint-letter-up; }
+}
+// At a screen's head (stated on both classes, over the foot's `bottom` below a desktop).
+.home__hint.home__hint--up { top: 0.9rem; bottom: auto; }
+@include responsive-up(desktop) {
+  .home__panel--new .home__hint:not(.home__hint--up) { bottom: 0.9rem; }
+}
+// Below a wide window the menu bar reaches the middle of the screen: the way up waits under it, in
+// the narrow form (the chevrons small, the name beside them).
+@include responsive-down(wide) {
+  .home__hint.home__hint--up { top: 4.4rem; }
+  .home__hint--up { padding: 0.4rem 0.6rem; }
+  .home__hint--up .home__hint-mark { width: 16px; height: 24px; }
+  .home__hint--up .home__hint-word { position: absolute; right: 100%; top: 50%; margin-top: -0.6em; }
+}
+.home__hint-mark { animation: home-hint-catch 16s $cubic-bezier-standard 3s infinite, chevrons-drift 2.4s $cubic-bezier-standard infinite; }
+.home__hint--up .home__hint-mark { animation-name: home-hint-catch, chevrons-rise; }
+// On the word's turn, kept in step with it: as the letters fall away the chevrons brighten, as if they
+// caught what was poured.
+@keyframes home-hint-catch { 0%, 40%, 70%, 100% { opacity: 0.8; } 52% { opacity: 1; } }
+// Sixteen seconds a turn: a letter falls in over a second, lit, settles, holds about four, falls away
+// over a second; the word is gone for half the turn and only the chevrons are left.
+@keyframes home-hint-letter-up {
+  0% { opacity: 0; transform: translateY(0.45em); }
+  7% { opacity: 1; transform: none; }
+  14%, 38% { opacity: 0.75; transform: none; }
+  46%, 100% { opacity: 0; transform: translateY(-0.45em); }
+}
+@keyframes home-hint-letter {
+  0% { opacity: 0; transform: translateY(-0.45em); }
+  7% { opacity: 1; transform: none; }
+  14%, 38% { opacity: 0.75; transform: none; }
+  46%, 100% { opacity: 0; transform: translateY(0.45em); }
+}
+
+// Below a desktop the monogram's band reaches almost to the foot: a smaller arrow, centred below it,
+// and the name beside it to its left, so the arrow keeps the centre while the name comes and goes.
+@include responsive-down(desktop) {
+  .home__hint { bottom: 0.55rem; padding: 0.4rem 0.6rem; }
+  .home__hint-mark { width: 16px; height: 24px; }
+  .home__hint-word { position: absolute; right: 100%; top: 50%; margin-top: -0.6em; }
+}
+
+/* ===================== REGISTRATION MARKS =====================
+   Faint corner crop-ticks framing each panel as a print plate — eight aged-brass
+   hairlines (two per corner) on a single inset overlay. */
+.home__marks {
+  position: absolute;
+  inset: clamp(1.4rem, 3vw, 2.6rem);
+  z-index: 2;
+  pointer-events: none;
+  --mk: #{rgba($brass-lit, 0.26)};
+  --mk-len: 15px;
+  background-image:
+    linear-gradient(var(--mk), var(--mk)), linear-gradient(var(--mk), var(--mk)),
+    linear-gradient(var(--mk), var(--mk)), linear-gradient(var(--mk), var(--mk)),
+    linear-gradient(var(--mk), var(--mk)), linear-gradient(var(--mk), var(--mk)),
+    linear-gradient(var(--mk), var(--mk)), linear-gradient(var(--mk), var(--mk));
+  background-repeat: no-repeat;
+  background-size:
+    var(--mk-len) 1px, 1px var(--mk-len),
+    var(--mk-len) 1px, 1px var(--mk-len),
+    var(--mk-len) 1px, 1px var(--mk-len),
+    var(--mk-len) 1px, 1px var(--mk-len);
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+}
