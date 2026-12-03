@@ -19,7 +19,10 @@ A site that stays fast as the archive grows. Implements
 - [ ] A06 · The Photobook's four scale limits, or a designed ceiling for a book (in the queue when
       a book nears 100 frames).
 - [ ] C11 · One shared module for the colour pages' keys, way back and rendition choice.
-- [ ] A04 · Page bundles: a base stylesheet and one per kind of page (marked Fix). After stage 2.
+- [x] A04 · Closed 2026-12-03 by the owner, in session: "None: one stylesheet" (cut Font Awesome, keep one
+      stylesheet, close A04), answering [I011](../ideas/I011-both-yes-to-write-up-loading-each.md)'s question.
+      I011 is dropped. What it measured stays there: the shared rules 30 KB compressed of 65, and Font
+      Awesome a second sheet of about 21 KB compressed blocking every page, which S08 takes away.
 - [ ] S01, second half · Renditions for the 13 post covers outside `images/cover/`.
 - [ ] S16 · Three surfaces that repaint for effects that could be composited: measure first.
 

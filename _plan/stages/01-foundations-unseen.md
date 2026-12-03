@@ -158,7 +158,7 @@ no reader should have to see, or a guard that is missing. One a morning suits th
       (Chromium reports `rgb(42, 42, 42)`) and is dead; and a page under 8,000 px is shot with no
       pause after the full-page resize. If a short page's shot ever flakes, here first.
 - [ ] F063 · The pixel diff cannot see a coarse-pointer rule: a full-page capture is rendered with
-      the query off, so the touch rules in `_photobook.scss` and `_archive.scss` have never been in
+      the query off, so the touch rules in `pages/photobook/` and `_archive.scss` have never been in
       a baseline. A phone shot with the pointer set coarse, or a journey that reads the rule.
 - [ ] F112 · No pixel shot covers the royal letters (the seal over the frame, the band of beads,
       the corners): add `post-proclamation` at both widths; the post is in the pin. A capture is a

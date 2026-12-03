@@ -230,7 +230,7 @@ export function place(key) {
   };
 }
 
-/** A page of cards tells its not-yet-drawn cards their true height (_colour.scss --card-h), from one
+/** A page of cards tells its not-yet-drawn cards their true height (pages/colour/ --card-h), from one
  *  drawn for the purpose (it may be off screen, and so not drawn yet); again whenever the cards' grid
  *  changes width (its first layout settling, the fonts, a resized window), as their height follows. */
 const measured = new WeakMap();

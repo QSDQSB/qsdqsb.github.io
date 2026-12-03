@@ -62,7 +62,7 @@ Read from the code on 2026-10-01.
 - A print in a book is a button holding the picture, with the photograph's name and its `alt`
   (`_includes/photobook/frame.html:20-23`).
 - In the lightbox the picture already cannot be dragged (`assets/js/photobook/lightbox.js:168`;
-  `_sass/_photobook.scss:1074`). Nowhere else is a drag stopped.
+  `_sass/pages/photobook/_lightbox.scss`). Nowhere else is a drag stopped.
 - Nothing on the site cancels the browser's menu or the long press.
 - A print on Palette and Reverie is a picture inside a link (`assets/js/colour/cards.js:51`). There
   the browser's menu and the long press also carry "Open link in new tab" and "Copy link address".

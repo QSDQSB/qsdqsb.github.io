@@ -1,0 +1,356 @@
+@use "design" as *;
+@use "shared" as *;
+
+/* The specs: a glass panel that comes out with every frame. Pinned, it keeps its place and the
+   print makes room; on auto-hide it floats over the print and slips away after a moment. */
+.photobook-specs {
+  position: absolute;
+  top: var(--top);
+  right: 1rem;
+  z-index: 9;
+  width: var(--specs-w);
+  max-height: calc(100% - var(--top) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y; // the panel scrolls; the lightbox around it takes the swipes
+  scrollbar-width: none;
+  background: rgba(12, 12, 16, 0.62);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid var(--photobook-glass-edge);
+  border-radius: $border-radius;
+  box-shadow: $shadow-floating;
+  opacity: 0;
+  transform: translateX(calc(100% + 1.5rem));
+  // Folded away it takes no focus either: hidden once it has slid out, shown before it slides in.
+  visibility: hidden;
+  transition: transform 0.55s $cubic-bezier-smooth, opacity 0.4s $cubic-bezier-smooth, visibility 0s 0.55s;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.photobook-lightbox.has-specs .photobook-specs { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+// The panel carries the place and the specs, so the band beneath the print steps aside while it shows.
+.photobook-lightbox.has-specs .photobook-lightbox__caption { opacity: 0; pointer-events: none; }
+// Open, the panel stands beside the print, a rem apart, and the print takes the caption band's height.
+// The print hangs at eye level, in the middle of the height as when the panel is closed, and the
+// panel's top is level with the print's: the mat's height less the print's (the mat's width over
+// the print's shape, --pr, so it follows the print from frame to frame), halved.
+.photobook-lightbox.has-specs.is-pinned {
+  --right: calc(var(--specs-w) + 1rem + var(--side));
+  --bot: 3rem;
+
+  .photobook-specs {
+    --hang: calc((100dvh - var(--top) - var(--bot) - min(100dvh - var(--top) - var(--bot), (100vw - var(--right) - var(--side)) / var(--pr))) / 2);
+    top: calc(var(--top) + var(--hang));
+    // It may run on below the print's foot into the free room there, rather than be clipped.
+    max-height: calc(100dvh - var(--top) - var(--hang) - 1rem);
+  }
+}
+
+// Compact (lightbox.js placeSpecs, when the panel is taller than its window): the same panel set
+// tighter, smaller figures and less air between the sections, so all of it shows at once.
+.photobook-lightbox.is-compact .photobook-specs {
+  .photobook-specs__inner { padding: 0.8rem 0.95rem 0.9rem; > * { padding: 0.6rem 0; } }
+  .photobook-specs__head { gap: 0.15rem 0.6rem; h3 { font-size: 1.05rem; } }
+  .photobook-specs__highlights { gap: 0.55rem 0.5rem; > div { gap: 0.25rem; } }
+  .photobook-specs__highlights b { font-size: 1.12rem; }
+  .photobook-specs__print { padding: 0.42rem 0.6rem; font-size: max(0.6rem, 11px); }
+  .photobook-specs__gear { font-size: max(#{$type-ui-small}, 11px); }
+  .photobook-specs__settings { gap: 0.45rem 0.4rem; > div { gap: 0.15rem; } dd { font-size: max(0.66rem, 11px); } }
+}
+
+// Beneath the print (lightbox.js placeSpecs, when that leaves the print larger): the band.
+.photobook-lightbox.has-specs.is-pinned.is-specs-below {
+  .photobook-specs {
+    top: var(--band-top, auto);
+    left: var(--side);
+    right: var(--side);
+    width: auto;
+    max-height: calc(100dvh - var(--band-top, 0px) - var(--side));
+  }
+
+  @include photobook-specs-band;
+}
+
+.photobook-specs__inner {
+  display: grid;
+  padding: 1.1rem 1.2rem 1.2rem;
+
+  > * { margin: 0; padding: 1rem 0; border-top: 1px dotted var(--photobook-line); }
+  > :first-child { padding-top: 0; border-top: 0; }
+  > .photobook-specs__id { padding-top: 0.2rem; border-top: 0; }
+}
+
+.photobook-specs__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.3rem 0.8rem;
+
+  h3 { grid-column: 1; margin: 0; font: 300 1.3rem/1.15 $barlow-font-family; color: $lighter-gray; }
+}
+
+.photobook-specs__no {
+  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  letter-spacing: 0.2em;
+  color: $h2-color;
+  font-variant-numeric: tabular-nums;
+}
+
+.photobook-specs__city {
+  grid-column: 1;
+  font: 500 max(0.58rem, 11px) $barlow-font-family;
+  letter-spacing: $tracking-caption;
+  text-transform: uppercase;
+  color: var(--photobook-ink-3);
+}
+
+
+// The highlights: six numbers, set large.
+.photobook-specs__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+
+  // A long figure (−50°C, 1/22000s) widens its column rather than running into the next.
+  > div { display: grid; align-content: start; gap: 0.4rem; min-width: auto; }
+
+  b { font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1 $didot-family; white-space: nowrap; } // smaller with a narrower panel
+  b small { margin-left: 0.1rem; font: 400 $type-ui-small $barlow-font-family; color: var(--photobook-ink-3); }
+
+  > div > span {
+    font: 500 max(0.55rem, 11px) $barlow-font-family;
+    letter-spacing: $tracking-caption;
+    text-transform: uppercase;
+    color: var(--photobook-ink-3);
+  }
+}
+
+// Beside the print, each column as wide as its label on one line; the sun's phrase alone wraps, in
+// even lines. (The band beneath a print sets its own columns; a phone's sheet keeps its thirds.)
+@include responsive-up(tablet) {
+  .photobook-lightbox:not(.is-specs-below) .photobook-specs__highlights {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    column-gap: 0.5rem;
+
+    > div > span { white-space: nowrap; }
+    > .photobook-specs__sun > span { white-space: normal; text-wrap: balance; }
+  }
+}
+
+// The weather, then the sun: a cell each, the degrees in line with the figures above. The sun's
+// diagram stands beside its angle (the site's own reading of the light); the weather's mark sits
+// beside the word it illustrates.
+.photobook-specs__weather,
+.photobook-specs__sun {
+  b { display: flex; align-items: center; gap: 0.2em; }
+}
+
+.photobook-specs__sun .photobook-sun__glyph { width: 1.375em; height: 1.1em; color: var(--photobook-ink-3); }
+
+.photobook-weather__glyph {
+  width: calc(var(--glyph-w, 1.25) * 1.1em); // the box is cut to the mark's ink (specs.js)
+  height: 1.1em;
+
+  // In the specs the mark illustrates the word under the temperature, at the label's size; the
+  // temperature stays a numeral like the figures above it. (The sun keeps its diagram by the angle.)
+  flex: none;
+  overflow: visible;
+  .photobook-specs__weather span & { width: calc(var(--glyph-w, 1.25) * 1.7em); height: 1.7em; margin-right: 0.45em; vertical-align: -0.55em; }
+  .photobook-specs__weather span & .w-ink { stroke-width: 1.3; }
+
+  // One ink for every mark: gold in the panel belongs to the sun's position alone.
+  .w-ink { fill: none; stroke: var(--photobook-ink-3); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+  .w-dot { fill: var(--photobook-ink-3); }
+}
+
+// The film strip runs the whole row beneath the six cells.
+.photobook-specs__film { grid-column: 1 / -1; }
+
+// The film simulation, set like the edge print along a negative.
+.photobook-specs__print { @include photobook-edge-print; }
+
+// A palette set like a wall label in a gallery (the specs panel, QSD's Palette): a thin bar of three
+// to five colours, drawn 4px tall in a taller hit area, and beneath it the colours' hex codes, each
+// behind a chip of its colour, in finely tracked capitals. The codes are plain text, to select and
+// copy; they come in with the pointer (their room is kept, so nothing moves) and stay on a touch
+// screen, where there is no pointer to rest.
+.palette-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // never wider than what it labels
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.palette-strip__bar {
+  display: flex;
+  gap: 2px;
+  padding-block: 5px;
+
+  i { min-width: 2px; height: 4px; background: var(--c); }
+
+  &:focus-visible { @include brass-focus; }
+}
+
+.palette-strip__hex {
+  display: flex;
+  flex-wrap: wrap; // a narrow label takes two lines rather than running past its bar
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  margin: 0;
+  font: 500 max(0.58rem, 11px)/1 $barlow-font-family;
+  letter-spacing: 0.1em;
+  color: var(--photobook-ink-2);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+  opacity: 0;
+  transition: opacity 0.35s $cubic-bezier-smooth;
+
+  span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+  b { margin-left: 0.15rem; font-weight: 400; color: var(--photobook-ink-3); }
+  small { margin-left: 0.2rem; font: 500 max(0.5rem, 11px) $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--photobook-ink-3); }
+  i { width: 5px; height: 5px; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); } // a hairline, so a near-black chip still shows
+}
+
+.palette-strip:hover .palette-strip__hex,
+.palette-strip:focus-within .palette-strip__hex { opacity: 1; }
+
+@include responsive-coarse-pointer {
+  .palette-strip__hex { opacity: 1; }
+}
+
+// In the colophon, the voyage's palette under its frames' vats, a little heavier, its hex codes
+// always shown (the specs panel keeps them for the pointer). With the voyage's vat it is one way
+// to the voyage's palette page: pointing at either (or the way on beneath) lights the section
+// (.is-pointing, assets/js/photobook/index.js): a glass rises round it (title, frames, palette and
+// vat), the bar thickens, the codes brighten, and the vat lifts and stirs.
+.photobook-colophon__palette {
+  margin-top: 0.4rem;
+  cursor: pointer;
+
+  .palette-strip__bar i { height: 8px; }
+  .palette-strip__bar { transition: transform 0.3s $cubic-bezier-smooth; }
+  .palette-strip__hex { opacity: 1; transition: color 0.3s $cubic-bezier-smooth; }
+
+  .is-pointing & {
+    .palette-strip__bar { transform: scaleY(1.25); } // thicker, and nothing beneath it moves
+    .palette-strip__hex { color: var(--photobook-ink); }
+  }
+}
+
+// The glass: a grid item of the section itself, over its first three rows (title, frames, palette)
+// and both columns (the vat's too), so it frames the section and leaves the way on outside.
+.photobook-colophon__colours {
+  isolation: isolate; // the glass lies behind the section's own things, not behind the page
+
+  &::before {
+    $ease: 0.3s $cubic-bezier-smooth;
+
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 1 / span 3;
+    z-index: -1;
+    margin: -1rem -1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 34px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity $ease, transform $ease;
+    pointer-events: none;
+    @include responsive-down(mobile) { margin: -0.8rem -0.7rem; } // inside a phone's gutter
+  }
+
+  &.is-pointing::before { opacity: 1; transform: none; }
+  &.is-pressing::before { transform: scale(0.995); }
+}
+
+// In the specs panel it runs the whole row beneath the film. Named as a highlight, since the
+// highlights' own cells are grids.
+.photobook-specs__highlights > .photobook-specs__palette {
+  grid-column: 1 / -1;
+  margin-top: -0.2rem;
+}
+
+.photobook-specs__gear {
+  font: 400 $type-ui-small $barlow-font-family;
+  color: var(--photobook-ink-2);
+
+  b { font-weight: 500; color: $lighter-gray; }
+}
+
+// How to fold the panel away, at its foot, until the reader has done it once (lightbox.js).
+.photobook-specs__hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--photobook-line);
+  font: 500 max(0.56rem, 11px)/1.3 $barlow-font-family;
+  letter-spacing: $tracking-caption;
+  text-transform: uppercase;
+  color: var(--photobook-ink-3);
+}
+
+.photobook-specs__settings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem 0.5rem;
+
+  > div { display: grid; gap: 0.3rem; min-width: 0; }
+  > div.is-wide { grid-column: 1 / -1; }
+
+  dt { font: 500 max(0.52rem, 11px) $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--photobook-ink-3); }
+  dd { margin: 0; font: 400 $type-ui-small $barlow-font-family; color: $lighter-gray; overflow-wrap: anywhere; }
+}
+
+.photobook-specs__id {
+  font: max(0.55rem, 11px)/1.5 ui-monospace, Menlo, monospace;
+  color: var(--photobook-ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* Picture only: the print as full as the screen allows, nothing else; the tools return while the
+   pointer moves. A near match fills the screen (see fitFor in lightbox.js). */
+.photobook-lightbox.is-bare {
+  --top: 0px;
+  --bot: 0px;
+  --side: 0px;
+  --right: 0px;
+  background: #000;
+
+  .photobook-lightbox__wash { opacity: 0.5; }
+  .photobook-lightbox__mat img { object-fit: var(--fit, contain); }
+
+  .photobook-lightbox__caption,
+  .photobook-lightbox__rail,
+  .photobook-specs { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .photobook-lightbox__top { background: linear-gradient(rgba(0, 0, 0, 0.45), transparent); }
+}
+
+.photobook-lightbox.is-bare.is-idle {
+  cursor: none;
+
+  // The side zones still turn the page in picture only; idle, their arrow hides with the pointer.
+  .photobook-lightbox__zone { cursor: none; }
+
+  .photobook-lightbox__top { opacity: 0; }
+}
+
+.photobook-lightbox.is-single {
+  .photobook-lightbox__rail,
+  .photobook-lightbox__zone,
+  .photobook-lightbox__count { display: none; }
+}
+
+// Idle in picture only, a control reached by keyboard shows itself.
+.photobook-lightbox.is-bare.is-idle .photobook-lightbox__top:has(:focus-visible) { opacity: 1; }
+
+.photobook-lightbox.is-idle:not(.is-bare) .photobook-lightbox__rail { opacity: 0.35; }
+.photobook-lightbox.is-idle:not(.is-bare) .photobook-lightbox__rail:hover,
+.photobook-lightbox.is-idle:not(.is-bare) .photobook-lightbox__rail:focus-within { opacity: 1; }

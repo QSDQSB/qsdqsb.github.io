@@ -1,0 +1,402 @@
+@use "design" as *;
+
+// Motion tokens list their animatable properties explicitly — never `all`.
+// `all` makes font-size/box geometry animatable, and Safari re-resolves styles
+// after first paint (page zoom / text proportion, root font-size step, vw
+// settling), so armed geometry transitions play out as visible size ramps on
+// load.
+// The seven properties below are the union every consumer's interactive states
+// actually change; intended geometry animations (card aspect-ratio, navicon
+// morph, underline sweep) are declared per-selector instead.
+$-global-transition:
+  color 0.3s ease-in-out,
+  background-color 0.3s ease-in-out,
+  border-color 0.3s ease-in-out,
+  box-shadow 0.3s ease-in-out,
+  opacity 0.3s ease-in-out,
+  transform 0.3s ease-in-out,
+  scale 0.3s ease-in-out;
+
+/* ==========================================================================
+   BASE ELEMENTS
+   ========================================================================== */
+html {
+  /* sticky footer fix */
+  position: relative;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  /* Scrollbars, autofill and native controls in the site's own dark. */
+  color-scheme: dark;
+}
+
+@include responsive-reduced-motion {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-bottom: 6em;
+  background-color: $background-color;
+  color: $text-color;
+  font-family: $global-font-family;
+  line-height: 1.5;
+}
+
+// A link is the pale brass, ivory under the pointer (the prose's own dress is in _page.scss).
+a {
+  color: $intriguing-word-color;
+  text-decoration: none;
+  &:visited {
+    color: $intriguing-word-color;
+  }
+  &:hover {
+    color: $lighter-gray;
+  }
+}
+
+// Every link of words draws its line from the left (_components.scss); at no weight, so a control's
+// own rule wins. A link with a class of its own is a control dressed elsewhere, and a picture's link
+// draws none.
+:where(a:not([class]):not(:has(> img, > svg, > picture, > video))) { @include link-line; }
+
+// Keyboard focus is the brass ring, on everything that takes it: one rule, which a control adjusts
+// (an offset inside a clipped bar, the page's own brass on parchment) but never replaces.
+:focus-visible {
+  @include brass-focus;
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0.5em 0 0.5em;
+  line-height: 1.1;
+  font-family: $global-font-family;
+  font-weight: bold;
+}
+
+// Every heading is in the text's own ink (the owner, 2026-10-01 and Q18): the order is told by size
+// and weight, not by a hue per level. Set, not inherited, where a hue was set before: a card's title
+// is a heading inside a link, and would otherwise take the link's colour.
+h2, h3, h4, h5, h6 {
+  color: $text-color;
+}
+
+h1 {
+  font-size: $type-size-2;
+}
+
+h2 {
+  font-size: $type-size-3;
+}
+
+h3 {
+  font-size: $type-size-4;
+}
+
+h4 {
+  font-size: $type-size-5;
+}
+
+h5 {
+  font-size: $type-size-6;
+}
+
+h6 {
+  font-size: $type-size-7;
+}
+
+small, .small {
+  font-size: $type-size-8;
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+u,
+ins {
+  text-decoration: none;
+  border-bottom: 1px solid $text-color;
+  a {
+    color: inherit;
+  }
+}
+
+del a {
+  color: inherit;
+}
+
+/* reduce orphans and widows when printing */
+
+p, pre, blockquote, ul, ol, dl, figure, table, fieldset {
+  orphans: 3;
+  widows: 3;
+}
+
+/* abbreviations */
+
+abbr[title],
+abbr[data-original-title] {
+  text-decoration: none;
+  cursor: help;
+  border-bottom: 1px dotted $text-color;
+}
+
+/* blockquotes */
+
+// A quotation set in on both sides as a book sets it, in another hand: the Latin in CMU Serif's italic (the fourth
+// face keeps this one job), the Chinese in Kai where the device has it, else in the text's own Song
+// (never slanted). No box and no fill; one mark says it is quoted, a brass hairline at its left edge.
+blockquote {
+  position: relative;
+  margin: 1.6em 2.3em;
+  padding: 0 0 0 1.2em;
+  border-left: 1px solid $intriguing-word-color;
+  font-family: "CMU Serif", "Kaiti SC", "STKaiti", "KaiTi", $han-serif, serif;
+  font-style: italic;
+  font-synthesis: weight;
+
+  cite {
+
+    &:before {
+      content: "\2014";
+      padding-right: 1px;
+    }
+  }
+}
+
+/* links */
+
+.date {
+  font-family: $barlow-font-family;
+}
+
+
+@include responsive-landscape {
+  body {
+    grid-auto-flow: column;
+  }
+}
+
+
+/* code */
+
+tt, code, kbd, samp, pre {
+  font-family: $monospace;
+  font-size: $type-size-8;
+}
+
+pre {
+  overflow-x: auto; /* add scrollbars to wide code blocks*/
+}
+
+pre code {
+  display: block;
+  padding: 1em 1.5em;
+  overflow-x: auto;
+}
+
+p > code,
+a > code,
+li > code,
+figcaption > code,
+td > code {
+  margin: 0 0.2rem;
+  color: var(--ink); // ink in a hairline: brass is the one accent
+  font-size: $type-code-size;
+  background: $code-background-color;
+  border: 1px solid var(--line);
+  border-radius: $border-radius * 0.5;
+
+  &:before, &:after {
+    letter-spacing: -0.2em;
+    content: "\00a0"; /* non-breaking space*/
+  }
+}
+
+/* horizontal rule */
+
+// A rule is one pixel, in the line's ink (between passages of prose, the ornament: _page.scss).
+hr {
+  display: block;
+  margin: 0.25em auto;
+  width: 38.2%;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* lists */
+
+/* The site's list rhythm. These once reached every page from the gallery viewer's stylesheet,
+   by an early-closed block; they live here now that the viewer is gone. `ol` comes first so
+   `ul li` still wins on an `ol` nested in a `ul`. */
+ol {
+  list-style: decimal;
+  margin: 0 0 1.25em 0;
+  padding-left: 1.25em;
+}
+
+ol li {
+  padding-left: 0.25em;
+}
+
+ul {
+  list-style: disc;
+  margin: 0 0 1.25em 0;
+  padding-left: 1em;
+}
+
+ul li {
+  padding-left: 0.5em;
+}
+
+ul li,
+ol li {
+  margin-bottom: 0.5em;
+}
+
+li ul,
+li ol {
+  margin-top: 0.5em;
+}
+
+/*
+   Media and embeds
+   ========================================================================== */
+
+/* Figures and images */
+
+figure {
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: start;
+          align-items: flex-start;
+  flex-wrap: wrap;
+  margin: 1em 0;
+  img,
+  iframe {
+    margin-bottom: 1em;
+  }
+
+  img {
+    width: 100%;
+    border-radius: $radius-picture;
+    -webkit-transition: $-global-transition;
+    transition: $-global-transition;
+  }
+  
+  > a {
+    display: block;
+  }
+
+  &.half {
+    > a,
+    > img {
+      @include responsive-up(mobile) {
+        width: calc(50% - 0.5em);
+      }
+    }
+
+    figcaption {
+      width: 100%;
+    }
+  }
+
+  &.third {
+    > a,
+    > img {
+      @include responsive-up(mobile) {
+        width: calc(33.3333% - 0.5em);
+      }
+    }
+
+    figcaption {
+      width: 100%;
+    }
+  }
+}
+
+/* Figure captions */
+
+// A caption in the UI face, upright (the face it named before was never loaded, and Georgia drew it).
+figcaption {
+  margin-bottom: 0.5em;
+  color: var(--ink-2);
+  font-family: $barlow-font-family;
+  font-size: 0.8em;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid $light-gray;
+    -webkit-transition: $-global-transition;
+    transition: $-global-transition;
+
+    &:hover {
+      color: var(--ink);
+      border-bottom-color: currentColor;
+    }
+  }
+}
+
+
+/* Fix IE9 SVG bug */
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+
+/*
+   Navigation lists
+   ========================================================================== */
+
+/**
+ * Removes margins, padding, and bullet points from navigation lists
+ *
+ * Example usage:
+ * <nav>
+ *    <ul>
+ *      <li><a href="#link-1">Link 1</a></li>
+ *      <li><a href="#link-2">Link 2</a></li>
+ *      <li><a href="#link-3">Link 3</a></li>
+ *    </ul>
+ *  </nav>
+ */
+
+nav {
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    list-style: none;
+  }
+
+
+  /* override white-space for nested lists */
+  ul li,
+  ol li {
+    margin-bottom: 0;
+  }
+
+  li ul,
+  li ol {
+    margin-top: 0;
+  }
+}
+
+/*
+   Global animation transition
+   ========================================================================== */
+
+b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
+  -webkit-transition: $-global-transition;
+  transition: $-global-transition;
+}
+

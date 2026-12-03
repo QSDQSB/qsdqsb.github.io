@@ -1,0 +1,360 @@
+@use "design" as *;
+
+/* ==========================================================================
+   SEARCH — the panel under the menu bar, in the site's grammar: glass of 14 px, a control's corners
+   of 10 px, Barlow on the field and its labels, ivory titles, ink badges, brass for what is on.
+   ========================================================================== */
+
+.layout--search {
+  .archive__item-teaser {
+    margin-bottom: 0.25em;
+  }
+}
+
+.search__toggle {
+  position: relative;
+  margin-left: $nav-shell-gap;
+  margin-right: 0.06rem;
+  flex: 0 0 auto;
+  @include icon-button-quiet($nav-action-size);
+  color: $primary-color;
+  transition:
+    background-color $duration-base $cubic-bezier-standard,
+    opacity $nav-content-fade-duration $nav-shell-ease;
+  html.motion-off & { transition: none; }
+
+  svg { @include line-icon(17px); }
+
+  // Open, it shows that it is on (the brass hairline under it) and how to close it (its mark becomes a cross).
+  .search__toggle-close { display: none; }
+  &.is-active .search__toggle-open { display: none; }
+  &.is-active .search__toggle-close { display: inline; }
+  &.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: 0.15rem;
+    height: 1px;
+    background: rgba($intriguing-word-color, 0.7);
+    pointer-events: none;
+  }
+
+  &:focus-visible { background-color: var(--control-soft); }
+  @include responsive-hover {
+    &:hover { background-color: var(--control-soft); }
+  }
+
+  &:focus-visible {
+    outline-offset: -2px; // inside: the bar's clip would cut a ring set off its edge
+  }
+}
+
+// The tarot cards wait unseen in the lower corners, above everything: while the panel is open a click
+// there is meant for a result, so they stand down.
+body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-events: none; }
+
+.search-content {
+  position: fixed;
+  top: calc(var(--search-panel-top, 0px) + 2rem);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-masthead + 5;
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  padding: 0 1rem 1rem;
+  transform: translate3d(0, -0.45rem, 0);
+  transition:
+    opacity 0.24s $cubic-bezier-smooth,
+    transform 0.28s $cubic-bezier-smooth,
+    visibility 0s linear 0.28s;
+
+  // One fill at every width: on a phone the page must not show through the results (it did in Safari).
+  &__inner-wrap {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 0.95rem;
+    animation: intro 0.3s both;
+    animation-delay: 0.15s;
+    border: 1px solid var(--glass-edge);
+    border-radius: $border-radius;
+    background: rgba(18, 18, 18, 0.92); // dense enough to read on its own: Safari did not blur here
+    box-shadow: $shadow-floating;
+    @include backdrop-blur($glass-blur);
+    pointer-events: auto;
+
+    @include responsive-up(wide) {
+      max-width: $x-large;
+    }
+
+    @include responsive-up(desktop) {
+      padding-left: 1.15rem;
+      padding-right: 1.15rem;
+    }
+  }
+
+  &__form {
+    background-color: transparent;
+    margin-bottom: 0;
+  }
+
+  .search-input {
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: $border-radius;
+    box-shadow: none;
+    background-color: $code-background-color;
+    color: $primary-color;
+    font: 400 1.15rem/1.3 $barlow-font-family;
+    letter-spacing: 0.01em;
+    transition: border-color 0.24s $cubic-bezier-smooth;
+    html.motion-off & { transition: none; }
+
+    &::placeholder {
+      color: var(--ink-3);
+      opacity: 1;
+    }
+
+    // Where the reader is typing: the brass hairline, which is the ring a keyboard would bring.
+    &:focus-visible {
+      outline: none;
+      border-color: var(--search-field-lit, #{$intriguing-word-color}); // the paper search sets its own brass
+    }
+  }
+
+  &.is--visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 0s;
+
+    &::after {
+      content: "";
+      display: block;
+    }
+  }
+
+  .results__found,
+  .results__status {
+    @include eyebrow;
+    margin: 1rem 0 0.9rem;
+    color: var(--ink-3);
+  }
+
+  .archive__item {
+    margin-bottom: 1.4em;
+
+    @include responsive-up(desktop) {
+      width: 74%;
+    }
+
+    @include responsive-up(wide) {
+      width: 70%;
+    }
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+
+    a,
+    a:visited {
+      color: var(--ink);
+      transition: color 0.24s $cubic-bezier-smooth;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+
+  .search-result__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.34rem;
+  }
+
+  .search-result__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.55rem;
+    min-width: 0;
+
+    .archive__item-title {
+      margin-bottom: 0;
+      min-width: 0;
+      line-height: 1.32;
+
+      a {
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  // What a result is: its type's mark and word in the type's own colour, a hairline in it, no fill
+  // (the owner, 2026-12-02, I009: B). The marks are Phosphor's (lunr-store.js), drawn at 16 px so their
+  // line is the site's 1.5 px.
+  .search-result__type {
+    @include type-badge-shell;
+    --type: var(--type-other);
+    border-color: color-mix(in srgb, var(--type) 55%, transparent);
+    background: none;
+    color: var(--type);
+    font-family: $barlow-font-family;
+    font-weight: 500;
+
+    svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+  }
+  .search-result__type--post { --type: var(--type-post); }
+  .search-result__type--voyage { --type: var(--type-voyage); }
+  .search-result__type--fable { --type: var(--type-fable); }
+  .search-result__type--portfolio { --type: var(--type-portfolio); }
+
+  .archive__item-excerpt {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.65;
+    color: $text-color;
+  }
+
+  .search-result__snapshot {
+    margin: 0.3rem 0 0;
+    color: var(--ink-2);
+    font-size: $type-size-7;
+    line-height: 1.46;
+    letter-spacing: 0.008em;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .results {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .page__taxonomy {
+    margin-top: 0.55rem;
+  }
+}
+
+.search-suggestions {
+  display: none;
+  gap: 0.45rem;
+  margin-top: 1rem;
+
+  &.is--visible {
+    display: grid;
+  }
+}
+
+.search-suggestion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: $border-radius;
+  background: transparent;
+  color: $text-color;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition:
+    border-color 0.24s $cubic-bezier-smooth,
+    background-color 0.24s $cubic-bezier-smooth;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba($primary-color, 0.2);
+    background-color: var(--control);
+  }
+}
+
+.search-suggestion__label,
+.search-suggestion__meta {
+  position: relative;
+  z-index: 1;
+}
+
+.search-suggestion__label {
+  min-width: 0;
+  font: 400 $type-size-6 $global-font-family; // a page's title: the serif
+  color: $primary-color;
+}
+
+.search-suggestion__meta {
+  flex: 0 0 auto;
+  @include eyebrow;
+  color: var(--ink-3);
+}
+
+.search-highlight {
+  display: inline;
+  padding: 0 0.08em;
+  border-radius: 0.22em;
+  background-color: rgba($primary-color, 0.2);
+  color: inherit;
+  font-style: normal;
+}
+
+@include responsive-down(compact) {
+  .search-content {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* The paper search
+   ==========================================================================
+   On the Bestiary's pages (body.fable-page, as the paper masthead, _masthead.scss) the panel is the room's
+   paper: its ground, opaque, its words in the page's inks, edged as the bar is (a fine hairline in the first
+   ink, a lighter line of paper inside), casting nothing; the field's ring in the fable's brass. Every other
+   page keeps the glass. */
+
+body.fable-page .search-content {
+  --ink: var(--fable-ink);
+  --ink-2: var(--fable-ink-2);
+  --ink-3: var(--fable-ink-3);
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent);
+  --control: color-mix(in srgb, var(--fable-ink) 8%, transparent);
+  --search-field-lit: var(--fable-brass); // the field's brass hairline where the reader types (.search-input, above)
+
+  .search-content__inner-wrap { @include paper-card; }
+
+  .search-input {
+    background-color: color-mix(in srgb, #fff 45%, var(--fable-ground));
+    color: var(--fable-ink);
+  }
+
+  .archive__item-title a:hover,
+  .archive__item-title a:focus-visible { color: var(--fable-ink); }
+
+  .archive__item-excerpt,
+  .search-suggestion,
+  .search-suggestion__label { color: var(--fable-ink); }
+
+  .search-suggestion:hover { border-color: color-mix(in srgb, var(--fable-ink) 40%, transparent); }
+
+  :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
+}

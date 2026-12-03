@@ -115,7 +115,7 @@ attention.
 | Brass | The one metal and **the one accent** (the owner, 5: 1: always brass, never taken from the photograph): marks, the focus ring, what is on, a title's accent, the ornament. Aged, never bright. | `$intriguing-word-color` #c3b498, `$h2-color` |
 | Gold | The sun's alone, in the specs. | `--photobook-gold` |
 | Film hues | A film carries its own hue, as a tick or a dot, nowhere larger. | the dial, the colophon |
-| Headings | **White by default.** The owner, 2026-10-01: "Titles should be default white coloured"; "retire the overly colourful H1 to H6 font colour". Never a gradient, never a glow (6: 1). Which white (the ivory ink, or pure white) is shown before it is built. | Not yet built: `_sass/_base.scss:63-85` still colours h2 to h5 |
+| Headings | **White by default.** The owner, 2026-10-01: "Titles should be default white coloured"; "retire the overly colourful H1 to H6 font colour". Never a gradient, never a glow (6: 1). Which white (the ivory ink, or pure white) is shown before it is built. | Not yet built: `_sass/base/_base.scss:63-85` still colours h2 to h5 |
 | A link in a page's text | **Brass, with a hairline underline.** The owner, 2026-10-01 (Q9, option B, picked from three prototypes). Hover brightens to ivory. | Built: a page's text links are brass on a hairline (`link-line`, `_components.scss`); `$link-color` (#6fcdff) is gone from the stylesheet (2026-12-02) |
 | Refused | Neon. A saturated block of colour that is not a photograph (the owner, above). The lead's reading carried that to the type badges and to About's gradient notice, which no pair drew; for the type marks the owner has since chosen colour without fill (2026-12-02, I009). | |
 
@@ -278,7 +278,7 @@ listed there and is not brought to these lines unasked.
 ## 7. The pieces
 
 The grammar's parts. Most are mixins in `_sass/_components.scss`; three are classes that still live in
-`_sass/_photobook.scss` (the segmented toggle, the palette strip and the tooltip) and move with stage 2.
+`_sass/pages/photobook/` (the segmented toggle, the palette strip and the tooltip) and move with stage 2.
 `_docs/components.md` says where each is used.
 
 | Kind | Pieces | State |

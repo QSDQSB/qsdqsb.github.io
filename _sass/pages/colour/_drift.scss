@@ -1,0 +1,193 @@
+@use "sass:string";
+@use "design" as *;
+@use "shared" as *;
+
+/* ── Drift ────────────────────────────────────────────────────────────── */
+// The drift is the screen: the page's own foot room (_base.scss body padding) would let it slide.
+body.colour-page--drift { padding-bottom: 0; }
+
+.colour-drift {
+  position: relative;
+  width: 100%; // a -webkit-box child: stated, or it shrinks to its content
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+// The room, in the frame's colours: the site's wash (_components.scss), as the lightbox's room and
+// the palette page's take a print's (assets/js/photobook/wash.js), each frame's light laid over the last.
+.colour-drift__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  @include wash;
+
+  > * { width: 124%; height: 124%; } // a canvas is not stretched by its insets alone
+}
+
+.colour-drift__head {
+  position: absolute;
+  z-index: 2;
+  left: var(--photobook-gutter);
+  right: var(--photobook-gutter);
+  top: clamp(5rem, 9vw, 6.5rem);
+  pointer-events: none;
+  transition: opacity 1.2s $cubic-bezier-smooth;
+
+  .is-under-way & { opacity: 0; }
+}
+
+// The stage: the print as large as the room allows, square-cornered, crossfading into the next.
+.colour-drift__stage {
+  position: relative;
+  z-index: 1;
+  touch-action: pan-y; // a sideways swipe is the drift's to take (drift.js)
+  min-height: 0;
+  margin: clamp(4.5rem, 8vw, 5.5rem) var(--photobook-gutter) 0;
+
+  @include responsive-down(mobile) { margin-top: 7.1rem; } // beneath the tools' own band (below the masthead)
+}
+
+.colour-drift__print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1.2s $cubic-bezier-smooth;
+
+  &.is-on { opacity: 1; }
+}
+
+.colour-drift__zone {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent; // a tap steps on; it never flashes over half the print
+
+  &--prev { left: 0; cursor: w-resize; }
+  &--next { right: 0; cursor: e-resize; }
+}
+
+.colour-drift__foot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 0.9rem 1.5rem;
+  padding: 1.1rem var(--photobook-gutter) calc(1rem + env(safe-area-inset-bottom, 0px));
+  transition: opacity 1.2s $cubic-bezier-smooth;
+
+  .is-overture & { opacity: 0; }
+}
+
+.colour-drift__caption p { margin: 0; }
+.colour-drift__name { font: 500 clamp(0.95rem, 1.2vw, 1.1rem) $barlow-font-family; color: var(--photobook-ink); }
+
+// The place, then the sun's line, kept whole: on a phone it takes a line of its own rather than break.
+.colour-drift__meta {
+  @include eyebrow;
+  margin-top: 0.4rem;
+  line-height: 1.5;
+  color: var(--photobook-ink-3);
+
+  span { display: inline-block; margin-left: 1.2rem; letter-spacing: 0.08em; text-transform: none; font-size: 0.72rem; color: var(--photobook-ink-2); white-space: nowrap; }
+}
+
+.colour-drift__retry {
+  @include onward-links;
+  margin-top: 1rem;
+}
+
+// In a colour, the first stop: the colour's dye filling the stage (a rectangular vat), its hex upon
+// it as Reverie sets it (.reverie__hex), in ivory, the foot shaded as a light colour needs.
+.colour-drift__colour {
+  overflow: hidden;
+  @include colour-field;
+  &::after { @include surface-relief; }
+}
+
+.colour-drift__colour .colour-drift__hex {
+  position: absolute;
+  z-index: 1;
+  font-size: string.unquote("clamp(min(3.4rem, 14vw), 9vw, 8.6rem)"); // on the narrowest phone, the hex and its disc still fit
+  left: clamp(1.2rem, 3vw, 2.4rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+}
+
+// Reverie's colour in the book's lightbox (a painted frame, lightbox.js): its dye, its hex upon it.
+.photobook-lightbox__painted {
+  @include colour-field;
+  &::after { @include surface-relief; }
+  .reverie__hex { position: absolute; z-index: 1; left: clamp(1.2rem, 3vw, 2.4rem); bottom: clamp(1rem, 3vw, 2rem); }
+}
+
+// The viewer's tools where the lightbox keeps its own: top right, in the band the masthead sits in.
+.colour-drift__tools {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  height: calc(4rem + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0 0;
+  transition: opacity 1.2s $cubic-bezier-smooth;
+
+  .is-overture & { opacity: 0; }
+  // On a phone the masthead fills the band: the tools stand just beneath it, still at the right.
+  @include responsive-down(mobile) { top: calc(4.1rem + env(safe-area-inset-top, 0px)); height: auto; padding-top: 0; }
+}
+
+.colour-drift__tool { @include round-tool; }
+
+.colour-drift__play { display: none; fill: currentColor; stroke: none; }
+.colour-drift__tool[aria-pressed="false"] .colour-drift__pause { display: none; }
+.colour-drift__tool[aria-pressed="false"] .colour-drift__play { display: inline; }
+
+// The way so far: a dye vat a frame, the one on show ringed.
+.colour-drift__thread {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px; // a finger's reach round each 20 px vat
+  padding: 0 3px; // room for the ring round the frame on the page
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  // A frame on the way: its dye vat, the frame on the page ringed as on the palette page's rail; the
+  // keyboard's mark the brass, parted from it. A finger's reach above and below it, unseen.
+  button {
+    position: relative;
+    flex: 0 0 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(var(--t), var(--m), var(--b)); // a frame whose palette is still to come
+    outline: 1px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    transition: outline-color 0.3s $cubic-bezier-smooth;
+
+    &::after { content: ""; position: absolute; inset: -10px -0.2rem; }
+    &:has(canvas) { background: none; }
+    &.is-on { outline-color: var(--photobook-ink); }
+    &:focus-visible { @include brass-focus; }
+  }
+
+  canvas { display: block; width: 100%; height: 100%; }
+}

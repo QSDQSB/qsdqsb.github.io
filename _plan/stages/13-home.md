@@ -41,7 +41,7 @@ Audit ids are sections of `design/audits/stylesheets.md` (S), findings of
 
 **The page**
 - [x] Q25, home-order · The welcome, then Recent updates, then the rooms as the page's index
-      (`_includes/home/index.html`, `_includes/home/whats-new.html`, `_sass/_home.scss`). The three
+      (`_includes/home/index.html`, `_includes/home/whats-new.html`, `_sass/pages/_home.scss`). The three
       panels still snap. Checked at 320 by 640, where the rooms overflowed by about 27 px
       (stage 3's fault): the last panel must hold all five.
 - [x] Q25, home-room-numbers · Each room's number is what it holds, in Didot: posts, voyages, fables;
@@ -54,7 +54,7 @@ Audit ids are sections of `design/audits/stylesheets.md` (S), findings of
       key, and leads to the second panel), is still for a reader who asked for stillness, and does
       not spring. It answers stage 3's "does Home's hero need a way on besides scrolling".
 - [x] Q24, home-title · The name keeps Didot; "Wonders" loses its gradient for flat brass, the pale
-      one the sheet drew (R4; `_sass/_home.scss`, `.home__wordmark`). The other golds written by
+      one the sheet drew (R4; `_sass/pages/_home.scss`, `.home__wordmark`). The other golds written by
       hand in this file come onto the two brasses (S, H4).
 - [x] The three small labels leave Monaco, a face the site never loads, for the shared `eyebrow`
       (R4; M6; S, A5). Their brass stays. Said on the sheet beside the name, as a fix that comes with

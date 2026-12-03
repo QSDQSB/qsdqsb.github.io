@@ -4,7 +4,7 @@
  * all fit, "+N" takes the last place and unfolds the rest right under the line (the same pieces),
  * folding again when a tag is chosen, on Escape, or on a press elsewhere. The open tag is always in the
  * line: if it would be folded, it takes the place of the last that fits. The address opens a tag's
- * list by itself (:target, _sass/_tags.scss), so choosing, Back and Forward are the browser's own; with
+ * list by itself (:target, _sass/pages/_tags.scss), so choosing, Back and Forward are the browser's own; with
  * no tag in the address, "All" is open. The corner's tarot card gives way while the tags are under it.
  */
 const nav = document.querySelector('.tag-page__tags');

@@ -1,0 +1,356 @@
+@use "sass:color";
+@use "design" as *;
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+/*
+   Default
+   ========================================================================== */
+
+.sidebar {
+  display: none;
+  visibility: hidden;
+  width: auto;
+  align-self: flex-start;
+  -webkit-transform: translate3d(0, 0 , 0);
+          transform: translate3d(0, 0 , 0);
+  border-radius: $border-radius*2;
+  @include clearfix();
+  margin-bottom: 1rem;
+  margin-right: 0;
+
+  h2, h3, h4, h5, h6 {
+    margin-bottom: 0.25rem;
+    font-family: $global-font-family;
+  }
+
+  h3, h4 {
+    font-size: $type-size-5;
+  }
+
+  p, li {
+    font-size: $type-size-8;
+    line-height: 1.3;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+#main.has-sidebar > .sidebar {
+  @include responsive-up($responsive-left-rail-breakpoint) {
+    display: block;
+    visibility: visible;
+    @include responsive-shell-left-rail;
+    padding-right: 0;
+    opacity: 0.8;
+    transition: $cubic-bezier-default;
+    html.motion-off & { transition: none; }
+    @include responsive-reduced-motion { transition: none; }
+
+    &:hover {
+      opacity: 1;
+      border-color: white;
+      box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
+                0 1px  6px  rgba(0, 0, 0, .15),
+                0 8px  8px  rgba(0, 0, 0, .25), 
+                0 16px 16px rgba(0, 0, 0, .25), 
+                8px 32px 32px rgba(0, 0, 0, .35), 
+                8px 64px 64px rgba(0, 0, 0, .35); 
+
+      transform: scale(1.05);
+    }
+
+    overflow: hidden;
+  }
+}
+
+#main.has-left-sidebar > .sidebar {
+  @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
+    display: block;
+    visibility: visible;
+    width: $responsive-single-left-rail-width-compact;
+    min-width: $responsive-single-left-rail-width-compact;
+    max-width: $responsive-single-left-rail-width-compact;
+    flex: 0 0 $responsive-single-left-rail-width-compact;
+    padding-right: 0;
+    margin-right: 0;
+    opacity: 0.8;
+    transition: $cubic-bezier-default;
+    html.motion-off & { transition: none; }
+    @include responsive-reduced-motion { transition: none; }
+
+    &:hover {
+      opacity: 1;
+      border-color: white;
+      box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
+                0 1px  6px  rgba(0, 0, 0, .15),
+                0 8px  8px  rgba(0, 0, 0, .25), 
+                0 16px 16px rgba(0, 0, 0, .25), 
+                8px 32px 32px rgba(0, 0, 0, .35), 
+                8px 64px 64px rgba(0, 0, 0, .35); 
+
+      transform: scale(1.05);
+    }
+
+    overflow: hidden;
+  }
+
+  @include responsive-up($responsive-single-left-rail-full-breakpoint) {
+    width: $responsive-single-left-rail-width-full;
+    min-width: $responsive-single-left-rail-width-full;
+    max-width: $responsive-single-left-rail-width-full;
+    flex-basis: $responsive-single-left-rail-width-full;
+  }
+}
+
+// TOC has priority on single pages: under dual-rail pressure, hide the left author rail first.
+@include responsive-between(wide, $responsive-single-dual-rail-min-width) {
+  #main.has-left-sidebar.has-right-toc > .sidebar {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+
+.sidebar__right {
+  margin-bottom: 1em;
+
+  // A post's date is a fact: a label, not a title.
+  position: relative;
+  width: 100%;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  padding-left: 0;
+  z-index: 10;
+  .page__date {
+    @include eyebrow;
+    margin-bottom: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+
+  &.sticky {
+    @include clearfix();
+    .toc {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 1rem;
+    }
+  }
+
+  @include responsive-up(wide) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0; /* allow sticky child to persist through full page height */
+    width: $right-sidebar-width;
+    padding-left: 1rem;
+
+    &.sticky {
+      .toc {
+        top: 2rem;
+      }
+    }
+  }
+}
+
+.splash .sidebar__right {
+  @include responsive-up(wide) {
+    position: relative;
+    float: right;
+    margin-right: 0;
+  }
+}
+/*
+   Author profile and links
+   ========================================================================== */
+
+.author__avatar {
+  display: none;
+  margin-right:auto;
+  margin-left:auto;
+
+  width: 36px;
+  // set width only, for non-square avatars
+  // height: 36px;
+
+  @include responsive-up(desktop) {
+    display: block;
+    width: auto;
+    height: auto;
+  }
+
+  img {
+    max-width: 175px;
+    border-radius: 50%;
+
+    @include responsive-up(desktop) {
+      padding: 5px;
+      border: 1px solid $border-color;
+    }
+  }
+}
+
+.author__content {
+  display: table-cell;
+  vertical-align: top;
+  padding-left: 8px;
+  padding-right: 8px;
+  line-height: 1;
+
+  @include responsive-up(desktop) {
+    display: block;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.author__name {
+  font-family: $global-font-family;
+  display: none;
+  margin: 0;
+  @include responsive-up(desktop) {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+}
+.sidebar .author__name {
+  font-size: $type-size-4;
+}
+
+
+.author__bio {
+  display: none;
+  margin: 0 0.5em;
+  padding: 0 1em;
+  text-align: center;
+  cursor: default;
+  font-weight: 400;
+  @include responsive-up(wide) {
+    display: block;
+    margin-top: 8px;
+
+    margin-bottom: 16px;
+  }
+}
+
+.author__urls-wrapper {
+  display: none;
+  vertical-align: middle;
+  text-align: center;
+  font-weight: 200;
+  z-index: 10;
+  position: relative;
+  cursor: pointer;
+
+  li:last-child {
+    a {
+      margin-bottom: 0;
+    }
+  }
+
+  @include responsive-up(desktop) {
+    display: block;
+  }
+
+}
+
+.author__urls {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  margin-top: 10px;
+  padding: 5px;
+  list-style-type: none;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  box-shadow: 0 0 10px rgba(rgb(30, 23, 23), 0.25);
+  cursor: default;
+  transition: $cubic-bezier-default;
+
+  @include responsive-up(desktop) {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &:before {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: calc(50% - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: $border-color transparent;
+    z-index: 0;
+
+    @include responsive-up(desktop) {
+      display: none;
+    }
+  }
+
+  &:after {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: calc(50% - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: #000 transparent;
+    z-index: 1;
+
+    @include responsive-up(desktop) {
+      display: none;
+    }
+  }
+
+  li {
+    white-space: nowrap;
+  }
+
+  a {
+    display: inline-block; // the line runs under the mark and the words, not the column
+    color: color.adjust($primary-color, $lightness: -0.25%);
+    margin-bottom: 5px;
+    padding-right: 2px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    font-size: $type-size-7;
+    background: none; // the line is the name's, not the mark's
+    &:hover { color: #fff; }
+
+    span { @include link-line($self: false); }
+    &:is(:hover, :focus-visible) span { @include link-line-drawn; }
+  }
+}
+
+// The links' marks, in their own colours.
+.social-icons {
+  .fa { color: #fff; }
+  .fa-location-arrow { color: #e0a432; }
+  .fa-envelope { color: #59c0f5; }
+  .fa-github { color: #d2d2d2; }
+  .fa-instagram { color: #ff88d1; }
+  .fa-linkedin { color: #007bb6; } // @style-ok: the network's own blue, as the owner brought the card's coloured logos back (inlined from its one use, 2026-12-02)
+}

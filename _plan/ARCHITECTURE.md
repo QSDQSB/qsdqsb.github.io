@@ -40,6 +40,10 @@ layouts, components). When a decision changes the architecture, this page change
 A page that needs a control no piece provides adds the piece to the shared layer first
 ([0002](decisions/0002-one-control-vocabulary.md)).
 
+In the stylesheet these layers become folders (`_sass/base/`, `chrome/`, `content/`, `pages/`) behind one
+index, `_sass/_design.scss`, and a guard refuses a page that loads another page
+([0015](decisions/0015-the-stylesheet-in-sass-modules.md), built by stage 15).
+
 ## Rules for new work
 
 1. **Read the plan first.** `ROADMAP.md`, then the stage. A change that belongs to no stage is a

@@ -127,14 +127,22 @@ local, not in git). What that changes here:
       #125, skipped the diff for it). The owner, 2026-10-29: a new voyage with no CSS, HTML or JS
       change should not need a pixel diff. The visual build reads a pinned set of voyages, posts,
       `updated:` lines and photographs, so content added after the pin never reaches the shots.
-- [ ] C09 · Depth as six named layers; every literal z-index mapped to one.
+- [x] C09 · Done 2026-12-03 (with stage 15's pull request): 0002's six layers are steps in `_variables.scss`
+      (`$z-base` 1, `$z-sticky` 20, `$z-masthead` 40, `$z-overlay` 60, `$z-modal` 100, `$z-tip` 1000) and in
+      the catalogue's Scales. Every z-index at the page's level takes one: the Photobook's bar, the masthead,
+      search (`$z-masthead + 5`), the palette's rail (`$z-overlay`, `+ 1` open), the hover tip, the unfolded
+      map (`$z-modal`, was 999,999) and the tarot card (`$z-overlay`, was 1,100: at `$z-tip` it would have stood
+      over the unfolded map on a voyage). The skip link stays above every layer, as 0002 allows. A z-index
+      inside a piece's own stacking context (the masthead's menus, the map's panes, a print's layers) orders
+      that piece alone and stays local. Literal z-index 82 to 74. UI check and journeys clean. As first
+      written: Depth as six named layers; every literal z-index mapped to one.
 - [x] The ratchet: `scripts/check-vocabulary-ratchet.py` (2026-10-03), counts against HEAD as the
       `!important` ratchet does, in the gate, the edit hook and the stop hook. Today: radius 95, curve 90,
       overshoot 1 (the bubbles), blur 19, focus 40, z-index 99 (focus counts only a block that draws a ring of its
       own, an outline, a shadow or a border, since the reviewer's note of 2026-10-03: a hover-and-focus pair that
       only colours is not a ring, and counting it would have pushed authors to drop `:focus-visible`). As first written: counts stored, an increase fails, wired into the hook and the gate. It also counts
       a curve with a point above 1 or below 0 (0009, "Nothing springs"): two today. One is inert
-      and goes with A05 (`_sass/_page.scss:210`); the other is the bubbles on Home
+      and goes with A05 (`_sass/content/_page.scss:210`); the other is the bubbles on Home
       (`assets/js/qsd-bubbles.js:356`), a signature's, which stays and is the count's floor.
 - [x] The specimen page (2026-10-03: `_specimen/`, in the visual build only, shot as `specimen`): every piece, drawn with the site's own stylesheet, at desktop and at phone
       width, each labelled built, the owner's amount, the lead's value, or decided under delegation.
@@ -145,9 +153,9 @@ local, not in git). What that changes here:
       and the springing transition on `.page-no-right-sidebar`. Not dead after all: `.card .hidden_item`
       (the Lontananza post uses it). The rest of the list overlaps three draft pull requests of August
       (#56, #57, #64), which are the owner's to merge or close first. As first written: Among it, found
-      2026-10-01: `.card .tags .tag` and `.card .hidden_item` (`_sass/_archive.scss:192-199`,
+      2026-10-01: `.card .tags .tag` and `.card .hidden_item` (`_sass/content/_archive.scss:192-199`,
       `213-218`, `288-302`). No include emits either: `_includes/archive-single.html` writes no tag.
-      And the transition on `.page-no-right-sidebar` (`_sass/_page.scss:208-211`), on a curve that
+      And the transition on `.page-no-right-sidebar` (`_sass/content/_page.scss:208-211`), on a curve that
       overshoots (`cubic-bezier(0.175, 0.885, 0.32, 1.275)`): read 2026-10-01, nothing in `_sass/`,
       the layouts, the includes or the scripts ever sets a transform or an opacity on that element,
       so it never runs and no reader sees it. Confirm in the build, then delete.
@@ -159,7 +167,11 @@ local, not in git). What that changes here:
       the audit's other two, the opening scene's comment and `_main.js`'s search comment were already
       true. No reader sees any of it. As first written: Docs and comments corrected to match the code. One more, found 2026-10-01: the comment in
       `assets/colour-atlas.json` still names The Colour of Light, a page retired on 2026-09-29.
-- [ ] Split `_photobook.scss` and `_colour.scss` by part, after confirming the guards walk subfolders.
+- Moved 2026-12-03 to [stage 15](15-stylesheet-modules.md) (M04, M05), into `_sass/pages/` as
+  [0015](../decisions/0015-the-stylesheet-in-sass-modules.md) amends 0003 §2. The hold on it
+  (`hold/s2-split-photobook-scss-and-colour-scss-by-part`, 2026-11-26: may a session with the owner make
+  the breakpoint guard walk subfolders) is released: that is stage 15's M01, in a session the owner opened.
+  As first written: Split `pages/photobook/` and `pages/colour/` by part, after confirming the guards walk subfolders.
 
 **The new pieces: tier 2, answered by the picks; each lead's value tier 1.** Written once, in the
 catalogue, with every state (rest, hover, focus, pressed, unavailable, on a photograph, on the
@@ -188,7 +200,7 @@ wider than that drawing, and this says how.
       so Palette's frames (which add only `reveal-on-scroll`) keep the older ones; the observer fires at any
       part showing (threshold 0), so a block taller than the screen is never left hidden; journey `arrival`
       (checked with teeth: at 0.5 s turns it fails). Captures for the owner in `design/arrival/` (not in git).
-      As first written: Today (`_sass/_scroll-animations.scss:8-13`,
+      As first written: Today (`_sass/base/_scroll-animations.scss:8-13`,
       `assets/js/scroll-animations.js`): every direct child of `.page__content` rises 12 px, fading
       over 0.5 s and moving over 0.65 s, the moment it comes into view, together. It becomes: from
       28 px, fade and rise both 0.7 s, the rise on `$cubic-bezier-smooth` (which is the curve
@@ -228,11 +240,11 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
       28 circles (inherited); the wide cover's own clamp (stage 4); the surfaces stages 6 and 10
       redraw.
 - [ ] C05, the panels of words. The search panel's glass is 25 px and 30 px
-      (`_sass/_search.scss:109,399`) and the map's panel 18 px (`_sass/_map.scss:390`). The owner's
+      (`_sass/chrome/_search.scss:109,399`) and the map's panel 18 px (`_sass/pages/_map.scss:390`). The owner's
       14 px was drawn as a name on a plate over a cover, not as a panel of dense text, and 30 to 14
       px is a move of 53 per cent. Each is drawn at 14 px beside what is built, with the
       Photobook's bar and panel, and the owner chooses.
-- [ ] C05, the bilingual switch. Its glass is 4 px (`_sass/_bilingual-switch.scss:50`); `thin` is 6
+- [ ] C05, the bilingual switch. Its glass is 4 px (`_sass/chrome/_bilingual-switch.scss:50`); `thin` is 6
       px. That is 2 px and 50 per cent: under the absolute threshold and over the relative one, so
       it is not tier 1. Shown with the panels.
 - [ ] F087 · Before C04 moves anything: `$cubic-bezier-default` now reads as `$duration-cover`, and
@@ -260,7 +272,7 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
             border when the field has focus, goes with the search field.
       - [x] 2026-10-19 · The map: the zoom, reset and full-screen buttons, the Tags pill, the tag
             palette's × and its tags (`outline: none` and a pale border), and a popup's way in, its tags
-            and its × take `brass-focus` (`_sass/_map.scss`); a tag the filter dims comes to full
+            and its × take `brass-focus` (`_sass/pages/_map.scss`); a tag the filter dims comes to full
             strength under focus, so its ring is not dimmed with it. The veil keeps its own ring, drawn 6 px
             inside: the frame's `overflow: hidden` would cut one set off its edge.
       - [x] 2026-11-26 · A code block's Copy button: its own ring (a two-pixel shadow in the old
@@ -285,9 +297,9 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
       the six batches have taken the count to the signatures alone. Tier 0; a ratchet, as the others.
 
 **Decided by the owner on 2026-10-01, to build**
-- [x] Headings white by default; the hue-per-level h2 to h5 in `_sass/_base.scss` retired. Shown before and after.
+- [x] Headings white by default; the hue-per-level h2 to h5 in `_sass/base/_base.scss` retired. Shown before and after.
       Built 2026-10-03 in the ivory ink (Q18, A). Links inside headings stay F078's.
-- [x] Q9 · Built 2026-10-03 (`_sass/_page.scss`, "A link in a page's text"): prose under `.page__content`
+- [x] Q9 · Built 2026-10-03 (`_sass/content/_page.scss`, "A link in a page's text"): prose under `.page__content`
       and under its `.barlow` wrapper (the CV); notices are paragraphs, so their mint went with it. Still
       blue and filed: a link in a heading (F078, with the headings below), About's typewriter (F079), the
       '#' on Voyage by tags (F080). As first written: A link inside a page's text is brass, with a hairline underline. Tier 2, answered: the
@@ -342,17 +354,17 @@ To settle at the build, each within what was chosen:
 
 - **Where it reaches.** The prototype laid its rules on `.page__content a` and nothing else. The
   question the owner answered was a link inside a page's text. Today the colour comes from the bare
-  `a` rule (`_sass/_base.scss:31-41`: blue, a second blue once visited, mint and an underline under
+  `a` rule (`_sass/base/_base.scss:31-41`: blue, a second blue once visited, mint and an underline under
   the pointer), which also colours every link that has no rule of its own. Build the chosen link for
   text a reader reads: a post, About, the CV, Terms, the 404, a notice. Then list whatever else is
   still blue by inheritance. Each one either has its own look already or is a line in the inbox. None
   is recoloured in passing.
 - **Not text links, so not in this task.** `$link-color` also feeds the type badges
-  (`_sass/_type-badge.scss:27,44`, `_sass/_search.scss:271`) and the search field's focus border
+  (`_sass/_type-badge.scss:27,44`, `_sass/chrome/_search.scss:271`) and the search field's focus border
   (`_sass/_variables.scss:190`). The badges are C08's, the border is C02's. The variable stays until
   they have moved (`CLAUDE.md`: a token is traced across all of `_sass/` before it is removed).
-- **Mint on a notice** (`_sass/_notices.scss:49-51`) and the older blue on an archive item
-  (`_sass/_archive.scss:39`): text links in an older dress. Brought to the chosen link, shown before
+- **Mint on a notice** (`_sass/content/_notices.scss:49-51`) and the older blue on an archive item
+  (`_sass/content/_archive.scss:39`): text links in an older dress. Brought to the chosen link, shown before
   and after.
 - **The focus ring** is `brass-focus` (C02). Brass on brass: check that the ring still reads.
 - **The underline is what marks the link for a reader who cannot tell brass from ivory.** It stays
@@ -367,7 +379,7 @@ Pages it is checked on, desktop and phone, in Chromium and in Safari's engine:
 | `/posts/shihuqiao/` (`post-toc`) | Links in running text beside a contents list, whose own links must not gain the underline |
 | `/posts/defined-by-archive/` (`post-bilingual`) | Chinese: the underline's distance under Songti, and a link that wraps across lines |
 | `/posts/leetcode-july-challenge/` (`post-notices`) | Links inside notices and beside inline code |
-| `/posts/jianfei-diary/` (`post-jianfei`) | The treatise colours its own links (`_sass/_jianfei-treatise.scss:55`); they keep that |
+| `/posts/jianfei-diary/` (`post-jianfei`) | The treatise colours its own links (`_sass/pages/_jianfei-treatise.scss:55`); they keep that |
 | `/cv/`, `/terms/` | Text pages with no baseline: shot by hand, before and after |
 | `/404.html` (`404`) | Its way back |
 | Home, `/voyage/`, a book, `/palette/`, `/reverie/`, the search panel | Must not change: a card, a door, an onward link or a result is not a text link. The pixel diff stays clean on these. Home's layout and `splash` carry `.page__content` too, so the prototype's selector reaches further than About |

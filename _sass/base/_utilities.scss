@@ -1,0 +1,524 @@
+@use "sass:color";
+@use "design" as *;
+
+$-navicon-width: 1.5rem;
+$-navicon-height: 0.25rem;
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+/*
+   Visibility
+   ========================================================================== */
+
+/* http://www.456bereastreet.com/archive/200711/screen_readers_sometimes_ignore_displaynone/ */
+
+
+
+.hidden {
+  display: none;
+  visibility: hidden;
+}
+
+/* for preloading images */
+
+.load {
+  display: none;
+}
+
+.transparent {
+  opacity: 0;
+}
+
+/* https://developer.yahoo.com/blogs/ydn/clip-hidden-content-better-accessibility-53456.html */
+
+.visually-hidden,
+.screen-reader-text,
+.screen-reader-text span {
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  height: 1px;
+  width: 1px;
+  border: 0;
+  overflow: hidden;
+}
+
+body:hover .visually-hidden a,
+body:hover .visually-hidden input,
+body:hover .visually-hidden button {
+  display: none;
+}
+
+/* screen readers */
+
+.screen-reader-text:focus {
+  clip: auto;
+  height: auto;
+  width: auto;
+  display: block;
+  font-size: 1em;
+  font-weight: bold;
+  padding: 15px 23px 14px;
+  background: #000;
+  z-index: 100000;
+  text-decoration: none;
+  box-shadow: 0 0 2px 2px rgba(255,255,255,.4);
+}
+
+
+/*
+   Skip links
+   ========================================================================== */
+
+// _includes/skip-link.html: first in the tab order, out of sight until the keyboard reaches it,
+// then a small glass label in the corner, above the masthead.
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba($intriguing-word-color, 0.6);
+  border-radius: $border-radius;
+  background: rgba(10, 10, 12, 0.9);
+  color: $lighter-gray;
+  font: 500 max(0.62rem, 11px) $barlow-font-family; // the eyebrow's size and spacing
+  letter-spacing: $tracking-caps;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(-300%);
+
+  &:focus,
+  &:focus-visible { transform: none; color: $lighter-gray; text-decoration: none; }
+}
+
+
+/*
+   Type
+   ========================================================================== */
+
+//  utility classes for post signatures
+.sans-serif {
+  font-family: $global-font-family;
+  color: $primary-color;
+  h1, h2, h3, h4, h5, h6, p, a, blockquote {
+    font-family: $global-font-family;
+    color: $primary-color;
+  }
+}
+.h3_right_thin {
+  color: $text-color;
+  text-align: right;
+  font-family: 'Barlow';
+  font-weight: 300;
+}
+
+.p_right_thin {
+  color: $primary-color;
+  text-align: right;
+  font-family: 'Barlow';
+}
+
+.barlow {
+    font-family: 'Barlow';
+    font-weight: 400;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+
+
+/*
+   Alignment
+   ========================================================================== */
+
+/* clearfix */
+
+.cf { clear: both; }
+
+.wrapper {
+  @include container;
+}
+
+
+/*
+   Images
+   ========================================================================== */
+
+/* image align left */
+
+/* image align right */
+
+/* image align center */
+
+.align-center {
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* file page content container */
+
+.full {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/*
+   Icons
+   ========================================================================== */
+
+.icon {
+  display: inline-block;
+  fill: currentColor;
+  width: 1em;
+  height: 1.1em;
+  line-height: 1;
+  position: relative;
+  top: -0.1em;
+  vertical-align: middle;
+}
+
+
+
+/*
+   Navicons
+   ========================================================================== */
+
+.navicon {
+  position: relative;
+  width: $-navicon-width;
+  height: $-navicon-height;
+  background: currentColor;
+  margin: auto;
+  // hamburger→X morph: transform + bar positions; unqualified shorthand meant `all`
+  -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
+              top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
+  transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
+              top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
+
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: $-navicon-width;
+    height: $-navicon-height;
+    background: currentColor;
+    -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
+                top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
+    transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
+                top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
+  }
+
+  &:before {
+    top: (-2 * $-navicon-height);
+  }
+
+  &:after {
+    bottom: (-2 * $-navicon-height);
+  }
+}
+
+.close .navicon {
+  /* hide the middle line*/
+  background: transparent;
+
+  /* overlay the lines by setting both their top values to 0*/
+  &:before, &:after{
+    -webkit-transform-origin: 50% 50%;
+        -ms-transform-origin: 50% 50%;
+            transform-origin: 50% 50%;
+    top: 0;
+    width: $-navicon-width;
+  }
+
+  /* rotate the lines to form the x shape*/
+  &:before{
+    -webkit-transform: rotate3d(0,0,1,45deg);
+            transform: rotate3d(0,0,1,45deg);
+  }
+  &:after{
+    -webkit-transform: rotate3d(0,0,1,-45deg);
+            transform: rotate3d(0,0,1,-45deg);
+  }
+}
+
+
+/*
+   Sticky, fixed to top content
+   ========================================================================== */
+
+.sticky {
+  @include responsive-up(desktop) {
+    @include clearfix();
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2em;
+
+    > * {
+      display: block;
+    }
+  }
+}
+
+.center-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 1em;
+  * {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.didot {
+  color: $primary-color;
+  font-family: $didot-family;
+  h1, h2, h3, h4, h5, h6, p, a, blockquote {
+    font-family: $didot-family;
+  }
+}
+.cmu-serif {
+  color: $primary-color;
+  font-family: $cmu-serif-family;
+  h1, h2, h3, h4, h5, h6, p, a, blockquote {
+    font-family: $cmu-serif-family;
+  }
+}
+/*
+   Wells
+   ========================================================================== */
+
+.well {
+  min-height: 20px;
+  padding: 19px;
+  margin-bottom: 20px;
+  background-color: #050505;
+  border: 1px solid #232323;
+  border-radius: $border-radius;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+
+/*
+   Modals
+   ========================================================================== */
+
+
+/*
+   Footnotes
+   ========================================================================== */
+
+.footnote {
+  color: color.mix(#fff, $gray, 25%);
+  text-decoration: none;
+}
+
+.footnotes {
+  color: color.mix(#fff, $gray, 25%);
+
+  ol, li, p {
+    margin-bottom: 0;
+    font-size: $type-size-6;
+  }
+}
+
+a.reversefootnote {
+  color: $gray;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+
+/*
+   Required
+   ========================================================================== */
+
+.required {
+  color: $danger-color;
+  font-weight: bold;
+}
+
+.color_light_grey_light_opacity {
+  color: $light-gray;
+  opacity: 0.75;
+}
+
+.grey-hover {
+  filter: grayscale(95%);
+  transition: filter ($global-transition-time*3) ease-in-out;
+  &:hover {
+    filter: grayscale(0%);
+  }
+}
+
+// Typewriter effect
+
+.text-type-writer {
+  --type-writer-duration:7s; /* duration */
+  display:inline-block;
+  vertical-align: bottom;
+  line-height: 1.2;
+  > span {
+  display:grid;
+  overflow: hidden;
+  // One-line viewport for the scrolling typewriter: must track THIS element's
+  // own font-size (it lives inside an <h1>), so it stays em — not the rem
+  // $type-size-4 token, which would size the window to the root, not the h1.
+  height: 1.3em;
+  }
+}
+
+.text-type-writer span span {
+  width:0%;
+  max-width:max-content;
+  vertical-align: bottom;
+  overflow: hidden;
+  height:inherit;
+  word-break:break-all;
+  animation:
+    cursor-blink-animation 1s infinite steps(1),  
+    type-writer-complete-typing var(--type-writer-duration) linear infinite alternate,
+    type-writer-moving calc(var(--type-writer-duration)*2*var(--n-contents)) steps(var(--n-contents)) infinite;
+}
+.text-type-writer span span:before {
+  content:" ";
+  display:inline-block;
+}
+html.motion-off .text-type-writer span span { animation: none; }
+
+@keyframes type-writer-complete-typing{
+  30%,100% {width:100%}
+  0%, 5% {width:0%}
+}
+
+@keyframes cursor-blink-animation{
+  0%,100%{box-shadow:4px 0 0 $code-background-color}
+  50%    {box-shadow:4px 0 0 $border-color}
+}
+
+@keyframes type-writer-moving {
+  100% {transform:translateY(calc(-100%*var(--n-contents)))}
+}
+
+// Mobile: the width-typing is a single-line, desktop-width idiom — long strings
+// clip off a phone's edge. Swap it for a wrap-friendly vertical cross-fade of the
+// same lines. It reuses --n-contents + type-writer-moving (the N-scalable
+// step-scroll) and adds a per-beat fade to soften each swap, so this lives purely
+// on the class: every current and future .text-type-writer is mobile-safe, no
+// markup change. (The per-beat fade is N-independent; a pure opacity crossfade
+// would need a 1/N keyframe, which can't scale to a runtime line count.)
+@include responsive-down(tablet) {
+  .text-type-writer { --tw-beat: 4.5s; }               // fade cadence (desktop's typing pace is too slow for a fade)
+  .text-type-writer > span { height: 3.8em; }          // ~3-line window (was 1.3em)
+  .text-type-writer span span {
+    width: auto;                                        // drop the left-to-right type reveal…
+    max-width: 100%;
+    height: 3.8em;                                      // uniform slots so the step-scroll aligns
+    white-space: normal;                                // …and let long lines wrap instead of clip
+    word-break: normal;
+    overflow-wrap: anywhere;
+    place-content: center;                              // centre the line vertically in its slot
+    text-align: center;                                 // …and horizontally (keeps text + links inline)
+    animation:
+      type-writer-moving calc(var(--tw-beat) * var(--n-contents)) steps(var(--n-contents)) infinite,
+      type-writer-mobile-fade var(--tw-beat) ease-in-out infinite;
+  }
+}
+
+@keyframes type-writer-mobile-fade {                    // fade each swapped line in/out within its beat
+  0%, 100% { opacity: 0; }
+  15%, 85% { opacity: 1; }
+}
+
+// Respect prefers-reduced-motion (site rule): no typing, no scroll, no fade —
+// show just the first line, static and wrapped. Applies at every width, so it
+// also closes the pre-existing gap on the desktop typing effect.
+@include responsive-reduced-motion {
+  .text-type-writer > span { height: auto; }
+  .text-type-writer span span {
+    animation: none;
+    width: auto;                                        // undo the typing start-state (width: 0)
+    opacity: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .text-type-writer span span:not(:first-child) { display: none; }
+}
+
+.svg-with-drop-shadow {
+  filter: drop-shadow(3px 3px 5px #0a0a0a57 );
+  transition: filter ease-in-out 0.3s;
+  &:hover {
+    filter: drop-shadow(5px 5px 10px #0a0a0ab5);
+  }
+}
+
+.svg-display-center-wrapper {
+  display: block;
+  margin: 1em auto;
+  padding: 1em 2em;
+
+  max-width: 50%;
+  transition: transform 0.3s ease-in-out;
+  @include responsive-up(wide) {
+    max-width: 30%;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// The one gradient type still set by an author (a few words in the treatise and the diaries).
+.macaron {
+   background: linear-gradient(90deg, rgba(249,237,209,1) 0%, rgba(254,170,194,1) 20%, rgba(247,117,169,1) 40%, rgba(184,222,164,1) 60%, rgba(182,237,232,1) 80%, rgba(143,219,216,1) 100%);
+   background-clip: text;
+   -webkit-background-clip: text;
+   color: rgba(255, 255, 255, 0.1);
+}
+
+.lyrics {
+  display: block;
+  margin-top: 1rem;
+  font-family: $cmu-serif-family;
+  font-style: italic;
+  &-block {
+    margin-bottom: 1.5rem;
+    padding: 0.5em 1em;
+    border-radius: $border-radius;
+    transition: background-color ease-in-out 0.3s;
+    &:focus, &:hover, &:active {
+      background-color: $code-background-color;
+    }
+  }
+  &-fr {
+    color:inherit;
+  }
+  &-en, &-cn {
+    color: $gray;
+    font-size: $type-size-8;
+  }
+  &-cn {
+    font-family: $didot-family;
+  }
+}
+
+.unselectable-div {
+  -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none;   /* Safari, Chrome, Opera, Android */
+  -khtml-user-select: none;    /* Konqueror HTML */
+  -moz-user-select: none;      /* Old Firefox */
+  user-select: none;           /* Non-prefixed version, currently supported by all modern browsers */
+}

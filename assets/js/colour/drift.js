@@ -257,7 +257,7 @@ async function main() {
   // The overture (is-overture, in the page from the first frame, so the tools never show and go): the
   // title alone in the first frame's colours; then it gives way and the frame develops. In a colour, the
   // colour is its own overture; with motion switched off for a screenshot, none. A reader who asked for
-  // less motion still reads the title: the same pause, its changes made at once (_colour.scss).
+  // less motion still reads the title: the same pause, its changes made at once (pages/colour/).
   const quiet = !!window.QSD_MOTION_OFF;
   if (quiet || colour) { root.classList.remove('is-overture'); root.classList.add('is-under-way'); setPlaying(playing); show(at, first); return; }
   wash(all[at]);

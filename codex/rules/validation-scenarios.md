@@ -54,7 +54,7 @@ Deterministic scenarios for current gate families.
 ## 5. CSS Theme Governance
 
 ### Scenario J (Literal token violation)
-- Add `color: #ff00aa;` in `_sass/_navigation.scss`.
+- Add `color: #ff00aa;` in `_sass/chrome/_navigation.scss`.
 - Expected: `CSS-001` warning (Stage 1), blocking (Stage 2).
 
 ### Scenario K (Unjustified new class)

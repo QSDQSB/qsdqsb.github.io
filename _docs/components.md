@@ -52,8 +52,10 @@ That is what made it look like a different site (2026-09-27).
 | Surface relief | `surface-relief` | A flat colour field given a surface: wall or canvas relief under a raking light (a still SVG tile, soft light) | Reverie's opening, a colour's lightbox frame, Drift's colour |
 | Wash | `wash` (+ `wash-layer($duration, $grow)`) | A room lit by a picture's colour, crossfading layer to layer (`assets/js/photobook/wash.js`) | the lightbox, the palette page's room, Drift's room; the Bestiary door's hero (a cover over the painting, 0.6 s, still) |
 | Dye hero | class `.page__hero-media--dye` (`_components.scss`) + `assets/js/colour/dye-hero.js` | A hero with no photograph of its own: a palette's dye vat poured across the overlay hero's whole width, in place of its picture, with the title and line on it as on any hero. A script calls `dyeHero(media, palette, { seed })`, and again with another palette to lay the new dye over the last through the wash's crossfade (at once with motion off). A page with no script of its own writes the palette on the media, `data-dye='[["#hex", share], …]'` (and `data-dye-seed`), and loads the module: poured once, still. Without WebGL, the still every vat falls back to | QSD's Palette (the door's frame's colours, then each voyage's); CV and Terms, poured from About's hero picture (stage 14) |
-| Plate | class `.colour-plate` (`_colour.scss`) | A piece of a colour page set in a post: a card on a card's short shadow, as wide as the column, its head naming the page (onward link), its foot a small hint. A frame's plate (`.frame-plate`) holds one print over its specs, the lightbox's own (`assets/js/photobook/specs.js`), as a band where the column is wide (`photobook-specs-band`, `_photobook.scss`) | the colour figures in a post (`_includes/colour-figure.html`, `assets/js/colour/figures.js`) |
-| Folded frames | class `.colour-frames` (`_colour.scss`), a native `<details>` | A voyage's frames in a post: folded, a contact strip of small prints over their palette bars; opened on a press, the palette page's cards | the frames figure (`assets/js/colour/figures.js`) |
+| Specs band | `photobook-specs-band($columns, $padding)` | A frame's specs as a low band across a width, in three columns: the place and the camera; the figures with the film strip; the settings, flowing into as many columns as fit | the lightbox, beneath the print; a frame's plate in a post's column |
+| Colour shade | `colour-shade` (a `::before`) | The shade at a colour field's foot, as deep as its colour needs (`--shade`) for ivory words, measured up from the foot | a colour field (`colour-field`); Home's What's New scrim |
+| Plate | class `.colour-plate` (`pages/colour/`) | A piece of a colour page set in a post: a card on a card's short shadow, as wide as the column, its head naming the page (onward link), its foot a small hint. A frame's plate (`.frame-plate`) holds one print over its specs, the lightbox's own (`assets/js/photobook/specs.js`), as a band where the column is wide (`photobook-specs-band`, `_components.scss`) | the colour figures in a post (`_includes/colour-figure.html`, `assets/js/colour/figures.js`) |
+| Folded frames | class `.colour-frames` (`pages/colour/`), a native `<details>` | A voyage's frames in a post: folded, a contact strip of small prints over their palette bars; opened on a press, the palette page's cards | the frames figure (`assets/js/colour/figures.js`) |
 
 ## Marks
 
@@ -99,6 +101,7 @@ In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabu
 | Shadows | `$shadow-rest` `0 6px 18px rgba(0, 0, 0, 0.45)` a card at rest (0009, pick 3) · `$shadow-lifted` `0 14px 32px rgba(0, 0, 0, 0.5)` a card under the pointer (0009, the lead's) |
 | Glass | `$glass-blur` `blur(14px) saturate(1.2)` the default glass (0009, pick 11) · `$glass-blur-thin` `blur(6px)` a small mark over a picture or code (0009, pick 11) |
 | Lines | `$icon-line` `1.5px` a chevron, a cross, a viewer's tool, the search mark (the owner, 2026-12-02) |
+| Depth | `$z-base` `1` (0002) · `$z-sticky` `20` (0002) · `$z-masthead` `40` (0002) · `$z-overlay` `60` (0002) · `$z-modal` `100` (0002) · `$z-tip` `1000` (0002) |
 <!-- scales:end -->
 
 The table is written from the steps' own comments in `_sass/_variables.scss` and `_sass/_tokens.scss`
@@ -129,6 +132,6 @@ The table is written from the steps' own comments in `_sass/_variables.scss` and
 
 ## Signatures kept in their page
 
-- **The illuminated initial** (the Bestiary's): a fable's story opens on its first letter two lines deep, Playfair bold in the fable's own brass, English only (`_sass/_bestiary.scss`, `.fable__text`). Not grammar: no other page has one.
-- **The screenplay frame** (The Projector's): a quoted page of a film script typed in Courier Prime inside a hairline, the attribution set into its top edge, speakers, directions and lines each at their own indent (`_sass/_screenplay.scss`, `figure.screenplay`). Not grammar: no other page has one.
-- **The Projector's logo** (that post's): its letters as an inline svg, coming on left to right as the block arrives (`_sass/_screenplay.scss`, `.projector-logo`). Not grammar.
+- **The illuminated initial** (the Bestiary's): a fable's story opens on its first letter two lines deep, Playfair bold in the fable's own brass, English only (`_sass/pages/_bestiary.scss`, `.fable__text`). Not grammar: no other page has one.
+- **The screenplay frame** (The Projector's): a quoted page of a film script typed in Courier Prime inside a hairline, the attribution set into its top edge, speakers, directions and lines each at their own indent (`_sass/content/_screenplay.scss`, `figure.screenplay`). Not grammar: no other page has one.
+- **The Projector's logo** (that post's): its letters as an inline svg, coming on left to right as the block arrives (`_sass/content/_screenplay.scss`, `.projector-logo`). Not grammar.

@@ -14,7 +14,7 @@
   // The page's head held the blocks from the first frame (_includes/head/custom.html); whatever this
   // script decides, it lets go of them, once each block it reveals has its own hidden state.
   const release = () => document.documentElement.classList.remove('reveal-pending');
-  // Whether the head held the words, and for how long it will (_sass/_scroll-animations.scss, reveal-held).
+  // Whether the head held the words, and for how long it will (_sass/base/_scroll-animations.scss, reveal-held).
   const held = document.documentElement.classList.contains('reveal-pending');
   const HOLD_MS = 4000;
 

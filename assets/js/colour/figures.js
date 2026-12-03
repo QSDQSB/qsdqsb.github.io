@@ -19,7 +19,7 @@
  * says which page it is a piece of (its head leads there) and, at its foot, what it does in the hand.
  * Until a figure is drawn it holds the link it stands for (and keeps it with scripts off, or in a feed).
  *
- * Data: /assets/palettes.json, /assets/colour-atlas.json, /assets/ridgway.json. Styles: _sass/_colour.scss.
+ * Data: /assets/palettes.json, /assets/colour-atlas.json, /assets/ridgway.json. Styles: _sass/pages/colour/.
  */
 
 import { tips } from '../photobook/tip.js';
@@ -96,7 +96,7 @@ const draw = {
     const { f, hex } = opening(frames, { hex: asked }), { focused, found, all, around } = gather(frames, { f, hex });
     const HEX = hex.toUpperCase(), to = reverieOf(f.g, f.slug, hex);
     // The page's own opening, row, count and photographs, in its order. One link lies over the whole
-    // card, to the colour's Reverie (_colour.scss); the colours nearby and a voyage's name lie above it.
+    // card, to the colour's Reverie (pages/colour/); the colours nearby and a voyage's name lie above it.
     el.innerHTML = `<article class="colour-plate reverie-card">
       <a class="reverie-card__open" href="${to}" aria-label="Reverie in ${HEX}${nameOf(hex) ? `, ${esc(nameOf(hex))}` : ''}"></a>
       <header class="reverie__dye" style="--shade:${shadeFor(hex)};background-color:${hex}">

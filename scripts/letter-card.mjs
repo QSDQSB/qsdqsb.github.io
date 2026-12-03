@@ -72,7 +72,7 @@ export async function reverieCard(hex, { site = 'https://qsdqsb.com' } = {}) {
       .colour-figure--reverie .colour-plate__hint { display: none; }
       .colour-figure--reverie .palette-card { content-visibility: visible; }
       .colour-figure--reverie .palette-cards > .palette-card:not(:first-child) { display: none; }
-      /* the first print's ring in the card's own ink: ?motion=off would set it white (_colour.scss, colour-still) */
+      /* the first print's ring in the card's own ink: ?motion=off would set it white (pages/colour/, colour-still) */
       html.motion-off .colour-figure--reverie .palette-card.is-from .palette-card__print img { outline-color: var(--photobook-ink-3); }` });
     const fig = page.locator('.colour-figure--reverie');
     await fig.scrollIntoViewIfNeeded();

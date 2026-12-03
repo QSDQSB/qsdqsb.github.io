@@ -960,7 +960,8 @@ test('the debt scan offers a file nothing loads, once, and nothing the inbox alr
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'debt-'));
   const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };
   try {
-    put('assets/css/main.scss', '@import "used", "sub/also-used";\n');
+    put('assets/css/main.scss', '@import "used", "sub/also-used";\n@use "pages/book";\n');
+    put('_sass/pages/book/_index.scss', '@use "cover";\n'); put('_sass/pages/book/_cover.scss', 'e { color: red; }\n');
     put('_sass/_used.scss', 'a { color: red; }\n'); put('_sass/sub/_also-used.scss', 'b { color: red; }\n'); put('_sass/_orphan.scss', 'c { color: red; }\n');
     put('_sass/vendor/_theirs.scss', 'd { color: red; }\n');
     put('_includes/scripts.html', '<script src="/assets/js/lib.min.js"></script><script src="/assets/js/loaded.js"></script>\n');
@@ -974,7 +975,7 @@ test('the day brief is read from git and the plan, never typed: commits by kind,
   const { collect, render, kindOf } = await import('../../scripts/hub-brief.mjs');
   assert.strictEqual(kindOf(['_plan/QUEUE.md']), 'plan');
   assert.strictEqual(kindOf(['scripts/x.mjs', 'tests/x.test.js', '_plan/a.md']), 'tool');
-  assert.strictEqual(kindOf(['_sass/_page.scss', '_plan/CHANGELOG.md']), 'site');
+  assert.strictEqual(kindOf(['_sass/content/_page.scss', '_plan/CHANGELOG.md']), 'site');
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'brief-')));
   const git = (when, ...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: when, GIT_COMMITTER_DATE: when } });
   const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };

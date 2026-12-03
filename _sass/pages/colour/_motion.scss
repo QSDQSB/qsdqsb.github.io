@@ -1,0 +1,30 @@
+@use "design" as *;
+
+@mixin colour-still {
+  .colour-drift__wash > *,
+  .colour-drift__head,
+  .colour-drift__foot,
+  .colour-drift__print,
+  .colour-drift__tool,
+  .colour-drift__thread button,
+  .palette-ambience > *,
+  .palette-voyages,
+  .palette-page,
+  .colour-kicker .palette-page__home,
+  .palette-voyage__vat canvas,
+  .palette-blocks a i,
+  .reverie__near a,
+  .ridgway-swatch,
+  .ridgway-swatch :is(i, b, span),
+  .palette-card__ph img { transition: none; }
+  .palette-voyages__list { animation: none; }
+  .palette-card.is-from .palette-card__print img { animation: none; outline-color: #fff; }
+}
+
+@include responsive-reduced-motion {
+  @include colour-still;
+}
+
+html.motion-off {
+  @include colour-still;
+}

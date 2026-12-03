@@ -1,0 +1,547 @@
+@use "sass:color";
+@use "design" as *;
+
+/**
+ * Map Styling
+ * Dark, minimalist Leaflet CSS overrides
+ */
+
+// Map container
+.map-container {
+  width: 100%;
+  min-height: 500px;
+  max-height: 80vh;
+  height: auto;
+  margin: 2rem 0;
+  overflow: hidden;
+  position: relative;
+  background-color: $obsidian-gray;
+  // On-system framing: the borderless-glass language of the voyage cards — a
+  // cover's corner (18 px, as theirs since 2026-12-02), a single hairline, and the shared soft-depth
+  // shadow — in place of the old hard 2px border + flat $box-shadow "widget" frame.
+  border-radius: $radius-large;
+  border: 1px solid rgba($lighter-gray, 0.09);
+  box-shadow: $shadow-soft;
+  // The site's viewer tools (round-tool) on the map's own glass: near-black, darker than the
+  // page, so the marks keep their contrast over the tiles.
+  --photobook-button: rgba(14, 14, 14, 0.58);
+  --photobook-button-hover: rgba(36, 36, 36, 0.82);
+
+  @include responsive-up(desktop) {
+    min-height: 500px;
+  }
+
+  @include responsive-between(tablet, desktop) {
+    min-height: 400px;
+  }
+
+  @include responsive-between(30.0625rem, tablet) {
+    min-height: 300px;
+  }
+
+  @include responsive-down(phone) {
+    min-height: 300px;
+  }
+}
+
+// The atlas as a titled editorial section after the covers (_includes/voyage-atlas.html), inside
+// `.container` on the Voyage page and on a voyage in parts, so it shares the covers' edges.
+.voyage-atlas {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+}
+
+.voyage-atlas__title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed $border-color;
+  font-family: $barlow-font-family;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: $text-color;
+
+  i {
+    color: $intriguing-word-color;
+    font-size: 0.9em;
+  }
+}
+
+// The heading owns the top rhythm; the map does the rest of the talking.
+.voyage-atlas .map-container {
+  margin: 0.9rem 0 0;
+}
+
+// leaflet.css loads after main.css and sets `.leaflet-container { background: #ddd; font: 12px
+// "Helvetica Neue"… }` (0,1,0); the two classes share one element, so this outranks it. Every word
+// on the map's controls is Barlow; a part's name takes the serif back (.map-name).
+.map-container.leaflet-container {
+  background-color: $background-color;
+  font-family: $barlow-font-family;
+}
+
+// Controls (zoom, reset, fullscreen): the site's viewer tools, each a round-tool, one under another.
+// leaflet.css draws its bar at up to (0,3,1) (`.leaflet-touch .leaflet-bar a:first-child`: 2 px
+// corners, a white face, Lucida Console), so these name one class more.
+.map-container .leaflet-control-container .leaflet-control.leaflet-bar {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+
+  a {
+    @include round-tool;
+
+    + a { margin-top: 6px; }
+
+    &:focus-visible { @include brass-focus; }
+
+    &.leaflet-disabled { @include text-button-unavailable; background: var(--photobook-button); }
+  }
+}
+
+// One rule for every way the map takes the whole screen: the Fullscreen API under a pointer, and
+// on a touch screen its unfolding (map.js setUnfolded), which an iPhone, with no Fullscreen API
+// for an element, can do too. Inset on all sides rather than 100vh, which on a phone runs under
+// the browser's own bar.
+.map-container:-webkit-full-screen,
+.map-container:fullscreen,
+.map-container.map-container--unfolded {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  z-index: $z-modal;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+
+// The page beneath an unfolded map stays where it was.
+html.map-unfolded { overflow: hidden; }
+
+// On a touch screen the folded map is a preview: one button over the whole of it (map.js
+// makeFoldable), and none of the small buttons. Fingers zoom an unfolded map, so the zoom and reset
+// tools never show; the full-screen tool shows only unfolded, as its close mark, with Tags.
+.map-unfold {
+  position: absolute;
+  inset: 0;
+  z-index: 1100; // above Leaflet's controls and panes
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible { @include brass-focus; outline-offset: -6px; }
+
+  // Its words, at the preview's foot: a label, not a veil, so the map stays whole above it.
+  span {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 0.5rem 0.75rem;
+    border-radius: $border-radius;
+    background: var(--photobook-button);
+    @include eyebrow;
+    color: $lighter-gray;
+  }
+}
+
+.map-container--unfolded .map-unfold { display: none; }
+
+// Keyed to the class map.js sets with the button (not to a media query of its own), so the two can
+// never disagree about which screen this is.
+.map-container--foldable .leaflet-control-container .leaflet-control-zoom,
+.map-container--foldable .leaflet-control-container .leaflet-control-reset,
+.map-container--foldable:not(.map-container--unfolded) .leaflet-control-container .leaflet-control-fullscreen,
+.map-container--foldable:not(.map-container--unfolded) .map-legend--atlas,
+.map-container--foldable:not(.map-container--unfolded) .map-legend-palette { display: none; }
+
+// leaflet.css sets the attribution background from
+// `.leaflet-container .leaflet-control-attribution` (0,2,0) and loads after
+// main.css, so this needs (0,3,0); its colour, padding and link rules are
+// (0,1,0) and (0,1,1) and lose to that anyway.
+.map-container.leaflet-container .leaflet-control-attribution {
+  background-color: rgba($background-color, 0.92);
+  color: $darker-gray;
+  font-size: 9px;
+  border: none;
+  box-shadow: none;
+  padding: 2px 4px;
+
+  a {
+    color: color.mix(#000, $gray, 40%);
+    text-decoration: none;
+
+    &:hover {
+      color: $gray;
+    }
+  }
+}
+
+// A marker's label (map.js openLabel), as a name is written on a map: the voyage's name and when,
+// with no arrow; the whole label leads to the voyage.
+.map-container .leaflet-popup {
+  .leaflet-popup-content-wrapper {
+    background-color: $obsidian-gray;
+    border: 1px solid rgba($lighter-gray, 0.09);
+    border-radius: $border-radius;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+    padding: 0;
+
+    .leaflet-popup-content {
+      margin: 0;
+      line-height: 1.3;
+    }
+  }
+
+  .leaflet-popup-tip {
+    background-color: $obsidian-gray;
+    border: 1px solid $border-color;
+  }
+}
+
+.popup-content--atlas {
+  display: grid;
+  column-gap: 22px;
+  align-items: center;
+  padding: 12px 16px;
+  white-space: nowrap;
+  color: $text-color;
+  text-decoration: none;
+
+  .popup-title {
+    grid-column: 1;
+    font: italic 400 17px/1.3 $cmu-serif-family;
+    letter-spacing: 0.01em;
+    color: $lighter-gray;
+  }
+
+  .popup-meta {
+    grid-column: 1;
+    margin-top: 3px;
+    @include eyebrow;
+    color: $gray;
+  }
+
+  .popup-title,
+  .popup-meta { transition: color $duration-base $cubic-bezier-standard; }
+
+  .popup-action {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+// leaflet.css colours every link in the map (`.leaflet-container a`, (0,1,1)). Under the pointer
+// the label's ink brightens.
+.map-container a.popup-content--atlas {
+  color: $text-color;
+  text-decoration: none;
+
+  &:hover .popup-title { color: #fff; }
+  &:hover .popup-meta { color: $light-gray; }
+  &:focus-visible { @include brass-focus; }
+}
+
+// On a touch screen a marker's label is a strip of words along the map's foot (map.js showStrip),
+// clear of the buttons at its head and of the attribution beneath.
+.map-strip {
+  left: 12px;
+  right: 12px;
+  bottom: 24px;
+  background-color: $obsidian-gray;
+  border: 1px solid rgba($lighter-gray, 0.09);
+  border-radius: $border-radius;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+
+  &[hidden] { display: none; }
+
+  .popup-content--atlas { grid-template-columns: minmax(0, 1fr) auto; }
+  .popup-title { overflow: hidden; text-overflow: ellipsis; }
+  .popup-action { @include text-button; font-size: 0.82rem; }
+}
+
+// A part's name written beside its marker (map.js nameParts): the serif, in ink, with no box and no
+// tip; a shadow only so it reads over the tiles. leaflet.css boxes a tooltip at (0,1,0) and draws its
+// tip at (0,1,1).
+.map-container .leaflet-tooltip.map-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: $lighter-gray;
+  font: 400 15px/1.3 $global-font-family;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.8);
+
+  &::before { content: none; }
+
+  &.is-crowded { visibility: hidden; }
+}
+
+// Markers (CircleMarkers)
+.map-container .leaflet-circle-marker {
+  opacity: 0.85;
+  fill-opacity: 0.75;
+}
+
+.map-container .leaflet-interactive {
+  transition: opacity $duration-fast $cubic-bezier-standard, fill-opacity $duration-fast $cubic-bezier-standard, stroke-opacity $duration-fast $cubic-bezier-standard, fill $duration-fast $cubic-bezier-standard, stroke $duration-fast $cubic-bezier-standard, stroke-width $duration-fast $cubic-bezier-standard;
+}
+
+// Tags, pinned over the map's top-right corner, under the tag list it opens (1005); a marker's
+// strip shares its layer, at the map's foot.
+.map-legend--atlas-pill,
+.map-strip {
+  position: absolute;
+  z-index: 1000;
+}
+
+.map-legend--atlas-pill {
+  top: 14px;
+  right: 14px;
+  left: auto;
+  bottom: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  max-width: none;
+}
+
+.map-container .map-legend--atlas,
+.map-container .map-legend-palette {
+  transition: opacity $duration-base $cubic-bezier-standard, transform $duration-base $cubic-bezier-standard;
+}
+
+.map-container--booting .map-legend--atlas,
+.map-container--booting .map-legend-palette {
+  opacity: 0;
+  transform: translateY(8px) scale(0.992);
+}
+
+.map-container--ready .map-legend--atlas,
+.map-container--ready .map-legend-palette {
+  opacity: 1;
+  transform: none;
+}
+
+// A text button in the tools' height and glass, its word a label's.
+.map-legend--atlas .legend-pill {
+  @include text-button;
+  @include eyebrow;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  background: var(--photobook-button);
+  border-color: rgba($lighter-gray, 0.12);
+  @include backdrop-blur($glass-blur);
+  color: $lighter-gray;
+
+  svg { @include line-icon(15px); }
+
+  &.is-active { background: var(--photobook-button-hover); }
+
+  &.has-filter::after {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: $intriguing-word-color;
+    margin-left: 2px;
+    flex-shrink: 0;
+  }
+}
+
+// Atlas tag list: one slim column, every tag in view, no title bar. Nothing sets display on the
+// panel, so the UA's [hidden] rule would do; this just keeps the intent visible.
+.map-legend-palette[hidden] {
+  display: none;
+}
+
+.map-legend-palette {
+  position: absolute;
+  top: 62px;
+  right: 14px;
+  width: min(236px, calc(100% - 28px));
+  max-height: min(28rem, calc(100% - 84px));
+  display: flex;
+  flex-direction: column;
+  background: rgba(16, 16, 16, 0.82); // Tier 3: glass palette surface
+  @include backdrop-blur(blur(18px));
+  border: 1px solid rgba($lighter-gray, 0.08);
+  border-radius: $border-radius;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  z-index: 1005;
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.985);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $duration-base $cubic-bezier-standard, transform $duration-base $cubic-bezier-standard;
+
+  &.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .legend-palette-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 6px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: $border-radius;
+    background: transparent;
+    color: $text-color;
+    font-family: $barlow-font-family;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color $duration-fast $cubic-bezier-standard, opacity $duration-fast $cubic-bezier-standard, background $duration-fast $cubic-bezier-standard, border-color $duration-fast $cubic-bezier-standard;
+
+    &:hover {
+      color: $lighter-gray;
+      background: rgba($lighter-gray, 0.04);
+    }
+
+    &.is-active {
+      color: $lighter-gray;
+      background: rgba($lighter-gray, 0.06);
+      border-color: rgba($lighter-gray, 0.14);
+    }
+
+    &:focus-visible {
+      @include brass-focus;
+    }
+
+    .legend-color {
+      width: 10px;
+      height: 10px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba($lighter-gray, 0.1);
+    }
+
+    .legend-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 13px;
+      line-height: 1.35;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .legend-count {
+      flex-shrink: 0;
+      margin-left: 8px;
+      color: $gray;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &.has-filter .legend-item:not(.is-active) {
+    opacity: 0.38;
+
+    // A dimmed tag would dim its ring with it.
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  .legend-group--palette {
+    display: grid;
+    gap: 2px;
+    grid-template-columns: minmax(0, 1fr); // a long name is cut to the column, not the column widened to it
+  }
+}
+
+// Responsive legend
+@include responsive-down(compact) {
+  .map-legend--atlas-pill {
+    top: 12px;
+    right: 12px;
+  }
+
+  .map-legend-palette {
+    top: 58px;
+    right: 10px;
+  }
+}
+
+// Error state
+.map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: $background-color;
+  color: $danger-color;
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+// Z-index stacking
+.map-container {
+  .leaflet-pane {
+    z-index: auto;
+  }
+
+  .leaflet-marker-pane {
+    z-index: 600;
+  }
+
+  .leaflet-popup-pane {
+    z-index: 700;
+  }
+}
+
+// Every selector here matches (or outranks) the rule that gives the element
+// its motion, and the block sits after them all, so it wins by order. The
+// motion-off block below reuses the list.
+@mixin map-motion-still {
+  .map-container .leaflet-control-container .leaflet-control.leaflet-bar a,
+  .map-container .leaflet-interactive,
+  .map-container .map-legend--atlas,
+  .map-container .map-legend--atlas .legend-pill,
+  .map-container .map-legend-palette,
+  .map-container .map-legend-palette .legend-item,
+  .map-container .popup-content--atlas .popup-title,
+  .map-container .popup-content--atlas .popup-meta,
+  .map-container .popup-content--atlas .popup-action {
+    transition: none;
+  }
+}
+
+/* Motion off (automated renderers). */
+html.motion-off {
+  @include map-motion-still;
+}
+
+@include responsive-reduced-motion {
+  @include map-motion-still;
+
+  .map-container--booting .map-legend--atlas,
+  .map-container--booting .map-legend-palette {
+    opacity: 1;
+    transform: none;
+  }
+}

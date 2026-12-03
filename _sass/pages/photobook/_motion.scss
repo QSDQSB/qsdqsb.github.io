@@ -1,0 +1,64 @@
+@use "design" as *;
+
+/* ── motion: reduced, and the automated renderer's kill-switch ────────── */
+// One list for both: whatever moves in the book, nothing moves for a reader who asked for stillness.
+@mixin photobook-still {
+  .photobook-frame,
+  .photobook-lightbox[open],
+  .photobook-lightbox.is-playing .photobook-lightbox__mat img.is-on { animation: none; }
+
+  .photobook-glow i,
+  .photobook-bar__dock,
+  .photobook-dial,
+  .photobook-dial__well,
+  .photobook-dial__face,
+  .photobook-dial__face button,
+  .photobook-dial__face button::before,
+  .photobook-dial__face button span,
+  .photobook-dial__name,
+  .photobook-switch,
+  .photobook-switch button,
+  .photobook-switch__thumb,
+  .photobook-bar__mark,
+  .photobook-book,
+  .photobook-sheet,
+  .photobook-sheet .photobook-film span,
+  .photobook-sheet__order button,
+  .photobook-sheet__order button::after,
+  .photobook-barcode button,
+  .palette-strip__hex,
+  .photobook-colophon__colours::before,
+  .photobook-colophon__palette .palette-strip__bar,
+  .photobook-colophon__vat,
+  .photobook-colophon__onward a,
+  .photobook-tip,
+  .photobook-lightbox__wash div,
+  .photobook-lightbox__mat,
+  .photobook-lightbox__mat img,
+  .photobook-frame__print img,
+  .photobook-frame__specs,
+  .photobook-frame__caption > .photobook-sun,
+  .photobook-row--pair .photobook-frame__caption > *,
+  .photobook-row--triple .photobook-frame__caption > *,
+  .photobook-frame:hover .photobook-frame__caption > *,
+  .photobook-frame:focus-within .photobook-frame__caption > *,
+  .photobook-specs,
+  .photobook-lightbox,
+  .photobook-lightbox__mount,
+  .photobook-lightbox__chrome,
+  .photobook-lightbox__rail,
+  .photobook-lightbox__rail button,
+  .photobook-lightbox__rail button::before,
+  .photobook-lightbox__peek,
+  .photobook-lightbox.is-zoomed .photobook-lightbox__mat img.is-on,
+  .photobook-lightbox__mat img.is-on { transition: none; }
+}
+
+@include responsive-reduced-motion {
+  @include photobook-still;
+}
+
+// These rules outrank _motion-off.scss's floor, so each carries its own counterpart.
+html.motion-off {
+  @include photobook-still;
+}

@@ -111,7 +111,7 @@ clarification_reference: string | n/a
 | "Run photos:fetch + geocode before build" | `rule` | Workflow-wide default behavior | `quality-gates.md` |
 | "When adding voyage posts, validate `gallery_name` against the photo manifests" | `skill` | Repeatable repo-specific flow | `skills/layout-include-contract-audit/SKILL.md` |
 | "Normalize tag color mappings against `_data/tag_colours.yml`" | `skill` | Reusable taxonomy validation process | `skills/layout-include-contract-audit/SKILL.md` |
-| "For this bugfix, only touch `_sass/_navigation.scss`" | `instruction` | Single-task implementation constraint | task thread |
+| "For this bugfix, only touch `_sass/chrome/_navigation.scss`" | `instruction` | Single-task implementation constraint | task thread |
 | "Detect one-off hex values outside token file" | `skill` | Reusable validation routine | `skills/design-token-steward/SKILL.md` |
 | "Allow cinematic hero motion only as explicit exception" | `rule` | Persistent motion policy | `design-language.md` |
 | "Refactor selector reuse before adding new CSS class" | `skill` | Repeatable class-first refactor workflow | `skills/css-theme-refactor/SKILL.md` |

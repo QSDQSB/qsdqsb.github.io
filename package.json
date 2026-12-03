@@ -40,6 +40,7 @@
     "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
     "build:js": "npm run uglify",
     "check:responsive-policy": "bash scripts/check-responsive-policy.sh",
+    "check:layers": "node scripts/check-sass-layers.mjs",
     "check:seo": "python3 scripts/check-seo-descriptions.py",
     "covers": "node scripts/generate-cover-sizes.mjs && node scripts/generate-cover-og.mjs",
     "covers:focus": "node scripts/cover-focus.mjs",

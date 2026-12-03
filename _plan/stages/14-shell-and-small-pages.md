@@ -77,7 +77,7 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       Barlow: it was not asked.
       *Built in part (picks-shell): Terms loses the newspaper; both stay posts. The default hero waits on stage 11's dye hero, so Terms has none yet.*
 - [x] F117 · In Chrome the menu bar's glass never blurs the page: `view-transition-name` on
-      `.masthead` cuts its backdrop off (`_sass/_view-transitions.scss:18`), so the rooms sit on
+      `.masthead` cuts its backdrop off (`_sass/base/_view-transitions.scss:18`), so the rooms sit on
       sharp text. Tier 1: the right look is not in doubt.
 
 **The small pages**
@@ -86,9 +86,9 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       one margin (R11; M23; M14). The gradient that moves for ever, the rainbow words and the
       dashed rules go; nothing grows under the pointer (S, B8, B16). The typewriter's links are
       brass (F079). The emoji and the blackletter are the owner's words and stay.
-      *Built (picks-shell) but the notices: their look is stage 6's quiet panel (`_sass/_notices.scss`).*
+      *Built (picks-shell) but the notices: their look is stage 6's quiet panel (`_sass/content/_notices.scss`).*
 - [x] Q25, fable-initial · A fable's story opens on an illuminated initial: the first letter two
-      lines deep in the fable's own brass, in the English only (`_sass/_bestiary.scss`,
+      lines deep in the fable's own brass, in the English only (`_sass/pages/_bestiary.scss`,
       `_layouts/fable.html`; [stage 5](05-bestiary.md) holds the page).
 - [x] Q24, years · The year on Posts is Didot (`.archive__subtitle`, on `/year-archive/` alone: the
       class also carries tags' names; S, A4; M15).
@@ -101,7 +101,7 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       set where they are used (S, H1, H2). With the badges and the field off the old blue,
       `$link-color` and the two link blues go (S, H17).
 - [x] R1 · On an iPhone the page shows through the results and neither can be read: the phone's
-      panel takes the desktop's dark fill (`_sass/_search.scss:397-403`). Tier 1, a fault; checked
+      panel takes the desktop's dark fill (`_sass/chrome/_search.scss:397-403`). Tier 1, a fault; checked
       in Safari's engine. X09 (the panel shows that it is open and can be closed on a phone) is
       built with it.
 - [ ] F070 · When search's script fails to load, nothing tells the reader. The words are the
@@ -116,7 +116,7 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       said beside the question that they lose their colours whichever way it was answered.
 
 **The faces**
-- [x] Every native control speaks Barlow: one line (`_sass/_forms.scss:50-56`) feeds the serif to
+- [x] Every native control speaks Barlow: one line (`_sass/content/_forms.scss:50-56`) feeds the serif to
       every button, field and select (S, A1.2). Tier 1.
 - [ ] Q25, chinese-face · A Chinese name is Songti wherever the Latin beside it is a serif: a card's
       title, the contents, the portrait's line (M7). The site's serif stack names the Song faces
@@ -129,10 +129,10 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
 - [ ] Q25, fourth-face · CMU is the voice of a quotation. Outside a post that leaves it Home's
       motto, the word card's definition and the 404's lyrics; anything else found in it moves to
       Playfair. The Jianfei treatise is left until the owner says (stage 6).
-      *Checked (picks-shell): outside a post nothing of the shell's is in CMU. Left: the atlas popup's title (`_sass/_map.scss`, the map's batch).*
+      *Checked (picks-shell): outside a post nothing of the shell's is in CMU. Left: the atlas popup's title (`_sass/pages/_map.scss`, the map's batch).*
 
 **One behaviour, site-wide** (tier 1 unless said)
-- [x] One focus ring: `:focus-visible` takes `brass-focus` once, in `_sass/_base.scss`, and the
+- [x] One focus ring: `:focus-visible` takes `brass-focus` once, in `_sass/base/_base.scss`, and the
       copies leave (S, E; R14; M2: 43 kinds of control get the browser's own blue ring). The shared
       pieces that declare none gain it (S, F: `onward-links`, `pill`, `round-tool`,
       `icon-button-quiet`). It finishes C02.

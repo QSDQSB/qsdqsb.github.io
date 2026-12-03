@@ -175,7 +175,7 @@ async function main() {
   }
 
   /**
-   * From one colour to the next (_colour.scss, the view transition's names). With the opening on
+   * From one colour to the next (pages/colour/, the view transition's names). With the opening on
    * screen, it changes in place: the dye turns to the new colour and the hex gives way. From further
    * down, the page changes as the site's pages do (the root's fade) and comes back at the top.
    */

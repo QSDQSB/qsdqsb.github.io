@@ -48,19 +48,16 @@ $lighter-gray               : color.mix(#f0f0f0, $gray, 90%);
 $obsidian-gray              : #22282c;
 $background-color           : #151515;
 $code-background-color      : #21212120;
-$center-wrapper-background-color: #24242424;
 $text-color                 : $lighter-gray;
 $border-color               : $darker-gray;
 $primary-color              : #E6EEE8;
 $h2-color                   : hsl(29, 65%, 70%); // the warm brass: a thing that is on (a tool switched on, the rail's tick)
 $danger-color               : #a74f4c;
-$info-color                 : #2d5b86;
 
 /* brands */
 $intriguing-word-color    : #c3b498; // the pale brass: lines, rings and links
 
 /* links */
-$link-color-hover           : #cbf5dd;
 
 
 /*
@@ -129,25 +126,14 @@ $glass-blur-thin: blur(6px); // @keep — a scale step (0009, pick 11): a small 
 // the two the owner was shown.
 $shadow-rest: 0 6px 18px rgba(0, 0, 0, 0.45); // @keep — a scale step (0009, pick 3): a card at rest
 $shadow-lifted: 0 14px 32px rgba(0, 0, 0, 0.5); // @keep — a scale step (0009, the lead's): a card under the pointer
+// Depth at the page's level (0002); a z-index inside a piece's own stacking context stays local.
+$z-base: 1; // @keep — a scale step (0002)
+$z-sticky: 20; // @keep — a scale step (0002)
+$z-masthead: 40; // @keep — a scale step (0002)
+$z-overlay: 60; // @keep — a scale step (0002)
+$z-modal: 100; // @keep — a scale step (0002)
+$z-tip: 1000; // @keep — a scale step (0002)
 $box-shadow: 0 1px 1px rgba(50, 50, 50, 0.25);
-$navicon-width: 1.5rem;
-$navicon-height: 0.25rem;
-// Motion tokens list their animatable properties explicitly — never `all`.
-// `all` makes font-size/box geometry animatable, and Safari re-resolves styles
-// after first paint (page zoom / text proportion, root font-size step, vw
-// settling), so armed geometry transitions play out as visible size ramps on
-// load.
-// The seven properties below are the union every consumer's interactive states
-// actually change; intended geometry animations (card aspect-ratio, navicon
-// morph, underline sweep) are declared per-selector instead.
-$global-transition:
-  color 0.3s ease-in-out,
-  background-color 0.3s ease-in-out,
-  border-color 0.3s ease-in-out,
-  box-shadow 0.3s ease-in-out,
-  opacity 0.3s ease-in-out,
-  transform 0.3s ease-in-out,
-  scale 0.3s ease-in-out;
 $cubic-bezier-param: cubic-bezier(.33,.11,.02,.99);
 $cubic-bezier-default:
   color $duration-cover $cubic-bezier-param,
@@ -168,12 +154,6 @@ $cubic-bezier-default-05s:
 $cubic-bezier-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 $cubic-bezier-standard: cubic-bezier(0.4, 0, 0.2, 1);
 $global-transition-time: 0.5s;
-$box-shadow-fancy:
-   0 10px 10px rgba(0, 0, 0, 0.5),
-   0 1px 6px rgba(0, 0, 0, 0.3),
-   0 8px 8px rgba(0, 0, 0, 0.5),
-   0 16px 16px rgba(0, 0, 0, 0.5),
-   8px 32px 32px rgba(0, 0, 0, 0.5);
 $shadow-soft:
    0 14px 32px rgba(0, 0, 0, 0.22),
    0 4px 12px rgba(0, 0, 0, 0.18);
@@ -187,17 +167,11 @@ $nav-shell-padding-x: 0.2rem;
 $nav-shell-gap: 0.14rem;
 $nav-brand-mark-size: 1.9rem;
 $nav-brand-mark-size-mobile: 1.74rem;
-$nav-brand-gap-expanded: 0.78rem;
 $nav-brand-logo-shell-size: $nav-brand-mark-size + (0.34rem * 2);
 $nav-brand-logo-shell-size-mobile: $nav-brand-mark-size-mobile + (0.32rem * 2);
-$nav-brand-text-max-width: 26rem;
 $nav-action-size: 1.82rem;
-$nav-overflow-icon-width: 18px;
-$nav-overflow-icon-height: 1.5px;
 $nav-shell-ease: cubic-bezier(0.18, 1, 0.32, 1);
-$nav-content-delay: 0.24s;
 $nav-content-fade-duration: 0.72s;
-$nav-auto-fade-duration: 0.25s;
 $resize-runtime-transition-duration: 0.1s;
 $overlay-hero-excerpt-max-width: 58rem;
 $hero-caption-reveal-offset-y: 0.28rem;

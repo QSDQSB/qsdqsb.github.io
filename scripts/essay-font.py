@@ -14,7 +14,7 @@ essays were set so.)
 
 Writes the face in slices of SLICE characters, assets/fonts/NotoSerifSC/NotoSerifSC-Regular-NN.woff2
 (the characters most pages share first, then each file's own together), their @font-face rules with
-the characters each holds as its unicode-range (_sass/_noto-serif-sc.scss), so a page fetches only
+the characters each holds as its unicode-range (_sass/base/_noto-serif-sc.scss), so a page fetches only
 the slices it draws; and chars.txt: every character held, which is what --check reads (so the check needs neither the font's source nor
 fonttools, and runs in CI). A character the text uses that the subset lacks would fall to the
 device's own face, a sans among the Song: --check fails on it and names it.
@@ -34,10 +34,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "fonts" / "NotoSerifSC"
 CHARS = OUT / "chars.txt"
-SCSS = ROOT / "_sass" / "_noto-serif-sc.scss"
+SCSS = ROOT / "_sass" / "base" / "_noto-serif-sc.scss"
 SLICE = 60  # characters a slice: about 15 KB
 
-HEAD = """@use "variables" as *;
+HEAD = """@use "design" as *;
 
 // Written by scripts/essay-font.py: do not edit. The site's Noto Serif SC, in slices. Each slice
 // names its characters, so a page fetches only the slices it draws (assets/css/main.scss says when).
@@ -54,7 +54,7 @@ FACE = """@font-face {{
 SOURCE = Path.home() / ".cache" / "qsdqsb" / "fonts" / "NotoSerifSC-Regular.otf"
 SOURCE_URL = "https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf"
 
-# What the face is asked for (its @font-face unicode-range, _sass/_noto-serif-sc.scss): Han characters and
+# What the face is asked for (its @font-face unicode-range, _sass/base/_noto-serif-sc.scss): Han characters and
 # the punctuation set with them. Latin, figures and Western punctuation stay Playfair's.
 RANGES = [(0x2E80, 0x2FDF), (0x3000, 0x303F), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF), (0xFE30, 0xFE4F), (0xFF00, 0xFFEF)]
 
@@ -66,7 +66,7 @@ def wanted(ch):
 
 def essays():
     """Every file the site's words come from: the posts, the Bestiary's fables (set in the same Song
-    by _sass/_bestiary.scss), the pages, the voyages and their parts, and the text in _data."""
+    by _sass/pages/_bestiary.scss), the pages, the voyages and their parts, and the text in _data."""
     for pattern in ("_posts/*.md", "_bestiary/*.md", "_pages/*", "_voyage/*.md", "_subvoyage/**/*.md", "_data/*.yml"):
         for path in sorted(ROOT.glob(pattern)):
             if path.is_file():

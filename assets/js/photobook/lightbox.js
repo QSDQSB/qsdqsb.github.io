@@ -5,7 +5,7 @@
  * The specs come out with every frame and keep their place, the print making room; the ≡ button
  * (or I) puts them away and brings them back, and the choice is remembered on this browser.
  *
- * Markup: _includes/photobook/lightbox.html. Styles: _sass/_photobook.scss.
+ * Markup: _includes/photobook/lightbox.html. Styles: _sass/pages/photobook/.
  *
  * Away from its book (Reverie, assets/js/colour/reverie.js) it takes frames from many voyages, each
  * naming its own (`g`, `voyage`), and three things from the page: `printOf(i)`, where a frame's print
@@ -159,7 +159,7 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     setZoom(1);
     lb.classList.toggle('is-single', order.length === 1);
     fitFor(p);
-    // The mount beneath the print takes this frame's shape (_photobook.scss, .photobook-lightbox__mount).
+    // The mount beneath the print takes this frame's shape (pages/photobook/, .photobook-lightbox__mount).
     if (!mat.querySelector('.photobook-lightbox__mount')) mat.prepend(Object.assign(document.createElement('div'), { className: 'photobook-lightbox__mount' }));
     const mount = mat.querySelector('.photobook-lightbox__mount');
     lb.style.setProperty('--pr', String(p.ratio || 1.5));
@@ -235,7 +235,7 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
       crossfade(wash, a);
     }
     // Fewer frames than the book holds means one film was chosen: the count names it, in its colour
-    // (where the bar has room: _photobook.scss hides it on phones).
+    // (where the bar has room: pages/photobook/ hides it on phones).
     const one = order.length < frames.length && frames[order[0]]?.film;
     $('.photobook-lightbox__count').innerHTML = `<span><b>${String(pos + 1).padStart(2, '0')}</b> / ${String(order.length).padStart(2, '0')}</span>${one ? `<i style="--film:${frames[order[0]].hue}">${esc(one)}</i>` : ''}`;
     $('.photobook-lightbox__caption').innerHTML = captionHTML(p);
@@ -462,7 +462,7 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     e.preventDefault(); wake();
   });
   window.addEventListener('resize', () => { if (lb.open && pos >= 0) { fitFor(cur()); placeSpecs(); upgrade(); keepMat(); } });
-  // The pinned panel hangs from the print's top (--pr, _photobook.scss): once the print has taken its new shape, fit the panel again.
+  // The pinned panel hangs from the print's top (--pr, pages/photobook/): once the print has taken its new shape, fit the panel again.
   lb.addEventListener('transitionend', (e) => { if (e.target === lb && e.propertyName === '--pr' && lb.open && pos >= 0) placeSpecs(); });
 
   // Loupe: double-click (or Z) to look closer, or pinch on a trackpad for any depth from 1× to 4×,

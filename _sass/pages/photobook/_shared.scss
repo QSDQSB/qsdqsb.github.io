@@ -1,0 +1,43 @@
+@use "design" as *;
+
+// A film's name as it is printed along a film's edge, drawn in line: a hairline at each edge, one row
+// of sprocket holes at 135 proportions (2 mm by 2.8 mm, 4.75 mm apart) and the print beneath, the
+// name in the film's muted colour; after it, quieter, the film's letters and the frame's number. The
+// specs panel's film, and the head of a book filtered to one film.
+@mixin photobook-edge-print {
+  $holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 114 100' preserveAspectRatio='none'%3E%3Cpath d='M39 24H75Q81 24 81 30V85Q81 91 75 91H39Q33 91 33 85V30Q33 24 39 24Z'/%3E%3C/svg%3E") 0 0 / 11.4px 100% repeat-x;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: calc(10px + 0.5em) 0.6em 0.5em;
+  border-block: 1px solid rgba(233, 229, 219, 0.09);
+  color: var(--film);
+  font: 500 max(0.56rem, 11px)/1 $barlow-font-family;
+  letter-spacing: $tracking-caps;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  > span,
+  > i {
+    font-weight: 300;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    color: rgba(233, 229, 219, 0.7);
+    font-variant-numeric: tabular-nums;
+  }
+
+  > i { margin-left: auto; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: rgba(233, 229, 219, 0.13);
+    -webkit-mask: $holes;
+    mask: $holes;
+  }
+}
