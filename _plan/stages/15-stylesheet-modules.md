@@ -153,7 +153,8 @@ should change no byte is never mixed with one that changes the text.
       **Done when** the UI check is clean, motion-off included. A file whose move changes a resolved value
       stays where it was, with one comment naming the rule it must follow, and the clash is a line in the
       inbox; it is never mended in this step. Site only.
-- [ ] M11 · Measure, then try Lightning CSS. Write the raw and compressed bytes of `main.css` as they stand
+- [x] M11 · Done 2026-12-03, not adopted: under 5 per cent off the compressed file, and no Safari fault to
+      mend (numbers in the Log and on stage 9's A04 line). As first written: Measure, then try Lightning CSS. Write the raw and compressed bytes of `main.css` as they stand
       after M10, beside today's, in this file's Log and on stage 9's A04 line (0003: bundles if over 200 KB
       raw). From the scratchpad, without installing: Lightning CSS's minifier on the built file, and again
       with targets for the oldest Safari the site already relies on (read from what the stylesheet uses).
@@ -219,3 +220,11 @@ any change under `_sass/`). `_docs/`, `_plan/features/` and `CLAUDE.md` name the
 
 - 2026-12-03 · Stage written by the lead, on the owner's request. Stage 2's split task moved here (M04,
   M05) and its hold released by M01.
+- 2026-12-03 · M11, measured on the built `main.css` after M10. Before M10 (master): 377,186 bytes raw,
+  63,377 gzip -9. After M10: 377,186 raw, 63,470 gzip -9, 48,714 brotli -q 11. Lightning CSS 1.0.0-alpha.72
+  (`npx lightningcss-cli`, from the scratchpad, no dependency) with `--minify`: 353,519 raw (6.3 per cent),
+  61,402 gzip (3.3 per cent), 47,997 brotli (1.5 per cent). With `--targets "safari >= 16.2, ios_saf >= 16.2"`
+  (the oldest Safari the stylesheet relies on: `color-mix()` in 32 plain values; `:has()`, `dvh`/`svh`
+  and container queries need less): 353,760 raw, 61,464 gzip (3.2 per cent), 47,943 brotli (1.6 per cent).
+  Under the 5 per cent bar on every reading, so no build step; Cloudflare serves brotli, where the gain is
+  smallest. Still over 0003's 200 KB raw line; A04 stays closed by the owner's word.

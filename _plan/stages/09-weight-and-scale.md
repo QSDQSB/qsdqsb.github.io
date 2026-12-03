@@ -23,6 +23,9 @@ A site that stays fast as the archive grows. Implements
       stylesheet, close A04), answering [I011](../ideas/I011-both-yes-to-write-up-loading-each.md)'s question.
       I011 is dropped. What it measured stays there: the shared rules 30 KB compressed of 65, and Font
       Awesome a second sheet of about 21 KB compressed blocking every page, which S08 takes away.
+      Measured 2026-12-03 by stage 15's M11: `main.css` 377,186 bytes raw, 63,470 gzip -9, 48,714 brotli
+      -q 11, so over 0003's 200 KB raw line; the owner's close stands. Lightning CSS's minifier takes it to
+      61,402 gzip (3.3 per cent; brotli 1.5) and is not adopted.
 - [ ] S01, second half · Renditions for the 13 post covers outside `images/cover/`.
 - [ ] S16 · Three surfaces that repaint for effects that could be composited: measure first.
 
