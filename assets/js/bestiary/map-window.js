@@ -101,6 +101,7 @@ async function start() {
   const metres = (V, box) => (V[2] * unit) / box.width; // metres of ground per CSS pixel
   const strength = whole ? LINES.door : LINES.fable; // the strength the lines and paths are drawn at
   const ground = whole ? GROUND.door : GROUND.fable; // and the ground's share of it
+  el.dataset.ground = ground; // read by the journey (tests/journeys/bestiary.mjs)
   const near = (V, box) => (whole ? 0 : Math.max(0, Math.min(1, (90 - metres(V, box)) / 40))); // how much of the 100 m lines a window shows (none on the door: 2.5 MB for lines at 85 m a pixel)
 
   // One still picture of a window, at the screen's pixels: the relief, the lines its scale shows (far out
@@ -230,7 +231,7 @@ async function start() {
       x.fillStyle = x.strokeStyle = kind === 'lake' ? '#3d5a73' : own ? oxblood : ink;
       x.globalAlpha = (kind === 'massif' ? 0.62 : 0.8) * (own ? 1 : ground); // a step under the layer's whole: the stories' words lead
       x.setLineDash([]); x.lineWidth = 1.6;
-      if (own && !whole) { x.beginPath(); x.arc(sx, sy, 7, 0, 7); x.stroke(); } // a fable's place ringed, as the door rings it
+      if (own && !whole) { x.beginPath(); x.arc(sx, sy, 7, 0, 7); x.stroke(); x.canvas.dataset.named = p.name; } // a fable's place ringed, as the door rings it; the journey reads that it was named
       if (kind === 'peak') { x.beginPath(); x.moveTo(spot.l + 5, cy - 5); x.lineTo(spot.l + 10, cy + 4); x.lineTo(spot.l, cy + 4); x.closePath(); x.fill(); }
       if (kind === 'city' || kind === 'town') { x.beginPath(); x.arc(spot.l + 5, cy, kind === 'city' ? 4 : 3.5, 0, 7); x.stroke(); if (kind === 'city') { x.beginPath(); x.arc(spot.l + 5, cy, 1.4, 0, 7); x.fill(); } }
       x.fillText(label, spot.l + sym, cy);

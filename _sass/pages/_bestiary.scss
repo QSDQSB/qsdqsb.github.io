@@ -8,7 +8,7 @@
 
    The whole Bestiary is light, from its door on (the owner, 2026-11-24).
    Every page is three layers: the words and pictures, bare; under them the
-   map of the Dolomites at a quarter of its strength (under a fable a tenth); under that the page's
+   map of the Dolomites at a quarter of its strength (under a fable its ground a fifth of that); under that the page's
    plain paper. The door: its painting across the top dissolving into the
    paper, its name, and its fables as a list of plates. A fable: its cover
    across the top dissolving into a paper tinted by the cover. The Latin in
@@ -604,6 +604,7 @@ body.fable-page :is(#main, .site-colophon) :focus-visible { outline-color: var(-
 
 // The site's last line, in the page's inks.
 body.fable-page .site-colophon {
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent); // its links' hairline at rest (link-line), in ink on paper, as the way on's
   position: relative;
   border-top-color: color-mix(in srgb, var(--fable-ink) 16%, transparent);
 
@@ -611,7 +612,7 @@ body.fable-page .site-colophon {
   .site-colophon__line { color: var(--fable-ink-3); }
 
   a,
-  a:visited { color: var(--fable-ink-2); border-bottom-color: color-mix(in srgb, var(--fable-ink) 22%, transparent); }
+  a:visited { color: var(--fable-ink-2); }
   a:hover,
   a:focus-visible { color: var(--fable-ink); }
 }
