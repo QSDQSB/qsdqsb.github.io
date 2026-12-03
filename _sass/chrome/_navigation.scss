@@ -129,6 +129,7 @@ $-nav-edge: 2px;
 
 .greedy-nav {
   --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size} + #{$-nav-edge * 2});
+  &.greedy-nav--has-back { --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size * 2} + #{$-nav-edge * 2}); }
   position: relative;
   width: max-content;
   max-width: calc(100vw - 2rem);
