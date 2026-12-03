@@ -59,7 +59,7 @@ collect() {
       printf '✗  %s\n' "$label"
       # The last lines of a test run are its totals: the failing test, with its reason, is named first.
       local which
-      which=$(printf '%s' "$out" | grep -E -A 14 '^ *not ok ' | head -n 60 || true)
+      which=$( { printf '%s' "$out" | grep -E -A 14 '^ *not ok '; printf '%s' "$out" | grep -E -A 2 '^(✗|FAIL|\?) '; } | head -n 60 || true)
       report+="── ${label} ──"$'\n'"${which:+$which$'\n'…$'\n'}$(printf '%s' "$out" | tail -n 25)"$'\n\n'
       failed=$((failed + 1))
     fi

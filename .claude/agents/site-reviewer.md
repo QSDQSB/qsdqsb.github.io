@@ -64,7 +64,7 @@ Read the output, do not just read the last line:
   meant to touch, is a regression. One it was meant to touch is expected only if the baseline was
   re-captured in this change and only for those: read the files changed in `tests/visual/layout/`
   against the claim. The check is blind to content by design, so it cannot show how a page looks:
-  shoot the pages the change touches yourself.
+  shoot the pages the change touches (`npm run visual:shoot -- --only <ids>`) and look at them.
 - **Journeys.** A failure is a reader route that no longer works. Nothing else matters until it
   passes.
 - **The plan.** A change readers get needs its entry in `_plan/changelog/` (`CHANGELOG.md` is rendered from it).

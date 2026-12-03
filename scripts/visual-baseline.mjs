@@ -11,11 +11,14 @@
  *   --jobs <n>           pages loaded at once (default: half the cores, at most 6)
  *
  * One load of each page at each width, three readings, each kept as text in tests/visual/layout/<page>--<width>.json:
- *   Layout   every structural element's left edge, width, whether it shows, and its box as the style
- *            resolves it (flow, margins, paddings, gap, type, colour, corners), keyed by the last three
- *            steps of its path of classes. Prose, any element holding words, an element only some
- *            content brings, and a colour the page dyes inline are left out, and heights are not read,
- *            so words, posts, voyages or photographs added change nothing.
+ *   Layout   the page's ground (html, body); every structural element's left edge, width, whether it
+ *            shows, and its box as the style resolves it (flow, margins, paddings, gap, type, colour,
+ *            corners, shadow), keyed by the last three steps of its path of classes; an element
+ *            holding words, and the first p, h2, h3, a, blockquote, li, code and figure of the prose,
+ *            by their style alone, never their extent. Heights are not read, an element only some
+ *            content brings is not judged, a colour the page dyes inline is left out, so words,
+ *            posts, voyages or photographs added change nothing; a page that loses a fifth of its
+ *            elements fails (Jekyll renders a broken contract as an empty shell).
  *   Pieces   the parts whose content belongs to the design (the specimen's pieces in every state, the
  *            masthead, the colophon, the search panel): every element and ::before/::after in them,
  *            its box relative to the piece and its full resolved style (type, colour, borders,
@@ -91,7 +94,7 @@ const PIECES = [
   { id: 'search', page: 'specimen', selector: '.search-content', setup: openSearch },
 ];
 
-const LAYOUT_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-size', 'line-height', 'color', 'background-color', 'border-radius'];
+const LAYOUT_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'line-height', 'color', 'background-color', 'background-image', 'border-radius', 'box-shadow', 'text-decoration-line'];
 const PIECE_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
   'letter-spacing', 'text-transform', 'text-decoration-line', 'text-align', 'color', 'background-color', 'background-image', 'background-size',
   'border-top', 'border-right', 'border-bottom', 'border-left', 'border-radius', 'box-shadow', 'outline', 'outline-offset', 'opacity',
@@ -140,7 +143,7 @@ async function openPage(browser, baseUrl, pageDef, viewportName, photos = false)
       keyOf: (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).filter((c) => !/^(is-|has-|js-)/.test(c)).sort().join('.') : ''),
       // Values left at their default are not written: the line names only what the style sets.
       styleOf: (cs, props, dyed) => props.map((p) => {
-        const v = dyed && /color/.test(p) ? '·' : cs.getPropertyValue(p).replace(/(-?\d+\.\d+)px/g, (m, n) => `${Math.round(n)}px`).split(location.origin).join('');
+        const v = dyed && /color|image/.test(p) ? '·' : cs.getPropertyValue(p).replace(/(-?\d+\.\d+)px/g, (m, n) => `${Math.round(n)}px`).replace(/url\("?[^)"]*"?\)/g, 'url()'); // which picture is the content's; that there is one, and any gradient, the style's
         return /^(none|normal|auto|static|start|0px|1|rgba\(0, 0, 0, 0\))$/.test(v) || (/^(border-|outline$)/.test(p) && /(^| )none( |$)/.test(v)) ? null : `${p}: ${v}`;
       }).filter(Boolean).join(' | '),
     };
@@ -177,21 +180,34 @@ function readLayout(page) {
     const walk = (el, trail, depth) => {
       for (const child of el.children) {
         if (['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT', 'svg', 'BR'].includes(child.tagName) || child.matches('svg *')) continue;
-        // Words, with or without plain tags around them, are sized by what they say: the content's.
-        if ([...child.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-        if (child.textContent.trim() && !child.querySelector('[class]')) continue;
         const path = [...trail, keyOf(child)];
-        const key = path.slice(-3).join(' > '); // enough to find it, short enough to read
-        if (typeof child.className === 'string' && child.className.trim() && !(key in out)) {
+        // The last three steps, reaching back to the nearest named one (at most six): enough to find it.
+        const named = path.slice(0, -1).map((s, i) => (s.includes('.') ? i : -1)).filter((i) => i >= 0).pop() ?? 0;
+        const key = path.slice(Math.max(path.length - 6, Math.min(path.length - 3, named))).join(' > ');
+        // Words, with or without plain tags around them, are sized by what they say: their style is
+        // read, never their extent, and nothing inside them.
+        const words = [...child.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || (child.textContent.trim() && !child.querySelector('[class]'));
+        if (((typeof child.className === 'string' && child.className.trim()) || words) && !(key in out)) {
           const cs = getComputedStyle(child);
           const box = child.getBoundingClientRect();
-          // A colour the page sets inline (a card dyed from its photograph) is the content's.
+          // A colour or picture the page sets inline (a card dyed from its photograph) is the content's.
           out[key] = cs.display === 'none' || cs.visibility === 'hidden' ? 'hidden'
-            : [`${Math.round(box.left + scrollX)} ${Math.round(box.width)}`, styleOf(cs, props, child.hasAttribute('style'))];
+            : [words ? '' : `${Math.round(box.left + scrollX)} ${Math.round(box.width)}`, styleOf(cs, words ? props.filter((p) => p !== 'margin') : props, child.hasAttribute('style'))]; // an auto margin beside words resolves by their length
         }
-        if (depth < 8 && !prose.some((s) => child.matches(s))) walk(child, path, depth + 1);
+        // Inside words or a reader's prose: the type, from the first element of each kind, never the extent.
+        if (words || prose.some((s) => child.matches(s))) {
+          for (const tag of ['p', 'h2', 'h3', 'a', 'blockquote', 'li', 'code', 'figure', 'strong', 'em']) {
+            const el = child.querySelector(tag);
+            if (el && !(`${key} ${tag}` in out)) out[`${key} ${tag}`] = ['', styleOf(getComputedStyle(el), props)];
+          }
+          continue;
+        }
+        if (depth < 12) walk(child, path, depth + 1);
       }
     };
+    // The page's ground: the root and the body themselves.
+    out.html = ['', styleOf(getComputedStyle(document.documentElement), props)];
+    out.body = ['', styleOf(getComputedStyle(document.body), props)];
     walk(document.body, [], 0);
     return out;
   }, [PROSE, LAYOUT_STYLE]);
@@ -239,15 +255,15 @@ function stillMoving(page) {
 
 function compare(base, now) {
   const lines = [];
-  const moved = (a, b) => { const x = a.split(' ').map(Number), y = b.split(' ').map(Number); return x.length !== y.length || x.some((v, i) => Math.abs(v - y[i]) > 1); };
+  const moved = (a, b) => { if (!a || !b) return false; const x = a.split(' ').map(Number), y = b.split(' ').map(Number); return x.length !== y.length || x.some((v, i) => Math.abs(v - y[i]) > 1); }; // words on one side: style alone
   const props = (s) => Object.fromEntries(s.split(' | ').filter(Boolean).map((d) => [d.slice(0, d.indexOf(': ')), d.slice(d.indexOf(': ') + 2)]));
-  const restyled = (a, b) => { const x = props(a), y = props(b); return [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((p) => x[p] !== y[p]).map((p) => `${p} ${x[p] ?? '(default)'} → ${y[p] ?? '(default)'}`).join(', '); };
+  const restyled = (a, b, words) => { const x = props(a), y = props(b); return [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((p) => x[p] !== y[p] && !(words && p === 'margin')).map((p) => `${p} ${x[p] ?? '(default)'} → ${y[p] ?? '(default)'}`).join(', '); };
   for (const key of new Set([...Object.keys(base), ...Object.keys(now)])) {
     const a = base[key], b = now[key];
     if (JSON.stringify(a) === JSON.stringify(b)) continue;
     if (a === undefined || b === undefined) continue; // an element only some content brings: not the layout's to judge
     if (Array.isArray(a) && Array.isArray(b)) {
-      const what = [moved(a[0], b[0]) ? `${a[0]} → ${b[0]}` : '', a[1] !== b[1] ? restyled(a[1], b[1]) : ''].filter(Boolean).join('; ');
+      const what = [moved(a[0], b[0]) ? `${a[0]} → ${b[0]}` : '', a[1] !== b[1] ? restyled(a[1], b[1], !a[0] || !b[0]) : ''].filter(Boolean).join('; ');
       if (what) lines.push(`${key}: ${what}`);
       continue;
     }
@@ -335,6 +351,8 @@ async function main() {
   }
   for (const name of Object.keys(read).sort()) {
     if (!base[name]) { failures.push(`${name}: not in the baseline (npm run visual:capture -- --only ${name.split('--')[0]})`); continue; }
+    const lost = Object.keys(base[name]).filter((k) => !(k in read[name]) && base[name][k] !== 'hidden');
+    if (lost.length > Object.keys(base[name]).length / 5) { failures.push(`${name}: ${lost.length} of ${Object.keys(base[name]).length} elements are gone (an empty shell?)\n      ${lost.slice(0, 8).join('\n      ')}`); continue; }
     const lines = compare(base[name], read[name]);
     if (lines.length) failures.push(`${name}: diverged\n      ${lines.slice(0, 12).join('\n      ')}${lines.length > 12 ? `\n      … and ${lines.length - 12} more` : ''}`);
   }

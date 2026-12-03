@@ -15,7 +15,7 @@
 #
 #   bash scripts/hub-work.sh begin               # fetch; merge what the rule lets merge; stop at three open or one three days old; a fresh folder; what to take next
 #   bash scripts/hub-work.sh claim <key>         # take it: a branch work/<key> on GitHub, so nobody else does
-#   bash scripts/hub-work.sh run <script> [--only <ids>]   # one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>
+#   bash scripts/hub-work.sh run <script> [--only <ids>]   # one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>, visual:shoot --only <ids>
 #   bash scripts/hub-work.sh gate                # start the full gate in the background (about fifteen minutes)
 #   bash scripts/hub-work.sh wait                # wait up to nine minutes for the gate or a long run; again until it says done
 #   bash scripts/hub-work.sh diff                # the change against GitHub's master, new files included, to a file the reviewer reads
@@ -31,7 +31,7 @@
 # Write tool, never on the command line: a `$` or a backtick there waits for an approval nobody gives.
 #
 # It never touches master or the owner's checkout and never writes to R2. It merges only by the rule
-# of decisions/0011: a work pull request labelled `unseen` when it was opened (no pixel moved, no
+# of decisions/0011: a work pull request labelled `unseen` when it was opened (the UI check clean, no
 # content, no changelog line, no tooling, the full gate and the reviewer's plain PASS), a day old,
 # untouched since, with no word from the owner on it, mergeable and green.
 # Exit codes: 0 done · 1 refused · 2 usage · 3 nothing to do today (pull requests wait) · 4 still running
@@ -285,13 +285,13 @@ case "${1:-}" in
     case "$s" in
       test|build:js|visual:build|visual:diff) [ $# -eq 0 ] || { echo "$s takes no arguments here." >&2; exit 2; } ;;
       check:*) [[ "$s" =~ ^check:[a-z-]+$ ]] && [ $# -eq 0 ] || { echo "check: takes a plain name and no arguments." >&2; exit 2; } ;;
-      visual:capture)
+      visual:capture|visual:shoot)
         # Only the pages the task meant to change: a capture of all of them would swallow a regression elsewhere.
         [ "${1:-}" = --only ] && [ -n "${2:-}" ] && [ $# -eq 2 ] \
-          || { echo "visual:capture takes --only <id>[,<id>]." >&2; exit 2; }
+          || { echo "$s takes --only <id>[,<id>]." >&2; exit 2; }
         known="$(grep -oE "id: '[a-z0-9-]+'" "$WT/scripts/visual-baseline.mjs" | sed "s/id: '//; s/'//")"
         for id in ${2//,/ }; do [[ "$id" =~ ^[a-z0-9-]+$ ]] && printf '%s\n' "$known" | grep -qxF "$id" || { echo "No page or piece '$id' in the UI check." >&2; exit 2; }; done ;;
-      *) echo "run takes one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>." >&2; exit 2 ;;
+      *) echo "run takes one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>, visual:shoot --only <ids>." >&2; exit 2 ;;
     esac
     no_tooling
     [ -f "$STATE.pid" ] && kill -0 "$(cat "$STATE.pid")" 2>/dev/null && { echo "The $(cat "$STATE.job" 2>/dev/null || echo job) is still running: 'wait' for it first." >&2; exit 4; }
@@ -395,7 +395,7 @@ case "${1:-}" in
     label=()
     if [ -n "$unseen" ]; then
       limit 30 gh label create unseen --repo "$SLUG" --color 6b6b6b --description "No reader sees it; merges itself a day after it opened unless the owner says (decisions/0011)" </dev/null >/dev/null 2>&1
-      printf '\n---\n**Unseen** (decisions/0011): no pixel moved, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
+      printf '\n---\n**Unseen** (decisions/0011): the UI check (every page's layout and type, the shared pieces' styles, motion-off) is clean, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
       label=(--label unseen)
     fi
     url="$(limit 60 gh pr create --repo "$SLUG" --base master --head "$b" --title "$title" --body-file "$STATE.body" ${label[@]+"${label[@]}"} </dev/null 2>&1 | tail -1)"

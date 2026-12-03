@@ -39,7 +39,7 @@ isn't enough or something misbehaves.
 - GPS never leaves the private side. Only place *names* are committed (`_data/photo_locations/`).
 - Nothing about sun, weather or place is typed by hand; the processor computes it. Only override a wrong
   place (`place:` in the YAML).
-- Changing only `_data/` doesn't need the pixel diff. Anything under `_sass/`, `_layouts/` or
+- Changing only `_data/` doesn't need the UI check. Anything under `_sass/`, `_layouts/` or
   `_includes/` does (see CLAUDE.md).
 
 ## Recipes

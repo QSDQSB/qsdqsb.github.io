@@ -100,6 +100,13 @@
   background-size: calc(100% - #{2 * $inset}) 1px, calc(100% - #{2 * $inset}) 1px;
 }
 
+// A link in a page's text: brass on a hairline at half strength (Q9). The page's prose and the
+// specimen both wear it from here.
+@mixin prose-link {
+  color: $intriguing-word-color;
+  @include link-line(rgba($intriguing-word-color, 0.5));
+}
+
 @mixin link-line($rest: transparent, $inset: 0px, $lift: 0px, $self: true) {
   text-decoration: none;
   background:

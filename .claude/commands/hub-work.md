@@ -67,7 +67,8 @@ also the house's: read `CLAUDE.md`, the stage's file, `_plan/DESIGN-LANGUAGE.md`
    is a fault to fix, not a baseline to keep. Then
    `bash scripts/hub-work.sh run visual:capture --only <those page or piece ids, comma-separated>`.
    The files it rewrites in `tests/visual/layout/` go in the commit; name the pages in the pull
-   request's body, with before-and-after shots of them. A change no reader sees re-captures nothing;
+   request's body, with shots of them as they now are (`bash scripts/hub-work.sh run visual:shoot --only <ids>`, pictures in
+   `tests/visual/current/`, never committed). A change no reader sees re-captures nothing;
    its check must be clean.
 5. **The gate.** `bash scripts/hub-work.sh gate` starts the full gate in the background (about
    fifteen minutes); then `bash scripts/hub-work.sh wait`, again each time it says it is still

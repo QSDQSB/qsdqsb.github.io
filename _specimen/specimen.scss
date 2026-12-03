@@ -74,8 +74,7 @@
 .spec-card--large { @include card($large: true); }
 
 .spec-prose-link {
-  color: $intriguing-word-color;
-  @include link-line(rgba($intriguing-word-color, 0.5));
+  @include prose-link;
   &.is-lit { color: $lighter-gray; @include link-line-drawn; }
 }
 

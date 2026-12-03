@@ -93,12 +93,17 @@ seeded, every photograph answered with a flat tone, and the faces only a Mac
 has (Didot, Monaco, Songti) set aside, so a Mac and a Linux session read the
 same. Nothing comes from R2. On that load it reads:
 
-- **Layout.** Each structural element's left edge, width, whether it shows,
-  and its box as the style resolves it (flow, margins, paddings, gap, type,
-  colour, corners), keyed by its last three steps of classes. Heights are not
-  read, and prose, elements holding words, elements only some content brings,
-  and colours a page dyes inline are left out, so new words, posts, voyages
-  and photographs change nothing.
+- **Layout.** The page's ground (`html`, `body`); each structural element's
+  left edge, width, whether it shows, and its box as the style resolves it
+  (flow, margins, paddings, gap, type, colour, corners, shadow), keyed by its
+  last steps of classes. An element holding words, and the first `p`, `h2`,
+  `h3`, `a`, `blockquote`, `li`, `code`, `figure`, `strong` and `em` of the
+  prose or of a run of plain tags, are read by their style alone, never their
+  extent. Heights are not read, an element only some content brings is not
+  judged, and which picture a page shows, or a colour it dyes inline, is the
+  content's: so new words, posts, voyages and photographs change nothing. A
+  page that loses a fifth of its elements fails: Jekyll renders a broken
+  contract as an empty shell.
 - **Pieces.** The parts whose content belongs to the design: the specimen's
   pieces in every state (`_specimen/`), the colophon and the search panel on
   the specimen page, the masthead on About. Every element and `::before`/`::after`
@@ -116,7 +121,10 @@ reading, so two branches never meet in one: decision 0014), one element a
 line, and a divergence names the element and what moved or changed.
 
 What it does not judge, on purpose: a swapped image, an SVG's drawing, a
-canvas or WebGL frame, a font file. A new shared piece goes on the specimen
+canvas or WebGL frame, a font file. What it cannot judge, by being blind to
+content: any element's height, the extent of words, and the second and later
+elements of a kind (the first stands for all, as the stylesheet styles them
+alike). A new shared piece goes on the specimen
 page, so it is read in every state. Re-capture only after a change meant to
 be seen, only the ids it meant to change, and commit the rewritten files.
 A change a reader sees still arrives with before-and-after shots of its pages

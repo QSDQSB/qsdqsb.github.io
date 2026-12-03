@@ -350,8 +350,7 @@ body:not(.jianfei-treatise) .page__content > .barlow > :is(p, ul, ol, blockquote
 body:not(.jianfei-treatise) .page__content > [data-bilingual] > [data-bilingual-lang] > :is(p, ul, ol, blockquote) {
   a:not([class]),
   a:not([class]):visited {
-    color: $intriguing-word-color;
-    @include link-line(rgba($intriguing-word-color, 0.5));
+    @include prose-link;
   }
 
   a:not([class]):is(:hover, :focus-visible) { color: $lighter-gray; }
