@@ -613,7 +613,7 @@ body.layout--home { padding-bottom: 0; }
 .door__unit { @include eyebrow; color: rgba($primary-color, 0.55); }
 .door__text { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
 .door__title { font-family: $sans-serif; font-weight: 700; font-size: clamp(min(1.9rem, 4.2svh), min(4.4vw, 6vh), 3.4rem); line-height: 1; letter-spacing: -0.01em; color: $primary-color; transition: color 0.5s $cubic-bezier-smooth; }
-.door__desc { font-family: $sans-serif; font-size: $type-size-7; line-height: min(1.5em, 3.4svh); color: rgba($primary-color, 0.64); transition: color 0.5s $cubic-bezier-smooth; }
+.door__desc { font-family: $sans-serif; font-size: 1rem; line-height: min(1.5em, 3.4svh); color: rgba($primary-color, 0.64); transition: color 0.5s $cubic-bezier-smooth; }
 
 /* hover: the row brightens where it stands and the others dim — no underline, no link-blue */
 .home__doors:hover .door { opacity: 0.4; }
@@ -744,7 +744,7 @@ body.layout--home { padding-bottom: 0; }
 
 .wn-body { position: relative; display: flex; flex-direction: column; }
 // A card's title in the voyage cards' own face, Playfair bold (the owner, 2026-10-17); Didot is for the Reverie's hex alone.
-.wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: 1.15rem; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
+.wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: $type-prose; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
 .wn-ex { display: none; font-family: $sans-serif; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
 
 /* 1 — feature: large, left, two rows; its shape the rows' (about 3:2). */
@@ -754,7 +754,7 @@ body.layout--home { padding-bottom: 0; }
   padding: 1.8rem;
   border-radius: $radius-large; // the feature is the scene
   .wn-scrim { background: linear-gradient(180deg, rgba(9, 9, 12, 0.05) 0%, rgba(9, 9, 12, 0.55) 55%, rgba(9, 9, 12, 0.9) 100%); }
-  h3 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+  h3 { font-size: clamp($type-section, 3.4vw, $type-display-l); }
   .wn-ex { display: block; }
 }
 
@@ -772,7 +772,7 @@ body.layout--home { padding-bottom: 0; }
   justify-content: center;
   .wn-scrim { background: linear-gradient(90deg, rgba(9, 9, 12, 0.9) 0%, rgba(9, 9, 12, 0.62) 42%, rgba(9, 9, 12, 0.12) 100%); }
   .wn-body { max-width: 70%; }
-  h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+  h3 { font-size: clamp($type-heading, 2.6vw, $type-display); }
   .wn-ex { display: block; }
 }
 
@@ -789,7 +789,7 @@ body.layout--home { padding-bottom: 0; }
   padding: 1.3rem 1.5rem 2.2rem;
   border-radius: $radius-large;
   box-shadow: 0 1px 1px rgba(7, 7, 7, 0.25), 0 10px 10px rgba(12, 12, 12, 0.5), 0 1px 6px rgba(0, 0, 0, 0.3);
-  h2 { margin: 0; font-size: clamp(1.35rem, 1.8vw, 1.8rem); line-height: 1.08; } // an h2: the page's h1 is the wordmark
+  h2 { margin: 0; font-size: clamp($type-heading, 1.8vw, $type-section); line-height: 1.08; } // an h2: the page's h1 is the wordmark
   .word_card__origin { margin: 0.3em 0 0.7em; }
   p { margin: 0; padding: 0; }
   // The word card's own look, as on a post: its corner and its shadow at rest.
@@ -840,7 +840,7 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   // "the font should be smaller for the page type").
   // Regular Barlow that reads as regular over a photograph: nearly opaque and unspaced, so the small
   // word does not thin out (the owner, 2026-12-02: "it shouldn't use thin font, regular Barlow is ok").
-  font: 400 $type-ui-small $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   color: rgba($primary-color, 0.92);
 
   // The type's mark (_data/type_marks.yml), in the word's ink. 14 px beside a 13 px word: its line about
@@ -929,10 +929,10 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
   .wn-card--reverie { min-height: 10rem; }
   /* One inset for every tile in the column, and one title size after the first. */
   .wn-card--1, .wn-card--4 { padding: 1.3rem; }
-  .wn-card--4 h3 { font-size: 1.15rem; }
+  .wn-card--4 h3 { font-size: $type-prose; }
   /* The word, its lines beneath one another again: a column is too narrow to set them side by side. */
   .wn-card--word { padding: 1.2rem 1.3rem 2.1rem; }
-  .wn-card--word p { font-size: $type-size-7 * 0.9; }
+  .wn-card--word p { font-size: 0.9rem; }
 }
 @include responsive-down(tablet) {
   // Below the masthead's mark, which stays over the panels: the panels' heads start clear of it.

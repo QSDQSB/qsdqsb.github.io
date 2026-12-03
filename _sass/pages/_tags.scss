@@ -110,7 +110,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  font: 400 $type-size-4 $barlow-font-family;
+  font: 400 $type-heading $barlow-font-family;
   color: var(--ink);
 
   .tag-page__emoji { margin-right: 0.35em; }
@@ -121,7 +121,7 @@
 .tag-page__room-line {
   @include lede;
   margin: 0.3rem 0 0;
-  font-size: clamp(1.02rem, 1.34vw, $type-size-5); // the lede's, held under the name's $type-size-4 at any width
+  font-size: $type-lede;
   color: var(--ink-2);
   text-wrap: pretty;
 }

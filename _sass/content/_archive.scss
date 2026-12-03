@@ -86,7 +86,7 @@
 
 .archive__item-excerpt {
   margin-top: 0;
-  font-size: $type-size-8;
+  font-size: $type-text;
 
   & + p {
     text-indent: 0;
@@ -204,7 +204,7 @@
   p {
     transition: inherit;
     text-shadow: 0 1px 4px rgba(0,0,0,0.45); // safety net against edge-case photos; scrim above does most of the contrast work
-    font-size: $type-size-8;
+    font-size: $type-text;
     color: $text-color;
     @include responsive-up(desktop) {
       margin-top: 0;
@@ -268,7 +268,7 @@
         -webkit-line-clamp: 2;
         overflow: hidden;
         margin: 0;
-        font-size: 0.8rem;
+        font-size: $type-small;
         line-height: 1.45;
         color: rgba($text-color, 0.84);
       }
@@ -301,7 +301,7 @@
 
   .readtime {
     font-family: $barlow-font-family;
-    font-size: $type-code-size;
+    font-size: $type-text;
     padding: 0;
     // Revealed with the excerpt on hover, so the cover at rest is title alone.
     // Touch has no hover, and the excerpt is the one line it keeps: no read time there.
@@ -349,7 +349,7 @@
     width: 100%;
     margin: 0 0 1rem 0;
     padding: 0.75rem 1.5rem;
-    h1 { font-size: $type-size-3; }
+    h1 { font-size: 1.5rem; }
   }
 }
 
@@ -430,7 +430,7 @@ a.word_card--link {
   transition: $cubic-bezier-default;
   :is(h1, h2) { // an h2 where the page has its own h1 (Reverie's, the landing's)
     color: $intriguing-word-color; // hsl(40, 70%, 85%);
-    font-size: $type-size-2;
+    font-size: 1.7rem;
     font-family: $didot-family;
     border: none;
     overflow-wrap: break-word;
@@ -450,7 +450,7 @@ a.word_card--link {
     color: $intriguing-word-color; // hsl(40, 70%, 85%);
     padding-bottom: 1rem;
     font-family: $cmu-serif-family;
-    font-size: $type-size-7;
+    font-size: 1rem;
     font-weight: 500;
     font-style: italic;
   }
@@ -473,7 +473,7 @@ a.word_card--link {
     position: absolute;
     bottom: 0.5em;
     right: 1em;
-    font-size: $type-size-8;
+    font-size: 0.9rem;
     font-weight: bold;
     font-variant: small-caps;
     font-family: $global-font-family;

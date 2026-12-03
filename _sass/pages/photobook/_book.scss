@@ -116,7 +116,7 @@ html.is-reordering::view-transition-group(*) {
   gap: 1rem;
   min-height: 2.2rem;
   padding-top: 0.7rem;
-  font: 400 0.72rem $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   color: var(--photobook-ink-3);
 }
 
@@ -125,7 +125,7 @@ html.is-reordering::view-transition-group(*) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 400 0.86rem $barlow-font-family; // places in the UI face, like the city beneath them
+  font: 400 $type-text $barlow-font-family; // places in the UI face, like the city beneath them
   letter-spacing: 0.01em;
   color: var(--photobook-ink-2);
 }
@@ -135,7 +135,7 @@ html.is-reordering::view-transition-group(*) {
   align-items: center;
   gap: 0.6rem;
   margin-left: auto;
-  font: 400 max(0.68rem, 11px) $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.06em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -146,7 +146,7 @@ html.is-reordering::view-transition-group(*) {
 // The sun sits after the specs, in their type.
 .photobook-frame__caption > .photobook-sun {
   margin-left: 0.6rem;
-  font: 400 max(0.68rem, 11px) $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.06em;
 }
 
@@ -200,7 +200,7 @@ html.is-reordering::view-transition-group(*) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;

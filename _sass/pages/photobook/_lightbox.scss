@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ── the lightbox: a matted print ─────────────────────────────────────── */
@@ -206,7 +207,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   display: flex;
   align-items: baseline;
   white-space: nowrap;
-  font: 500 max(#{$type-ui-small}, 11px) $barlow-font-family;
+  font: 500 $type-small $barlow-font-family;
   letter-spacing: 0.2em;
   color: var(--photobook-ink-3);
   font-variant-numeric: tabular-nums;
@@ -245,13 +246,13 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font: 300 1.2rem/1.15 $barlow-font-family;
+    font: 300 list.slash($type-prose, 1.15) $barlow-font-family;
     color: $lighter-gray;
   }
 }
 
 .photobook-lightbox__city {
-  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
@@ -266,7 +267,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   gap: 1.1rem;
   min-width: 0;
   margin-left: auto;
-  font: 400 $type-ui-small $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--photobook-ink-3);

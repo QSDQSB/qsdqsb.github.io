@@ -90,7 +90,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   padding-right: 1.5rem; // clear of the ×
   font-family: $didot-family;
   font-weight: 400;
-  font-size: $type-size-4;
+  font-size: $type-heading;
   color: $intriguing-word-color;
 }
 
@@ -147,7 +147,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   color: $text-color;
   font-family: $barlow-font-family;
   font-weight: 300;
-  font-size: $type-size-8;
+  font-size: 0.9rem;
 
   &::placeholder {
     color: rgba($text-color, 0.35);
@@ -174,7 +174,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   cursor: pointer;
   font-family: $barlow-font-family;
   font-weight: 500;
-  font-size: $type-ui-small;
+  font-size: $type-small;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: $intriguing-word-color;
@@ -195,7 +195,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 .subscribe-slip__note {
   margin: 1.1rem 0 0;
   font-family: $global-font-family;
-  font-size: $type-size-7;
+  font-size: $type-body;
 
   &--err { color: rgba($danger-color, 0.95); }
   // Focus is handed here when the form goes (subscribe.js): words, not a control, so no ring.
@@ -206,7 +206,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 .subscribe-slip__note--ok {
   font-family: $barlow-font-family;
   font-weight: 300;
-  font-size: $type-size-8;
+  font-size: $type-text;
   line-height: 1.5;
   color: $primary-color;
 }
@@ -217,7 +217,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   width: 5.5rem;
   aspect-ratio: 884 / 876;   // the drawing's own box, held before the script draws it
   margin: 2.6rem auto 0;     // centred; the room above is for what it says
-  font-size: 0.8rem;         // its bubble, kept to the small cat's weight
+  font-size: $type-small;   // its bubble, kept to the small cat's weight
 }
 
 .subscribe-slip.is-done .subscribe-slip__form,
@@ -292,7 +292,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   margin: 0;
   text-align: right;
   cursor: auto;
-  font: 400 $type-ui-small $barlow-font-family; // the small print beside a control, as the fable's Notes
+  font: 400 $type-small $barlow-font-family; // the small print beside a control, as the fable's Notes
   letter-spacing: $tracking-small;
 
   a {
@@ -324,7 +324,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 // placeholder's): at 16 px it was cut short on the narrowest phone.
 @include responsive-coarse-pointer {
   .subscribe-slip__input { font-size: 16px; }
-  .subscribe-slip__input::placeholder { font-size: $type-size-8; }
+  .subscribe-slip__input::placeholder { font-size: 0.9rem; }
 
   @include responsive-down(mobile) {
     .subscribe-slip__input::placeholder { font-size: 0.85rem; }
@@ -376,11 +376,11 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   }
   .subscribe-slip__card > :not(.subscribe-letters) { max-width: 36rem; }
   // Its words keep the slip's own sizes inside the page's text (.page__content sets prose's).
-  .subscribe-slip__heading { padding: 0; border: 0; font-size: $type-size-3; }
+  .subscribe-slip__heading { padding: 0; border: 0; font-size: $type-section; }
   .subscribe-slip__invite { margin: 0; }
   .subscribe-slip__invite,
-  .subscribe-slip__note--ok { font-size: $type-size-8; }
-  .subscribe-slip__note--err { font-size: $type-size-7; }
+  .subscribe-slip__note--ok { font-size: $type-text; }
+  .subscribe-slip__note--err { font-size: $type-body; }
 
   // The page's one task: the field is the first thing the eye takes, framed in brass, at reading size
   // (1rem is 16 px on a phone, so an iPhone never zooms into it).
@@ -394,7 +394,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     padding: 0.75rem 0;
     font-size: 1rem;
 
-    &::placeholder { color: rgba($text-color, 0.55); font-size: 1rem; }
+    &::placeholder { color: rgba($text-color, 0.55); font-size: $type-body; }
   }
   .subscribe-slip__send {
     padding: 0.75rem 1.4rem; // larger on its own page; its words the slip's size (2026-12-02)

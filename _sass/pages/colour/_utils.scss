@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ── Utilities ─────────────────────────────────────────────────────────── */
@@ -19,11 +20,11 @@
   li { padding: 1.4rem 0; border-bottom: 1px dotted var(--photobook-line); }
 
   a,
-  a:visited { font: 700 clamp(1.3rem, 2.2vw, 1.8rem)/1.2 $global-font-family; color: var(--photobook-ink); text-decoration: none; }
+  a:visited { font: 700 list.slash(clamp($type-heading, 2.2vw, $type-section), 1.2) $global-font-family; color: var(--photobook-ink); text-decoration: none; }
   a:hover,
   a:focus-visible { color: #fff; }
 
-  p { max-width: 44rem; margin: 0.55rem 0 0; @include lede; font-size: clamp(0.98rem, 1.2vw, 1.12rem); color: var(--photobook-ink-2); }
+  p { max-width: 44rem; margin: 0.55rem 0 0; @include lede; font-size: clamp($type-body, 1.2vw, $type-prose); color: var(--photobook-ink-2); }
 }
 
 // Ridgway's colour book: each plate as the book sets it, three hues across and seven steps down, pale
@@ -69,9 +70,9 @@
   transition: opacity 0.3s $cubic-bezier-smooth;
 
   i { display: block; aspect-ratio: 3 / 2; background: var(--c); transition: box-shadow 0.3s $cubic-bezier-smooth; }
-  b { display: block; margin-top: 0.55rem; font: 500 0.8rem/1.3 $barlow-font-family; color: var(--photobook-ink); }
-  .ridgway-plate & b { margin-top: 0.4rem; font-size: 0.72rem; } // a plate's three abreast
-  span { display: block; margin-top: 0.15rem; font: 500 max(0.62rem, 11px) $barlow-font-family; letter-spacing: 0.14em; color: var(--photobook-ink-3); font-variant-numeric: tabular-nums; }
+  b { display: block; margin-top: 0.55rem; font: 500 list.slash($type-small, 1.3) $barlow-font-family; color: var(--photobook-ink); }
+  .ridgway-plate & b { margin-top: 0.4rem; font-size: $type-small; } // a plate's three abreast
+  span { display: block; margin-top: 0.15rem; font: 500 $type-label $barlow-font-family; letter-spacing: 0.14em; color: var(--photobook-ink-3); font-variant-numeric: tabular-nums; }
 
   // The door shows itself as a chosen block is marked: a white line inside the colour.
   &:hover i,

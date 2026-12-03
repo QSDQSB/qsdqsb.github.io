@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ── the controls: the view switch and the film dial, staying with the reader ── */
@@ -148,7 +149,7 @@
     border: 0;
     background: none;
     color: var(--film, var(--photobook-ink));
-    font: 600 11px/14px $barlow-font-family;
+    font: 600 list.slash($type-label, 14px) $barlow-font-family;
     letter-spacing: 0.06em;
     opacity: 0.55;
     cursor: pointer;
@@ -198,7 +199,7 @@
   right: 0;
   display: grid;
   margin: 0.55rem 0 0;
-  font: 500 max(0.56rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--photobook-ink);
