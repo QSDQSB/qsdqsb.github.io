@@ -373,14 +373,18 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
     list-style: none;
   }
 
-  li { margin: 0; min-width: 0; }
+  // A voyage takes two rows of the list, its name's and its bar's, shared with its neighbours: a name
+  // on two lines grows upward and the bars of a row stay on one line.
+  li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; margin: 0; min-width: 0; }
 
   // States stated against `a:visited` / `a:hover` (0,1,1).
   a,
   a:visited {
     display: grid;
+    grid-row: span 2;
     grid-template-columns: 3.25rem minmax(0, 1fr);
-    gap: 0.9rem;
+    grid-template-rows: subgrid;
+    gap: 0 0.9rem;
     align-items: center;
     padding: 0.6rem 0.7rem;
     border-radius: $border-radius;
@@ -394,10 +398,12 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
   a:focus-visible { @include brass-focus; }
 
-  .palette-card__bar { height: 5px; margin-top: 0.55rem; }
+  a > span { display: contents; }
+  .palette-card__bar { align-self: start; height: 5px; margin-top: 0.55rem; }
 }
 
 .palette-index__vat {
+  grid-row: span 2;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #1d1d1f; // until its vat is poured
@@ -412,6 +418,7 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
 .palette-index__name {
   display: block;
+  align-self: end;
   font: 700 1.05rem/1.2 $global-font-family;
 }
 
@@ -923,7 +930,8 @@ body.colour-page--drift { padding-bottom: 0; }
 // The opening: the photograph's dye poured into the whole width (vat.js, shape 'rect'), the colour
 // chosen given the most of it, its hex upon it in ivory as every title on the site; on a light colour
 // the foot darkens behind the words (--shade, cards.js shadeFor), as the book's cover shades beneath
-// its title. The book cover's proportions; a clean edge where it meets the page.
+// its title. The book cover's proportions; its foot melting into what lies beneath (head-dissolve on
+// its page, a shadow in a card).
 .reverie__dye {
   &:focus { outline: none; } // focused only by script, the lightbox handing back the colour frame
   position: relative;
@@ -950,6 +958,8 @@ body.colour-page--drift { padding-bottom: 0; }
 .reverie > .reverie__dye {
   aspect-ratio: auto;
   @include room-head;
+
+  > .colour-vat, &::before, &::after { @include head-dissolve; } // into the page, as every room's head
 }
 
 // The colour's words on its dye: the eyebrow, the hex with a dot of the colour after its figures
@@ -1365,9 +1375,8 @@ html.motion-off .colour-plate__hint--hover { display: none; }
   padding: 0;
 
   .reverie__dye { min-height: 14rem; padding-top: 2rem; padding-bottom: 2.4rem; }
-  // On its page the dye ends at the window's own horizon; in a card that line is a cut through the
-  // colour. Here its foot melts into the card's ground instead, as a hero's does into its page, and
-  // the words stand clear above it.
+  // On its page the dye's foot dissolves into the room (head-dissolve); in a card it melts into the
+  // card's ground instead, and the words stand clear above it.
   .reverie__dye::before { box-shadow: inset 0 -3.6rem 2.4rem -1.4rem $plate-ground; }
   .reverie__dye .reverie__hex { font-size: clamp(2.4rem, 5.2vw, 4rem); }
   .reverie__count { margin: 1.5rem 0 1.1rem; }

@@ -154,6 +154,7 @@ async function main() {
       hero = { field, live: null, spec: [focused, { shape: 'rect', width: fw, height: fh, seed, stir: 'hold', speed: 20 }], want: false };
       dye.prepend(field);
       dye.classList.add('is-poured');
+      dye.style.backgroundColor = ''; // the flat colour only until the dye pours: its foot dissolves into the room
       dye.style.setProperty('--shade', shadeFor(hex));
       codeEl.textContent = HEX;
       chipEl.style.background = hex;

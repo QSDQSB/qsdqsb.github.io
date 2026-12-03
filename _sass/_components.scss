@@ -57,6 +57,17 @@
   }
 }
 
+// A head's picture dissolving into the page at its foot: the overlay hero's photograph or dye,
+// Reverie's dye. Set on the picture's layers, never on the words over them.
+@mixin head-dissolve {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.78) 88%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.78) 88%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
 // The head's words on the left edge of what is read next. Set on the head's row (its `.wrapper`):
 // laid out as the page's own row beneath it, an empty box holding the rail's column open (a list of
 // voyages, a profile), so the title and its line start where the column does. `$rail` and `$gap` are

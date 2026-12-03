@@ -523,26 +523,7 @@ body.essay .page__content {
       background-repeat: no-repeat;
       background-position: var(--hero-pos, center); // header.overlay_position, where a hero's subject sits off centre
       transform: translateZ(0);
-      -webkit-mask-image:
-        linear-gradient(
-          to bottom,
-          #000 0%,
-          #000 72%,
-          rgba(0, 0, 0, 0.78) 88%,
-          rgba(0, 0, 0, 0) 100%
-        );
-      mask-image:
-        linear-gradient(
-          to bottom,
-          #000 0%,
-          #000 72%,
-          rgba(0, 0, 0, 0.78) 88%,
-          rgba(0, 0, 0, 0) 100%
-        );
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-size: 100% 100%;
-      mask-size: 100% 100%;
+      @include head-dissolve;
 
       /* Depth-parallax canvas (hero-depth-parallax.js) — paints the moving
          photograph over the static background, inheriting the dissolve mask
