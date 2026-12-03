@@ -145,7 +145,11 @@ should change no byte is never mixed with one that changes the text.
       and stays. The Photobook's own properties (`--photobook-gold`, `-night`, `-gutter`, `-button`) are a
       page's, not aliases, and stay. No other Sass value becomes a custom property in this stage. **Done
       when** the UI check is clean and the journeys pass (the hash changes, and should). Site only.
-- [ ] M10 · `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
+- [x] M10 · Done 2026-12-03: `main.scss` loads design, base (8), chrome (7), content (10), pages (9), then
+      `motion-off` and `print`; seventeen files moved one at a time, each followed by the UI check, and every
+      one came back clean (motion-off included), so none stayed behind and the inbox gains nothing. The raw
+      bytes are the same (377,186); gzip -9 gives 63,470 for 63,377, the cost of rules in a new order. As
+      first written: `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
       **Done when** the UI check is clean, motion-off included. A file whose move changes a resolved value
       stays where it was, with one comment naming the rule it must follow, and the clash is a line in the
       inbox; it is never mended in this step. Site only.
