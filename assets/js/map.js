@@ -857,7 +857,7 @@
     container.innerHTML = `
       <div class="map-error">
         <div style="text-align: center;">
-          <i class="fa-solid fa-triangle-exclamation" style="font-size: 22px; margin-bottom: 8px; display: block;" aria-hidden="true"></i>
+          <svg class="icon" width="22px" height="22px" viewBox="0 0 512 512" style="display: block; margin: 0 auto 8px;" aria-hidden="true" focusable="false"><path d="M256 32Q279 33 291 52L507 420Q517 440 507 460Q495 479 472 480H40Q17 479 5 460Q-5 440 5 420L222 52Q234 33 256 32ZM256 160Q234 162 232 184V296Q234 318 256 320Q278 318 280 296V184Q278 162 256 160ZM288 384Q288 370 279 361Q270 352 256 352Q242 352 233 361Q224 370 224 384Q224 398 233 407Q242 416 256 416Q270 416 279 407Q288 398 288 384Z"/></svg>
           <div>${escapeHtml(message)}</div>
         </div>
       </div>

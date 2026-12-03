@@ -347,10 +347,10 @@
 
 // The links' marks, in their own colours.
 .social-icons {
-  .fa { color: #fff; }
-  .fa-location-arrow { color: #e0a432; }
-  .fa-envelope { color: #59c0f5; }
-  .fa-github { color: #d2d2d2; }
-  .fa-instagram { color: #ff88d1; }
-  .fa-linkedin { color: #007bb6; } // @style-ok: the network's own blue, as the owner brought the card's coloured logos back (inlined from its one use, 2026-12-02)
+  .icon--map-marker { color: #fff; }
+  .icon--location-arrow { color: #e0a432; }
+  .icon--envelope { color: #59c0f5; }
+  .icon--github { color: #d2d2d2; }
+  .icon--instagram { color: #ff88d1; }
+  .icon--linkedin { color: #007bb6; } // @style-ok: the network's own blue
 }

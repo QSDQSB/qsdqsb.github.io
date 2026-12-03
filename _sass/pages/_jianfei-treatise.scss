@@ -413,7 +413,7 @@ body.jianfei-treatise {
   /* Once JS builds the exhibit (which is aria-hidden), keep the original <table>
      in the accessibility tree — visually hidden, not display:none — so screen
      readers still get the real, header-associated diet data. No-JS keeps it visible.
-     Reuses the site's existing sr-only utility. */
+     Reuses the site's visually-hidden utility. */
   .jf-source-hidden { @extend .visually-hidden; }
 }
 
