@@ -82,6 +82,20 @@
     setCookie(COOKIE_KEY, label, COOKIE_DAYS);
   }
 
+  // A first visit, with no choice remembered, reads in the device's language where the page has it (the
+  // owner, 2026-12-03): the first of the reader's languages that a panel is labelled for, else nothing.
+  // The order: the language the reader chose before, then the device's, then the page's first panel.
+  function deviceLanguage() {
+    var wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+    for (var i = 0; i < wanted.length; i += 1) {
+      var code = String(wanted[i] || "").toLowerCase().split("-")[0];
+      for (var label in LANG_CODES) {
+        if (LANG_CODES[label] === code && hasLanguageInAnyBlock(label)) return label;
+      }
+    }
+    return null;
+  }
+
   function getDirectLanguagePanels(container) {
     return Array.prototype.filter.call(container.children, function(child) {
       return child.hasAttribute("data-bilingual-lang");
@@ -302,7 +316,7 @@
     var storedLanguage = readStoredLanguage();
     var initialLanguage = storedLanguage && hasLanguageInAnyBlock(storedLanguage)
       ? storedLanguage
-      : bilingualBlocks[0].labels[0];
+      : deviceLanguage() || bilingualBlocks[0].labels[0];
 
     applyLanguageAcrossPage(initialLanguage, {
       persist: false,

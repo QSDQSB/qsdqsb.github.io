@@ -19,6 +19,7 @@ export default { id: 'bestiary', name: 'The Bestiary opens from the masthead, a 
   // Pointing at a row shows its cover in the hero and rings its place on the map beneath; leaving the
   // list brings the door's painting back and takes the ring away.
   await page.waitForSelector('.map-window.is-landed', { timeout: 8000 }).catch(() => {});
+  must(await page.locator('.map-window').getAttribute('data-ground') === '1', 'the door\'s map is not at its own strength');
   const hero = () => page.evaluate(() => ({
     bg: document.querySelector('.page__hero--overlay .page__hero-media').style.backgroundImage,
     ring: !!document.querySelector('.map-window__lit circle.is-lit'),
@@ -51,6 +52,19 @@ export default { id: 'bestiary', name: 'The Bestiary opens from the masthead, a 
   await page.waitForSelector('.map-window canvas', { state: 'attached', timeout: 8000 }).catch(() => {}); // drawn once its files and its names' face have come
   const room = await page.evaluate(() => ({ ground: getComputedStyle(document.body).backgroundColor, paper: getComputedStyle(document.documentElement).getPropertyValue('--fable-ground').trim(), map: !!document.querySelector('.map-window canvas'), wash: !!document.querySelector('.fable-room, .fable-sheet'), veil: getComputedStyle(document.querySelector('.fable'), '::before').content }));
   must(/^#[0-9a-f]{6}$/i.test(room.paper) && room.map && !room.wash && room.veil === 'none', `the fable's layers are not words, map and paper (${JSON.stringify(room)})`);
+  // Under a fable the ground is barely there (the owner, 2026-12-03), a fifth of the door's, and once the map
+  // has landed its place is ringed and named, in the middle of the screen.
+  await page.waitForSelector('.map-window.is-landed', { timeout: 8000 }).catch(() => {});
+  const map = await page.evaluate(() => { const m = document.querySelector('.map-window'); return { ground: m?.dataset.ground, named: m?.querySelector('canvas[data-named]')?.dataset.named || '' }; });
+  must(map.ground === '0.2' && map.named, `the fable's map is not at its tenth with its place named (${JSON.stringify(map)})`);
+  // Under its way on, the compass rose leads to the map, named for it.
+  const rose = page.locator('.fable__compass a');
+  must(await rose.isVisible(), 'the fable has no compass to the map under its way on');
+  must(await rose.getAttribute('aria-label') === "Surveyor's Map", `the compass is named ${await rose.getAttribute('aria-label')}`);
+  const fableAt = page.url();
+  await Promise.all([page.waitForURL('**/bestiary/map/'), rose.click()]);
+  await go(new URL(fableAt).pathname);
+  await page.waitForSelector('.map-window canvas', { state: 'attached', timeout: 8000 }).catch(() => {});
   // Its two texts: the switch shows the other, and only one is shown at a time.
   const zh = page.locator('.bilingual-switch__button[data-bilingual-option="中"]');
   must(await zh.count() === 1, 'the fable has no switch to its Chinese text');

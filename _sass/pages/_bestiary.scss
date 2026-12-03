@@ -8,7 +8,7 @@
 
    The whole Bestiary is light, from its door on (the owner, 2026-11-24).
    Every page is three layers: the words and pictures, bare; under them the
-   map of the Dolomites at a quarter of its strength; under that the page's
+   map of the Dolomites at a quarter of its strength (under a fable its ground a fifth of that); under that the page's
    plain paper. The door: its painting across the top dissolving into the
    paper, its name, and its fables as a list of plates. A fable: its cover
    across the top dissolving into a paper tinted by the cover. The Latin in
@@ -433,6 +433,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   color: var(--fable-ink);
   mix-blend-mode: multiply;
   opacity: 0.5; // its ground and lines drawn at half again (map-window.js, LINES): a quarter, the words standing on it bare; its names at half, to be read at a glance
+  // Under a fable the ground is drawn at a fifth of that again, a tenth in all, its story's paths, place and name as before (map-window.js, GROUND)
 
   // The window's pictures (map-window.js): a still at rest; on the travel, a few moved by their transform.
   canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
@@ -546,8 +547,10 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   padding: 1.4rem 0 clamp(1.5rem, 4vw, 2.5rem);
   border-top: 1px solid color-mix(in srgb, var(--fable-ink) 16%, transparent);
 
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent); // the house's hairline at rest (onward-links), in ink on paper; the pointer draws it in the link's ink from the left
+
   a,
-  a:visited { grid-row: 1; grid-column: 2; justify-self: center; color: var(--fable-ink-2); border-bottom-color: transparent; }
+  a:visited { grid-row: 1; grid-column: 2; justify-self: center; color: var(--fable-ink-2); }
   a[rel="prev"] { grid-column: 1; justify-self: start; }
   a[rel="next"] { grid-column: 3; justify-self: end; }
   a:hover,
@@ -565,7 +568,24 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   }
 }
 
-// A small way to the door's notes, under a fable's way on.
+// Under the way on, the way to the map every story is set on: the door's compass rose, small, in the middle.
+.fable__compass {
+  margin: calc(-1 * clamp(0.5rem, 2vw, 1rem)) 0 1rem;
+  text-align: center;
+  line-height: 0;
+
+  a,
+  a:visited { display: inline-block; color: var(--fable-ink-2); transition: color $duration-base $cubic-bezier-standard; }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+
+  .rose { width: auto; height: 2.75rem; color: inherit; }
+
+  @include responsive-reduced-motion { a { transition: none; } }
+  html.motion-off & { a { transition: none; } }
+}
+
+// A small way to the door's notes, under a fable's way on: the house's hairline, drawn in ink under the pointer.
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
@@ -573,7 +593,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   letter-spacing: $tracking-small;
 
   a,
-  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:visited { padding-bottom: 1px; color: var(--fable-ink-2); @include link-line(color-mix(in srgb, var(--fable-ink) 25%, transparent)); }
   a:hover,
   a:focus-visible { color: var(--fable-ink); }
 }
@@ -584,6 +604,7 @@ body.fable-page :is(#main, .site-colophon) :focus-visible { outline-color: var(-
 
 // The site's last line, in the page's inks.
 body.fable-page .site-colophon {
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent); // its links' hairline at rest (link-line), in ink on paper, as the way on's
   position: relative;
   border-top-color: color-mix(in srgb, var(--fable-ink) 16%, transparent);
 
@@ -591,7 +612,7 @@ body.fable-page .site-colophon {
   .site-colophon__line { color: var(--fable-ink-3); }
 
   a,
-  a:visited { color: var(--fable-ink-2); border-bottom-color: color-mix(in srgb, var(--fable-ink) 22%, transparent); }
+  a:visited { color: var(--fable-ink-2); }
   a:hover,
   a:focus-visible { color: var(--fable-ink); }
 }
