@@ -21,7 +21,7 @@ body.page--about {
 }
 
 /* `#main` is single-column block flow below the left-rail breakpoint and only
-   becomes the flex sidebar shell at/above it (see _page.scss). When About has
+   becomes the flex sidebar shell at/above it (see content/page/). When About has
    no author rail there is never a second column, so pin it to block flow at
    every width — otherwise the shell would engage a flex row with a lone child
    and strand the article as a collapsed flex item on wide screens. */

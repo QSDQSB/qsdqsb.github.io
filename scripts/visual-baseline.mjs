@@ -198,9 +198,9 @@ function readLayout(page) {
           const cs = getComputedStyle(child);
           const box = child.getBoundingClientRect();
           // A colour, picture or fade the page sets inline (a card dyed from its photograph, a canvas a script
-          // brings in) is the content's or the script's, not the stylesheet's.
+          // brings in) is the content's or the script's, not the stylesheet's. A move set inline is not a dye.
           out[key] = cs.display === 'none' || cs.visibility === 'hidden' ? 'hidden'
-            : [words ? '' : `${Math.round(box.left + scrollX)} ${Math.round(box.width)}`, styleOf(cs, words ? props.filter((p) => p !== 'margin') : props, child.hasAttribute('style'))]; // an auto margin beside words resolves by their length
+            : [words ? '' : `${Math.round(box.left + scrollX)} ${Math.round(box.width)}`, styleOf(cs, words ? props.filter((p) => p !== 'margin') : props, [...child.style].some((p) => !/^(translate|transform|will-change)$/.test(p)))]; // an auto margin beside words resolves by their length
         }
         // Inside words or a reader's prose: the type, from the first element of each kind, never the extent.
         if (words || prose.some((s) => child.matches(s))) {

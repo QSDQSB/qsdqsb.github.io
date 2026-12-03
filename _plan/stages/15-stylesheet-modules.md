@@ -135,18 +135,32 @@ should change no byte is never mixed with one that changes the text.
       are not where the weight is. Kept: `.proclamation--intelligence` (a variant the include offers) and
       `.nocturne-silence` (stage 6's dead-styles task). Proved by the UI check: the bytes change, the
       resolved styles do not.
-- [ ] M09 · The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
+- [x] M09 · Done 2026-12-03 by `cda6763a` (♻️ Read the shared inks, line and glass in place of the
+      Photobook's aliases): no `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` or `-glass` remains in `_sass/`;
+      the last outside it, in `scripts/letter-card.mjs`'s overlay, reads `--ink-3` now, and the catalogue's
+      line on the aliases goes. As first written: The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
       2026-12-03) of `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` and `-glass` take `--ink`, `--ink-2`,
       `--ink-3`, `--line` and `--glass`, and the alias lines go from the Photobook's head. First, find every
       rule that sets one of the five: where a scope gives one a value of its own, it is not an alias there,
       and stays. The Photobook's own properties (`--photobook-gold`, `-night`, `-gutter`, `-button`) are a
       page's, not aliases, and stay. No other Sass value becomes a custom property in this stage. **Done
       when** the UI check is clean and the journeys pass (the hash changes, and should). Site only.
-- [ ] M10 · `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
+- [x] M10 · Done 2026-12-03: `main.scss` loads design, base (8), chrome (7), content (10), pages (9), then
+      `motion-off` and `print`; seventeen files moved one at a time, each followed by the UI check, and every
+      one came back clean (motion-off included). The UI check was blind to two clashes the review found by
+      comparing every built page's computed styles, old stylesheet against new: with chrome before content, a
+      post's prose (`.page__content p`) took the subscribe page's specimen letter (its size, face and margins);
+      with the pages last, `.photobook-facts` took a voyage in parts' hero facts (their shade, and on a phone
+      their place). Each was mended in place rather than left behind, by one class more on the losing rule
+      (`.subscribe-mail …`, `.page__hero--overlay .page__hero-facts`), and the comparison then came back clean.
+      Under `?motion=off` only, `html.motion-off *` now also outranks the nav icon's transition, the way the
+      switch is meant to point. The raw bytes are the same (377,186); gzip -9 gives 63,470 for 63,377. As
+      first written: `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
       **Done when** the UI check is clean, motion-off included. A file whose move changes a resolved value
       stays where it was, with one comment naming the rule it must follow, and the clash is a line in the
       inbox; it is never mended in this step. Site only.
-- [ ] M11 · Measure, then try Lightning CSS. Write the raw and compressed bytes of `main.css` as they stand
+- [x] M11 · Done 2026-12-03, not adopted: under 5 per cent off the compressed file, and no Safari fault to
+      mend (numbers in the Log and on stage 9's A04 line). As first written: Measure, then try Lightning CSS. Write the raw and compressed bytes of `main.css` as they stand
       after M10, beside today's, in this file's Log and on stage 9's A04 line (0003: bundles if over 200 KB
       raw). From the scratchpad, without installing: Lightning CSS's minifier on the built file, and again
       with targets for the oldest Safari the site already relies on (read from what the stylesheet uses).
@@ -154,7 +168,12 @@ should change no byte is never mixed with one that changes the text.
       development dependency and one post-build step that `npm run build`, the visual build and
       Cloudflare's build all run, proved by the UI check and `check:mobile-overflow`. Otherwise the numbers
       go in the Log and the task closes. Tooling: held for a session the owner opens.
-- [ ] M12 · Stylelint, small. Development dependencies `stylelint` and `stylelint-scss`, not a shared
+- [x] M12 · Done 2026-12-03: `stylelint`, `stylelint-scss` and `postcss-scss` (Stylelint reads SCSS only through
+      a parser it is given) as development dependencies; ten rules in `package.json`'s `stylelint` key;
+      `scripts/check-stylelint.sh` (`npm run check:stylelint`, `--all` for the tree) in the fast gate and a row
+      in `CLAUDE.md`'s Guards; the tree passes (61 files); a planted `color: red; color: blue;` failed it and
+      was taken out. One fault mended, filed for its intent; one rule cut (Log). The build, and Dart Sass
+      1.108.2 run alone on `main.scss`, print no deprecation warning. As first written: Stylelint, small. Development dependencies `stylelint` and `stylelint-scss`, not a shared
       config. Candidates: `declaration-block-no-duplicate-properties`,
       `declaration-block-no-shorthand-property-overrides`, `property-no-unknown`, `unit-no-unknown`,
       `color-no-invalid-hex`, `selector-pseudo-class-no-unknown`,
@@ -167,6 +186,21 @@ should change no byte is never mixed with one that changes the text.
       `CLAUDE.md`'s Guards table. With it: the build's output holds no Sass deprecation warning, read once
       now; any found are mended here. **Done when** the tree passes, a planted duplicate property fails, and
       the fast gate runs it. Tooling: held for a session the owner opens.
+- [x] M14 · Done 2026-12-03 (the owner, in session: "whats the next step for scss improvement"): the three
+      largest partials split along their section banners into folders, as M04 and M05 split theirs: each an
+      `_index.scss` that loads its parts in the old order and a `_shared.scss` that emits nothing.
+      `content/page/`: `_single` 198, `_reading` 214, `_text` 105, `_hero` 353, `_meta` 121, `_ending` 125
+      (`_shared`: `$post-measure`, which the reading measure and a post's ending both use, so it is no
+      longer private). `pages/home/`: `_hero` 325, `_way-on` 114, `_panels` 123, `_destinations` 143,
+      `_updates` 158, `_reveal` 45, `_phones` 76 (`_shared`: the board's `wn()`, which the phones' rules also
+      use). `pages/bestiary/`: `_door` 307, `_fable` 271 (the map window stays inside it, in its run),
+      `_atlas` 300 (/bestiary/map/) (`_shared`: `bestiary-reading-face`). The compiled stylesheet hashes the
+      same (377,172 bytes) before the paths in notes were rewritten (one CSS comment in `_about` names one); `check:layers` passes; the paths in `_docs/`, the templates' and scripts' notes,
+      the feature files, the open findings and open stage tasks name the folder, or the part where a note
+      names its section. As first written: Split `_sass/content/_page.scss` (about 1,100 lines),
+      `_sass/pages/_home.scss` (990) and `_sass/pages/_bestiary.scss` (900) into folders of parts along their
+      section banners, same rules in the same order. **Done when** the hash is the same or the UI check is
+      clean, and `check:layers` passes. Site only.
 
 **Not in this stage**
 - Prettier (0015 §6, and what would bring it back).
@@ -212,3 +246,24 @@ any change under `_sass/`). `_docs/`, `_plan/features/` and `CLAUDE.md` name the
 
 - 2026-12-03 · Stage written by the lead, on the owner's request. Stage 2's split task moved here (M04,
   M05) and its hold released by M01.
+- 2026-12-03 · M11, measured on the built `main.css` after M10. Before M10 (master): 377,186 bytes raw,
+  63,377 gzip -9. After M10: 377,186 raw, 63,470 gzip -9, 48,714 brotli -q 11. Lightning CSS 1.0.0-alpha.72
+  (`npx lightningcss-cli`, from the scratchpad, no dependency) with `--minify`: 353,519 raw (6.3 per cent),
+  61,402 gzip (3.3 per cent), 47,997 brotli (1.5 per cent). With `--targets "safari >= 16.2, ios_saf >= 16.2"`
+  (the oldest Safari the stylesheet relies on: `color-mix()` in 32 plain values; `:has()`, `dvh`/`svh`
+  and container queries need less): 353,760 raw, 61,464 gzip (3.2 per cent), 47,943 brotli (1.6 per cent).
+  Under the 5 per cent bar on every reading, so no build step; Cloudflare serves brotli, where the gain is
+  smallest. Still over 0003's 200 KB raw line; A04 stays closed by the owner's word.
+- 2026-12-03 · M12, each candidate run alone on the whole tree. Nothing found, kept as a guard for
+  what comes: `property-no-unknown`, `unit-no-unknown`, `color-no-invalid-hex`,
+  `selector-pseudo-class-no-unknown`, `font-family-no-missing-generic-family-keyword`,
+  `scss/at-rule-no-unknown`, `scss/no-duplicate-mixins`, `scss/no-global-function-names`.
+  `declaration-block-no-shorthand-property-overrides`: one finding, a fault: the Photobook lightbox's spec
+  line on a phone set `row-gap: 0.3rem` and then `gap: 0.8rem`; the dead longhand deleted (UI check clean),
+  its intent an inbox line. `declaration-block-no-duplicate-properties`: eleven findings, all fallbacks
+  (`100vh` before `100dvh`, `-webkit-sticky` before `sticky`), so kept with
+  `ignore: consecutive-duplicates-with-different-syntaxes`, which passes those and still refuses a plain
+  repeat. **Cut**: `no-duplicate-selectors`, fifteen findings, all noise: a selector opened again under a
+  later section banner (Home's `.home__hint`, `.wn-card`; the treatise's `body.jianfei-treatise`), or a
+  state split inside one block on purpose (`&__label`'s look, then its transition); merging any would move
+  rules and is not a fault.

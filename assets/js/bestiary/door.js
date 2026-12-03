@@ -1,5 +1,5 @@
 /**
- * The door's index of plates (_layouts/bestiary.html, _sass/pages/_bestiary.scss "The index of plates"): the row
+ * The door's index of plates (_layouts/bestiary.html, _sass/pages/bestiary/_door.scss "The index of plates"): the row
  * pointed at or focused shows its cover in the hero, laid over the last picture through the site's
  * crossfade (../photobook/wash.js; at once with motion off), and its place is ringed on the map beneath
  * (map-window.js listens for bestiary:point). When the pointer and the focus have both left the list, the
@@ -63,7 +63,7 @@ if (list) {
 }
 
 // The list, where it scrolls in itself (a wide screen, more fables than room): thinned at its foot while
-// there is more below, and at its head once scrolled (_sass/pages/_bestiary.scss, .is-clipped, .is-scrolled).
+// there is more below, and at its head once scrolled (_sass/pages/bestiary/_door.scss, .is-clipped, .is-scrolled).
 const index = document.querySelector('.bestiary-index');
 if (index) {
   const clip = () => { index.classList.toggle('is-clipped', index.scrollTop + index.clientHeight < index.scrollHeight - 2); index.classList.toggle('is-scrolled', index.scrollTop > 2); };

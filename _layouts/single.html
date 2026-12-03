@@ -68,7 +68,7 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>      
     </div>
-    {%- comment -%} What follows the last sentence; on a post it stands on the text's own width (_page.scss). {%- endcomment -%}
+    {%- comment -%} What follows the last sentence; on a post it stands on the text's own width (content/page/_meta.scss). {%- endcomment -%}
     <div class="page__ending">
       <footer class="page__meta">
         {% include page__taxonomy.html %}

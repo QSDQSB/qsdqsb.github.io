@@ -1,0 +1,353 @@
+@use "design" as *;
+
+.page__hero {
+  transition: $transition-settle-quick;
+  position: relative;
+  margin-bottom: 1.5rem;
+  @include clearfix;
+  animation: intro $duration-base both;
+  animation-delay: 0.25s;
+  &--overlay {
+    position: relative;
+    margin-bottom: 0;
+    padding-inline: 0;
+    @include clearfix;
+    @include room-head; // one height on every room, the words at its foot (_components.scss)
+    overflow: hidden;
+    animation: intro $duration-base both;
+    animation-delay: 0.25s;
+    .page__hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: var(--hero-pos, center); // header.overlay_position, where a hero's subject sits off centre
+      transform: translateZ(0);
+      @include head-dissolve;
+
+      /* Depth-parallax canvas (hero-depth-parallax.js) — paints the moving
+         photograph over the static background, inheriting the dissolve mask
+         from this element; the ::after scrim still draws above it. */
+      canvas.hero-depth-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s $cubic-bezier-smooth;
+
+        &.is-live {
+          opacity: 1;
+        }
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        /* Above the depth-parallax canvas (a real child would otherwise
+           cover this seam-blur layer and flatten the blur-dissolve). */
+        z-index: 1;
+        pointer-events: none;
+        background: inherit;
+        background-size: inherit;
+        background-repeat: inherit;
+        background-position: inherit;
+        filter: blur(10px);
+        opacity: 0.44;
+        transform: scale(1.04);
+        -webkit-mask-image:
+          linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0) 76%,
+            #000 100%
+          );
+        mask-image:
+          linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0) 76%,
+            #000 100%
+          );
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(10, 10, 12, 0.02) 0%,
+            rgba(10, 10, 12, 0.11) 42%,
+            rgba(10, 10, 12, 0.56) 86%,
+            rgba(10, 10, 12, 0.64) 100%
+          );
+      }
+    }
+
+    @supports not ((-webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0))) or (mask-image: linear-gradient(#000, rgba(0, 0, 0, 0)))) {
+      .page__hero-media {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .page__hero-media::before {
+        display: none;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(3.6rem, 9vw, 6.8rem);
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba($background-color, 0) 0%,
+          rgba($background-color, 0.42) 62%,
+          rgba($background-color, 1) 100%
+        );
+      opacity: 0;
+    }
+
+    @supports not ((-webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0))) or (mask-image: linear-gradient(#000, rgba(0, 0, 0, 0)))) {
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    a {
+      color: $text-color;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-left: clamp(1rem, 3vw, 2.4rem);
+      padding-right: clamp(1rem, 3vw, 2.4rem);
+      display: flex;
+      align-items: flex-end;
+
+      aspect-ratio: auto;
+      @include responsive-up(wide) {
+        max-width: $x-large;
+      }
+    }
+
+    .page__title,
+    .page__meta,
+    .page__lead,
+    .btn {
+      color: $text-color;
+      text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
+    }
+
+    .page__title,
+    .page__meta {
+      width: min(100%, 33rem);
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .page__lead {
+      width: min(100%, #{$overlay-hero-excerpt-max-width});
+      max-width: $overlay-hero-excerpt-max-width;
+      margin-top: clamp(0.72rem, 1.5vw, 1.08rem);
+      font-size: $type-lede;
+      line-height: 1.26;
+      letter-spacing: 0.015em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      opacity: 0.9;
+    }
+
+    .page__title {
+      max-width: none;
+      margin-bottom: 0;
+      font-size: $type-title;
+      line-height: 1;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+  }
+}
+
+@include responsive-down(tablet) {
+  // Half the screen, as a voyage's cover is: one height for every page's picture (Home keeps the
+  // whole screen), from `room-head`. A height, not an aspect-ratio: with a min-height above it Safari
+  // keeps a ratio by widening the band past the screen, and the whole page zooms out.
+
+  .page__hero--overlay .page__hero-media,
+  .page__hero--overlay .page__hero-media::before {
+    background-position: var(--hero-pos, center center);
+  }
+
+  .page__hero--overlay .wrapper {
+    align-items: flex-end;
+  }
+
+  .page__hero--overlay .page__title,
+  .page__hero--overlay .page__lead,
+  .page__hero--overlay .page__meta {
+    width: min(100%, 18rem);
+  }
+
+  // A title longer than the screen wraps, its lines balanced, rather than run off the edge
+  // mid-word: as wide as the hero lets it be, so one that fits on a line today still does.
+  .page__hero--overlay .page__title {
+    width: 100%;
+    max-width: none;
+    font-size: $type-title;
+    line-height: 1.06;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  // A picture's credit takes its own line beneath the excerpt, smaller than it, and the hero
+  // keeps room for that line.
+  .page__hero--overlay:has(.page__hero-caption) { padding-bottom: 2.5rem; }
+
+
+  .page__hero--overlay .page__lead {
+    margin-top: clamp(0.5rem, 2.8vw, 0.82rem);
+    font-size: $type-lede-phone;
+    line-height: 1.22;
+    letter-spacing: 0.015em;
+    white-space: normal;
+  }
+}
+
+// A bare hero (page__hero.html bare=true): the picture alone, its title set on the page beneath, so
+// no scrim darkens it for words that are not there.
+.page__hero--bare .page__hero-media::after { content: none; }
+
+// A voyage's cover (_includes/page__hero.html): the photo's tier and where its subject sits, for each
+// shape the hero takes (about 2.4:1, 16:9 under a desktop, 4:3 on a phone). After the rules above that
+// centre every hero, so it wins at the same specificity; the seam blur (::before) inherits it.
+.page__hero--overlay .page__hero-media--cover {
+  background-image: var(--hero-filter, linear-gradient(transparent, transparent)), var(--hero-img);
+  background-position: var(--hero-pos, center);
+
+  @include responsive-down(desktop) { background-position: var(--hero-pos-md, center); }
+  @include responsive-down(tablet) {
+    background-image: var(--hero-filter, linear-gradient(transparent, transparent)), var(--hero-img-sm, var(--hero-img));
+    background-position: var(--hero-pos-sm, center);
+  }
+
+  &::before { background-position: inherit; }
+}
+
+body.overlay-opening-enabled .page__hero--overlay .page__lead-inner {
+  display: block;
+  max-width: 100%;
+  white-space: inherit;
+  overflow-wrap: anywhere;
+  transition:
+    opacity 0.5s $cubic-bezier-smooth,
+    clip-path 0.5s $cubic-bezier-smooth,
+    transform 0.5s $cubic-bezier-smooth;
+  will-change: opacity, clip-path, transform;
+  html.motion-off & { transition: none; }
+}
+
+body.overlay-opening-enabled:not(.overlay-opening-excerpt-visible) .page__hero--overlay .page__lead-inner {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(-0.9rem, 0, 0);
+}
+
+body.overlay-opening-enabled.overlay-opening-excerpt-visible .page__hero--overlay .page__lead-inner {
+  opacity: 0.88;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+@include responsive-reduced-motion {
+  body.overlay-opening-enabled .page__hero--overlay .page__lead-inner {
+    transition: none;
+    opacity: 0.88;
+    clip-path: none;
+    transform: none;
+  }
+
+  .page__hero-caption {
+    -webkit-animation: none;
+            animation: none;
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+html.is-resizing {
+  .page__hero,
+  .page__hero--overlay,
+  .page__hero .wrapper,
+  .page__hero .page__title,
+  .page__hero .page__lead,
+  .page__hero .page__meta {
+    // (0,2,2)+ against durations declared at (0,2,0) or less — the shorthands
+    // on .masthead__menu, .greedy-nav and .page__hero; the state rules above
+    // only set delays, which these clamp too.
+    transition-duration: $resize-runtime-transition-duration;
+    animation-duration: $resize-runtime-transition-duration;
+    animation-delay: 0s;
+  }
+}
+
+.page__hero-image {
+  width: 100%;
+  height: 100%;
+}
+
+.page__hero-caption {
+  position: absolute;
+  bottom: 0.35rem;
+  right: 0.5rem;
+  margin: 0 auto;
+  padding: 0.18rem 0.48rem;
+  color: $text-color;
+  font-family: $global-font-family; // an author and a work: the serif
+  font-size: $type-text;
+  background: rgba(10, 10, 12, 0.1);
+  text-align: right;
+  z-index: 5;
+  opacity: 0;
+  transform: translate3d(0, $hero-caption-reveal-offset-y, 0);
+  border-radius: $radius-soft 0 $radius-soft 0;
+  -webkit-animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
+          animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
+  -webkit-animation-delay: 0.5s;
+          animation-delay: 0.5s;
+  // Still for a reader with motion off, and shown.
+  html.motion-off & { animation: none; opacity: 0.95; transform: none; }
+
+  @include responsive-up(desktop) {
+    padding: 0.3rem 0.68rem;
+  }
+
+  // On a phone it is a line of its own beneath the excerpt, smaller than it (the hero keeps the room).
+  @include responsive-down(tablet) {
+    right: 1rem;
+    bottom: 0.9rem;
+    padding: 0;
+    background: none;
+    font-size: $type-small;
+    color: rgba($text-color, 0.8);
+  }
+
+  a {
+    color: $text-color;
+    text-decoration: none;
+  }
+}

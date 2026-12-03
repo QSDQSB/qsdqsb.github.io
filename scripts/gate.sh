@@ -80,6 +80,7 @@ run "Vocabulary ratchet"       python3 scripts/check-vocabulary-ratchet.py
 run "Catalogue's scales"       node scripts/components-scales.mjs --check
 run "Breakpoint policy"        bash scripts/check-responsive-policy.sh
 run "Stylesheet layers"      bash -c "node scripts/check-sass-layers.mjs --self-test && node scripts/check-sass-layers.mjs"
+run "Stylelint"                bash scripts/check-stylelint.sh --all
 run "Single-use variables"     python3 scripts/check-single-use-variables.py --new-only
 run "House style"              python3 scripts/check-house-style.py --new-only
 run "Frontmatter contracts"    node scripts/check-frontmatter.js

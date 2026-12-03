@@ -5,7 +5,7 @@
  *
  * The UI check (npm run visual:diff) and the reviews run in Chromium, which forgives what Safari
  * does not: a 4:3 hero with a min-height above it was kept at 4:3 by Safari by widening it past the
- * screen, and the whole page zoomed out on every iPhone (fixed in _page.scss). This is the check
+ * screen, and the whole page zoomed out on every iPhone (fixed in content/page/). This is the check
  * that would have caught it.
  *
  * Needs a served site (npm run serve, or the preview server) and Playwright's WebKit, once:

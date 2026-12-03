@@ -1,0 +1,18 @@
+/* ==========================================================================
+   THE BESTIARY — Dolomiti Errata Bestiary: its door (/bestiary/,
+   _layouts/bestiary.html) and its fables (_layouts/fable.html).
+
+   The whole Bestiary is light, from its door on (the owner, 2026-11-24).
+   Every page is three layers: the words and pictures, bare; under them the
+   map of the Dolomites at a quarter of its strength (under a fable its ground a fifth of that); under that the page's
+   plain paper. The door: its painting across the top dissolving into the
+   paper, its name, and its fables as a list of plates. A fable: its cover
+   across the top dissolving into a paper tinted by the cover. The Latin in
+   Playfair, the Chinese in 宋体 (the device's Song, else the essays' Noto
+   Serif SC subset).
+   Breakpoints through _responsive-policy.scss only.
+   ========================================================================== */
+
+@use "door";
+@use "fable";
+@use "atlas";

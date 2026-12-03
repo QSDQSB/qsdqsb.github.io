@@ -1,7 +1,7 @@
 {%- comment -%}
   A way between Home's screens: a link to the panel include.to, named include.word, with the chevrons
   pointing there (include.up for the screen above), so a press, Enter and the anchor glide all work.
-  Styled in _home.scss ("The way on").
+  Styled in pages/home/_way-on.scss ("The way on").
 {%- endcomment -%}
 <a class="home__hint{% if include.up %} home__hint--up{% endif %}" href="#{{ include.to }}" aria-label="{% if include.up %}Back to{% else %}On to{% endif %} {{ include.word }}">
   <span class="home__hint-word" aria-hidden="true">{% assign hint_letters = include.word | split: "" %}{% for l in hint_letters %}<span style="--i: {{ forloop.index0 }}">{{ l }}</span>{% endfor %}</span>

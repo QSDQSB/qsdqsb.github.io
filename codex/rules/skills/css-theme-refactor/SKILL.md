@@ -11,7 +11,7 @@ description: "Perform safe class-first CSS refactors: reuse existing selectors, 
 - You need to reduce ad hoc CSS and standardize via tokens.
 
 ## Workflow
-1. Identify visual goal and target module (`_sass/chrome/_navigation.scss`, `_sass/content/_page.scss`, etc.).
+1. Identify visual goal and target module (`_sass/chrome/_navigation.scss`, `_sass/content/page/`, etc.).
 2. Inventory existing selectors that can satisfy the goal.
 3. Refactor by extending/reusing existing selectors first.
 4. Introduce or normalize tokens in `_sass/_variables.scss`.

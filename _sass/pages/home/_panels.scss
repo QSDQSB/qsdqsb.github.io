@@ -1,0 +1,123 @@
+@use "sass:string";
+@use "design" as *;
+
+/* ============================ CONTENT SHELL ============================ */
+.home {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.4rem, 5vw, 4rem) clamp(4rem, 9vh, 7rem);
+  position: relative;
+}
+
+/* ============ Magnetic full-screen panels (native CSS scroll-snap) ============ */
+/* The snap container is <html.home-snap> (set in default.html), so window scroll —
+   and masthead-intent.js — keeps driving the page. The hero is one screen. Recent
+   Updates is one screen on a wide window, its body scrolling inside when the board
+   is taller; on a narrow one it grows. The index, the last, grows at every width to
+   hold its doors and the colophon. A snap area taller than the screen scrolls freely,
+   so the page reads down a grown panel and the magnet takes over at its edges. */
+html.home-snap { scroll-snap-type: y mandatory; }
+
+/* The reel is a full-bleed stack; the 1180px measure moves onto each panel's own
+   content (below) so the hero runs edge-to-edge. */
+.home--reel {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Three panels and no footer of the body's own: its tail (_base.scss) would be a strip the
+   magnet pulls the reader back from. The colophon closes the index instead. */
+body.layout--home { padding-bottom: 0; }
+
+.home__panel {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  position: relative;                  /* anchors each panel's absolute scroll cue */
+}
+
+/* What's New is one screen: its body scrolls inside when the board is taller, so the panel's
+   corner marks and scroll cue stay put on the screen (a narrow screen lets it grow, below).
+   The index grows to hold its doors and the colophon beneath them, and the page scrolls on to
+   them: no box of its own scrolls inside it, at any width (the owner, 2026-12-02). */
+.home__panel--new {
+  height: 100vh;
+  height: 100svh;
+}
+.home__panel--index .home__panel-body { overflow: visible; }
+// A snap point at the index's foot: in a snap area taller than the screen, PageDown, Space and End
+// otherwise find nowhere to land when the panel's height rounds down (1440x900), and do nothing.
+.home__panel--index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  scroll-snap-align: end;
+}
+.home__panel--index,
+.home__panel--new {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2.5rem, 5vh, 4rem) clamp(1.4rem, 5vw, 4rem) clamp(1.75rem, 3.5vh, 2.75rem);
+}
+// Room for the ways between the screens (.home__hint): the way up at a screen's head, the way on at
+// its foot, clear of what the screen holds. After the panel's own padding, so they hold.
+.home__panel--index,
+.home__panel--new { padding-top: clamp(5.5rem, 10vh, 6.5rem); }
+.home__panel--new { padding-bottom: 5.75rem; }
+@include responsive-down(wide) {
+  .home__panel--index,
+  .home__panel--new { padding-top: 7.25rem; }
+}
+@include responsive-down(desktop) {
+  .home__panel--new { padding-bottom: 3.25rem; }
+}
+.home__panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($primary-color, 0.22) transparent;
+}
+/* Centred while it fits; once it doesn't, the auto margins fall to zero and the
+   content starts at the top rather than being clipped above it. */
+// The board's tiles lift and grow under the pointer: room for that inside the body's scroll box
+// (which clips), taken back from its margin so nothing moves at rest.
+.home__panel--new .home__panel-body { padding: 1rem; margin: -1rem; }
+.home__panel-body > :first-child { margin-top: auto; }
+.home__panel-body > :last-child { margin-bottom: auto; }
+.home__panel-body > * {
+  width: 100%;
+  max-width: 1080px;      /* the shared measure — matches .home__hero-inner */
+  margin-left: auto;
+  margin-right: auto;
+}
+/* The index and the board are wider than the site's measure: a door list beside its
+   plate, and a board of tiles, want the room a wide screen has. */
+.home__panel--index .home__panel-body > *,
+.home__panel--new .home__panel-body > * { max-width: 1600px; }
+// The board's height follows its width (each tile of a set shape): on a shorter window it is drawn
+// smaller, whole, rather than scrolled inside its panel.
+@include responsive-up(tablet-wide) {
+  .home__panel--new .home__panel-body > .home__whatsnew { max-width: string.unquote("min(1600px, calc((100svh - 17.5rem * var(--wn-k)) * 1.75))"); } // the panel's room, less the ways up and on
+}
+/* the panel owns the vertical rhythm now — drop the sections' own block padding */
+.home__panel .home__index,
+.home__panel .home__whatsnew { padding: 0; }
+
+.home__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(0.7rem, 1.8vw, 1.3rem);
+}
+.home__section-head .home__plate { margin: 0; }   /* the plate mark heads the section here — no stacked gap */
+// The plate's words in Chinese: its size, ink and spacing, so the two read as one label (the owner, 2026-12-02:
+// "this new-folder Chinese note should follow the size / colour of the recent release text").
+.home__note { @include eyebrow; color: rgba($brass-lit, 0.72); }

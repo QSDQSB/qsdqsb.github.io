@@ -123,14 +123,15 @@
 }
 
 // A voyage in parts (_layouts/gallery.html): its hero's title stands at the hero's inset
-// (clamp(1rem, 3vw, 2.4rem), _page.scss), and #main already gives 1rem of it.
+// (clamp(1rem, 3vw, 2.4rem), content/page/), and #main already gives 1rem of it.
 .container--parts {
   padding-inline: calc(clamp(1rem, 3vw, 2.4rem) - 1rem);
 }
 
 // A voyage in parts states the facts a voyage's cover carries (.photobook-facts, pages/photobook/),
-// at the hero's right beside its title; on a phone, beneath it.
-.page__hero-facts {
+// at the hero's right beside its title; on a phone, beneath it. Named through the hero to outrank
+// .photobook-facts, whose layer loads after this one.
+.page__hero--overlay .page__hero-facts {
   flex: none;
   margin-left: auto;
   padding-left: 1.5rem;

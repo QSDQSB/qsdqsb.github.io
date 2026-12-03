@@ -1,0 +1,125 @@
+@use "design" as *;
+
+/*
+   Wide Pages
+   ========================================================================== */
+
+.wide {
+  .page {
+  @include responsive-up(desktop) {
+    padding-right: 0;
+  }
+
+  @include responsive-up(wide) {
+    padding-right: 0;
+  }
+  }
+
+  .page__related {
+  @include responsive-up(desktop) {
+    padding-right: 0;
+  }
+
+  @include responsive-up(wide) {
+    padding-right: 0;
+  }
+  }
+}
+
+// The ending (_includes/colophon.html), one on every page that scrolls: a one-pixel rule across the
+// column, the house's hairline mark in brass, the page's sign-off as a label, then the way on.
+.site-colophon {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-top: 3rem;
+  padding: 2rem 1rem 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+// The way back to the top: the mark and the sign-off, and over them, under the pointer or the
+// keyboard, the chevrons rising as Home's do. They take no room: the rule above stays where it is.
+.site-colophon__top {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: $radius-soft;
+  text-decoration: none;
+
+  &:hover .site-colophon__line,
+  &:focus-visible .site-colophon__line { color: var(--ink-2); }
+  &:focus-visible { @include brass-focus; }
+}
+
+.site-colophon__up {
+  position: absolute;
+  bottom: calc(100% - 0.1rem);
+  left: 50%;
+  width: 16px;
+  height: 24px;
+  margin-left: -8px;
+  color: var(--ink-2); // in ink, as Home's chevrons are: an icon is a hairline in ink
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity $duration-base $cubic-bezier-standard, visibility 0s $duration-base;
+
+  .site-colophon__top:is(:hover, :focus-visible) & { visibility: visible; opacity: 1; transition-delay: 0s; }
+  html.motion-off & { transition: none; }
+}
+
+.site-colophon__mark {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  background: rgba($brass, 0.85);
+  -webkit-mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
+          mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
+}
+
+.site-colophon__line {
+  @include eyebrow;
+  color: var(--ink-3);
+}
+
+.site-colophon__links {
+  @include onward-links;
+  justify-content: center;
+  gap: 0 1.6rem;
+
+  // Tall enough to take a finger (about 27 by 19 before): the room is above the word, so the
+  // hairline under it stays where it was.
+  a { display: inline-flex; align-items: flex-end; min-height: 2.75rem; }
+}
+
+// The 404's way back (_pages/404.md): one line in the hero's italic, then the sections as the
+// colophon sets them.
+.notfound-way {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  margin: 0 auto 3rem;
+  padding: 0;
+  text-align: center;
+}
+
+// The orange cat (assets/js/qsd-cat.js, its small cheer): one raised cup and an "Aloha!" for a
+// reader who is lost; the room above is for what it says.
+.notfound-way__cat {
+  width: clamp(9rem, 16vw, 11.5rem);
+  aspect-ratio: 884 / 876;   // the drawing's own box, held before the script draws it
+  margin-top: 3rem;          // room for what it says
+  font-size: $type-body;     // its bubble's size
+}
+
+.notfound-way__line {
+  @include lede;
+  margin: 0;
+  color: rgba($lighter-gray, 0.82);
+}
+
+.notfound-way__links {
+  @include onward-links;
+  justify-content: center;
+}

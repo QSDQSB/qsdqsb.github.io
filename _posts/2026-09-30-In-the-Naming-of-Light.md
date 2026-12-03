@@ -13,7 +13,7 @@ header:
   overlay_image: https://img.qsdqsb.com/t/456b380498620c18/1920.webp # oxford/dscf1939, Magdalen College: the leaf on the bench
   overlay_position: "15% 70%" # the leaf clear of the title on a phone, and off the foot's shade on a desktop
   overlay_filter: 0.35
-body_class: essay # one accent (brass links), white chapter titles, air at chapter breaks (_sass/content/_page.scss)
+body_class: essay # one accent (brass links), white chapter titles, air at chapter breaks (_sass/content/page/)
 toc: true
 toc_sticky: true
 lang: zh # the body is Chinese (_layouts/single.html sets it on the text)

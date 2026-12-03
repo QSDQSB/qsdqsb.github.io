@@ -12,47 +12,48 @@
 
 @use "base/reset";
 @use "base/base";
-
 @use "base/utilities";
 @use "base/animations";
-@use "content/tables";
-@use "content/buttons";
-@use "content/notices";
-@use "chrome/masthead";
-@use "chrome/navigation";
-@use "chrome/search";
-@use "chrome/bilingual-switch";
 @use "base/custom";
 // Noto Serif SC (Google's release of Source Han Serif, OFL 1.1): a Song face for Chinese beside
 // Playfair on a device with no serif Chinese of its own a page may use (an iPhone, most Android
 // phones). The characters the site's text uses and no others, in slices of about 60, each asked for
 // by the characters it holds, so a page fetches only the slices it draws (scripts/essay-font.py cuts
 // them and writes the rules; the gate checks they still cover the text). Only a stack that names it
-// after the device's own Song faces asks for it ($global-font-family; _bestiary.scss), so a Mac, or a
+// after the device's own Song faces asks for it ($global-font-family; pages/bestiary/), so a Mac, or a
 // phone with Source Han Serif, never fetches it.
 @use "base/noto-serif-sc";
-@use "content/syntax";
-@use "content/code-copy";
-@use "pages/photobook";
-@use "pages/colour";
-@use "content/forms";
-
-@use "content/page";
-@use "content/archive";
-@use "pages/tags";
-@use "pages/home";
-@use "pages/about";
-@use "chrome/sidebar";
-@use "chrome/toc-progress";
 @use "base/scroll-animations";
 @use "base/view-transitions";
-@use "pages/nocturne";
-@use "pages/map";
+
+@use "chrome/masthead";
+@use "chrome/navigation";
+@use "chrome/search";
+@use "chrome/bilingual-switch";
+@use "chrome/sidebar";
+@use "chrome/toc-progress";
 @use "chrome/subscribe";
-@use "pages/bestiary";
-@use "motion-off";
-@use "pages/jianfei-treatise";
+
+@use "content/tables";
+@use "content/buttons";
+@use "content/notices";
+@use "content/syntax";
+@use "content/code-copy";
+@use "content/forms";
+@use "content/page";
+@use "content/archive";
 @use "content/proclamation";
 @use "content/screenplay";
 
+@use "pages/photobook";
+@use "pages/colour";
+@use "pages/tags";
+@use "pages/home";
+@use "pages/about";
+@use "pages/nocturne";
+@use "pages/map";
+@use "pages/bestiary";
+@use "pages/jianfei-treatise";
+
+@use "motion-off";
 @use "print";

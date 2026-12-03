@@ -975,7 +975,7 @@ test('the day brief is read from git and the plan, never typed: commits by kind,
   const { collect, render, kindOf } = await import('../../scripts/hub-brief.mjs');
   assert.strictEqual(kindOf(['_plan/QUEUE.md']), 'plan');
   assert.strictEqual(kindOf(['scripts/x.mjs', 'tests/x.test.js', '_plan/a.md']), 'tool');
-  assert.strictEqual(kindOf(['_sass/content/_page.scss', '_plan/CHANGELOG.md']), 'site');
+  assert.strictEqual(kindOf(['_sass/content/page/_single.scss', '_plan/CHANGELOG.md']), 'site');
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'brief-')));
   const git = (when, ...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: when, GIT_COMMITTER_DATE: when } });
   const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };

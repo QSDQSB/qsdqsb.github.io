@@ -1,0 +1,15 @@
+/* ==========================================================================
+   HOME — typographic editorial landing at `/`
+   Scoped under `.layout--home`. A LoveFrom-leaning composition: a type-forward
+   hero (motto + line-revealed wordmark + a typewriter identity), an editorial
+   destination index with hover image-reveal, and a premium What's New feature.
+   Everything floats over the shared atmospheric backdrop.
+   ========================================================================== */
+
+@use "hero";
+@use "way-on";
+@use "panels";
+@use "destinations";
+@use "updates";
+@use "reveal";
+@use "phones";

@@ -1,0 +1,143 @@
+@use "design" as *;
+
+/* ---------------- The destination index ---------------- */
+.home__index { padding: clamp(4rem, 10vh, 9rem) 0 clamp(3.5rem, 8vh, 6rem); }
+
+.home__index-grid {
+  display: grid;
+  // The image first: the plate takes the larger share, and the doors' height, so its shape follows
+  // the room there is (landscape on a wide screen) and the wide covers are cut as little as it allows.
+  grid-template-columns: minmax(20rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: stretch;
+}
+
+// One column of figures for all five rows (subgrid), so the names stand on one line however wide a count's word.
+.home__doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto 1fr; align-content: start; column-gap: clamp(1rem, 2.4vw, 2rem); }
+.home__doors li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+
+/* The row is an <a>, so hard-reset any inherited link colour/underline
+   (the site's global link styles must never bleed into the index). */
+.home__doors .door,
+.home__doors .door:link,
+.home__doors .door:visited,
+.home__doors .door:hover,
+.home__doors .door:focus,
+.home__doors .door:focus-visible {
+  text-decoration: none;
+  color: $primary-color;
+}
+
+.door {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  // Five doors, one screen: the rows close up on a short one (the floors give way under about 720 px tall).
+  padding: clamp(min(0.6rem, 1.3svh), min(2.2vw, 1.9vh), 1.5rem) 0.2rem;
+  border-top: 1px solid rgba($primary-color, 0.1);
+  transition: opacity $duration-slow $cubic-bezier-smooth;
+}
+.home__doors li:last-child .door { border-bottom: 1px solid rgba($primary-color, 0.1); }
+
+// What the room holds: its figure in Didot over what it counts (About holds none).
+.door__num { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.door__fig { font: 400 2.1rem/1 $didot-family; color: rgba($primary-color, 0.92); transition: color $duration-slow $cubic-bezier-smooth; }
+.door__unit { @include eyebrow; color: rgba($primary-color, 0.55); }
+.door__text { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.door__title { font-family: $global-font-family; font-weight: 700; font-size: clamp(min(1.9rem, 4.2svh), min(4.4vw, 6vh), 3.4rem); line-height: 1; letter-spacing: -0.01em; color: $primary-color; transition: color $duration-slow $cubic-bezier-smooth; }
+.door__desc { font-family: $global-font-family; font-size: 1rem; line-height: min(1.5em, 3.4svh); color: rgba($primary-color, 0.64); transition: color $duration-slow $cubic-bezier-smooth; }
+
+/* hover: the row brightens where it stands and the others dim — no underline, no link-blue */
+.home__doors:hover .door { opacity: 0.4; }
+.home__doors .door:hover,
+.home__doors .door:focus-visible { opacity: 1; }
+.door:hover .door__title,
+.door:focus-visible .door__title,
+.door:hover .door__fig,
+.door:focus-visible .door__fig { color: $brass-lit; }
+.door:hover .door__desc,
+.door:focus-visible .door__desc { color: rgba($primary-color, 0.85); }
+
+/* Photographic plate previewing the hovered destination — in its own column, never overlaps;
+   as tall as the doors beside it. */
+.home__index-stage { position: relative; display: flex; }
+/* Hard-reset link styling so the plate stays a photographic plate, not a blue link. */
+.door-plate__link,
+.door-plate__link:link,
+.door-plate__link:visited,
+.door-plate__link:hover,
+.door-plate__link:focus {
+  display: flex;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.door-plate { display: flex; flex: 1; align-items: stretch; margin: 0; }
+
+.door-plate__frame {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+  border-radius: 0;                    /* hard-edged specimen print, not a soft card */
+  overflow: hidden;
+  background: #0b0b0f;
+  box-shadow:
+    0 42px 80px -34px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba($brass, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.door-shot {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.12) saturate(1.04) brightness(0.92);   /* punch — a high-contrast specimen print */
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s $cubic-bezier-smooth, transform 1.3s $cubic-bezier-smooth;
+}
+.door-shot.is-on { opacity: 1; transform: scale(1); z-index: 1; }
+
+.door-plate__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 100% at 50% 38%, transparent 52%, rgba(6, 6, 10, 0.6) 100%),
+    linear-gradient(180deg, rgba(6, 6, 10, 0.16) 0%, transparent 26%, transparent 68%, rgba(6, 6, 10, 0.42) 100%);
+}
+.door-plate__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Registration crop-ticks at the plate corners — marks the print as a catalogued plate. */
+.door-plate__crop {
+  position: absolute;
+  z-index: 4;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+
+  &::before,
+  &::after { content: ""; position: absolute; background: rgba($brass, 0.6); }
+  &::before { width: 12px; height: 1px; }
+  &::after { width: 1px; height: 12px; }
+}
+.door-plate__crop--tl { top: 9px; left: 9px; }
+.door-plate__crop--tl::before, .door-plate__crop--tl::after { top: 0; left: 0; }
+.door-plate__crop--tr { top: 9px; right: 9px; }
+.door-plate__crop--tr::before, .door-plate__crop--tr::after { top: 0; right: 0; }
+.door-plate__crop--bl { bottom: 9px; left: 9px; }
+.door-plate__crop--bl::before, .door-plate__crop--bl::after { bottom: 0; left: 0; }
+.door-plate__crop--br { bottom: 9px; right: 9px; }
+.door-plate__crop--br::before, .door-plate__crop--br::after { bottom: 0; right: 0; }
