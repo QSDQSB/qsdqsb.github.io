@@ -162,7 +162,12 @@ should change no byte is never mixed with one that changes the text.
       development dependency and one post-build step that `npm run build`, the visual build and
       Cloudflare's build all run, proved by the UI check and `check:mobile-overflow`. Otherwise the numbers
       go in the Log and the task closes. Tooling: held for a session the owner opens.
-- [ ] M12 · Stylelint, small. Development dependencies `stylelint` and `stylelint-scss`, not a shared
+- [x] M12 · Done 2026-12-03: `stylelint`, `stylelint-scss` and `postcss-scss` (Stylelint reads SCSS only through
+      a parser it is given) as development dependencies; ten rules in `package.json`'s `stylelint` key;
+      `scripts/check-stylelint.sh` (`npm run check:stylelint`, `--all` for the tree) in the fast gate and a row
+      in `CLAUDE.md`'s Guards; the tree passes (61 files); a planted `color: red; color: blue;` failed it and
+      was taken out. One fault mended, filed for its intent; one rule cut (Log). The build, and Dart Sass
+      1.108.2 run alone on `main.scss`, print no deprecation warning. As first written: Stylelint, small. Development dependencies `stylelint` and `stylelint-scss`, not a shared
       config. Candidates: `declaration-block-no-duplicate-properties`,
       `declaration-block-no-shorthand-property-overrides`, `property-no-unknown`, `unit-no-unknown`,
       `color-no-invalid-hex`, `selector-pseudo-class-no-unknown`,
@@ -228,3 +233,16 @@ any change under `_sass/`). `_docs/`, `_plan/features/` and `CLAUDE.md` name the
   and container queries need less): 353,760 raw, 61,464 gzip (3.2 per cent), 47,943 brotli (1.6 per cent).
   Under the 5 per cent bar on every reading, so no build step; Cloudflare serves brotli, where the gain is
   smallest. Still over 0003's 200 KB raw line; A04 stays closed by the owner's word.
+- 2026-12-03 · M12, each candidate run alone on the whole tree. Nothing found, kept as a guard for
+  what comes: `property-no-unknown`, `unit-no-unknown`, `color-no-invalid-hex`,
+  `selector-pseudo-class-no-unknown`, `font-family-no-missing-generic-family-keyword`,
+  `scss/at-rule-no-unknown`, `scss/no-duplicate-mixins`, `scss/no-global-function-names`.
+  `declaration-block-no-shorthand-property-overrides`: one finding, a fault: the Photobook lightbox's spec
+  line on a phone set `row-gap: 0.3rem` and then `gap: 0.8rem`; the dead longhand deleted (UI check clean),
+  its intent an inbox line. `declaration-block-no-duplicate-properties`: eleven findings, all fallbacks
+  (`100vh` before `100dvh`, `-webkit-sticky` before `sticky`), so kept with
+  `ignore: consecutive-duplicates-with-different-syntaxes`, which passes those and still refuses a plain
+  repeat. **Cut**: `no-duplicate-selectors`, fifteen findings, all noise: a selector opened again under a
+  later section banner (Home's `.home__hint`, `.wn-card`; the treatise's `body.jianfei-treatise`), or a
+  state split inside one block on purpose (`&__label`'s look, then its transition); merging any would move
+  rules and is not a fault.

@@ -29,7 +29,10 @@
     "onchange": "^7.1.0",
     "piexifjs": "^1.0.6",
     "playwright-core": "^1.63.0",
+    "postcss-scss": "^4.0.9",
     "sharp": "^0.35.4",
+    "stylelint": "^18.2.0",
+    "stylelint-scss": "^7.5.0",
     "terser": "^5.43.1",
     "thumbhash": "^0.1.1"
   },
@@ -41,6 +44,7 @@
     "build:js": "npm run uglify",
     "check:responsive-policy": "bash scripts/check-responsive-policy.sh",
     "check:layers": "node scripts/check-sass-layers.mjs",
+    "check:stylelint": "bash scripts/check-stylelint.sh",
     "check:seo": "python3 scripts/check-seo-descriptions.py",
     "covers": "node scripts/generate-cover-sizes.mjs && node scripts/generate-cover-og.mjs",
     "covers:focus": "node scripts/cover-focus.mjs",
@@ -97,5 +101,33 @@
       "sharp": "$sharp"
     },
     "protobufjs": "^7.5.6"
+  },
+  "stylelint": {
+    "customSyntax": "postcss-scss",
+    "plugins": [
+      "stylelint-scss"
+    ],
+    "ignoreFiles": [
+      "_sass/vendor/**"
+    ],
+    "rules": {
+      "declaration-block-no-duplicate-properties": [
+        true,
+        {
+          "ignore": [
+            "consecutive-duplicates-with-different-syntaxes"
+          ]
+        }
+      ],
+      "declaration-block-no-shorthand-property-overrides": true,
+      "property-no-unknown": true,
+      "unit-no-unknown": true,
+      "color-no-invalid-hex": true,
+      "selector-pseudo-class-no-unknown": true,
+      "font-family-no-missing-generic-family-keyword": true,
+      "scss/at-rule-no-unknown": true,
+      "scss/no-duplicate-mixins": true,
+      "scss/no-global-function-names": true
+    }
   }
 }
