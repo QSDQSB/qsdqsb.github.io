@@ -169,9 +169,6 @@
 // The film strip runs the whole row beneath the six cells.
 .photobook-specs__film { grid-column: 1 / -1; }
 
-// The film simulation, set like the edge print along a negative.
-.photobook-specs__print { @include photobook-edge-print; }
-
 // A palette set like a wall label in a gallery (the specs panel, QSD's Palette): a thin bar of three
 // to five colours, drawn 4px tall in a taller hit area, and beneath it the colours' hex codes, each
 // behind a chip of its colour, in finely tracked capitals. The codes are plain text, to select and

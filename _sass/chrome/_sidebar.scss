@@ -43,11 +43,11 @@
   }
 }
 
-#main.has-sidebar > .sidebar {
+// The author rail, beside an archive (.has-sidebar) or a page (.has-left-sidebar).
+#main:is(.has-sidebar, .has-left-sidebar) > .sidebar {
   @include responsive-up($responsive-left-rail-breakpoint) {
     display: block;
     visibility: visible;
-    @include responsive-shell-left-rail;
     padding-right: 0;
     opacity: 0.8;
     transition: $cubic-bezier-default;
@@ -70,33 +70,16 @@
   }
 }
 
+#main.has-sidebar > .sidebar {
+  @include responsive-shell-left-rail;
+}
+
 #main.has-left-sidebar > .sidebar {
   @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
-    display: block;
-    visibility: visible;
     width: $responsive-single-left-rail-width-compact;
     min-width: $responsive-single-left-rail-width-compact;
     max-width: $responsive-single-left-rail-width-compact;
     flex: 0 0 $responsive-single-left-rail-width-compact;
-    padding-right: 0;
-    opacity: 0.8;
-    transition: $cubic-bezier-default;
-    html.motion-off & { transition: none; }
-    @include responsive-reduced-motion { transition: none; }
-
-    &:hover {
-      opacity: 1;
-      box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
-                0 1px  6px  rgba(0, 0, 0, .15),
-                0 8px  8px  rgba(0, 0, 0, .25), 
-                0 16px 16px rgba(0, 0, 0, .25), 
-                8px 32px 32px rgba(0, 0, 0, .35), 
-                8px 64px 64px rgba(0, 0, 0, .35); 
-
-      transform: scale(1.05);
-    }
-
-    overflow: hidden;
   }
 
   @include responsive-up($responsive-single-left-rail-full-breakpoint) {

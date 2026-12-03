@@ -16,10 +16,13 @@
   display: none;
 }
 
+// The film's edge print: the head of a book filtered to one film, and the film in the specs panel.
+.photobook-book__film,
+.photobook-specs__print { @include photobook-edge-print; }
+
 // A book filtered to one film opens on that film's name: a short length of edge, as long as the name
 // needs, at the left, clear of the controls on the right.
 .photobook-book__film {
-  @include photobook-edge-print;
   width: max-content;
   margin: 0 var(--photobook-gutter) clamp(1.2rem, 2.4vw, 2rem);
   padding-inline: 0.9rem;
