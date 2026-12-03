@@ -458,6 +458,11 @@ settled"):
   as I008 asked); every interface mark is drawn at **1.5 px** (over 1.1 and 1.3); a cover card's
   corners are **18 px at every width** (over 10 px and the fluid 10 to 17 px); the viewer's hover label
   and phone sheet take a control's 10 px and its frame preview a picture's 8 px ("Move all three").
+- 2026-12-03 · **The Bestiary's door takes the house's hero** (revising the two-fifths head above). "I think
+  it should've been unified as well. I don't see a good philosophy to encourage a short hero specifically."
+  Of keeping the short head, prototypes, or the house's head with the map scrolling in: the last. The door
+  is no longer one screen (I008's "page doesnt' need to be scrollable" gives way); on a wide screen the map
+  and its rings lie on the page and come into view beneath the hero, the list beside them.
 - 2026-12-02 · **A page's type has a mark and a colour where types mix** (I009): "I think we should
   assign the logo and colour for each page type". Picked from mockups: the mark and its word in the
   type's colour, a hairline in it, **no fill** (B, over ink alone and a faint tint), in **search
