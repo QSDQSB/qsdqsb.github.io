@@ -95,7 +95,10 @@ async function start() {
     }
     if (whole) { const h = (W * box.height) / box.width; return [0, (H - h) / 2, W, h]; }
     const w = (+el.dataset.span * 1000) / unit, h = (w * box.height) / box.width;
-    const ay = Math.min(box.height, innerHeight) / 2; // the layer overhangs the screen (.map-window): the middle of what is seen
+    // the layer overhangs the screen (.map-window): the middle of what is seen, kept a little above the title,
+    // which on a phone stands just under the middle
+    const head = document.querySelector('.fable__head'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const ay = Math.min(Math.min(box.height, innerHeight) / 2, head ? head.getBoundingClientRect().top + scrollY - box.top - 2 * rem : Infinity);
     return [target[0] - w / 2, target[1] - (ay / box.height) * h, w, h];
   }
   const metres = (V, box) => (V[2] * unit) / box.width; // metres of ground per CSS pixel
@@ -108,7 +111,7 @@ async function start() {
   // only the 1000 m lines, which carry the shape; close in the 100 m lines too), the paths, and, on the
   // door, the region's edges faded (a tall window, the door on a phone, shows them). The inks are the
   // layer's: its colour for the lines, the page's oxblood (--fable-oxblood) for the paths.
-  function picture(V, box) {
+  function picture(V, box, g = ground) { // g: the ground's share, eased from the door's on the travel
     const dpr = Math.min(2, devicePixelRatio || 1), css = getComputedStyle(el);
     const c = document.createElement('canvas');
     c.width = Math.round(box.width * dpr); c.height = Math.round(box.height * dpr);
@@ -116,10 +119,10 @@ async function start() {
     const x = c.getContext('2d'), s = c.width / V[2], u = dpr / s, m = metres(V, box), o = near(V, box);
     const seen = (b) => b[2] > V[0] && b[0] < V[0] + V[2] && b[3] > V[1] && b[1] < V[1] + V[3];
     x.setTransform(s, 0, 0, s, -V[0] * s, -V[1] * s);
-    x.globalAlpha = RELIEF * ground;
+    x.globalAlpha = RELIEF * g;
     if (whole && relief.naturalWidth) x.drawImage(relief, 0, 0, W, H); // the door's ground only: close in, enlarged, its shadows blur behind a fable's words
     x.strokeStyle = css.color; x.lineCap = 'round';
-    const stroke = (list, width, alpha) => { x.globalAlpha = alpha * strength * ground; x.lineWidth = width * u; for (const l of list) if (seen(l.b)) x.stroke(l.p); };
+    const stroke = (list, width, alpha) => { x.globalAlpha = alpha * strength * g; x.lineWidth = width * u; for (const l of list) if (seen(l.b)) x.stroke(l.p); };
     if (detail && o > 0) { stroke(detail, 0.6, 0.42 * o); c.dataset.detail = '1'; }
     if (m <= 220) stroke(lines.filter((l) => !l.k), 1, 0.42);
     stroke(lines.filter((l) => l.k), 1.5, 0.82);
@@ -156,7 +159,7 @@ async function start() {
       x.fillStyle = g; x.fillRect(0, 0, box.width, box.height);
     }
     x.globalCompositeOperation = 'source-over';
-    names(x, V, box, css.color, css.getPropertyValue('--fable-oxblood').trim());
+    names(x, V, box, css.color, css.getPropertyValue('--fable-oxblood').trim(), g);
     return c;
   }
 
@@ -196,18 +199,19 @@ async function start() {
     }
     return out;
   }
-  function names(x, V, box, ink, oxblood) {
+  function names(x, V, box, ink, oxblood, g) {
     const k = box.width / V[2], m = metres(V, box), er = el.getBoundingClientRect();
     const rect = (q, wide) => { const n = q && document.querySelector(q); if (!n) return null; const r = n.getBoundingClientRect(); return wide ? { l: r.left - er.left - 20, r: r.right - er.left + 20, t: -1e5, b: 1e5 } : { l: r.left - er.left, r: r.right - er.left, t: r.top - er.top, b: r.bottom - er.top }; };
     // the door's name and list stay where they are; a fable's words run the page's height
     const out = (whole ? [rect('.page__hero-copy'), rect('.bestiary-index')] : []).filter(Boolean); // the door: clear of its name and line, and its list
-    const words = whole ? null : rect('.fable', true); // a fable's words: the ground's names keep clear of them, the story's own place does not
+    const words = whole ? null : rect('.fable', true); // a fable's words: the ground's names keep clear of them, the story's own place only of its title
+    const title = whole ? null : rect('.fable__head');
     const S = ([px, py]) => [(px - V[0]) * k, (py - V[1]) * k];
     const f = framed(box), [ex0, ey0] = S([0.06 * W, 0.06 * H]), [ex1, ey1] = S([0.94 * W, 0.94 * H]); // inside the door's frame, and the region's faded edges
     const x0 = Math.max(ex0, f ? f.l : 8), y0 = Math.max(ey0, 8), x1 = Math.min(ex1, f ? f.r : box.width - 8), y1 = Math.min(ey1, f ? f.b : box.height - 8); // on the door, up under the hero too: its plate is printed over the map
     if (whole) for (const st of stories(V, box)) out.push(st.mark, { ...st.label, t: st.label.t - 6, b: st.label.b + 6 }); // the stories' rings, numbers and names, with room round them
     else for (const { p, at: q } of order) if (fableAt.has(p.name)) { const [sx, sy] = S(q); out.push({ l: sx - 15, r: sx + 15, t: sy - 15, b: sy + 15 }); }
-    const meets = (b, own) => b.l < x0 || b.r > x1 || b.t < y0 || b.b > y1 || (!own && words ? [words, ...out] : out).some((o) => b.l < o.r + 3 && b.r > o.l - 3 && b.t < o.b + 1 && b.b > o.t - 1);
+    const meets = (b, own) => b.l < x0 || b.r > x1 || b.t < y0 || b.b > y1 || (own ? (title ? [title, ...out] : out) : words ? [words, ...out] : out).some((o) => b.l < o.r + 3 && b.r > o.l - 3 && b.t < o.b + 1 && b.b > o.t - 1);
     const small = box.width < 600;
     x.textBaseline = 'middle';
     for (const { p, at: q } of order) {
@@ -229,13 +233,13 @@ async function start() {
       out.push(spot);
       const cy = (spot.t + spot.b) / 2;
       x.fillStyle = x.strokeStyle = kind === 'lake' ? '#3d5a73' : own ? oxblood : ink;
-      x.globalAlpha = (kind === 'massif' ? 0.62 : 0.8) * (own ? 1 : ground); // a step under the layer's whole: the stories' words lead
+      x.globalAlpha = (kind === 'massif' ? 0.62 : 0.8) * (own ? 1 : g); // a step under the layer's whole: the stories' words lead
       x.setLineDash([]); x.lineWidth = 1.6;
       if (own && !whole) { x.beginPath(); x.arc(sx, sy, 7, 0, 7); x.stroke(); x.canvas.dataset.named = p.name; } // a fable's place ringed, as the door rings it; the journey reads that it was named
       if (kind === 'peak') { x.beginPath(); x.moveTo(spot.l + 5, cy - 5); x.lineTo(spot.l + 10, cy + 4); x.lineTo(spot.l, cy + 4); x.closePath(); x.fill(); }
       if (kind === 'city' || kind === 'town') { x.beginPath(); x.arc(spot.l + 5, cy, kind === 'city' ? 4 : 3.5, 0, 7); x.stroke(); if (kind === 'city') { x.beginPath(); x.arc(spot.l + 5, cy, 1.4, 0, 7); x.fill(); } }
       x.fillText(label, spot.l + sym, cy);
-      if (ele) { const lw = x.measureText(label).width; x.font = `${Math.round(px * 0.78)}px "Playfair Display", serif`; x.globalAlpha = 0.56 * ground; x.fillText(ele, spot.l + sym + lw, cy + 1); }
+      if (ele) { const lw = x.measureText(label).width; x.font = `${Math.round(px * 0.78)}px "Playfair Display", serif`; x.globalAlpha = 0.56 * g; x.fillText(ele, spot.l + sym + lw, cy + 1); }
     }
     x.globalAlpha = 1; x.letterSpacing = '0px';
   }
@@ -334,7 +338,7 @@ async function start() {
     const to = e.activation && e.activation.entry && e.activation.entry.url;
     if (!to || !vb) return;
     const r = el.getBoundingClientRect();
-    try { sessionStorage.setItem(KEY, JSON.stringify({ to, vb, box: [r.left, r.top, r.width] })); } catch (_) { /* storage blocked: the next page simply opens on its window */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify({ to, vb, box: [r.left, r.top, r.width], ground })); } catch (_) { /* storage blocked: the next page simply opens on its window */ }
   });
 
   let raf = 0;
@@ -354,7 +358,8 @@ async function start() {
     const views = Array.from({ length: n }, (_, i) => between(A, B, i / (n - 1)));
     el.classList.remove('is-landed');
     el.querySelectorAll('canvas').forEach((c) => c.remove());
-    const pics = views.map((V) => { const c = picture(V, box); c.style.opacity = 0; el.append(c); return c; });
+    const g0 = typeof from.ground === 'number' ? from.ground : ground; // the ground eased from the last page's to this one's, never a cut
+    const pics = views.map((V, i) => { const c = picture(V, box, g0 + (ground - g0) * (i / (n - 1))); c.style.opacity = 0; el.append(c); return c; });
     still = pics[n - 1];
     const ease = curve();
     const frame = (e) => {

@@ -24,49 +24,6 @@ room: # from its cover by scripts/bestiary-room.py: the dye, the ground and the 
 ---
 <!-- bestiary:text · from the bestiary's repository by scripts/bestiary-import.mjs: edit the story there, not here -->
 <div data-bilingual>
-<section data-bilingual-lang="EN" lang="en" markdown="1">
-
-In a valley of the Dolomites lives an orange cat.
-
-In geologists' reports, the valley is called **Val di Cenere**,「The Ash Valley」. The origin of the name is unknown, its record is scanty, and no one ever looked into it afterwards. The name appears in two or three archives, never officially adopted, never officially abandoned.
-
-No one knows when the orange cat arrived. When shepherds passed through, it was already there. When surveyors came to draw the map, the cat had no place on it, but it sat on the map, its paw pressing down on the scale. It wears a pineapple. Not a hat, *a pineapple*, its green crown of leaves resembling that of some long-extinct dynasty. It insists the pineapple is its crown.
-
-It says a seagull carried the pineapple all the way from the Mediterranean. _"But there aren't any pineapples in the Mediterranean either,"_ the surveyor thought to himself. _"Can a seagull even lift a pineapple?"_ The shepherd found the whole thing baffling. All the inhabitants of the valley were curious, but no one dared to ask. The more absurd something is, the less anyone wants to be the first to point it out.
-
-It has a grey cloak, a lute, and a coffee cup that never stops steaming.
-
-On the lute is a five-pointed star of unknown origin. When it plays, the flowers tilt their heads ever so slightly, as if listening, or as if politely withholding judgment. No one has ever seen it brew coffee, nor seen any beans. The cup just sits there, steaming, as if it came from a time older than this valley, and intends to keep steaming forever.
-
-Once a traveller lost his way before the cat. The traveller asked, "Where does this road lead?"
-
-The orange cat lifted its coffee cup, took a sip, and said: _All roads lead to the same place, but this one has a better view._
-
-The traveller said: _Then I'll take this one._
-
-The cat nodded, perhaps in approval, perhaps just eager to get rid of him.
-
-The traveller later published a book called _Somewhere_. The book never mentions the orange cat, but on the flyleaf is inscribed: _"He offered me directions and a drink. I took the directions, and have been thirsty ever since."_ Never mind that the cat had never intended to share its coffee.
-
-Every summer the valley blooms with daisies. The orange cat sits there, the pineapple trembling slightly in the wind, as if it were thinking, or perhaps the pineapple is thinking.
-
-It never goes down the mountain. Some say it's because it belongs to the heights. Some say it's because it's lazy. Then a child said: _Probably because the coffee down there isn't good enough._ The answer left all the adults silent for a long time. They dimly sensed it was correct, but they didn't know how to live with that kind of correctness.
-
-As for what the orange cat does up there?
-
-It plays the lute. It drinks. It watches the snow-capped peaks, and the peaks watch it back. Sometimes it tightens its cloak a little; sometimes it loosens it.
-
-Later, a linguist came specifically to study the name _Val di Cenere_. She climbed for four hours and finally found the orange cat. Out of breath, she asked: "Excuse me, why is this valley called Ash Valley?"
-
-The cat looked down at its cup, then up at her, and said: _Because I pour coffee grounds on the ground every day._
-
-The linguist paused for a moment, took out her notebook, and wrote: _Cause unknown._
-
-Her dissertation later won an award. The citation said she had, with rare scholarly honesty, confronted the deepest epistemological dilemma of onomastics.
-
-The orange cat did not receive an invitation, but it didn't matter. The award ceremony was down the mountain. And the coffee down there isn't good enough.
-
-</section>
 <section data-bilingual-lang="中" lang="zh" markdown="1">
 
 多洛米蒂的一个山谷中，住着一只橘猫。
@@ -108,6 +65,49 @@ The orange cat did not receive an invitation, but it didn't matter. The award ce
 她的论文后来获了奖。颁奖词说，她以罕见的学术诚实直面了命名学中最深刻的认识论困境。
 
 那只橘猫没有收到邀请函，但这无所谓。颁奖典礼在山下，山下的咖啡不够好喝。
+
+</section>
+<section data-bilingual-lang="EN" lang="en" markdown="1">
+
+In a valley of the Dolomites lives an orange cat.
+
+In geologists' reports, the valley is called **Val di Cenere**,「The Ash Valley」. The origin of the name is unknown, its record is scanty, and no one ever looked into it afterwards. The name appears in two or three archives, never officially adopted, never officially abandoned.
+
+No one knows when the orange cat arrived. When shepherds passed through, it was already there. When surveyors came to draw the map, the cat had no place on it, but it sat on the map, its paw pressing down on the scale. It wears a pineapple. Not a hat, *a pineapple*, its green crown of leaves resembling that of some long-extinct dynasty. It insists the pineapple is its crown.
+
+It says a seagull carried the pineapple all the way from the Mediterranean. _"But there aren't any pineapples in the Mediterranean either,"_ the surveyor thought to himself. _"Can a seagull even lift a pineapple?"_ The shepherd found the whole thing baffling. All the inhabitants of the valley were curious, but no one dared to ask. The more absurd something is, the less anyone wants to be the first to point it out.
+
+It has a grey cloak, a lute, and a coffee cup that never stops steaming.
+
+On the lute is a five-pointed star of unknown origin. When it plays, the flowers tilt their heads ever so slightly, as if listening, or as if politely withholding judgment. No one has ever seen it brew coffee, nor seen any beans. The cup just sits there, steaming, as if it came from a time older than this valley, and intends to keep steaming forever.
+
+Once a traveller lost his way before the cat. The traveller asked, "Where does this road lead?"
+
+The orange cat lifted its coffee cup, took a sip, and said: _All roads lead to the same place, but this one has a better view._
+
+The traveller said: _Then I'll take this one._
+
+The cat nodded, perhaps in approval, perhaps just eager to get rid of him.
+
+The traveller later published a book called _Somewhere_. The book never mentions the orange cat, but on the flyleaf is inscribed: _"He offered me directions and a drink. I took the directions, and have been thirsty ever since."_ Never mind that the cat had never intended to share its coffee.
+
+Every summer the valley blooms with daisies. The orange cat sits there, the pineapple trembling slightly in the wind, as if it were thinking, or perhaps the pineapple is thinking.
+
+It never goes down the mountain. Some say it's because it belongs to the heights. Some say it's because it's lazy. Then a child said: _Probably because the coffee down there isn't good enough._ The answer left all the adults silent for a long time. They dimly sensed it was correct, but they didn't know how to live with that kind of correctness.
+
+As for what the orange cat does up there?
+
+It plays the lute. It drinks. It watches the snow-capped peaks, and the peaks watch it back. Sometimes it tightens its cloak a little; sometimes it loosens it.
+
+Later, a linguist came specifically to study the name _Val di Cenere_. She climbed for four hours and finally found the orange cat. Out of breath, she asked: "Excuse me, why is this valley called Ash Valley?"
+
+The cat looked down at its cup, then up at her, and said: _Because I pour coffee grounds on the ground every day._
+
+The linguist paused for a moment, took out her notebook, and wrote: _Cause unknown._
+
+Her dissertation later won an award. The citation said she had, with rare scholarly honesty, confronted the deepest epistemological dilemma of onomastics.
+
+The orange cat did not receive an invitation, but it didn't matter. The award ceremony was down the mountain. And the coffee down there isn't good enough.
 
 </section>
 </div>

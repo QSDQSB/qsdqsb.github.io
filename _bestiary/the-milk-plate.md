@@ -24,83 +24,6 @@ room: # from its cover by scripts/bestiary-room.py: the dye, the ground and the 
 ---
 <!-- bestiary:text · from the bestiary's repository by scripts/bestiary-import.mjs: edit the story there, not here -->
 <div data-bilingual>
-<section data-bilingual-lang="EN" lang="en" markdown="1">
-
-Dawn's arrival does not depend on the sun alone. On Alpe di Siusi, it also depends on the contour of the mountains.
-
-The jagged ridge of the Sassolungo cuts the first light from the east. By then the southwest meadow is already lit; the northeast grass is still under a dark blue shadow.
-
-Once the whole meadow is lit, everything returns to its own colour. The grass is a washed-out, whitish green; the stones are a dull grey. In the distance there are white and brown points — some are cows, some are wildflowers.
-
-Among these points, one grey-brown point is in motion.
-
-It is a tabby cat. Grey-brown stripes, medium build, no distinguishing features. No collar, no scars. It is a cat that would not attract attention anywhere.
-
-In mid-June, an old herdsman drove his cattle up to Alpe di Siusi. It was his first time on the plateau. Before this, he had lived mainly in the Val Gardena. The cattle spread out on their own; they did not need guiding.
-
-He pitched his tent, split firewood, and sat down on a stone in front of the tent to roll a cigarette. While rolling it, he noticed the cat.
-
-The tabby was travelling — and yet not travelling. An animal in transit carries a kind of urgency; this one had none. It was simply walking. Clear direction, even stride, a pause of a few seconds near certain stones, then onward.
-
-The next day he saw it again. Roughly the same time, roughly the same route, a pause of a few seconds at the same stones.
-
-By the twelfth day, he could name every position along the cat's route, every pause point, every duration. The cat's stride had never varied. Its direction had never varied. It always faced west, crossing from the northeast side of the meadow to the southwest. How it returned, the old herdsman had never seen. Each morning it simply appeared again on the northeast side.
-
-Once, he found himself close to it — three or four metres away. The cat passed between two cows without altering its route; the cows did not raise their heads. He noticed that the fur on the cat's left side was half a shade lighter than the right. The tabby stripes along the left flank had shifted from deep brown to something warmer, faintly reddish.
-
-The old herdsman recognised that kind of fading. The south-facing side of his fence was the same — the wood paler, the grain blurred. The south-facing numbers on his house plate were a full shade lighter than the north-facing ones. In the Dolomites, the sun does the same thing to every south-facing surface, whether it is wood, stone, or cat fur. This cat walked west. It had probably been walking this way for a long time — much longer than a single summer.
-
-He mentioned it to the other herdsmen. He guessed the cat was an abandoned herding cat. Its master was gone — moved away, or dead — but the cat was still running its daily patrol. He said it gravely: "It is still working."
-
-The other herdsmen were silent for a moment. One of them took off his hat.
-
-On the fifteenth morning, after milking, the old herdsman filled a small bowl with milk and set it in the grass beside the cat's route.
-
-The cat glanced toward the bowl as it passed. It did not stop.
-
-The next day, he moved the bowl to a flat stone beside the route. The cat passed without the slightest change in stride.
-
-Someone said it might be the bowl. The old herdsman went back to his tent and rummaged until he found an old white porcelain plate his wife had discarded — a chip on the rim. He poured the milk into the plate and set it on the grey stone. The milk sat still in the morning light — a soft, unreflective white, a thin film of fat across its surface. The cat did not stop.
-
-He replaced the milk every day. The plate stayed on the stone. One day, two days, four days. By noon the milk would turn faintly yellow; by evening a skin would form. He washed the plate clean and filled it again the next morning. Gradually this became the first thing he did each day — after milking, before lighting the fire.
-
-About a week later — the old herdsman himself could not say which day it was — the cat paused near the plate for a few seconds. Then it walked on. It did not look down at the plate.
-
-The old herdsman saw the whole thing from thirty metres away. He stood motionless until the cat had gone. Then he walked quickly to the plate and crouched down to look. Not a drop was missing. The plate had not been touched. But the cat had stopped.
-
-That evening he told the other herdsmen three times. The cat stopped. It stopped in front of the plate. He showed them the distance between where the cat had stood and the plate — less than half a metre. "It stopped," he said. The other herdsmen nodded. He repeated himself.
-
-The next day he poured a fresh plate. The cat stopped again, and again did not drink. The third day, the same.
-
-The old herdsman thought about it for several days. Then he gave his explanation: the cat does not eat while on patrol. When he was young, he had seen herdsmen of the older generation do the same — setting out at dawn with the cattle, a water flask on the belt, never unscrewing the cap until the last round was finished. The cat knew the milk was for it, but it was working. You do not drink milk while you are working.
-
-After that he went on pouring every day. He was certain by now that the cat would never drink. But he believed that a cat still on duty ought to have this plate of milk in front of it. Whether it drank was the cat's affair.
-
-Every day the milk went through the same process in the plate. Freshly poured at dawn, it was an opaque white, the fat film keeping the surface from catching the light. After two hours it shifted to a bluish white. Two hours more and it turned faintly yellow. By afternoon a thin skin formed on top. The old herdsman found that he had begun to tell time by the state of the milk. "It started raining just when the milk had skinned over," he said once. He did not notice his wording. An old man began to tell time by a plate of milk that no cat drank.
-
-Through July and August, the plate appeared on the grey stone every day. During the day grass seeds and small insects would fall in. By the time he collected it in the evening, the plate held a yellowish, thickened liquid, a ring of dried white along the rim. The old herdsman poured it out, washed the plate clean, and filled it again the next morning. Sometimes at dusk the rock face of the Sassolungo turned pink. He would stop and look for a moment.
-
-In the first week of September, the grazing season ended. The old herdsman took down his tent and loaded his things across the backs of two cows. On his last morning, he poured a plate of milk as usual and set it on the stone. Then he drove his cattle down the mountain.
-
-He walked more slowly than when he had come. On the way down he turned back once. The stone was still there in the middle of the meadow. On it, a small white point.
-
-The day after the old herdsman left, a rainstorm broke over Alpe di Siusi. The milk in the plate was diluted to a thin, greyish-white liquid. A few weeks later, the bottom of the plate had a dried white ring. The plate held rainwater and two dead leaves.
-
-The first snow of November covered the plate.
-
-In winter the Sassolungo is a greyish white, nearly the same colour as the sky. Sometime around Christmas, the plate cracked. The fracture began at the chip on the rim and ran across the base. There were no witnesses.
-
-Three and a half months later, spring came. The snowmelt carried the fragments off the stone and into the grass below.
-
-The following summer, a young herdsman arrived on Alpe di Siusi. He stepped on a piece of porcelain in the grass beside the stone. He picked it up and looked — white, with an old chip along the edge. He did not know what it was. He tossed it into a pile of scree.
-
-The next day he saw the tabby cat. The cat paused by the stone for a moment.
-
-The third summer, there was nothing on the stone and nothing in the grass beside it. The cat paused at that position for a few seconds, then continued across the meadow.
-
-An eagle circled overhead. From its height, the meadow was scattered with white points, yellow points, black points, and one grey-brown point in motion. The bone-white Sassolungo stood in the distance, its left half covered by cloud, the remaining jagged ridgeline cutting the sky.
-
-</section>
 <section data-bilingual-lang="中" lang="zh" markdown="1">
 
 黎明的到来不止取决于太阳。在休斯高原，这还取决于山的轮廓。
@@ -176,6 +99,83 @@ An eagle circled overhead. From its height, the meadow was scattered with white 
 第三年夏天，石头上什么都没有，旁边的草地上也什么都没有。猫在那个位置停了几秒钟，然后继续穿过草甸。
 
 一只鹰在空中盘旋。从它的高度俯视，草甸上散落着一些白点、黄点、黑点，和一个在移动的灰棕色的点。骨白色的长石山在远处，左半边被云覆盖，剩下的锯齿状轮廓线切开天空。
+
+</section>
+<section data-bilingual-lang="EN" lang="en" markdown="1">
+
+Dawn's arrival does not depend on the sun alone. On Alpe di Siusi, it also depends on the contour of the mountains.
+
+The jagged ridge of the Sassolungo cuts the first light from the east. By then the southwest meadow is already lit; the northeast grass is still under a dark blue shadow.
+
+Once the whole meadow is lit, everything returns to its own colour. The grass is a washed-out, whitish green; the stones are a dull grey. In the distance there are white and brown points — some are cows, some are wildflowers.
+
+Among these points, one grey-brown point is in motion.
+
+It is a tabby cat. Grey-brown stripes, medium build, no distinguishing features. No collar, no scars. It is a cat that would not attract attention anywhere.
+
+In mid-June, an old herdsman drove his cattle up to Alpe di Siusi. It was his first time on the plateau. Before this, he had lived mainly in the Val Gardena. The cattle spread out on their own; they did not need guiding.
+
+He pitched his tent, split firewood, and sat down on a stone in front of the tent to roll a cigarette. While rolling it, he noticed the cat.
+
+The tabby was travelling — and yet not travelling. An animal in transit carries a kind of urgency; this one had none. It was simply walking. Clear direction, even stride, a pause of a few seconds near certain stones, then onward.
+
+The next day he saw it again. Roughly the same time, roughly the same route, a pause of a few seconds at the same stones.
+
+By the twelfth day, he could name every position along the cat's route, every pause point, every duration. The cat's stride had never varied. Its direction had never varied. It always faced west, crossing from the northeast side of the meadow to the southwest. How it returned, the old herdsman had never seen. Each morning it simply appeared again on the northeast side.
+
+Once, he found himself close to it — three or four metres away. The cat passed between two cows without altering its route; the cows did not raise their heads. He noticed that the fur on the cat's left side was half a shade lighter than the right. The tabby stripes along the left flank had shifted from deep brown to something warmer, faintly reddish.
+
+The old herdsman recognised that kind of fading. The south-facing side of his fence was the same — the wood paler, the grain blurred. The south-facing numbers on his house plate were a full shade lighter than the north-facing ones. In the Dolomites, the sun does the same thing to every south-facing surface, whether it is wood, stone, or cat fur. This cat walked west. It had probably been walking this way for a long time — much longer than a single summer.
+
+He mentioned it to the other herdsmen. He guessed the cat was an abandoned herding cat. Its master was gone — moved away, or dead — but the cat was still running its daily patrol. He said it gravely: "It is still working."
+
+The other herdsmen were silent for a moment. One of them took off his hat.
+
+On the fifteenth morning, after milking, the old herdsman filled a small bowl with milk and set it in the grass beside the cat's route.
+
+The cat glanced toward the bowl as it passed. It did not stop.
+
+The next day, he moved the bowl to a flat stone beside the route. The cat passed without the slightest change in stride.
+
+Someone said it might be the bowl. The old herdsman went back to his tent and rummaged until he found an old white porcelain plate his wife had discarded — a chip on the rim. He poured the milk into the plate and set it on the grey stone. The milk sat still in the morning light — a soft, unreflective white, a thin film of fat across its surface. The cat did not stop.
+
+He replaced the milk every day. The plate stayed on the stone. One day, two days, four days. By noon the milk would turn faintly yellow; by evening a skin would form. He washed the plate clean and filled it again the next morning. Gradually this became the first thing he did each day — after milking, before lighting the fire.
+
+About a week later — the old herdsman himself could not say which day it was — the cat paused near the plate for a few seconds. Then it walked on. It did not look down at the plate.
+
+The old herdsman saw the whole thing from thirty metres away. He stood motionless until the cat had gone. Then he walked quickly to the plate and crouched down to look. Not a drop was missing. The plate had not been touched. But the cat had stopped.
+
+That evening he told the other herdsmen three times. The cat stopped. It stopped in front of the plate. He showed them the distance between where the cat had stood and the plate — less than half a metre. "It stopped," he said. The other herdsmen nodded. He repeated himself.
+
+The next day he poured a fresh plate. The cat stopped again, and again did not drink. The third day, the same.
+
+The old herdsman thought about it for several days. Then he gave his explanation: the cat does not eat while on patrol. When he was young, he had seen herdsmen of the older generation do the same — setting out at dawn with the cattle, a water flask on the belt, never unscrewing the cap until the last round was finished. The cat knew the milk was for it, but it was working. You do not drink milk while you are working.
+
+After that he went on pouring every day. He was certain by now that the cat would never drink. But he believed that a cat still on duty ought to have this plate of milk in front of it. Whether it drank was the cat's affair.
+
+Every day the milk went through the same process in the plate. Freshly poured at dawn, it was an opaque white, the fat film keeping the surface from catching the light. After two hours it shifted to a bluish white. Two hours more and it turned faintly yellow. By afternoon a thin skin formed on top. The old herdsman found that he had begun to tell time by the state of the milk. "It started raining just when the milk had skinned over," he said once. He did not notice his wording. An old man began to tell time by a plate of milk that no cat drank.
+
+Through July and August, the plate appeared on the grey stone every day. During the day grass seeds and small insects would fall in. By the time he collected it in the evening, the plate held a yellowish, thickened liquid, a ring of dried white along the rim. The old herdsman poured it out, washed the plate clean, and filled it again the next morning. Sometimes at dusk the rock face of the Sassolungo turned pink. He would stop and look for a moment.
+
+In the first week of September, the grazing season ended. The old herdsman took down his tent and loaded his things across the backs of two cows. On his last morning, he poured a plate of milk as usual and set it on the stone. Then he drove his cattle down the mountain.
+
+He walked more slowly than when he had come. On the way down he turned back once. The stone was still there in the middle of the meadow. On it, a small white point.
+
+The day after the old herdsman left, a rainstorm broke over Alpe di Siusi. The milk in the plate was diluted to a thin, greyish-white liquid. A few weeks later, the bottom of the plate had a dried white ring. The plate held rainwater and two dead leaves.
+
+The first snow of November covered the plate.
+
+In winter the Sassolungo is a greyish white, nearly the same colour as the sky. Sometime around Christmas, the plate cracked. The fracture began at the chip on the rim and ran across the base. There were no witnesses.
+
+Three and a half months later, spring came. The snowmelt carried the fragments off the stone and into the grass below.
+
+The following summer, a young herdsman arrived on Alpe di Siusi. He stepped on a piece of porcelain in the grass beside the stone. He picked it up and looked — white, with an old chip along the edge. He did not know what it was. He tossed it into a pile of scree.
+
+The next day he saw the tabby cat. The cat paused by the stone for a moment.
+
+The third summer, there was nothing on the stone and nothing in the grass beside it. The cat paused at that position for a few seconds, then continued across the meadow.
+
+An eagle circled overhead. From its height, the meadow was scattered with white points, yellow points, black points, and one grey-brown point in motion. The bone-white Sassolungo stood in the distance, its left half covered by cloud, the remaining jagged ridgeline cutting the sky.
 
 </section>
 </div>
