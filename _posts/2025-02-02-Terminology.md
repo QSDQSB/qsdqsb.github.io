@@ -28,11 +28,11 @@ header:
     {%- assign current_letter = first_letter -%}
 
 <h2 class="codex-letter" id="{{ current_letter }}">{{ current_letter }} <span class="codex-letter__word">for {{ word.title }}</span></h2>
-<div class="card_grid_view">
+<div class="card-grid">
   {%- endif -%}
-  <a class="word_card word_card--link" href="#{{ first_letter }}">
+  <a class="word-card word-card--link" href="#{{ first_letter }}">
     <h1 lang="{{ word.language | default: 'en' }}" translate="no">{{ word.title }}</h1>
-    {%- if word.origin -%}<span class="word_card__origin">{{ word.origin }}</span>{%- endif -%}
+    {%- if word.origin -%}<span class="word-card__origin">{{ word.origin }}</span>{%- endif -%}
     <p>{{ word.description }}</p>
   </a>
 {%- endfor -%}

@@ -1,15 +1,10 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ==========================================================================
    SEARCH — the panel under the menu bar, in the site's grammar: glass of 14 px, a control's corners
    of 10 px, Barlow on the field and its labels, ivory titles, ink badges, brass for what is on.
    ========================================================================== */
-
-.layout--search {
-  .archive__item-teaser {
-    margin-bottom: 0.25em;
-  }
-}
 
 .search__toggle {
   position: relative;
@@ -23,7 +18,7 @@
     opacity $nav-content-fade-duration $nav-shell-ease;
   html.motion-off & { transition: none; }
 
-  svg { @include line-icon(17px); }
+  svg { width: 17px; height: 17px; }
 
   // Open, it shows that it is on (the brass hairline under it) and how to close it (its mark becomes a cross).
   .search__toggle-close { display: none; }
@@ -36,7 +31,7 @@
     right: 0.35rem;
     bottom: 0.15rem;
     height: 1px;
-    background: rgba($intriguing-word-color, 0.7);
+    background: rgba($brass, 0.7);
     pointer-events: none;
   }
 
@@ -52,7 +47,7 @@
 
 // The tarot cards wait unseen in the lower corners, above everything: while the panel is open a click
 // there is meant for a result, so they stand down.
-body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-events: none; }
+body:has(.search-content.is--visible) .tarot { pointer-events: none; }
 
 .search-content {
   position: fixed;
@@ -79,10 +74,10 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     margin-left: auto;
     margin-right: auto;
     padding: 1rem 0.95rem;
-    animation: intro 0.3s both;
+    animation: intro $duration-base both;
     animation-delay: 0.15s;
     border: 1px solid var(--glass-edge);
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     background: rgba(18, 18, 18, 0.92); // dense enough to read on its own: Safari did not blur here
     box-shadow: $shadow-floating;
     @include backdrop-blur($glass-blur);
@@ -109,11 +104,11 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     margin-bottom: 0;
     padding: 0.6rem 0.9rem;
     border: 1px solid var(--line);
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     box-shadow: none;
     background-color: $code-background-color;
     color: $primary-color;
-    font: 400 1.15rem/1.3 $barlow-font-family;
+    font: 400 list.slash($type-prose, 1.3) $barlow-font-family;
     letter-spacing: 0.01em;
     transition: border-color 0.24s $cubic-bezier-smooth;
     html.motion-off & { transition: none; }
@@ -126,7 +121,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     // Where the reader is typing: the brass hairline, which is the ring a keyboard would bring.
     &:focus-visible {
       outline: none;
-      border-color: var(--search-field-lit, #{$intriguing-word-color}); // the paper search sets its own brass
+      border-color: var(--search-field-lit, #{$brass}); // the paper search sets its own brass
     }
   }
 
@@ -234,7 +229,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
   .search-result__snapshot {
     margin: 0.3rem 0 0;
     color: var(--ink-2);
-    font-size: $type-size-7;
+    font-size: $type-body;
     line-height: 1.46;
     letter-spacing: 0.008em;
     display: -webkit-box;
@@ -274,7 +269,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
   width: 100%;
   padding: 0.72rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   background: transparent;
   color: $text-color;
   cursor: pointer;
@@ -299,7 +294,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
 
 .search-suggestion__label {
   min-width: 0;
-  font: 400 $type-size-6 $global-font-family; // a page's title: the serif
+  font: 400 $type-prose $global-font-family; // a page's title: the serif
   color: $primary-color;
 }
 

@@ -86,7 +86,7 @@
 
 .archive__item-excerpt {
   margin-top: 0;
-  font-size: $type-size-8;
+  font-size: $type-text;
 
   & + p {
     text-indent: 0;
@@ -94,7 +94,7 @@
 }
 
 .archive__item-teaser {
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   overflow: hidden;
   img {
     width: 100%;
@@ -110,9 +110,6 @@
 .list__item {
   padding-right: 0;
 }
-
-/* zidingyi */
-
 
 // The covers' column. No inset of its own: a cover's edge is the page's column, level with the
 // page's title (Posts, Voyage, Portfolio), as on a voyage in parts below.
@@ -134,7 +131,6 @@
 // A voyage in parts states the facts a voyage's cover carries (.photobook-facts, pages/photobook/),
 // at the hero's right beside its title; on a phone, beneath it.
 .page__hero-facts {
-  @include photobook-inks;
   flex: none;
   margin-left: auto;
   padding-left: 1.5rem;
@@ -176,7 +172,7 @@
   background-position: var(--bg-pos, center); // a voyage cover's focus, for this 3.5:1 (_includes/archive-single.html)
   background-image: linear-gradient(rgba(12,12,12,var(--bg-filter-opacity)),rgba(0,0,0,var(--bg-filter-opacity))), var(--bg-img, none);
   position: relative;
-  transition: $cubic-bezier-default, aspect-ratio 1s $cubic-bezier-param;
+  transition: $transition-settle, aspect-ratio 1s $cubic-bezier-settle;
   text-decoration: none;
   --bg-filter-opacity: 0.32;
   @include responsive-up(tablet) {
@@ -204,7 +200,7 @@
   p {
     transition: inherit;
     text-shadow: 0 1px 4px rgba(0,0,0,0.45); // safety net against edge-case photos; scrim above does most of the contrast work
-    font-size: $type-size-8;
+    font-size: $type-text;
     color: $text-color;
     @include responsive-up(desktop) {
       margin-top: 0;
@@ -229,7 +225,6 @@
   // The deep shadow under the pointer only: the keyboard's mark is the brass ring.
   &:hover {
     text-decoration: none;
-    border-color: $border-color;
     box-shadow: $shadow-lifted;
   }
 
@@ -268,7 +263,7 @@
         -webkit-line-clamp: 2;
         overflow: hidden;
         margin: 0;
-        font-size: 0.8rem;
+        font-size: $type-small;
         line-height: 1.45;
         color: rgba($text-color, 0.84);
       }
@@ -288,7 +283,6 @@
   }
   .date {
     transition: inherit;
-    font-family: $barlow-font-family;
     position: absolute;
     bottom: 0;
     right: 1rem;
@@ -301,7 +295,7 @@
 
   .readtime {
     font-family: $barlow-font-family;
-    font-size: $type-code-size;
+    font-size: $type-text;
     padding: 0;
     // Revealed with the excerpt on hover, so the cover at rest is title alone.
     // Touch has no hover, and the excerpt is the one line it keeps: no read time there.
@@ -315,19 +309,7 @@
 }
 
 
-// .grid__item, .feature__wrapper, .feature__item rules removed 2026-05.
-// All three were orphan: no live HTML in this codebase emits those classes
-// (the matching includes either weren't called or didn't read include.type).
-// Deletion retires the three @include gallery() Susy callsites plus the
-// span()/full()/prefix()/suffix()/clearfix() chain in the .feature__item
-// variants. If a feature-row layout is ever revived, rebuild on CSS Grid.
-
-// .container .card span::after rule + @keyframes animate were removed
-// together with the empty <span> inside .card markup (Commit 1).
-// They animated a small "comet" pseudo-element parked on a now-deleted
-// child element, so the entire block became orphan.
-
-.card_grid_view {
+.card-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
@@ -345,11 +327,11 @@
     }
   }
 
-  .word_card {
+  .word-card {
     width: 100%;
     margin: 0 0 1rem 0;
     padding: 0.75rem 1.5rem;
-    h1 { font-size: $type-size-3; }
+    h1 { font-size: 1.5rem; }
   }
 }
 
@@ -358,7 +340,7 @@ h2.codex-letter {
   font-family: $didot-family;
   font-size: 2.4rem;
   font-weight: 400;
-  color: rgba($intriguing-word-color, 0.15);
+  color: rgba($brass, 0.15);
   line-height: 1;
   margin: 2rem 0 0.3rem 0.5rem;
   padding: 0;
@@ -372,7 +354,7 @@ h2.codex-letter {
   font-weight: 300;
 }
 
-a.word_card--link {
+a.word-card--link {
   text-decoration: none;
   color: inherit;
   cursor: pointer;
@@ -381,7 +363,7 @@ a.word_card--link {
 .page__intriguing-word-wrapper {
   display: block;
   margin: 3rem auto 0; /* post-colophon beat — matches slip and pagination */
-  color: $intriguing-word-color;
+  color: $brass;
 
   text-align: center;
 }
@@ -389,27 +371,27 @@ a.word_card--link {
 /* Inside the colophon column the card fills the shared 40rem measure exactly,
    so its edges register with the subscribe slip below. In-prose word cards
    (embedded in post content) keep their own free-width behaviour. */
-.page__intriguing-word-wrapper .word_card_container {
+.page__intriguing-word-wrapper .word-card-mount {
   width: 100%;
   max-width: 40rem;
   padding-left: 0;
   padding-right: 0;
 }
-.page__intriguing-word-wrapper .word_card {
+.page__intriguing-word-wrapper .word-card {
   width: 100%;
 }
 .page__intriguing-word-wrapper h4 {
-  color: $intriguing-word-color;
+  color: $brass;
 }
 
-.word_card_container {
+.word-card-mount {
   margin: 0 auto;
   padding: 1rem 2rem;
   width: max-content;
   max-width: 90%;
 }
 
-.word_card {
+.word-card {
   display: block;
   text-align: left;
   box-shadow: 0 1px 1px rgba(7,7,7, 0.25), 
@@ -423,34 +405,34 @@ a.word_card--link {
   width: min(max(75%, 20em), 100%);
   margin: 0 auto;
   max-width: 40rem;
-  border: 1px solid #7e7058;
+  border: 2px solid #7e7058;
   position: relative;
   padding: 1rem 2.5rem;
   border-radius: 1rem;
-  transition: $cubic-bezier-default;
+  transition: $transition-settle;
   :is(h1, h2) { // an h2 where the page has its own h1 (Reverie's, the landing's)
-    color: $intriguing-word-color; // hsl(40, 70%, 85%);
-    font-size: $type-size-2;
+    color: $brass; // hsl(40, 70%, 85%);
+    font-size: 1.7rem;
     font-family: $didot-family;
     border: none;
     overflow-wrap: break-word;
     hyphens: auto;
   }
-  .word_card__origin {
+  .word-card__origin {
     display: block;
     font-family: $barlow-font-family;
     font-size: 0.65rem;
     font-weight: 500;
     letter-spacing: $tracking-caption;
     text-transform: uppercase;
-    color: rgba($intriguing-word-color, 0.45);
+    color: rgba($brass, 0.45);
     margin: 0.15em 0 0.8em;
   }
   p {
-    color: $intriguing-word-color; // hsl(40, 70%, 85%);
+    color: $brass; // hsl(40, 70%, 85%);
     padding-bottom: 1rem;
     font-family: $cmu-serif-family;
-    font-size: $type-size-7;
+    font-size: 1rem;
     font-weight: 500;
     font-style: italic;
   }
@@ -464,7 +446,7 @@ a.word_card--link {
       width: 0;
       height: 1px;
       background-color: hsl(40, 90%, 90%);
-      transition: width 1s $cubic-bezier-param;
+      transition: width 1s $cubic-bezier-settle;
       html.motion-off & { transition: none; }
     }
   }
@@ -473,7 +455,7 @@ a.word_card--link {
     position: absolute;
     bottom: 0.5em;
     right: 1em;
-    font-size: $type-size-8;
+    font-size: 0.9rem;
     font-weight: bold;
     font-variant: small-caps;
     font-family: $global-font-family;
@@ -494,14 +476,13 @@ a.word_card--link {
     }
     p .to-emphasise {
         color: hsl(40, 95%, 90%);
-        position: relative;
         &::after {
           width: 100%;
       }
     }
   }
 }
-.floating_tarot_card {
+.tarot__card {
   display: block;
   width: 100%;
   mask-image: url("/assets/css/images/tarots/the-world.svg");
@@ -516,7 +497,7 @@ a.word_card--link {
   background-color: rgba(253, 215, 165, 0.66);
 }
 
-.floating_tarot_card_container {
+.tarot {
   cursor: pointer;
   position: fixed;
   bottom: 1.5em;
@@ -524,7 +505,7 @@ a.word_card--link {
   width: 7.5em;
   padding: 8px;
   opacity: 0;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   @include backdrop-blur(blur(8px));
   background: rgba(4, 4, 4, 0.23);
   border: 1px solid rgba(245, 202, 179, 0.2);
@@ -536,7 +517,7 @@ a.word_card--link {
   display: none;
   justify-content: center;
   align-items: center;
-  transition: $cubic-bezier-default;
+  transition: $transition-settle;
   &--right {
     left: auto;
     right: 1.5em;
@@ -557,18 +538,17 @@ a.word_card--link {
     opacity: 1;
   }
   &--reverse {
-    transition: transform 1.5s $cubic-bezier-param, opacity 1.5s $cubic-bezier-param;
+    transition: transform 1.5s $cubic-bezier-settle, opacity 1.5s $cubic-bezier-settle;
     transition-delay: 0.1s;
     transform: rotate(123deg);
     &:hover,
     &:focus-visible {
       transform: rotate(180deg) rotateY(12deg) rotateX(8deg);
-      opacity: 1;  
     }
   }
 }
 
-.wheel_of_fortune {
+.wheel-of-fortune {
   animation: oscillate 6s infinite;
   animation-timing-function: ease-in-out;
   transform-style: preserve-3d;
@@ -579,7 +559,7 @@ a.word_card--link {
     animation-play-state: running;
     transform: none;
   }
-  .floating_tarot_card {
+  .tarot__card {
     background: linear-gradient(195deg,#FAC39EBB 0%, #FBD0B7BB 25%, #FBD6C4BB 65%, #DF989FAA 100%);
   }
 }
@@ -602,8 +582,8 @@ html.motion-off {
   :is(.card:hover, .card:focus-within) h3 { transform: none; }
 }
 @include responsive-reduced-motion {
-  .wheel_of_fortune:hover,
-  .wheel_of_fortune:focus-visible { animation: none; }
+  .wheel-of-fortune:hover,
+  .wheel-of-fortune:focus-visible { animation: none; }
 }
 @keyframes oscillate {
   0%, 100% {

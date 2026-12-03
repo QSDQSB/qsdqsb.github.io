@@ -4,7 +4,7 @@
 // names its characters, so a page fetches only the slices it draws (assets/css/main.scss says when).
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-00.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-00.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-01.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-01.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-02.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-02.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -31,7 +31,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-03.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-03.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-04.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-04.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -49,7 +49,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-05.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-05.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -58,7 +58,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-06.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-06.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -67,7 +67,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-07.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-07.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -76,7 +76,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-08.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-08.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -85,7 +85,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-09.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-09.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -94,7 +94,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-10.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-10.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -103,7 +103,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-11.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-11.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -112,7 +112,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-12.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-12.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -121,7 +121,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-13.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-13.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -130,7 +130,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-14.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-14.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -139,7 +139,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-15.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-15.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -148,7 +148,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-16.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-16.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -157,7 +157,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-17.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-17.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -166,7 +166,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-18.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-18.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -175,7 +175,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-19.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-19.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -184,7 +184,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-20.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-20.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -193,7 +193,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-21.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-21.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -202,7 +202,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-22.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-22.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -211,7 +211,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-23.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-23.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -220,7 +220,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-24.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-24.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -229,7 +229,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-25.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-25.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -238,7 +238,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-26.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-26.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -247,7 +247,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-27.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-27.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -256,7 +256,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-28.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-28.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -265,7 +265,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-29.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-29.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -274,7 +274,7 @@
 
 @font-face {
   font-family: 'Noto Serif SC';
-  src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-30.woff2') format('woff2');
+  src: url('#{$font-path}/NotoSerifSC/NotoSerifSC-Regular-30.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;

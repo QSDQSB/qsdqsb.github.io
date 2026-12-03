@@ -1,8 +1,10 @@
+@use "sass:list";
 @use "sass:color";
 @use "design" as *;
 
 $-nav-overflow-icon-width: 18px;
 $-nav-overflow-icon-height: 1.5px;
+$-nav-edge: 2px;
 
 /* ==========================================================================
    NAVIGATION
@@ -68,7 +70,7 @@ $-nav-overflow-icon-height: 1.5px;
   }
 
   .title {
-    font: 400 1.15rem/1.25 $global-font-family;
+    font: 400 list.slash($type-prose, 1.25) $global-font-family;
     color: var(--ink);
     justify-self: start; // as wide as its words, so the line is
     @include link-line($self: false);
@@ -126,7 +128,8 @@ $-nav-overflow-icon-height: 1.5px;
    ========================================================================== */
 
 .greedy-nav {
-  --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size};
+  --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size} + #{$-nav-edge * 2});
+  &.greedy-nav--has-back { --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size * 2} + #{$-nav-edge * 2}); }
   position: relative;
   width: max-content;
   max-width: calc(100vw - 2rem);
@@ -134,30 +137,45 @@ $-nav-overflow-icon-height: 1.5px;
   display: flex;
   align-items: center;
   gap: $nav-shell-gap;
-  padding: 0.16rem $nav-shell-padding-x;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: $border-radius;
+  padding: calc(0.16rem + #{$-nav-edge}) calc(#{$nav-shell-padding-x} + #{$-nav-edge});
+  border-radius: $radius-soft;
   background: rgba(10, 10, 12, 0.44);
   box-shadow: $shadow-soft;
   @include backdrop-blur(blur(18px) saturate(140%));
   overflow: hidden;
-  clip-path: inset(0 0 0 0 round $border-radius);
+  clip-path: inset(0 0 0 0 round $radius-soft);
   transform-origin: left center;
   transition:
     background-color 0.35s $cubic-bezier-smooth,
-    border-color 0.35s $cubic-bezier-smooth,
     box-shadow 0.35s $cubic-bezier-smooth,
-    transform ($global-transition-time * 3) $nav-shell-ease,
-    clip-path ($global-transition-time * 3) $nav-shell-ease,
-    opacity ($global-transition-time * 3) $nav-shell-ease;
+    transform $nav-shell-duration $nav-shell-ease,
+    clip-path $nav-shell-duration $nav-shell-ease,
+    opacity $nav-shell-duration $nav-shell-ease;
+
+  // The edge is a layer inside the bar rather than its border: collapsed, the clip cuts the bar down to
+  // the mark, and the layer narrows with it, so the mark keeps its edge on the right as well.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border: $-nav-edge solid rgba(255, 255, 255, 0.1);
+    border-radius: $radius-soft;
+    pointer-events: none;
+    transition:
+      border-color 0.35s $cubic-bezier-smooth,
+      width $nav-shell-duration $nav-shell-ease;
+  }
 
   &.greedy-nav--has-overflow {
     padding-right: 2.55rem;
   }
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.16);
     box-shadow: $shadow-floating;
+    &::after { border-color: rgba(255, 255, 255, 0.16); }
   }
 
   a {
@@ -170,14 +188,14 @@ $-nav-overflow-icon-height: 1.5px;
     font-weight: 700; // a room is as strong as the site's name
     text-decoration: none;
     background-image: none; // a room answers with its fill; "here" is its own hairline (below)
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     position: relative;
     z-index: 1;
     // Under the pointer a room answers in place: a soft, still fill.
     transition:
       color $duration-base $cubic-bezier-standard,
       background-color $duration-base $cubic-bezier-standard,
-      opacity 0.28s $cubic-bezier-smooth;
+      opacity $duration-base $cubic-bezier-smooth;
 
     // Only under a real pointer: a tap would leave the fill behind.
     @include responsive-hover {
@@ -203,7 +221,7 @@ $-nav-overflow-icon-height: 1.5px;
       right: var(--room-inset);
       bottom: 0.2rem;
       height: 1px;
-      background: rgba($intriguing-word-color, 0.7);
+      background: rgba($brass, 0.7);
       pointer-events: none;
     }
   }
@@ -221,10 +239,9 @@ $-nav-overflow-icon-height: 1.5px;
   > .greedy-nav__toggle {
     position: absolute;
     top: 50%;
-    right: 0.3rem;
+    right: calc(0.3rem + #{$-nav-edge});
     width: $nav-action-size;
     height: $nav-action-size;
-    padding: 0;
     transform: translateY(-50%);
     @include icon-button-quiet($nav-action-size);
     display: none; // after the piece, whose own display would show it before the bar has measured
@@ -249,13 +266,18 @@ $-nav-overflow-icon-height: 1.5px;
       &:after { bottom: -6px; }
     }
 
+    // Open, its cross is the search's: as long (its stroke, 9 of the mark's 16 units on the diagonal at 17 px, with
+    // its round caps, is 15.1 px: 0.84 of the bars) and as round at the ends.
     &.close .navicon {
       &:before,
       &:after {
         top: 0;
         bottom: auto;
         width: $-nav-overflow-icon-width;
+        border-radius: $-nav-overflow-icon-height;
       }
+      &:before { transform: rotate(45deg) scaleX(0.84); }
+      &:after { transform: rotate(-45deg) scaleX(0.84); }
     }
 
     &:focus-visible {
@@ -316,8 +338,8 @@ $-nav-overflow-icon-height: 1.5px;
     z-index: 52;
     margin-top: 0.4rem;
     padding: 0.16rem $nav-shell-padding-x;
-    border: 1px solid var(--glass-edge);
-    border-radius: $border-radius;
+    border: $-nav-edge solid var(--glass-edge);
+    border-radius: $radius-soft;
     background: rgba(10, 10, 12, 0.82);
     box-shadow: $shadow-soft;
     opacity: 0;
@@ -364,12 +386,12 @@ $-nav-overflow-icon-height: 1.5px;
 
 @include responsive-down(compact) {
   .greedy-nav {
-    --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile};
+    --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile} + #{$-nav-edge * 2});
     max-width: calc(100vw - 1.2rem);
 
     gap: 0.1rem;
-    padding: 0.18rem $nav-shell-padding-x;
-    &.greedy-nav--has-back { --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile * 2}; }
+    padding: calc(0.18rem + #{$-nav-edge}) calc(#{$nav-shell-padding-x} + #{$-nav-edge});
+    &.greedy-nav--has-back { --nav-collapsed-width: calc(#{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile * 2} + #{$-nav-edge * 2}); }
 
     a {
       --room-inset: 0.52rem;
@@ -391,7 +413,7 @@ $-nav-overflow-icon-height: 1.5px;
   margin: 0;
   padding: 0.5rem 1rem;
   font-family: $global-font-family;
-  font-size: $type-size-4;
+  font-size: $type-heading;
   font-weight: bold;
 }
 
@@ -403,19 +425,20 @@ $-nav-overflow-icon-height: 1.5px;
 // Above the text (below a wide window) the contents are a frame holding one row, its title and how
 // many parts, opened by a press; beside the text they are the same frame, open, a hairline under each row.
 .toc {
-  transition: $cubic-bezier-default;
+  transition: $transition-settle;
   max-height: 60vh;
+  max-height: 60svh;
   overflow: hidden;
   font-family: $barlow-font-family;
   color: $light-gray;
   border: 1px solid $border-color;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
 
   .nav__title {
     margin: 0;
     padding: 0.3rem; // with the button's own, the label sits 0.8rem by 1rem in
     color: var(--ink);
-    font: 700 17px/1.3 $global-font-family; // px: one size on every screen (the root steps with width)
+    font: 700 list.slash($type-text, 1.3) $global-font-family;
   }
 
   // Below a wide window the row alone, from the first frame, until a press opens it (toc-scroll-spy.js).
@@ -433,7 +456,7 @@ $-nav-overflow-icon-height: 1.5px;
   width: 100%;
   padding: 0.5rem 0.7rem;
   border: 0;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   background: none;
   color: inherit;
   font: inherit;
@@ -453,7 +476,7 @@ $-nav-overflow-icon-height: 1.5px;
 .toc__count {
   margin-left: auto;
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: $type-small;
   font-weight: 400;
 
   &::after { content: "\00a0\00a0+"; }
@@ -463,11 +486,11 @@ $-nav-overflow-icon-height: 1.5px;
 }
 
 .toc__menu {
-  transition: opacity 0.5s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition: opacity $duration-slow $cubic-bezier-smooth;
   list-style: none;
   // As dense as it was on 2026-11-27, which the owner asked back (2026-12-02: "we didn't have this extra
-  // padding and the font was not this thin"): Barlow at 0.8rem, rows one line tall.
-  font-size: 0.8rem;
+  // padding and the font was not this thin"): Barlow in the small print, rows one line tall.
+  font-size: $type-small;
   font-weight: 400;
   a {
     color: $light-gray;
@@ -486,28 +509,13 @@ $-nav-overflow-icon-height: 1.5px;
   }
 
   // Every row spans the frame (its fill, its hairline, the current chapter's mark); a deeper level
-  // only sets its words further in, half an em a level as the list's own indent did.
+  // only sets its words further in, an em a level (the list holds h2 to h6: five levels).
   li { padding-left: 0; }
 
-  li ul > li a {
-    padding-left: calc(1rem + 1em);
-  }
-
-  li ul li ul > li a {
-    padding-left: calc(1.5rem + 1.5em);
-  }
-
-  li ul li ul li ul > li a {
-    padding-left: calc(2rem + 2em);
-  }
-
-  li ul li ul li ul li ul > li a {
-    padding-left: calc(2.5rem + 2.5em);
-  }
-
-  li ul li ul li ul li ul li ul > li a {
-    padding-left: calc(3rem + 3em);
-    font-size: 0.75rem;
+  @for $depth from 2 through 5 {
+    $nest: "";
+    @for $i from 1 to $depth { $nest: $nest + "li ul "; }
+    #{$nest}> li a { padding-left: (0.5 + $depth) * 1em; }
   }
 }
 

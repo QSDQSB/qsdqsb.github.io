@@ -1,10 +1,9 @@
+@use "sass:list";
 @use "design" as *;
 
 .photobook {
-  @include photobook-inks;
+  --photobook-gold: #{$photobook-gold};
   --photobook-night: #7f9cc0;
-  --photobook-glass: var(--glass);
-  --photobook-glass-edge: var(--glass-edge);
   --photobook-button: var(--control);
   --photobook-button-hover: var(--control-hover);
   --photobook-gutter: clamp(1rem, 3vw, 2.4rem);
@@ -31,12 +30,11 @@
   left: 0;
   top: 0;
   padding: 0.38rem 0.62rem;
-  // The inks' values stand in where a page has not set them (the masthead's glosses, on any page).
-  border: 1px solid var(--photobook-glass-edge, rgba(255, 255, 255, 0.12));
-  border-radius: $border-radius; // a control's corner, as the tools it names (the owner, 2026-12-02)
+  border: 1px solid var(--glass-edge);
+  border-radius: $radius-soft; // a control's corner, as the tools it names (the owner, 2026-12-02)
   @include dark-glass-fill;
-  color: var(--photobook-ink, #{$lighter-gray});
-  font: 500 max(0.6rem, 11px)/1 $barlow-font-family;
+  color: var(--ink);
+  font: 500 list.slash($type-label, 1) $barlow-font-family;
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;

@@ -22,7 +22,7 @@ $-nav-auto-fade-duration: 0.25s;
   box-shadow: none;
   @include backdrop-blur(none);
   -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
+          animation: intro $duration-base both;
   -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
 
@@ -89,10 +89,11 @@ $-nav-auto-fade-duration: 0.25s;
   &.is-nav-collapsed {
     .greedy-nav {
       transform: translate3d(0, -0.08rem, 0) scale(0.985);
-      clip-path: inset(0 calc(100% - var(--nav-collapsed-width)) 0 0 round $border-radius);
+      clip-path: inset(0 calc(100% - var(--nav-collapsed-width)) 0 0 round $radius-soft);
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.16),
         0 5px 16px rgba(0, 0, 0, 0.12);
+      &::after { width: var(--nav-collapsed-width); }
     }
 
     .masthead__menu-item:not(.masthead__menu-item--brand),
@@ -118,7 +119,7 @@ $-nav-auto-fade-duration: 0.25s;
 
   &.is-nav-expanded {
     .greedy-nav {
-      clip-path: inset(0 0 0 0 round $border-radius);
+      clip-path: inset(0 0 0 0 round $radius-soft);
       transform: translate3d(0, 0, 0) scale(1);
       box-shadow: $shadow-floating;
     }
@@ -148,7 +149,7 @@ $-nav-auto-fade-duration: 0.25s;
     .greedy-nav {
       opacity: 0;
       transform: translate3d(0, -0.95rem, 0) scale(0.92);
-      clip-path: inset(0 100% 0 0 round $border-radius);
+      clip-path: inset(0 100% 0 0 round $radius-soft);
       box-shadow: none;
       pointer-events: none;
     }
@@ -179,7 +180,7 @@ $-nav-auto-fade-duration: 0.25s;
   &.is-scrolled.is-nav-expanded {
     .greedy-nav {
       background: rgba(8, 8, 10, 0.58);
-      border-color: rgba(255, 255, 255, 0.14);
+      &::after { border-color: rgba(255, 255, 255, 0.14); }
     }
   }
 }
@@ -188,6 +189,7 @@ html.is-resizing {
   .masthead {
     .masthead__menu,
     .greedy-nav,
+    .greedy-nav::after,
     .masthead__brand-group,
     .masthead__brand-name,
     .masthead__menu-item,
@@ -232,11 +234,9 @@ html.is-resizing {
   align-items: center;
   gap: $-nav-brand-gap-expanded;
   min-width: 0;
-  // Sass arithmetic, not CSS calc(): Ruby Sass emits calc($var…) literally,
-  // the browser drops the invalid declaration, and transition-property falls
-  // back to `all` — re-arming the load-time size-ramp bug on this element.
+  // transition-property stays explicit: `all` would re-arm the load-time size ramp.
   transition:
-    gap ($global-transition-time * 3) $nav-shell-ease;
+    gap $nav-shell-duration $nav-shell-ease;
 }
 
 .masthead__brand-logo,
@@ -249,8 +249,7 @@ html.is-resizing {
 // A voyage page's way back (the parent voyage, or all voyages), before the logo. Collapsed, the
 // masthead keeps it beside the logo; three seconds on, the collapsed bar fades with it, and comes back
 // at any scroll, the pointer at the top edge, a tap there or focus inside it; under reduced motion it
-// never fades (masthead-intent.js).
-.greedy-nav.greedy-nav--has-back { --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size * 2}; }
+// never fades (masthead-intent.js). Its collapsed width is the bar's (_navigation.scss, .greedy-nav--has-back).
 
 .masthead__back {
   display: inline-flex;
@@ -260,9 +259,9 @@ html.is-resizing {
   width: $nav-brand-logo-shell-size;
   height: $nav-brand-logo-shell-size;
   margin: 0;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   color: $primary-color;
-  transition: background-color 0.3s $cubic-bezier-smooth;
+  transition: background-color $duration-base $cubic-bezier-smooth;
 
   svg { @include line-icon(16px); }
 
@@ -278,7 +277,7 @@ html.is-resizing {
   flex: 0 0 $nav-brand-logo-shell-size;
   width: $nav-brand-logo-shell-size;
   height: $nav-brand-logo-shell-size;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
 }
 
 .masthead__brand-mark {
@@ -302,12 +301,10 @@ html.is-resizing {
   line-height: 1;
   white-space: nowrap;
   opacity: 1;
-  // Sass arithmetic, not CSS calc() — same dropped-declaration hazard as
-  // .masthead__brand-group above.
   transition:
-    max-width ($global-transition-time * 3) $nav-shell-ease,
+    max-width $nav-shell-duration $nav-shell-ease,
     opacity $nav-content-fade-duration $nav-shell-ease,
-    color 0.35s $cubic-bezier-smooth;
+    color $duration-base $cubic-bezier-smooth;
 }
 
 /* Home already announces the site name as the hero wordmark, so the bar repeating

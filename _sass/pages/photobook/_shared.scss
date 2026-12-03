@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 // A film's name as it is printed along a film's edge, drawn in line: a hairline at each edge, one row
@@ -13,7 +14,7 @@
   padding: calc(10px + 0.5em) 0.6em 0.5em;
   border-block: 1px solid rgba(233, 229, 219, 0.09);
   color: var(--film);
-  font: 500 max(0.56rem, 11px)/1 $barlow-font-family;
+  font: 500 list.slash($type-label, 1) $barlow-font-family;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   white-space: nowrap;

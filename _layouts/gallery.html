@@ -111,7 +111,7 @@ layout: compress
   {%- comment -%} The span of its parts, in the words of When above: the voyage's own date is only its first part's. {%- endcomment -%}
   <footer class="page__meta">
     <p class="page__date">
-      <i class="fa fa-fw fa-calendar-alt" aria-hidden="true"></i>
+      {% include icon.html name="calendar-alt" fw=true %}
       <time datetime="{{ parts_first | date: "%Y-%m" }}">{{ parts_when }}</time>
     </p>
   </footer>

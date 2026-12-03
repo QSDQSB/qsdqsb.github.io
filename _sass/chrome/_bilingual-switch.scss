@@ -48,7 +48,7 @@
   gap: 0.1rem;
   align-items: center;
   border: 1px solid rgba($light-gray, 0.22);
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   padding: 0.1rem;
   background: rgba($background-color, 0.56);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
@@ -62,7 +62,7 @@
   color: color.mix($text-color, #fff, 56%);
   border-radius: $radius-picture; // inside the switch's own 10 px
   padding: 0.06rem 0.46rem;
-  font: 500 list.slash($type-ui-small, 1.35) $barlow-font-family;
+  font: 500 list.slash($type-small, 1.35) $barlow-font-family;
   letter-spacing: $tracking-small;
   cursor: pointer;
   transition: background-color $duration-fast $cubic-bezier-standard, color $duration-fast $cubic-bezier-standard, box-shadow $duration-fast $cubic-bezier-standard;
@@ -91,7 +91,7 @@
   }
 
   .bilingual-switch__button {
-    font-size: 0.67rem;
+    font-size: $type-small;
     padding: 0.07rem 0.46rem;
   }
 }

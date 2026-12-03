@@ -10,7 +10,7 @@
     right: 0;
     width: auto;
     max-height: $height;
-    border-radius: $border-radius $border-radius 0 0; // a panel's corner (the owner, 2026-12-02)
+    border-radius: $radius-soft $radius-soft 0 0; // a panel's corner (the owner, 2026-12-02)
     transform: translateY(100%);
     --sheet: 1;   // lightbox.js leaves a sheet where it is (placeSpecs)
   }
@@ -47,7 +47,7 @@
   .photobook-specs__no,
   .photobook-specs__city,
   .photobook-specs__highlights > div > span,
-  .photobook-specs__settings dt { font-size: 0.7rem; }
+  .photobook-specs__settings dt { font-size: $type-small; }
 
   // The sheet on a phone: two columns, a contact sheet rather than a smaller book.
   .photobook-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.6rem; }
@@ -65,7 +65,7 @@
     clip-path: inset(-1rem calc(0.7rem + 1px) -1rem -1rem);
 
     div:nth-child(n) { padding-inline: 0.7rem; border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.16); }
-    dd { font-size: 1.1rem; white-space: nowrap; }
+    dd { font-size: $type-prose; white-space: nowrap; }
   }
 
   // Four figures on a phone: the camera body is in every photograph's specs.

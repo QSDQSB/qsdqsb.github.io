@@ -3,10 +3,10 @@ import { must } from './_lib.mjs';
 export default { id: 'search-corners', name: 'With search open, the corner cards take no click', async run({ page, go }) {
   await go('/voyage/');
   const corner = await page.evaluate(() => {
-    const a = document.querySelector('a.floating_tarot_card_container[href]:not([data-random-jump])');
+    const a = document.querySelector('a.tarot[href]:not([data-random-jump])');
     if (!a) return null;
     const r = a.getBoundingClientRect(), x = Math.min(innerWidth - 2, Math.max(2, r.left + r.width / 2)), y = Math.min(innerHeight - 2, Math.max(2, r.top + r.height / 2));
-    return { x, y, hit: !!document.elementFromPoint(x, y)?.closest('.floating_tarot_card_container') };
+    return { x, y, hit: !!document.elementFromPoint(x, y)?.closest('.tarot') };
   });
   must(corner, 'the Voyage index has no corner card: the journey cannot tell');
   must(corner.hit, 'the corner card is not where a click would find it: the journey cannot tell');

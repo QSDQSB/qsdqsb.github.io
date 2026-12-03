@@ -17,11 +17,11 @@ header:
   caption: "*Le città invisibili*, Italo Calvino."
 ---
 <br>
-### `1. fiskevær`
+## `1.` fiskevær
 然而只是美。只是一味的美。在大海里，可遇不可求的飞鱼守在那儿，像古老而亲切的注视。
 <div style="padding: 5px;justify-content: center; display: flex;">
   <div class="card" style="width: 30%; aspect-ratio: 0.7; align-items:center; background-image: url('/images/prague_morning_paint.jpg');">
-    <div class="hidden_item">
+    <div>
     <p style="padding: 1em; font-family: 'Noto Serif SC', serif; letter-spacing: 2px; pointer-events: none;">临海的渔村<br>鱼和回忆分开售卖<br>鱼十元一条<br>回忆五分钱一篓</p>
     </div>
 
@@ -31,7 +31,7 @@ header:
 
 ---
 
-### `2. Azul`
+## `2.` Azul
 <div style="font-family: 'Courier';">
 蓝调时间的北外滩Kaws真好，可惜美好的东西总是转瞬即逝。
 </div>
@@ -46,7 +46,7 @@ header:
 
 ---
 
-### `3. Lontananza`
+## `3.` Lontananza
 
 <div style="border-radius: 1em;">
 <p style="font-style: italic; font-family: 'Courier';">
@@ -58,7 +58,7 @@ Abriele D'Annunzio, an Italian poet and writer, often used <code>Lontananza</cod
 
 ---
 
-### `4. Fatum`
+## `4.` Fatum
 <div style="font-family: 'Noto Serif SC', serif;letter-spacing: 2px;">
 回忆里，被遗忘的梦貘
 <br>
@@ -72,7 +72,7 @@ Abriele D'Annunzio, an Italian poet and writer, often used <code>Lontananza</cod
 
 <div style="padding: 5px;justify-content: center; display: flex;">
   <div class="card" style="width: 70%; aspect-ratio:auto; align-items:center; background-image: url('/images/jfk_afterglow_4v1.jpg');">
-    <div class="hidden_item">
+    <div>
     <p style="padding: 1em; font-family: 'Noto Serif SC', serif; font-size: 1em; letter-spacing: 2px;">我们只是散落在命运周围。</p>
     </div>
 
@@ -81,8 +81,8 @@ Abriele D'Annunzio, an Italian poet and writer, often used <code>Lontananza</cod
 
 <br>
 
-## With best wishes, QSD
-{: .h3_right_thin}
+*With best wishes, QSD*
+{: .sign-off}
 
 02.09.2024
-{: .p_right_thin}
+{: .sign-off .sign-off--date}

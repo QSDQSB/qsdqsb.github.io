@@ -7,12 +7,13 @@
 // The theme's `.btn` is the shared text button now (_components.scss `text-button`): a rounded
 // rectangle of 10 px in Barlow, glass-white or quiet, never a block of colour (0009, pick 2; the
 // owner's test, line 1). No page shows one today; the includes that would (a page's link, a hero's
-// call, comments, sharing) get the site's button the day they are switched on. The networks' own
-// blues went with it (2026-12-02).
+// call, comments, sharing) get the site's button the day they are switched on.
 .btn {
   @include text-button;
 
-  .icon { margin-right: 0.5em; }
-
-  &--light-outline { @include text-button(true); border-color: var(--glass-edge); }
+  &--light-outline {
+    background: transparent;
+    color: var(--ink-2);
+    &:disabled, &[aria-disabled="true"] { background: transparent; }
+  }
 }

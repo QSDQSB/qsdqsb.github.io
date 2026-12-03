@@ -15,7 +15,7 @@ figure.highlight {
     right: 0.55rem;
     z-index: 3;
     padding: 0.25rem 0.5rem;
-    font-size: $type-size-8;
+    font-size: $type-text;
     font-family: $barlow-font-family;
     line-height: 1;
     border-radius: $radius-small; // a small rectangle
@@ -25,7 +25,7 @@ figure.highlight {
     opacity: 0;
     transform: translateY(-2px);
     pointer-events: none;
-    transition: $cubic-bezier-default-05s;
+    transition: $transition-settle-quick;
     html.motion-off & { transition: none; }
 
 

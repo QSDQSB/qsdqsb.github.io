@@ -27,7 +27,7 @@ header:
 <div data-bilingual>
 <section data-bilingual-lang="EN" markdown="1" style="color: #d0d0d0;">
 
-# I. The Drift
+## I. The Drift
 {: .didot }
 
 *What we call the self is but a scattering of moments, most of which dissolve quietly across time.*
@@ -45,7 +45,7 @@ The witness and the testimony are the same entity, and both are in motion.
 
 The self grounded solely in its own recollections is continuously re-authored by the very instrument supposed to preserve it. The narrative self tells its story and calls that story an identity. But the story is revised at every retelling, bent toward the shape that fits what we have since become. What would resist this has to predate the self that does the revising. If the self is nothing more than what it remembers, and what it remembers is always a reconstruction, then what is being preserved? And what is being quietly replaced?
 
-# II. The Trace
+## II. The Trace
 {: .didot }
 
 We know this kind of arriving: a scent encountered in an unfamiliar corridor, a handwriting recognised before the name registers. These are involuntary summoners, proof that the self has sediment. But they are unreliable, arrived unbidden and dissolved just as quickly, carrying no more than an impression.
@@ -58,7 +58,7 @@ The archive here means nothing institutional. It’s something much smaller, a r
 
 Where memory is interpretive and mutable, the archive is fixed and evidential. It does not explain, contextualise, or justify. It persists, and in persisting, resists the erasure of what was there, indifferent to how it has since been remembered, reinterpreted, or quietly revised away.
 
-# III. The Estrangement
+## III. The Estrangement
 {: .didot }
 
 The archive makes a quiet promise: that what was fixed in the moment survives the moment. It keeps that promise, and in keeping it, reveals the cost.
@@ -75,7 +75,7 @@ Memory distorts through reconstruction; the archive through fixation. Both fail 
 
 To preserve is not to possess. To remember is not to remain. And to archive is not to keep — but to arrest. The question is not whether to mourn this. It is why, knowing all of it, one still reaches for the pen.
 
-# IV. The Witness
+## IV. The Witness
 {: .didot }
 
 The previous failures were not accidents. They were clarifications. The archive was never going to preserve the self — the self was already changing before the ink was dry. What the paradox named was a mismatch between what we asked of the archive and what it is actually capable of giving.
@@ -96,7 +96,7 @@ The archive's claim does not rest on its innocence — that has already been sur
 
 The distinction is between identity-preservation and existence-preservation. We yearn the archive to present our former, stable self, recoverable across time. The archive cannot give this. What it offers instead is the evidence that something existed, resistant to retrospective erasure, indifferent to the story we have since constructed around it. This is not the same thing. But it is not nothing. And it may be the only form of honesty the past can hold.
 
-# V. The Monument
+## V. The Monument
 {: .didot }
 
 *Hoc fuit* is the philosophical answer. It is not the human one.
@@ -119,7 +119,7 @@ A fragment of what was, staked against obliteration. The monument does not need 
 
 The opposite of dissolution is not permanence. It is **engagement**. To archive is to refuse the passivity of letting the past become infinitely malleable. It is a small act, imperfect, and inevitably partial, against the entropy that would reduce everything to a narrative shaped by who we have since become.
 
-# VI. The Remnant
+## VI. The Remnant
 {: .didot }
 
 <p class="notice--info" style="background-color: #00214724; border: 1px solid #00214705; max-width: 80%;"><span class="barlow" style="color: #f8e6b1d2"><i>Tempus edax rerum</i></span>: Time, devourer of all things.</p>
@@ -145,9 +145,9 @@ Not “this defined me.” Not “this was who I was.” Simply *this was*. And 
 This frightens me and steadies me in equal measure, and I have stopped trying to resolve the contradiction. A person's archive is not a record of what happened to them. It is a record of what they refused to let dissolve. That refusal — its shape, its selections, its silences — is the closest thing to a self-portrait that honest autobiography can produce.
 
 </section>
-<section data-bilingual-lang="中" class="didot" markdown="1" style="color: #d0d0d0;">
+<section data-bilingual-lang="中" lang="zh" class="didot" markdown="1" style="color: #d0d0d0;">
 
-# I. 漂移
+## I. 漂移
 
 *我们所谓的自我，不过是由无数瞬间散落而成，其中大多数已在时间中悄然消散。*
 
@@ -161,7 +161,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 
 一个仅以自身回忆为根基的自我，会被那本应保存它的机制不断重写。叙事自我讲述自身，并将这一讲述称为身份。但这个故事在每一次复述中都被修改，被弯折为适应此后之我的形状。若有一种力量能够抵抗这一过程，它必须先于那个正在修订的自我而存在。如果自我仅仅被界定为其所记之物，而记忆始终是一种重构，那么，究竟有什么能被保留下来？又有什么，在不动声色之间，被悄然改写？
 
-# II. 痕迹
+## II. 痕迹
 
 我们都熟悉这种“抵达”的方式：在陌生走廊中忽然遇见的一段气味，在名字尚未浮现前便已被辨认出的笔迹。这些都是非自愿的「唤起者」，表明自我具有某种沉积。然而它们并不可靠——不经召唤而来，迅速消散，所携带的也不过是一种印象。
 
@@ -174,7 +174,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 
 记忆是解释性的、可变的，档案则是固定的，并因此具有证据性。它不解释，不提供语境，不进行辩护。它只是持续存在；并在这种持续之中，抵抗那种将「曾经存在之物」抹除的过程，对后来如何被记忆、再解释或悄然修订，皆保持冷漠。
 
-# III. 异在
+## III. 异在
 
 档案作出一个安静的承诺：固定于当下之物将会存续。它兑现了这一承诺，也正是在兑现之中，档案的代价开始显露。
 
@@ -190,7 +190,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 
 保存，并不意味着拥有。记忆，并不意味着延续。而存档，并不意味着留存，而是使其凝止。问题不在于我们是否应该为此哀悼，而在于：既然明知如此，人为何仍会提笔？
 
-# IV. 见证
+## IV. 见证
 
 先前的失败并非偶然，它们是澄清。档案从未能够保存自我——在墨迹干涸之前，自我已然发生变化。悖论所指出的，是我们对档案的期待与其实际能力之间的错位。
 
@@ -210,7 +210,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 
 这里的区分，在于*身份的保存*与*存在的保存*。我们曾期望档案给予前者——一个可跨越时间被取回的稳定自我。但档案无法提供这一点。它所能提供的，是后者：某物曾经存在的证据，对回溯性抹除的抵抗，对后来叙事的冷漠。这并不等同，但也并非虚无。或许，这是过去所能承载的唯一一种诚实形式。
 
-# V. 纪念碑
+## V. 纪念碑
 
 *Hoc fuit* 是一个哲学上的答案，却不是一个人的答案。
 
@@ -230,7 +230,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 一段曾在之物的碎片，对抗湮灭而立。纪念物无需长存。建造它的行为，本身即为论证。
 消解的对立面，并非永恒，而是参与。存档，是拒绝让过去无限可塑的消极状态——一种微小的、不完美的、且不可避免地片段化的行动，对抗那种将一切还原为“后来之我”叙述的熵。
 
-# VI. 残余
+## VI. 残余
 
 <p class="notice--info" style="background-color: #00214724; border: 1px solid #00214705; max-width: 80%;"><span class="barlow" style="color: #f8e6b1d2"><i>Tempus edax rerum</i></span>: 时间，万物的吞噬者。</p>
 
@@ -260,7 +260,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 <div style="height: 2.5em;"></div>
 
 <p style="font-size: 1.15em; line-height: 1.9em; letter-spacing: 0.02em;">In the echo of all unwritten words,<br>QSD, QSB, <span style="color: #d0d0d0;">and the once beloved QXD</span><br>April 1, 2026</p>
-{: .p_right_thin}
+{: .sign-off .sign-off--date}
 
 {% include qsd-emblem-horizontal-rule.html %}
 

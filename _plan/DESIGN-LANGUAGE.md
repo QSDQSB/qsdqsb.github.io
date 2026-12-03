@@ -112,7 +112,7 @@ attention.
 | Light | **The photograph is the light source.** A room takes its colour from the picture in view: the glow, the wash, the dye. Built, and the lead's reading of it. | `glow.js`, `wash`, `vat.js` |
 | The interface | **No block of colour of its own** (the owner: 4: 5, 10: 1, 17: 1). Ink, glass and brass. **A tag takes no colour, even under the pointer: it only brightens** (r2: 10). | Not yet so: `_data/tag_colours.yml` tints the tag pages, the pills under a post and at a book's end, and a search result's tags; the type badges; About's notice. The atlas colours its markers from the same file: a dot on a map, which no pair drew |
 | Ink | Three inks and a line: ivory for what is read, a quieter grey for what supports it, a third for what waits. | `--ink`, `--ink-2`, `--ink-3`, `--line` on `:root` (`_sass/_tokens.scss`, 2026-10-03); the `--photobook-` names are their aliases until each use moves ([0002](decisions/0002-one-control-vocabulary.md)) |
-| Brass | The one metal and **the one accent** (the owner, 5: 1: always brass, never taken from the photograph): marks, the focus ring, what is on, a title's accent, the ornament. Aged, never bright. | `$intriguing-word-color` #c3b498, `$h2-color` |
+| Brass | The one metal and **the one accent** (the owner, 5: 1: always brass, never taken from the photograph): marks, the focus ring, what is on, a title's accent, the ornament. Aged, never bright. | `$brass` #c3b498, `$brass-lit` |
 | Gold | The sun's alone, in the specs. | `--photobook-gold` |
 | Film hues | A film carries its own hue, as a tick or a dot, nowhere larger. | the dial, the colophon |
 | Headings | **White by default.** The owner, 2026-10-01: "Titles should be default white coloured"; "retire the overly colourful H1 to H6 font colour". Never a gradient, never a glow (6: 1). Which white (the ivory ink, or pure white) is shown before it is built. | Not yet built: `_sass/base/_base.scss:63-85` still colours h2 to h5 |
@@ -190,7 +190,8 @@ decoration.
 | Panel | 24 px, saturate 130% | Built, inherited: the specs, a sheet. Not drawn in round 2 |
 
 Nothing new is thicker than 14 px: the 26 px option was shown and passed over. One edge: a hairline
-of white at about a tenth. Over a pale sky a bar is darkened behind (`glass-bar`) so its marks keep
+of white at about a tenth; the masthead's bar draws it at 2 px (the owner, 2026-12-03, from a sheet of
+1 px as now, 1 px stronger and 2 px), as a layer that narrows with the bar when it folds to the mark. Over a pale sky a bar is darkened behind (`glass-bar`) so its marks keep
 their contrast. A cover carries a scrim and no plate (the owner, Cards: "No opaque plates, chips or
 panels over the image"); pair 10 and pick 11 chose among plates of glass and did not ask whether a
 cover takes one.

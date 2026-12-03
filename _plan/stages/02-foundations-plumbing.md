@@ -247,10 +247,10 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
 - [ ] C05, the bilingual switch. Its glass is 4 px (`_sass/chrome/_bilingual-switch.scss:50`); `thin` is 6
       px. That is 2 px and 50 per cent: under the absolute threshold and over the relative one, so
       it is not tier 1. Shown with the panels.
-- [ ] F087 · Before C04 moves anything: `$cubic-bezier-default` now reads as `$duration-cover`, and
+- [ ] F087 · Before C04 moves anything: `$transition-settle` now reads as `$duration-cover`, and
       0009 narrows `cover` to the wide cover's words. Its callers are not all the cover
       (`design/audits/stylesheets.md`, H11, names eight outside it): sort them first. Tier 0.
-- [ ] C04, the one-second controls. `$cubic-bezier-default` puts one second on seven properties,
+- [ ] C04, the one-second controls. `$transition-settle` puts one second on seven properties,
       twenty uses in seven files, the navigation, the copy button and the sidebar among them. One second to `base` (0.3 s) is 70 per cent. "Snappy timings are for utility
       controls" is the owner's (Cards), but which of the twenty is a control is the lead's sorting:
       the list goes to the owner, each with a capture, before a timing moves. The wide cover's use
@@ -280,7 +280,15 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
             so the ring sits off the button's edge as elsewhere.
 - [ ] C03, under the threshold · A radius the sorted list moves by less than 0.25rem and less than
       20 per cent, once the owner has seen the list.
-- [ ] C04, under the threshold · A timing within a fifth of its step moves onto it (0.28 s to
+- [x] C04, under the threshold · Done 2026-12-03, swept across every partial under the owner's rule of the day (the
+      site's language moves onto the scale; a one-off element keeps the pace that serves it). 84 edits: each language
+      duration within a fifth of a step is on it (0.25–0.35 s → `base`, 0.5–0.55 s → `slow`, 0.65–0.8 s → `arrive`),
+      a literal already on a step names its token, bare `ease`/`ease-in-out` and the one ad hoc curve go to the two
+      curves (three lines, the TOC menu and the subscribe slip's two, change curve and duration together), and `$global-transition-time` (0.5 s, off the scale) is retired. Kept as signatures: the masthead's
+      shell (now `$nav-shell-duration`, 1.5 s) and menu, Home's opening and door plate, Drift, Reverie's dye, the
+      Photobook's develop and reflow (lightbox.js times them), the treatise, Nocturne, ambient loops, and Palette's photographs on `.reveal-on-scroll` (F049 kept their amounts). Nothing near
+      1 s moves onto `cover` (0009 narrows it). A fifth is read against the step, and a value exactly on it stays. Left off the scale for the owner: 0.4 s and 0.45 s (ten uses each), the search
+      field's 0.24 s (a fifth exactly), and whether the hovers now on `slow` (Home's doors, the TOC, a caption) belong on `base`. As first written: A timing within a fifth of its step moves onto it (0.28 s to
       `base`); bare `ease` and the ad hoc curves go to the two curves where the duration does not
       change. Anything further is in "Shown to the owner first".
 - [x] C05, under the threshold · Done 2026-10-09: the four 12 px blurs (the masthead's menu and search buttons, the round tool of the lightbox and Drift, the hover tip) are on `$glass-blur`, and `$nav-action-blur` is gone; the saturation goes from 100 to 120 per cent with the step (0009, Glass), at the relative threshold. The pixel diff is clean, so no baseline moved; the hover tip takes the shared `dark-glass-fill`. As first written: `control` (12 px) folds into `glass` (14 px): 2 px, 17 per cent.
@@ -344,7 +352,7 @@ The `tag`, the `card` and the ornament get theirs where a page first uses them.
 What the owner saw and picked, from `design/choices/link-colour/choice.json`, option B, shot on
 `/about/` at 1440 and 390:
 
-- The brass, `#c3b498`, which is the site's brass already (`$intriguing-word-color`). A link that has
+- The brass, `#c3b498`, which is the site's brass already (`$brass`). A link that has
   been visited looks the same as one that has not.
 - An underline at rest: one pixel, set 0.22em under the text, in the same brass at half strength.
 - Under the pointer it brightens to ivory. This was written on the option ("Hover brightens to

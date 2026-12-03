@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "sass:color";
 @use "design" as *;
 
@@ -7,7 +8,7 @@
 // set them, a colour's Reverie as a card. They bring the book's inks with them, and set aside the
 // post's reading measure (_page.scss: its leading and tracking are for prose).
 .colour-figure {
-  @include photobook-inks;
+  --photobook-gold: #{$photobook-gold};
   margin: 2.4rem 0;
   line-height: 1.5;
   letter-spacing: normal;
@@ -16,8 +17,8 @@
   // A post sets its every p and li (_page.scss, later and as specific as a piece's own class): the
   // pieces' own are stated again here, one class deeper.
   .reverie__near-label { @include eyebrow; }
-  .palette-card__place { @include eyebrow; margin: 0.8rem 0 0; color: var(--photobook-ink-3); }
-  ol li { font-size: 1rem; }
+  .palette-card__place { @include eyebrow; margin: 0.8rem 0 0; color: var(--ink-3); }
+  ol li { font-size: $type-body; }
 
   // Its palette alone: no frames follow for the rule to part it from.
   .palette-voyage { padding-bottom: 0; border-bottom: 0; }
@@ -25,10 +26,10 @@
   // A frame's specs: the panel's own type again, where the post's p, dt and dd would be set instead.
   // Of a label (dt) only what the post takes, never its size: the panel's own floor on a phone
   // (pages/photobook/, "no smaller than about 11 px") must still reach it.
-  .photobook-specs__gear { margin: 0; font-size: 0.74rem; }
-  .palette-strip__hex { margin: 0; font-size: max(0.58rem, 11px); }
+  .photobook-specs__gear { margin: 0; font-size: $type-small; }
+  .palette-strip__hex { margin: 0; font-size: $type-label; }
   .photobook-specs__settings dt { margin-top: 0; font-family: $barlow-font-family; font-weight: 500; }
-  .photobook-specs__settings dd { margin-left: 0; font: 400 0.7rem $barlow-font-family; }
+  .photobook-specs__settings dd { margin-left: 0; font: 400 $type-small $barlow-font-family; }
 }
 
 // A colour named in a line of prose (_includes/colour-code.html): a dot of it before its hex, exact
@@ -69,7 +70,7 @@
   li { flex: 0 1 8rem; padding-left: 0; text-align: center; }
 }
 
-.ridgway-swatch.is-unnamed b { color: var(--photobook-ink-3); }
+.ridgway-swatch.is-unnamed b { color: var(--ink-3); }
 
 $-plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page's ground
 
@@ -95,9 +96,9 @@ $-plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page
 
   .colour-plate__hint {
     margin: 1.5rem 0 0;
-    font: 400 max(0.72rem, 12px)/1.5 $barlow-font-family;
+    font: 400 list.slash($type-small, 1.5) $barlow-font-family;
     letter-spacing: 0.02em;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
   }
 }
 
@@ -140,12 +141,12 @@ $-plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page
   display: inline-block;
   margin-top: 1.1rem;
   padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--photobook-line);
-  transition: color 0.3s $cubic-bezier-smooth, border-color 0.3s $cubic-bezier-smooth;
+  border-bottom: 1px solid var(--line);
+  transition: color $duration-base $cubic-bezier-smooth, border-color $duration-base $cubic-bezier-smooth;
   html.motion-off & { transition: none; }
 
   summary:hover &,
-  summary:focus-visible & { color: var(--photobook-ink); border-color: var(--photobook-ink-3); }
+  summary:focus-visible & { color: var(--ink); border-color: var(--ink-3); }
 }
 
 .colour-frames[open] .colour-frames__toggle { margin-top: 0; }

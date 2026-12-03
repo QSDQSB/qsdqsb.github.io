@@ -101,6 +101,34 @@ writing (least well), and the person (Home strongly, About weakly).
   hue as small ticks and dots.
 - Quiet by default: detail on hover or in hand. One control per job.
 
+- 2026-12-03 · **A general language, and one-off elements beside it.** "notice two scenarios: 1. a
+  general language of the site, we should have a general design language that unify the visuals, and
+  create familiarity to the user. this refers to the font usage, size, default animation length and
+  style (e.g. on link text); 2. specific elements should exist as it serves the special functionality,
+  this might be the masthead, the bestiary map, such one-off stuffs." Any sweep tags each value first:
+  the language moves onto the scale; a signature keeps what serves its function (its labels keep 11 px).
+- 2026-12-03 · **Type: option A, smaller on a desktop.** Of the two ladders, A (nine steps): "Let's go
+  A, I also think the default setup in the site is a bit too large. We shouldnt' further grow h2. We
+  might even shrink 1-2px for the baseline text." Confirmed with the taste skill: the desktop root
+  goes from 18 to 17 px (the phone's 16 stays), h2 does not grow, and a post's and About's text is held
+  to about 68 characters a line, since smaller words in the same column only make the lines longer.
+- 2026-12-03 · **Units by job** (adopted on the session's proposal): rem for type and spacing;
+  `clamp(rem, vw, rem)` for display sizes only, never a bare `vw`; em for what scales with its own text
+  (an icon, letter-spacing, a pill's padding, a correction for Han beside Latin); unitless line-height;
+  ch for the reading measure; px for hairlines, the 11 px floor, radii, shadows and breakpoints; `svh`
+  after a `vh` fallback for anything as tall as the screen (`dvh` only where it must follow the
+  address bar). The root stays in two steps, not fluid.
+- 2026-12-03 · **The masthead's edge and the word card's at 2 px.** "The masthead menu border is very thin
+  and the right side of border can't be displayed nicely. Should we enhance to 1px or 2px? The same goes
+  for intriguing words." From a sheet at 1x of 1 px as now, 1 px stronger, and 2 px: 2 px, in the colours
+  they had. The bar's edge follows it when it folds to the mark, so the mark keeps its right side.
+- 2026-12-03 · **Simplify, unify, name well.** On the profile's place set smaller than its links
+  (the theme sized every sidebar line small, then sized the links back up on the link): "that's
+  precisely the reason why we should proceed simplication, unification, and good naming convention."
+  A size or a space belongs to the thing that holds the words, and what sits inside inherits it; a
+  link differs from its text by its colour and its line, never its size. Inherited theme patches are
+  undone at their root rather than patched again, and a name says what a thing is or does.
+
 ### Settled on the sheets (2026-11-27, Q24 and Q25)
 
 After three audits of the whole site the owner answered 84 calls on two sheets. The record, with
@@ -494,6 +522,12 @@ settled"):
 - 2026-10-01 · What an idea owes before it is decided on: "An idea needs verdict, an idea needs
   brainstorm to get explicit, an idea needs an evaluation of its influence to the existing structure,
   pros and cons".
+- 2026-12-03 · A call the session is not sure of comes as a question to tap: "for unconfident decision
+  point specifically use ask question for my decision".
+- 2026-12-03 · Work the owner names together lands together: "i think you made too many prs. everything
+  should be at once". A visible change in it comes with before/after pictures: "UI difference is
+  tolerated in this case (e.g. we are advancing the layout), but it should be visibly acceptable and
+  aesthetically pleasing, doesn't disturb the content display".
 - 2026-10-17 · A pull request's body is a high-level description, "not a heavy-weight line-by-line
   change narrator": a few lines, no list of each photo added, no gallery of its images (the owner,
   merging PR #115). Pictures at both widths still come with a change to the design

@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 {% else %}
 <p class="notice notice--warning">
-  <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+  {% include icon.html name="triangle-exclamation" %}
   <strong>Map unavailable.</strong> No dataset was specified — pass an <code>include.dataset</code> parameter or set <code>map_dataset:</code> in the page front matter.
 </p>
 {% endif %}

@@ -17,7 +17,7 @@ header:
 
 <img src="https://leetcode.com/static/images/badges/2023/gif/2023-07.gif" class="align-center" style="width: 20%">
 
-# `01` [Maximum Number of Achievable Transfer Requests](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/description)
+## `01` [Maximum Number of Achievable Transfer Requests](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/description)
 `Hard` `DFS`
 
 > You are given an integer array `cookies`, where `cookies[i]` denotes the number of cookies in the `ith` bag. You are also given an integer `k` that denotes the number of children to distribute **all** the bags of cookies to. All the cookies in the same bag must go to the same child and cannot be split up.
@@ -25,7 +25,7 @@ header:
 > The **unfairness** of a distribution is defined as the maximum total cookies obtained by a single child in the distribution.
 > Return _the **minimum** unfairness of all distributions_.
 
-## Basic Idea: DFS
+### Basic Idea: DFS
 A counterexample where Greedy fails can be easily constructed. We observe the constraint that `2 <= cookies.length <= 8`, hence the clue of using DFS.
 
 The idea is to iterate the `cookies`. Each time we distribute this `cookies` to any possible children, and go to the next layer of DFS.
@@ -52,19 +52,19 @@ class Solution:
         return ans
 ```
 
-### Optimise: Early Stop
+#### Optimise: Early Stop
 ```python
 if children[child_id]+cookies[i] >= ans: continue
 ```
 The `ans` is an existing local solution. So there is no point to do further DFS if the current distribution plan has a larger unfairness.
 
-### Caution: `nonlocal`
+#### Caution: `nonlocal`
 If you delete `nonlocal` in code, an error emerges: `UnboundLocalError: local variable 'ans' referenced before assignment`.
 This is because Python does not know the `ans` variable in our `searchCandies` function. It will consider it as a local variable, hence creating a new `ans` inside the function - this explains the description of this error.
 
 There are two ways to get around this. First is this `nonlocal` argument. The second is to move `ans` to the `Solution` class. i.e. define `ans` (and use it) in the form of `self.ans`.
 
-## Further Optimisation
+### Further Optimisation
 An idea is to have a better starting point. We use `heap` to formulate a *greedy* solution: Each time we assign a cookie to the child with least number of cookies. This has constant time cost (because the number of cookies smaller than 8), but will give a very nice upper bound of solution, which cuts lots of leaves in the later DFS.
 
 Simply replace the `ans = sum(cookies)` with this:
@@ -80,7 +80,7 @@ ans = max(heap)
 - `sort` is again optional, but basically costs no time.
 - This gives the fastest solution on Leetcode.s
 
-# `02` [Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/)
+## `02` [Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/)
 `Hard` `DFS` `Divide and Conquer`
 
 - Use `bitMask` to search request cases
@@ -111,7 +111,7 @@ class Solution:
         return(ans)
 ```
 
-# `03` [Buddy Strings](https://leetcode.com/problems/buddy-strings/)
+## `03` [Buddy Strings](https://leetcode.com/problems/buddy-strings/)
 `Easy` `Silly`
 
 纯笨b摆烂天把所有情况想明白就完事了没什么好说的题目😅.
@@ -141,7 +141,7 @@ class Solution:
         else:
             return False 
 ```
-# `04` [Single Number II](https://leetcode.com/problems/single-number-ii/)
+## `04` [Single Number II](https://leetcode.com/problems/single-number-ii/)
 `Medium` `Array` `Bit Manipulation`
 
 Use idea of `XOR`. The logic is a bit confusing, better take some numbers and try for yourself 🙂.
@@ -155,7 +155,7 @@ class Solution:
         return a
 ```
 
-# `05` [Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/)
+## `05` [Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/)
 `Medium` `Array` `Greedy`
 
 > Given a binary array `nums`, you should delete **one** element from it.
@@ -187,7 +187,7 @@ class Solution:
         return(max(current_max, prev_len+now_len))
 ```
 
-# `06` [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
+## `06` [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
 `Medium` `Pointer` `Array`
 
 > Given an array of positive integers `nums` and a positive integer `target`, return the minimal length of a subarray whose sum is greater than or equal to target. If there is no such subarray, return 0 instead.
@@ -210,7 +210,7 @@ class Solution:
         return(0 if ans==len(nums)+1 else ans)    
 ```
 
-# `07` [Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/)
+## `07` [Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/)
 `Medium` `Pointer` `Greedy`
 
 > A teacher is writing a test with n true/false questions, with 'T' denoting true and 'F' denoting false. He wants to confuse the students by maximizing the number of consecutive questions with the same answer (multiple trues or multiple falses in a row).
@@ -243,7 +243,7 @@ class Solution:
 今天的双周赛好水啊，就跟Leetcode的服务器一样😌。
 {: .notice--info}
 
-# `08` [Put Marbles in Bags](https://leetcode.com/problems/put-marbles-in-bags/)
+## `08` [Put Marbles in Bags](https://leetcode.com/problems/put-marbles-in-bags/)
 `Hard` `Greedy` 
 
 > You have k bags. You are given a 0-indexed integer array `weights` where `weights[i]` is the weight of the ith marble. You are also given the integer `k`.
@@ -279,7 +279,7 @@ class Solution:
         return(sum(neighbourSumWeights[-(k-1):])-sum(neighbourSumWeights[:(k-1)]))
 ```
 
-# `09` [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/)
+## `09` [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/)
 `Hard` `DP`
 
 Finally an interesting question. Good for Leetcode 😌. 
@@ -326,7 +326,7 @@ class Solution:
         return(ans)
 ```
 
-# `10` [Minium Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
+## `10` [Minium Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/)
 `Easy` `Tree`
 
 > Given a binary tree, find its minimum depth.
@@ -362,7 +362,7 @@ class Solution:
 
 ```
 
-# `11` [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree)
+## `11` [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree)
 `Medium` `Tree` `BFS`
 
 > Given the root of a binary tree, the value of a target node `target`, and an integer `k`, return an array of the values of all nodes that have a distance `k` from the target node.
@@ -399,7 +399,7 @@ class Solution:
         return(ans)
 ```
 
-# `12` [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/)
+## `12` [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/)
 `Medium` `DFS`
 
 > There is a directed graph of n nodes with each node labeled from 0 to n - 1. The graph is represented by a 0-indexed 2D integer array `graph` where `graph[i]` is an integer array of nodes adjacent to node i, meaning there is an edge from node i to each node in `graph[i]`.
@@ -427,7 +427,7 @@ class Solution:
         return(ans)
 ```
 
-# `13` [Course Schedule](https://leetcode.com/problems/course-schedule)
+## `13` [Course Schedule](https://leetcode.com/problems/course-schedule)
 `Medium` `Topological Sort` `DFS`
 
 > There are a total of `numCourses` courses you have to take, labeled from 0 to `numCourses-1`. You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you must take course `bi` first if you want to take course `ai`.
@@ -458,7 +458,7 @@ class Solution:
         return True
 ```
 
-# `14` [Longest Arithmetic Subsequence of Given Difference](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/)
+## `14` [Longest Arithmetic Subsequence of Given Difference](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/)
 `Medium` `Greedy`
 
 > Given an integer array `arr` and an integer `difference`, return the length of the longest subsequence in `arr` which is an arithmetic sequence such that the difference between adjacent elements in the subsequence equals `difference`.
@@ -483,7 +483,7 @@ class Solution:
         return ans
 ```
 
-# `15` [Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii)
+## `15` [Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii)
 `Hard` `DP`
 
 > You are given an array of events where `events[i]` = `[startDayi, endDayi, valuei]`. The ith event starts at `startDayi` and ends at `endDayi`, and if you attend this event, you will receive a value of `valuei`. You are also given an integer `k` which represents the maximum number of events you can attend.
@@ -509,7 +509,7 @@ class Solution:
         return dp(len(events)-1,k)
 ```
 
-# `16` [Smallest Sufficient Team](https://leetcode.com/problems/smallest-sufficient-team)
+## `16` [Smallest Sufficient Team](https://leetcode.com/problems/smallest-sufficient-team)
 `Hard` `Bitmask` `DFS`
 
 > In a project, you have a list of required skills `req_skills`, and a list of people. The ith person `people[i]` contains a list of skills that the person has.
@@ -526,10 +526,10 @@ class Solution:
 
 A nice heavy-coding problem I would say. Most tricky in this month so far :).
 
-## The Set Cover Problem
+### The Set Cover Problem
 The question's model is [set cover problem](https://en.wikipedia.org/wiki/Set_cover_problem), which is NP complete, hence no exact polynomial-time solutions. Appropriate [greedy algorithms](https://en.wikipedia.org/wiki/Set_cover_problem#Greedy_algorithm) can optimise the time complexity to approximately polynomial.
 
-## The Optimisation
+### The Optimisation
 Indeed, we never no if we have achieved the minimal answer until searched all possible combinations. Therefore, the key is to constrain the *possible combinations* set:
 
 1. create `skillsWho`
@@ -604,7 +604,7 @@ class Solution:
         return(ans)
 ```
 
-# `17` [Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/)
+## `17` [Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/)
 `Medium` `Linked List`
 
 > You are given two non-empty linked lists representing two non-negative integers. The most significant digit comes first and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.
@@ -638,7 +638,7 @@ class Solution:
         return toLinkedList(toInt(l1)+toInt(l2))
 ```
 
-# `18` [LRU Cache](https://leetcode.com/problems/lru-cache/)
+## `18` [LRU Cache](https://leetcode.com/problems/lru-cache/)
 `Medium` `Data Structure`
 
 > Design a data structure that follows the constraints of a [Least Recently Used (LRU) cache](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU).
@@ -676,7 +676,7 @@ class LRUCache:
         self.elementDict[key] = value
 ```
 
-# `19` [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+## `19` [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
 `Medium` `Greedy`
 
 > Given an array of intervals `intervals` where `intervals[i] = [starti, endi]`, return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
@@ -698,7 +698,7 @@ class Solution:
         return(drop)
 ```
 
-# `20` [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/)
+## `20` [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/)
 `Medium`
 
 > We are given an array `asteroids` of integers representing asteroids in a row.
@@ -726,7 +726,7 @@ class Solution:
         return asteroids[:cur]
 ```
 
-# `21` [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/)
+## `21` [Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/)
 `Medium` `DP`
 > Given an integer array `nums`, return the **number** of longest increasing subsequences.
 >
@@ -750,7 +750,7 @@ class Solution:
         return sum(count[i] for i in range(n) if f[i]==ans)
 ```
 
-# `22` [Knight Probability in Chessboard](https://leetcode.com/problems/knight-probability-in-chessboard/)
+## `22` [Knight Probability in Chessboard](https://leetcode.com/problems/knight-probability-in-chessboard/)
 `Medium`
 
 > On an n x n chessboard, a knight starts at the cell `(row, column)` and attempts to make exactly `k` moves. The rows and columns are 0-indexed, so the top-left cell is `(0, 0)`, and the bottom-right cell is `(n-1, n-1)`.
@@ -786,7 +786,7 @@ class Solution:
         return(1-MoveOffProb)
 ```
 
-# `23` [All Possible Full Binary Trees](https://leetcode.com/problems/all-possible-full-binary-trees/)
+## `23` [All Possible Full Binary Trees](https://leetcode.com/problems/all-possible-full-binary-trees/)
 `Medium` `Recursion` `BinaryTree`
 
 > Given an integer n, return a list of all possible full binary trees with `n` nodes. Each node of each tree in the answer must have `Node.val == 0`.
@@ -825,7 +825,7 @@ class Solution:
         return trees[n]
 ```
 
-# `24` [Pow(x,n)](https://leetcode.com/problems/powx-n/)
+## `24` [Pow(x,n)](https://leetcode.com/problems/powx-n/)
 `Easy` `DivideandConquer`
 
 > Implement pow(x, n), which calculates `x` raised to the power `n` (i.e., $x^n$).
@@ -847,7 +847,7 @@ class Solution:
         return self.myPow(x, n//2) * self.myPow(x, n//2) * self.myPow(x, n%2)
 ```
 
-# `25` [Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/)
+## `25` [Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/)
 `Medium` `BinarySearch`
 
 > An array `arr` is a mountain if the following properties hold:
@@ -877,7 +877,7 @@ class Solution:
                 r = mid
 ```
 
-# `26` [Minium Speed to Arrive on Time](https://leetcode.com/problems/minimum-speed-to-arrive-on-time/)
+## `26` [Minium Speed to Arrive on Time](https://leetcode.com/problems/minimum-speed-to-arrive-on-time/)
 `Medium` `BinarySearch`
 
 > You are given a floating-point number hour, representing the amount of time you have to reach the office. To commute to the office, you must take n trains in sequential order. You are also given an integer array `dist` of length `n`, where `dist[i]` describes the distance (in kilometers) of the ith train ride.
@@ -917,7 +917,7 @@ class Solution:
         return int(l)
 ```
 
-# `27` [Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/)
+## `27` [Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/)
 `Hard` `BinarySearch` `Greedy`
 
 > You have n computers. You are given the integer `n` and a 0-indexed integer array batteries where the ith battery can run a computer for `batteries[i]` minutes. You are interested in running all n computers simultaneously using the given batteries.
@@ -945,7 +945,7 @@ class Solution:
         return r
 ```
 
-# `28` [Predict the Winner](https://leetcode.com/problems/predict-the-winner/)
+## `28` [Predict the Winner](https://leetcode.com/problems/predict-the-winner/)
 `Medium` `DP` `Recursion`
 
 > You are given an integer array nums. Two players are playing a game with this array: player 1 and player 2.
@@ -975,7 +975,7 @@ class Solution:
         return search(0,len(nums)-1,0,0,True)
 ```
 
-# `29` [Soup Servings](https://leetcode.com/problems/soup-servings/)
+## `29` [Soup Servings](https://leetcode.com/problems/soup-servings/)
 `Medium` `DP`
 
 `ti mu tai chang le, bu xiang ban yun.`
@@ -999,7 +999,7 @@ class Solution:
             return dfs(n,n)
 ```
 
-# `30` [Strange Printer](https://leetcode.com/problems/strange-printer/)
+## `30` [Strange Printer](https://leetcode.com/problems/strange-printer/)
 `Hard` `DP`
 
 > There is a strange printer with the following two special properties:
@@ -1045,7 +1045,7 @@ Finished this problem at a Stabucks in Bilbao, with a broken leg. Apparently the
 {: .notice--info}
 
 
-# `31` [Minimum ASCII Delete Sum for Two Strings](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/)
+## `31` [Minimum ASCII Delete Sum for Two Strings](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/)
 `Medium` `DP`
 
 > Given two strings `s1` and `s2`, return the lowest ASCII sum of deleted characters to make two strings equal.

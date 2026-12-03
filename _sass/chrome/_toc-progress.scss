@@ -31,7 +31,7 @@
       bottom: 0;
       left: 0;
       width: 1px;
-      background: $intriguing-word-color;
+      background: $brass;
     }
   }
 }
@@ -50,8 +50,6 @@
   // Beside the text it is a rail of its own; above the text (below wide) its scroll hands back to the page.
   @include responsive-up(wide) { overscroll-behavior: contain; }
 }
-
-html.motion-off .toc__menu a { transition: none; }
 
 @include responsive-reduced-motion {
   .toc__menu a { transition: none; }
