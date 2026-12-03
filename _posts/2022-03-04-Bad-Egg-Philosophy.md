@@ -16,11 +16,11 @@ header:
 lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 ---
 
-## Bad Egg Philosophy
+# Bad Egg Philosophy
 
 > “这个鸡蛋臭了，真难吃。”
 
-### **1.**
+## **1.**
 
 泰勒斯：“臭鸡蛋的本质是水。”
 
@@ -32,7 +32,7 @@ lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 
 巴门尼德：“鸡蛋是永恒的，变臭只是幻象。”
 
-### **2.**
+## **2.**
 
 苏格拉底：“什么是鸡蛋？什么是臭？什么是难吃？”
 
@@ -40,13 +40,13 @@ lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 
 亚里士多德：“鸡蛋是实体，臭是属性；臭鸡蛋难吃，这个鸡蛋是个臭鸡蛋，所以这个鸡蛋难吃。”
 
-### **3.**
+## **3.**
 
 阿奎那：“你对臭鸡蛋难吃的认识是上帝赋予你的能力。”
 
 司各脱：“你对臭鸡蛋难吃的思考是上帝赋予你的权利。”
 
-### **4.**
+## **4.**
 
 笛卡尔：“你在思考臭鸡蛋到底难不难吃，所以你是存在的。”
 
@@ -56,7 +56,7 @@ lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 
 莱布尼茨：“你吃臭鸡蛋和你感到难吃是上帝一开始就同步好的两件事。”
 
-### **5.**
+## **5.**
 
 培根：“你吃了臭鸡蛋后感到难吃，你就获得了臭鸡蛋难吃的知识。”
 
@@ -68,7 +68,7 @@ lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 
 休谟：“即使你吃过的所有臭鸡蛋都难吃，你也不能说鸡蛋臭了就一定难吃。”
 
-### **6.**
+## **6.**
 
 康德：“我们无法完全认识臭鸡蛋的本质，我们只能通过感官认识到鸡蛋臭了之后就难吃。”
 
@@ -84,7 +84,7 @@ lang: zh # the body is Chinese (_layouts/single.html sets it on the text)
 
 ---
 
-### **附.**
+## **附.**
 
 老子：“正因为有难吃的臭鸡蛋，才知道别的鸡蛋好吃。”
 

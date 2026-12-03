@@ -44,7 +44,7 @@ I only wish to catch a glimpse of my own life, joyful or not, before it slips in
 
 ---
 
-### *With all the best, QSD*
+*With all the best, QSD*
 {: .text-right .color_light_grey_light_opacity }
 
 Mar 1, 2022

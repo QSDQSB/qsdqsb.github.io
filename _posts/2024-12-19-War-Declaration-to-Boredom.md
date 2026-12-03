@@ -84,7 +84,7 @@ lang: zh
 
 {% include proclamation/open.html kind="宣战书" by="QSD" subject="向自称「无聊」的僭主宣战" %}
 
-### Case of War
+## Case of War
 
 QSD度过了许多愉快的下午，也度过了许多只希望它们赶快过去的下午。后者往往没有发生什么不幸的事情，只是到了晚上，唯一值得高兴的事情是：这无聊的一天终于结束了。
 {: .proclamation-style}
@@ -95,7 +95,7 @@ QSD并不遗憾这些下午没有被用于更*重要*的事情。他不认为一
 
 这便是此次宣战的缘由。
 
-### The Enemy
+## The Enemy
 
 有必要明确敌人的身份。
 
@@ -117,7 +117,7 @@ QSD并不遗憾这些下午没有被用于更*重要*的事情。他不认为一
 
 QSD所反抗的，并非无聊这种感受，而是无聊开始替自己作出决定的那一刻。
 
-### Sovereignty
+## Sovereignty
 
 QSD认为，喜欢一件事情，本身就可以构成做这件事情的理由。
 
@@ -139,7 +139,7 @@ QSD认为值得。
 
 QSD可以对一些无关紧要的事情怀有极大的热情，也可以对一些公认十分精彩的事情毫无兴趣。他不打算为前者道歉，也无意为后者作出补偿。
 
-### Declaration of War
+## Declaration of War
 
 为此，QSD正式向无聊的暴政宣战。
 
@@ -222,7 +222,7 @@ He hoped tomorrow would be the same.
 
 {% include proclamation/open.html kind="A Proclamation" subject="Declaring War upon the Pretender Boredom" %}
 
-### Case of War
+## Case of War
 
 QSD has spent many enjoyable afternoons, and many others wishing they would pass more quickly. Nothing particularly unfortunate happened during the latter. It was simply that, by evening, the only thing to be pleased about was that another boring day had finally come to an end.
 {: .proclamation-style}
@@ -233,7 +233,7 @@ Of course, one may endure the present for the sake of the future. QSD has no obj
 
 Such is the case for war.
 
-### The Enemy
+## The Enemy
 
 The identity of the enemy must first be established.
 
@@ -255,7 +255,7 @@ In both circumstances, one may have an abundance of choices whilst making fewer 
 
 It is not the feeling of boredom that QSD opposes, but the moment at which Boredom begins making decisions on his behalf.
 
-### Sovereignty
+## Sovereignty
 
 QSD believes that liking something may, in itself, be sufficient reason to do it.
 
@@ -277,7 +277,7 @@ He does not wish to establish that a pleasure is worth having before permitting 
 
 QSD may be immensely enthusiastic about matters of little consequence, and thoroughly uninterested in things widely considered fascinating. He intends neither to apologise for the former nor to compensate for the latter.
 
-### Declaration of War
+## Declaration of War
 
 For these reasons, QSD hereby declares war upon the tyranny of Boredom.
 
