@@ -110,7 +110,9 @@ should change no byte is never mixed with one that changes the text.
       `jianfei-treatise`'s `@use "utilities"` loads a lower layer, and stays. **Done when** the hash is the
       same (a mixin emits nothing where it is defined, and `main.scss` already loads both pages before any
       borrower) and no file loads a file of its own layer outside its folder. Site only.
-- [ ] M07 · The layer guard: `scripts/check-sass-layers.mjs`, `npm run check:layers`, in `gate.sh`'s fast
+- [x] M07 · Done 2026-12-03: `scripts/check-sass-layers.mjs` (`check:layers`, in the fast gate, a row in
+      `CLAUDE.md`'s Guards and a line in its SCSS Authoring); the tree passes; `--self-test` refuses nine planted
+      breaches; run on the tree before M06 it names the archive's and Home's borrowings. As first written: The layer guard: `scripts/check-sass-layers.mjs`, `npm run check:layers`, in `gate.sh`'s fast
       pass. It reads each partial's `@use` lines and applies 0015 §3, naming the file, the line and the
       rule; `--self-test` plants one breach of each rule and expects each refused. A row in `CLAUDE.md`'s
       Guards table (the main session's edit). Waits on M03 and M06, so it reports nothing on its first day.

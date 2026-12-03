@@ -150,7 +150,7 @@ Four rules that bite silently:
 
 `_sass/vendor/**` is exempt from all of the above.
 
-**Sass modules, no `@import`.** A partial loads what it uses at its head (`@use "variables" as *;`, likewise `mixins`, `components`, `responsive-policy`; built-ins namespaced: `@use "sass:color";` → `color.mix()`), and `assets/css/main.scss` `@use`s it in cascade order. A missing `@use` fails the build on an undefined name.
+**Sass modules, no `@import`.** A partial loads the design layer in one line at its head, `@use "design" as *;` (`_design.scss` forwards the five), plus built-ins namespaced (`@use "sass:color";` → `color.mix()`), and `assets/css/main.scss` `@use`s it in cascade order. A partial lives in `base/`, `chrome/`, `content/` or `pages/` (a page in parts: its own folder with an `_index.scss` and a `_shared.scss` of mixins that emits nothing), and loads only the design layer, its own folder and lower layers: a mixin a second page needs moves to `_components.scss` or `_mixins.scss` (`npm run check:layers`, decision 0015). A missing `@use` fails the build on an undefined name.
 
 **Reuse before you create.** The Photobook's design is the site's canonical system. Its shared pieces (eyebrow, display title, lede, onward links, pill, quiet icon button, glass, wash, motion curves) live in `_sass/_components.scss`. A new page uses them rather than restyling its own, and adds a piece there only for a need none of them meets.
 
@@ -217,6 +217,7 @@ Mechanical checks, all scoped to **changes vs `HEAD`** — never the existing ba
 | `check-vocabulary-ratchet.py` | `check:vocabulary` | A new literal radius, curve, blur, hand-made focus ring, z-index or spaced-capital letter-spacing, or a curve that overshoots: counts against HEAD that may only fall (0002's guard) |
 | `components-scales.mjs --check` | `check:scales` | `_docs/components.md`'s Scales table parting from the scales: it is written from each step's comment in `_variables.scss` / `_tokens.scss` (`node scripts/components-scales.mjs`) |
 | `check-responsive-policy.sh` | `check:responsive-policy` | Raw breakpoints outside `_responsive-policy.scss` |
+| `check-sass-layers.mjs` | `check:layers` | A partial loading another page, or a layer above its own: a page loads the design layer (`_design.scss`), its own folder and lower layers (base → chrome/content → pages), never another page (0015 §3). `--self-test` plants each breach |
 | `check-seo-descriptions.py` | `check:seo` | Pages with no real meta description |
 | `check-image-privacy.mjs` | `check:image-privacy` | A committed picture whose EXIF says where it was taken (every tracked picture, not only changes: the backlog is nil): `images/` is served as committed, and a GPS position can name a home (fifteen did until 2026-10-10) |
 | `check-mobile-overflow.mjs` | `check:mobile-overflow` | A page wider than an iPhone in Safari's engine (WebKit at 390 and 320 px) — Chromium, and so the UI check, forgives what Safari does not. Needs a served site and `npx playwright install webkit` |
