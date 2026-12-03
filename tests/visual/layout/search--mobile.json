@@ -10,7 +10,7 @@
   "display: block | position: absolute | margin: 16px 0px | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(228, 229, 230) | overflow-x: hidden | overflow-y: hidden | visibility: visible | text-wrap: wrap | vertical-align: baseline | object-fit: fill | object-position: 50% 50% | flex-direction: row | flex-wrap: nowrap"
  ],
  "els": {
-  "div.search-content": ["0 0 390 756",0],
+  "div.search-content": ["0 0 390 754",0],
   "div.search-content::after": ["",1],
   "div.search-content > 0:div.search-content__inner-wrap": ["12 0 366 95",2],
   "div.search-content > 0:div.search-content__inner-wrap > 0:form.search-content__form": ["28 17 334 45",3],

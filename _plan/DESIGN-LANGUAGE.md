@@ -190,7 +190,8 @@ decoration.
 | Panel | 24 px, saturate 130% | Built, inherited: the specs, a sheet. Not drawn in round 2 |
 
 Nothing new is thicker than 14 px: the 26 px option was shown and passed over. One edge: a hairline
-of white at about a tenth. Over a pale sky a bar is darkened behind (`glass-bar`) so its marks keep
+of white at about a tenth; the masthead's bar draws it at 2 px (the owner, 2026-12-03, from a sheet of
+1 px as now, 1 px stronger and 2 px), as a layer that narrows with the bar when it folds to the mark. Over a pale sky a bar is darkened behind (`glass-bar`) so its marks keep
 their contrast. A cover carries a scrim and no plate (the owner, Cards: "No opaque plates, chips or
 panels over the image"); pair 10 and pick 11 chose among plates of glass and did not ask whether a
 cover takes one.

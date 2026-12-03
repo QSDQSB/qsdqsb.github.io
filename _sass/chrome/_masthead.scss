@@ -93,6 +93,7 @@ $-nav-auto-fade-duration: 0.25s;
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.16),
         0 5px 16px rgba(0, 0, 0, 0.12);
+      &::after { width: var(--nav-collapsed-width); }
     }
 
     .masthead__menu-item:not(.masthead__menu-item--brand),
@@ -179,7 +180,7 @@ $-nav-auto-fade-duration: 0.25s;
   &.is-scrolled.is-nav-expanded {
     .greedy-nav {
       background: rgba(8, 8, 10, 0.58);
-      border-color: rgba(255, 255, 255, 0.14);
+      &::after { border-color: rgba(255, 255, 255, 0.14); }
     }
   }
 }
@@ -188,6 +189,7 @@ html.is-resizing {
   .masthead {
     .masthead__menu,
     .greedy-nav,
+    .greedy-nav::after,
     .masthead__brand-group,
     .masthead__brand-name,
     .masthead__menu-item,

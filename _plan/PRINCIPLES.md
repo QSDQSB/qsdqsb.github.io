@@ -118,6 +118,10 @@ writing (least well), and the person (Home strongly, About weakly).
   ch for the reading measure; px for hairlines, the 11 px floor, radii, shadows and breakpoints; `svh`
   after a `vh` fallback for anything as tall as the screen (`dvh` only where it must follow the
   address bar). The root stays in two steps, not fluid.
+- 2026-12-03 · **The masthead's edge and the word card's at 2 px.** "The masthead menu border is very thin
+  and the right side of border can't be displayed nicely. Should we enhance to 1px or 2px? The same goes
+  for intriguing words." From a sheet at 1x of 1 px as now, 1 px stronger, and 2 px: 2 px, in the colours
+  they had. The bar's edge follows it when it folds to the mark, so the mark keeps its right side.
 - 2026-12-03 · **Simplify, unify, name well.** On the profile's place set smaller than its links
   (the theme sized every sidebar line small, then sized the links back up on the link): "that's
   precisely the reason why we should proceed simplication, unification, and good naming convention."
