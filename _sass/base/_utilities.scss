@@ -35,8 +35,7 @@ $-navicon-height: 0.25rem;
 
 .visually-hidden,
 .screen-reader-text,
-.screen-reader-text span,
-.screen-reader-shortcut {
+.screen-reader-text span {
   position: absolute;
   clip: rect(1px, 1px, 1px, 1px);
   height: 1px;
@@ -53,8 +52,7 @@ body:hover .visually-hidden button {
 
 /* screen readers */
 
-.screen-reader-text:focus,
-.screen-reader-shortcut:focus  {
+.screen-reader-text:focus {
   clip: auto;
   height: auto;
   width: auto;

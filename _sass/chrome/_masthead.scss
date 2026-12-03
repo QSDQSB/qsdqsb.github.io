@@ -204,23 +204,6 @@ html.is-resizing {
   }
 }
 
-.site-logo img {
-  max-height: 2rem;
-}
-
-
-.site-title {
-  display: flex;
-  align-self: center;
-  font-weight: bold;
-  letter-spacing: 0.02em;
-}
-
-.site-subtitle {
-  display: block;
-  font-size: $type-size-8;
-}
-
 .masthead__menu-item {
   display: flex;
   align-items: center;

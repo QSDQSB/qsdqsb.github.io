@@ -874,10 +874,6 @@ html.is-resizing {
   p {
     margin: 0 auto;
   }
-  &_read_time, &_date {
-    text-align: unset;
-    font-family: $barlow-font-family;
-  }
   .page__date {
     font-family: $barlow-font-family;
     font-size: $type-size-8;

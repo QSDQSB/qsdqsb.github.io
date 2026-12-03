@@ -128,6 +128,13 @@ should change no byte is never mixed with one that changes the text.
       more than once, moves to that file as `$-name`. `CLAUDE.md`'s SCSS Authoring and the
       `css-token-steward` skill gain the private-member line (the main session's edit). **Done when** the
       hash is the same and the single-use check reports nothing. Site only.
+- [x] M13 · Done 2026-12-03 (the owner, in session: "we should aim to trim and simplify the SCSS"): rules no
+      template, post, script or data file names, deleted: `.notice--danger`, `.screen-reader-shortcut`,
+      `.page__meta_read_time` and `_date`, `.site-title`, `.site-subtitle`, `.site-logo img`, the Google Maps
+      reset and the tarot card's `--fix`. 688 bytes off (389,684 to 388,996; 170 compressed): dead selectors
+      are not where the weight is. Kept: `.proclamation--intelligence` (a variant the include offers) and
+      `.nocturne-silence` (stage 6's dead-styles task). Proved by the UI check: the bytes change, the
+      resolved styles do not.
 - [ ] M09 · The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
       2026-12-03) of `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` and `-glass` take `--ink`, `--ink-2`,
       `--ink-3`, `--line` and `--glass`, and the alias lines go from the Photobook's head. First, find every

@@ -541,10 +541,6 @@ a.word_card--link {
     left: auto;
     right: 1.5em;
   }
-  &--fix {
-    left: auto;
-    right: auto;
-  }
   @include responsive-up(mobile) {
     display: flex;
   }
