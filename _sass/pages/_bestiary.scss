@@ -8,7 +8,7 @@
 
    The whole Bestiary is light, from its door on (the owner, 2026-11-24).
    Every page is three layers: the words and pictures, bare; under them the
-   map of the Dolomites at a quarter of its strength; under that the page's
+   map of the Dolomites at a quarter of its strength (under a fable a tenth); under that the page's
    plain paper. The door: its painting across the top dissolving into the
    paper, its name, and its fables as a list of plates. A fable: its cover
    across the top dissolving into a paper tinted by the cover. The Latin in
@@ -445,6 +445,10 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   html.motion-off & { .map-window__develop { transition: none; } }
 }
 
+// Under a fable the map is barely there, a tenth of its strength, so the story reads on the paper alone
+// and the ground round its place is felt more than seen (the owner, 2026-12-03). The door keeps its half.
+body.fable-page:not(.bestiary-door) .map-window { opacity: 0.1; }
+
 
 .fable {
   position: relative;
@@ -546,8 +550,10 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   padding: 1.4rem 0 clamp(1.5rem, 4vw, 2.5rem);
   border-top: 1px solid color-mix(in srgb, var(--fable-ink) 16%, transparent);
 
+  --line: color-mix(in srgb, var(--fable-ink) 22%, transparent); // the house's hairline at rest (onward-links), in ink on paper; the pointer draws it in the link's ink from the left
+
   a,
-  a:visited { grid-row: 1; grid-column: 2; justify-self: center; color: var(--fable-ink-2); border-bottom-color: transparent; }
+  a:visited { grid-row: 1; grid-column: 2; justify-self: center; color: var(--fable-ink-2); }
   a[rel="prev"] { grid-column: 1; justify-self: start; }
   a[rel="next"] { grid-column: 3; justify-self: end; }
   a:hover,
@@ -565,7 +571,24 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   }
 }
 
-// A small way to the door's notes, under a fable's way on.
+// Under the way on, the way to the map every story is set on: the door's compass rose, small, in the middle.
+.fable__compass {
+  margin: calc(-1 * clamp(0.5rem, 2vw, 1rem)) 0 1rem;
+  text-align: center;
+  line-height: 0;
+
+  a,
+  a:visited { display: inline-block; color: var(--fable-ink-2); transition: color $duration-base $cubic-bezier-standard; }
+  a:hover,
+  a:focus-visible { color: var(--fable-ink); }
+
+  .rose { width: auto; height: 2.75rem; color: inherit; }
+
+  @include responsive-reduced-motion { a { transition: none; } }
+  html.motion-off & { a { transition: none; } }
+}
+
+// A small way to the door's notes, under a fable's way on: the house's hairline, drawn in ink under the pointer.
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
@@ -573,7 +596,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   letter-spacing: $tracking-small;
 
   a,
-  a:visited { color: var(--fable-ink-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--fable-ink) 25%, transparent); }
+  a:visited { padding-bottom: 1px; color: var(--fable-ink-2); @include link-line(color-mix(in srgb, var(--fable-ink) 25%, transparent)); }
   a:hover,
   a:focus-visible { color: var(--fable-ink); }
 }
