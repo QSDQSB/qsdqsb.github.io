@@ -158,7 +158,6 @@
   // In the specs the mark illustrates the word under the temperature, at the label's size; the
   // temperature stays a numeral like the figures above it. (The sun keeps its diagram by the angle.)
   flex: none;
-  overflow: visible;
   .photobook-specs__weather span & { width: calc(var(--glyph-w, 1.25) * 1.7em); height: 1.7em; margin-right: 0.45em; vertical-align: -0.55em; }
   .photobook-specs__weather span & .w-ink { stroke-width: 1.3; }
 

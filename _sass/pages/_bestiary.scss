@@ -235,7 +235,6 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 
 // A compass rose (_includes/compass-rose.svg), in the page's ink on its paper.
 .rose {
-  overflow: visible;
   color: var(--fable-ink);
 
   .rose__paper { fill: var(--fable-ground); }
@@ -826,7 +825,6 @@ body.bestiary-sheet #main.atlas-plate {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
   pointer-events: none;
 
   .atlas-grat__rule { fill: none; stroke: var(--fable-ink); stroke-width: 0.75px; }
