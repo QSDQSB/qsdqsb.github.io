@@ -66,7 +66,7 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
 - [x] Q25, post-contents-above · On a phone, and on a window too narrow for the side list, the
       contents are one folded row that says how many parts; a touch opens it, and the post begins
       on the first screen. The fold is the piece the colour figure already uses (a label over a
-      hairline, `_sass/_colour.scss`, `.colour-frames__toggle`), moved to `_components.scss` on this
+      hairline, `_sass/pages/colour/`, `.colour-frames__toggle`), moved to `_components.scss` on this
       second use. The row's words are drafted and shown in the pictures. Tier 2. Built as the
       framed row the owner picked from ("13 parts +"), not the colour figure's label over a
       hairline, which is another look: so `.toc__toggle` stays its own piece until a third fold.

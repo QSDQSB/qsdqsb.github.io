@@ -96,7 +96,10 @@ should change no byte is never mixed with one that changes the text.
       run of the old file, the run stays in order (a part in two files, or the run with its neighbour),
       never moved to make a part tidy. `_docs/components.md` and the feature files follow. Waits on M01 and
       M03. **Done when** the hash is the same. Site only.
-- [ ] M05 · `_colour.scss` split into `_sass/pages/colour/`: `_palette`, `_reverie`, `_drift`, `_ridgway`,
+- [x] M05 · Done 2026-12-03: `_sass/pages/colour/` holds `_shell`, `_palette`, `_drift`, `_reverie`, `_utils`
+      (the /utils/ pages, Ridgway's among them), `_figures` (a post's column), `_motion` and `_shared`
+      (`colour-field`, used by Drift and Reverie; emits nothing), loaded by `_index.scss`; the hash is the
+      same. `_palette` stays 618 lines: it has no seam to cut on yet. As first written: `_colour.scss` split into `_sass/pages/colour/`: `_palette`, `_reverie`, `_drift`, `_ridgway`,
       `_shared`, the same way. Waits on M01 and M03. **Done when** the hash is the same. Site only.
 - [x] M06 · Done 2026-12-03, before the splits so they cut no borrowing: `photobook-inks` in `_mixins.scss`,
       `photobook-specs-band` and `colour-shade` in `_components.scss` and the catalogue; no page loads another;

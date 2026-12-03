@@ -218,7 +218,7 @@ qsd-cat::part(say) {
 }
 
 // The way back: glass, a chevron and the voyage's name, in a control's corners of 10 px (0009, pick 2;
-// Q17). The lightbox's, and the palette page's (_colour.scss), so going back looks the same wherever one is.
+// Q17). The lightbox's, and the palette page's (pages/colour/), so going back looks the same wherever one is.
 @mixin pill {
   display: inline-flex;
   align-items: center;
@@ -480,7 +480,7 @@ qsd-cat::part(say) {
 
 // A room that takes a picture's colour: its layers (the colour, softened into frosted glass) under a
 // glass that keeps the room dark, the colour glowing strongest near the middle and falling away to
-// near-black at the edges and beneath. The lightbox's, and the palette page's (_colour.scss).
+// near-black at the edges and beneath. The lightbox's, and the palette page's (pages/colour/).
 @mixin wash {
   overflow: hidden;
 
@@ -503,7 +503,7 @@ qsd-cat::part(say) {
 
 // The specs as a low band across a width, in three columns: the place and the camera; the figures in
 // one row with the film strip; the settings, flowing into as many columns as fit. Under the print in
-// the lightbox, and under a frame in a post's column (_colour.scss), which cuts the columns to its width.
+// the lightbox, and under a frame in a post's column (pages/colour/), which cuts the columns to its width.
 @mixin photobook-specs-band($columns: minmax(12rem, 1fr) minmax(0, 2.3fr) minmax(0, 1.9fr), $padding: 1rem 1.3rem) {
   .photobook-specs__inner {
     grid-template-columns: $columns;

@@ -1,7 +1,7 @@
 /**
  * Prints develop over their blurred placeholders as they arrive, instead of cutting in: each image
  * under `root` matching `selector` is held clear (`.is-developing … img:not(.is-in)`, in
- * pages/photobook/ and _colour.scss) until it has loaded, then fades in; one already in hand is shown
+ * pages/photobook/ and pages/colour/) until it has loaded, then fades in; one already in hand is shown
  * at once. The root is marked only here, so a page without its script shows every image straight
  * away. Images added later (the book's sheet, a page drawing its cards from data) develop the same way.
  *
@@ -12,7 +12,7 @@ export function develop(root, selector) {
   const show = (img) => img.classList.add('is-in');
   const watch = (img) => {
     if (img.complete && img.naturalWidth) show(img);
-    // One that cannot be had is marked lost, and hidden over its placeholder (_colour.scss): WebKit
+    // One that cannot be had is marked lost, and hidden over its placeholder (pages/colour/): WebKit
     // would draw its broken-image mark there.
     else { img.addEventListener('load', () => show(img), { once: true }); img.addEventListener('error', () => { img.classList.add('is-lost'); show(img); }, { once: true }); }
   };

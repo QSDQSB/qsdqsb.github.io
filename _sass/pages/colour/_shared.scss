@@ -1,0 +1,14 @@
+@use "design" as *;
+
+// The mixins more than one colour page uses. Emits nothing.
+// A colour field (Reverie's opening, Drift's colour stop, the lightbox's painted frame): the colour's
+// dye across it, ivory words upon it, the foot shaded as a light colour needs. The wall's relief is
+// each field's own (Reverie's waits for its colour).
+@mixin colour-field {
+  color: $lighter-gray;
+  text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
+
+  &::before { @include colour-shade; }
+
+  > .colour-vat { position: absolute; inset: 0; width: 100%; height: 100%; }
+}

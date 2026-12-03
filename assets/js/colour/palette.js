@@ -145,7 +145,7 @@ async function main() {
       document.startViewTransition(() => { redraw(); named(true); }).finished.finally(() => named(false));
     };
     // From a frame's bar in the book: the voyage's title and palette first, then down to that frame,
-    // held in a ring for a moment (_colour.scss).
+    // held in a ring for a moment (pages/colour/).
     const from = at && glide && document.getElementById(`f-${at}`);
     // Arrived: the address no longer asks for the glide (Back to it finds the page where it was left).
     if (at) history.replaceState(history.state, '', location.pathname + location.hash);
@@ -370,7 +370,7 @@ async function main() {
   };
   setFolded(store.get('palette-voyages') === 'folded');
   menuButton.addEventListener('click', () => openMenu(!menu.classList.contains('is-open')));
-  // Folding changes the layout once (the list's words fade, _colour.scss), rather than laying the page
+  // Folding changes the layout once (the list's words fade, pages/colour/), rather than laying the page
   // out again every frame.
   const toggleFold = () => setFolded(!root.classList.contains('is-folded'));
   fold.addEventListener('click', () => (sheet.matches ? openMenu(false) : toggleFold()));
