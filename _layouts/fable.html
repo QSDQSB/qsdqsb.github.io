@@ -40,6 +40,10 @@ layout: default
       <a href="{{ '/bestiary/' | relative_url }}">The Bestiary</a>
       {%- if next %}<a href="{{ next.url | relative_url }}" rel="next">{{ next.title }}<span aria-hidden="true"> ›</span></a>{% endif %}
     </nav>
+    {%- assign atlas = site.pages | where: "atlas_sheet", true | first %}
+    {%- if atlas %}
+    <p class="fable__compass"><a href="{{ atlas.url | relative_url }}" aria-label="{{ atlas.link_title | default: atlas.title }}">{% include compass-rose.svg %}</a></p>{% comment %} under the Bestiary, the way to the map every story is set on, as the door's list closes with it {% endcomment %}
+    {%- endif %}
     <p class="fable__notes"><a href="{{ '/bestiary/#notes' | relative_url }}">Notes</a></p>{% comment %} what is real and invented, and the map's credits, in the door's notes {% endcomment %}
     {%- if page.subscribe != false %}{% include subscribe.html %}{% endif %}
   </article>

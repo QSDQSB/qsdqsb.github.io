@@ -17,6 +17,13 @@
   display: none;
 }
 
+// Before the script, the panel in the reader's language where the block has one (the head's data-read:
+// their remembered choice, else their device's), so the other text is never painted first.
+@each $code in (en, zh, fr) {
+  html[data-read="#{$code}"] [data-bilingual]:not(.is-bilingual-enhanced):has(> [data-bilingual-lang][lang="#{$code}"]) > [data-bilingual-lang] { display: none; }
+  html[data-read="#{$code}"] [data-bilingual]:not(.is-bilingual-enhanced):has(> [data-bilingual-lang][lang="#{$code}"]) > [data-bilingual-lang][lang="#{$code}"] { display: block; }
+}
+
 [data-bilingual].is-bilingual-enhanced {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
