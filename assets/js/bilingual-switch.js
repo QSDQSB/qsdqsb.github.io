@@ -10,6 +10,7 @@
 (function() {
   "use strict";
 
+  // The key, the cookie and the codes are read again in the head, before the first paint (_includes/head.html): change both.
   var STORAGE_KEY = "qsd:bilingual:preferred-language";
   var COOKIE_KEY = "qsd_bilingual_language";
   var COOKIE_DAYS = 365;
