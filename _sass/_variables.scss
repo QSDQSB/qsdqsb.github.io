@@ -17,7 +17,6 @@
 $han-serif                  : "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", "SimSun", "Noto Serif SC";
 $global-font-family         : "Playfair Display", $han-serif, ".SFNSText-Regular", "San Francisco", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
 $barlow-font-family         : "Barlow", ".SFNSText-Regular", "San Francisco", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
-$sans-serif                 : $global-font-family; // shortcut: the old name, kept for _home.scss's four uses (Home's batch); delete once they move
 $monospace                  : "Monaco", ui-monospace, Menlo, Consolas, "Lucida Console", monospace; // ui-monospace: SF Mono on an iPhone
 $didot-family              : "Didot", "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;
 $cmu-serif-family           : "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;

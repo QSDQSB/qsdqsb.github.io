@@ -295,7 +295,7 @@ body.layout--home {
   .ln:nth-child(3) > span { animation-delay: 0.66s; }
 
   /* Playfair Display for the initials (reads as a monogram); Didot for the rest. */
-  .home__wm-qsd { font-family: $sans-serif; }
+  .home__wm-qsd { font-family: $global-font-family; }
 
   .gold {
     color: $intriguing-word-color;
@@ -612,8 +612,8 @@ body.layout--home { padding-bottom: 0; }
 .door__fig { font: 400 2.1rem/1 $didot-family; color: rgba($primary-color, 0.92); transition: color $duration-slow $cubic-bezier-smooth; }
 .door__unit { @include eyebrow; color: rgba($primary-color, 0.55); }
 .door__text { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
-.door__title { font-family: $sans-serif; font-weight: 700; font-size: clamp(min(1.9rem, 4.2svh), min(4.4vw, 6vh), 3.4rem); line-height: 1; letter-spacing: -0.01em; color: $primary-color; transition: color $duration-slow $cubic-bezier-smooth; }
-.door__desc { font-family: $sans-serif; font-size: 1rem; line-height: min(1.5em, 3.4svh); color: rgba($primary-color, 0.64); transition: color $duration-slow $cubic-bezier-smooth; }
+.door__title { font-family: $global-font-family; font-weight: 700; font-size: clamp(min(1.9rem, 4.2svh), min(4.4vw, 6vh), 3.4rem); line-height: 1; letter-spacing: -0.01em; color: $primary-color; transition: color $duration-slow $cubic-bezier-smooth; }
+.door__desc { font-family: $global-font-family; font-size: 1rem; line-height: min(1.5em, 3.4svh); color: rgba($primary-color, 0.64); transition: color $duration-slow $cubic-bezier-smooth; }
 
 /* hover: the row brightens where it stands and the others dim — no underline, no link-blue */
 .home__doors:hover .door { opacity: 0.4; }
@@ -745,7 +745,7 @@ body.layout--home { padding-bottom: 0; }
 .wn-body { position: relative; display: flex; flex-direction: column; }
 // A card's title in the voyage cards' own face, Playfair bold (the owner, 2026-10-17); Didot is for the Reverie's hex alone.
 .wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: $type-prose; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
-.wn-ex { display: none; font-family: $sans-serif; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
+.wn-ex { display: none; font-family: $global-font-family; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
 
 /* 1 — feature: large, left, two rows; its shape the rows' (about 3:2). */
 .wn-card--1 {
