@@ -90,6 +90,10 @@ Desktop is the primary baseline; every change must also work at mobile-small. An
 
 → `responsive-layout-auditor` skill; `npm run check:responsive-policy`.
 
+## Worktrees Are Temporary
+
+A worktree (an agent's `isolation: "worktree"`, a prototype, a side branch under `.claude/worktrees/`) costs hundreds of MB and lives only as long as its work. When that work finishes (a prototype shot, a choice picked, a pull request opened, an agent's run returned), tell the owner it ends one of two ways, **commit it to a branch** or **remove it**, and do as they say. Remove one you made yourself once its branch holds everything it needs. A branch outlives its worktree; uncommitted edits do not. Before removing, check `git -C <wt> status --porcelain`: treat a check that errors the same as a dirty tree.
+
 ## Decision Confidence
 
 For material implementation choices (architecture, visual system, token structure): if confidence is below ~90%, present the decision with rationale and tradeoffs and get explicit approval before changing files. The point isn't ceremony — it's catching the cases where you're about to commit a structural decision that the user would have made differently.

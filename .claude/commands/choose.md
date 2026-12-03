@@ -28,8 +28,9 @@ the prototypes or describe the options; they open one page and pick.
    `_plan/hub.json`.
 7. **Queue it**: `node scripts/plan.mjs ask "<the question>" --body "<two lines and the link>" --option "A: …" --option "B*: …"`.
    A choice that matters beyond itself also gets a file in `_plan/studies/`.
-8. Tell the owner in two lines: the question, the link. Keep the worktrees until they pick.
+8. Tell the owner in two lines: the question, the link. Keep the worktrees until they pick, and
+   tell them each one then ends committed to a branch or removed (CLAUDE.md, Worktrees Are Temporary).
 
 When the pick comes back (read `picks/<id>` from the page with ArtifactData): record it, build the
-chosen option properly through `npm run gate:full` and the `site-reviewer` agent, remove the other
-worktrees, move the queue entry to **Answered**.
+chosen option properly through `npm run gate:full` and the `site-reviewer` agent, remove every
+option's worktree (the chosen one too, once its work is on a branch), move the queue entry to **Answered**.
