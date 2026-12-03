@@ -10,7 +10,7 @@
     right: 0;
     width: auto;
     max-height: $height;
-    border-radius: $radius-card $radius-card 0 0; // a panel's corner (the owner, 2026-12-02)
+    border-radius: $radius-soft $radius-soft 0 0; // a panel's corner (the owner, 2026-12-02)
     transform: translateY(100%);
     --sheet: 1;   // lightbox.js leaves a sheet where it is (placeSpecs)
   }

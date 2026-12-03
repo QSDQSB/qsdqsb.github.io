@@ -82,7 +82,7 @@ select {
   color: $text-color;
   background-color: #000;
   border: 1px solid color.mix(#000, #fff, 80%);
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   box-shadow: $shadow-hair;
 
   &:hover {

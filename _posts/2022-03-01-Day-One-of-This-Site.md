@@ -48,7 +48,7 @@ I only wish to catch a glimpse of my own life, joyful or not, before it slips in
 {: .text-right .faint }
 
 Mar 1, 2022
-{: .sign-off .faint }
+{: .sign-off .sign-off--date .faint }
 
 <div style="height: 8em;"></div>
 

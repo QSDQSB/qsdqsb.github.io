@@ -137,12 +137,12 @@ $-nav-overflow-icon-height: 1.5px;
   gap: $nav-shell-gap;
   padding: 0.16rem $nav-shell-padding-x;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: rgba(10, 10, 12, 0.44);
   box-shadow: $shadow-soft;
   @include backdrop-blur(blur(18px) saturate(140%));
   overflow: hidden;
-  clip-path: inset(0 0 0 0 round $radius-card);
+  clip-path: inset(0 0 0 0 round $radius-soft);
   transform-origin: left center;
   transition:
     background-color 0.35s $cubic-bezier-smooth,
@@ -171,7 +171,7 @@ $-nav-overflow-icon-height: 1.5px;
     font-weight: 700; // a room is as strong as the site's name
     text-decoration: none;
     background-image: none; // a room answers with its fill; "here" is its own hairline (below)
-    border-radius: $radius-card;
+    border-radius: $radius-soft;
     position: relative;
     z-index: 1;
     // Under the pointer a room answers in place: a soft, still fill.
@@ -322,7 +322,7 @@ $-nav-overflow-icon-height: 1.5px;
     margin-top: 0.4rem;
     padding: 0.16rem $nav-shell-padding-x;
     border: 1px solid var(--glass-edge);
-    border-radius: $radius-card;
+    border-radius: $radius-soft;
     background: rgba(10, 10, 12, 0.82);
     box-shadow: $shadow-soft;
     opacity: 0;
@@ -415,7 +415,7 @@ $-nav-overflow-icon-height: 1.5px;
   font-family: $barlow-font-family;
   color: $light-gray;
   border: 1px solid $border-color;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
 
   .nav__title {
     margin: 0;
@@ -439,7 +439,7 @@ $-nav-overflow-icon-height: 1.5px;
   width: 100%;
   padding: 0.5rem 0.7rem;
   border: 0;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: none;
   color: inherit;
   font: inherit;

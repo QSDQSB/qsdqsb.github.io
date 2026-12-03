@@ -15,7 +15,7 @@ This site has historical drift in the other direction — the latter half of `_v
 
 ## What to do when a theme value enters a component file
 
-1. **Does an existing token already cover it?** Grep `_sass/_variables.scss` for the value or its near-neighbours. The shared scales (`$type-size-*`, `$small`/`$medium`/etc breakpoints, `$global-transition-time`, the surface colours, `$radius-card`) cover most cases.
+1. **Does an existing token already cover it?** Grep `_sass/_variables.scss` for the value or its near-neighbours. The shared scales (`$type-size-*`, `$small`/`$medium`/etc breakpoints, `$global-transition-time`, the surface colours, `$radius-soft`) cover most cases.
 2. **If yes — use the token.** Replace the literal.
 3. **If no — leave the value inline at the callsite.** Don't preemptively create a token. Single-use literals are not a violation; single-use *variables* are.
 4. **Promote later, only when the value gets used a second time.** When that happens, choose a name that encodes the *role*, not the *value* (e.g. `$shadow-floating`, not `$shadow-rgba-022`).
@@ -49,7 +49,7 @@ parallel one-offs:
   `$body-color`, `$background-color`.
 - **Shadows** — `$shadow-hair`, `$shadow-soft`, `$shadow-floating`,
   `$box-shadow-fancy`.
-- **Radius** — `$radius-card`.
+- **Radius** — `$radius-soft`.
 
 Prefer arithmetic over a new token when the value is a multiple of an existing
 one: `$global-transition-time * 2`, not a new variable.

@@ -116,7 +116,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   padding: 0.2rem 0.3rem 0.2rem 0.9rem;
   cursor: auto;
   border: 1px solid var(--subscribe-field-edge, rgba(255, 255, 255, 0.12));
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: rgba(255, 255, 255, 0.05);
 
   // The field clears its own outline and border, so the frame carries the ring.
@@ -169,7 +169,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   /* The primary action carries a low brass fill at rest so the eye lands on it
      — the one lifted element in an otherwise restrained card. */
   border: 1px solid rgba($brass, 0.5);
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: rgba($brass, 0.1);
   cursor: pointer;
   font-family: $barlow-font-family;

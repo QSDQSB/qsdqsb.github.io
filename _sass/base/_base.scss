@@ -177,10 +177,10 @@ blockquote {
 
 /* code */
 
-tt, code, kbd, samp, pre {
-  font-family: $monospace;
-  font-size: $type-text;
-}
+// Code follows the size of the text it stands in. Monaco's lowercase stands 6% taller than Playfair's
+// and Barlow's: at 0.94em its x-height meets theirs.
+tt, code, kbd, samp, pre { font-family: $monospace; }
+tt, code, kbd, samp { font-size: 0.94em; }
 
 pre {
   overflow-x: auto; /* add scrollbars to wide code blocks*/
@@ -199,10 +199,9 @@ figcaption > code,
 td > code {
   margin: 0 0.2rem;
   color: var(--ink); // ink in a hairline: brass is the one accent
-  font-size: $type-text;
   background: $code-background-color;
   border: 1px solid var(--line);
-  border-radius: $radius-card * 0.5;
+  border-radius: $radius-soft * 0.5;
 
   &:before, &:after {
     letter-spacing: -0.2em;

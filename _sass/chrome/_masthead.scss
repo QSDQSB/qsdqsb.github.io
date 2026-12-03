@@ -89,7 +89,7 @@ $-nav-auto-fade-duration: 0.25s;
   &.is-nav-collapsed {
     .greedy-nav {
       transform: translate3d(0, -0.08rem, 0) scale(0.985);
-      clip-path: inset(0 calc(100% - var(--nav-collapsed-width)) 0 0 round $radius-card);
+      clip-path: inset(0 calc(100% - var(--nav-collapsed-width)) 0 0 round $radius-soft);
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.16),
         0 5px 16px rgba(0, 0, 0, 0.12);
@@ -118,7 +118,7 @@ $-nav-auto-fade-duration: 0.25s;
 
   &.is-nav-expanded {
     .greedy-nav {
-      clip-path: inset(0 0 0 0 round $radius-card);
+      clip-path: inset(0 0 0 0 round $radius-soft);
       transform: translate3d(0, 0, 0) scale(1);
       box-shadow: $shadow-floating;
     }
@@ -148,7 +148,7 @@ $-nav-auto-fade-duration: 0.25s;
     .greedy-nav {
       opacity: 0;
       transform: translate3d(0, -0.95rem, 0) scale(0.92);
-      clip-path: inset(0 100% 0 0 round $radius-card);
+      clip-path: inset(0 100% 0 0 round $radius-soft);
       box-shadow: none;
       pointer-events: none;
     }
@@ -258,7 +258,7 @@ html.is-resizing {
   width: $nav-brand-logo-shell-size;
   height: $nav-brand-logo-shell-size;
   margin: 0;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   color: $primary-color;
   transition: background-color $duration-base $cubic-bezier-smooth;
 
@@ -276,7 +276,7 @@ html.is-resizing {
   flex: 0 0 $nav-brand-logo-shell-size;
   width: $nav-brand-logo-shell-size;
   height: $nav-brand-logo-shell-size;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
 }
 
 .masthead__brand-mark {

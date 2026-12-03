@@ -452,7 +452,7 @@ body.essay .page__content {
     border-bottom: 1px dotted $border-color;
   }
 
-  p, li, dl {
+  p, li, dl, pre {
     font-size: $type-prose;
   }
 
@@ -838,7 +838,7 @@ html.is-resizing {
   z-index: 5;
   opacity: 0;
   transform: translate3d(0, $hero-caption-reveal-offset-y, 0);
-  border-radius: $radius-card 0 $radius-card 0;
+  border-radius: $radius-soft 0 $radius-soft 0;
   -webkit-animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
           animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
   -webkit-animation-delay: 0.5s;
@@ -1031,7 +1031,7 @@ body.collection--posts .page__ending {
   justify-items: center;
   gap: 0.7rem;
   padding: 0.3rem 0.6rem;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   text-decoration: none;
 
   &:hover .site-colophon__line,

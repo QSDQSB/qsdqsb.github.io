@@ -31,7 +31,7 @@
   top: 0;
   padding: 0.38rem 0.62rem;
   border: 1px solid var(--glass-edge);
-  border-radius: $radius-card; // a control's corner, as the tools it names (the owner, 2026-12-02)
+  border-radius: $radius-soft; // a control's corner, as the tools it names (the owner, 2026-12-02)
   @include dark-glass-fill;
   color: var(--ink);
   font: 500 list.slash($type-label, 1) $barlow-font-family;

@@ -12,7 +12,7 @@ description: Cleanup workflow for CSS/SCSS entropy in the `_sass/` tree — inli
 **Primary target — single-use variables.** Variables defined in `_variables.scss` (or any `_sass/*.scss` partial) that are referenced in exactly one selector in one file. These are the bulk of the entropy. Inline them at the callsite and remove the variable definition.
 
 **Secondary targets:**
-- Near-identical variables encoding the same intent (`$radius-card: 8px` vs `$panel-radius: 8px`) — collapse to one canonical name.
+- Near-identical variables encoding the same intent (`$radius-soft: 8px` vs `$panel-radius: 8px`) — collapse to one canonical name.
 - Repeated literal values across multiple files that should share a token — promote into the global scale.
 - Magic numbers that map cleanly to an existing scale (`$type-size-*`, breakpoint scale, `$global-transition-time`, etc.) — use the scale.
 - Variables defined but never referenced — delete.

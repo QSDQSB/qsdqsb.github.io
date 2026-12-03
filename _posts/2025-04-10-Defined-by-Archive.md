@@ -260,7 +260,7 @@ This frightens me and steadies me in equal measure, and I have stopped trying to
 <div style="height: 2.5em;"></div>
 
 <p style="font-size: 1.15em; line-height: 1.9em; letter-spacing: 0.02em;">In the echo of all unwritten words,<br>QSD, QSB, <span style="color: #d0d0d0;">and the once beloved QXD</span><br>April 1, 2026</p>
-{: .sign-off}
+{: .sign-off .sign-off--date}
 
 {% include qsd-emblem-horizontal-rule.html %}
 

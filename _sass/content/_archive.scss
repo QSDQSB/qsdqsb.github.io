@@ -94,7 +94,7 @@
 }
 
 .archive__item-teaser {
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   overflow: hidden;
   img {
     width: 100%;
@@ -505,7 +505,7 @@ a.word-card--link {
   width: 7.5em;
   padding: 8px;
   opacity: 0;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   @include backdrop-blur(blur(8px));
   background: rgba(4, 4, 4, 0.23);
   border: 1px solid rgba(245, 202, 179, 0.2);

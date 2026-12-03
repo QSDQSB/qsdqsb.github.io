@@ -15,10 +15,12 @@
   width: auto;
   align-self: flex-start;
   transform: translate3d(0, 0 , 0);
-  border-radius: $radius-card*2;
+  border-radius: $radius-soft*2;
   @include clearfix();
   margin-bottom: 1rem;
   margin-right: 0;
+  font-size: $type-text;
+  line-height: 1.3;
 
   h2, h3, h4, h5, h6 {
     margin-bottom: 0.25rem;
@@ -27,11 +29,6 @@
 
   h3, h4 {
     font-size: $type-prose;
-  }
-
-  p, li {
-    font-size: $type-text;
-    line-height: 1.3;
   }
 
   img {
@@ -210,6 +207,7 @@
   text-align: center;
   cursor: default;
   font-weight: 400;
+  line-height: 1.3;
   @include responsive-up(wide) {
     display: block;
     margin-top: 8px;
@@ -243,8 +241,9 @@
   margin-top: 10px;
   padding: 5px;
   list-style-type: none;
+  font-size: $type-body; // the profile's own size; its lines and links take it
   border: 1px solid $border-color;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   box-shadow: 0 0 10px rgba(rgb(30, 23, 23), 0.25);
   cursor: default;
   transition: $transition-settle;
@@ -293,12 +292,10 @@
     }
   }
 
-  // Each line spaced and sized on itself, so one that is not a link (the place) sits as the links do.
   li {
     margin-bottom: 5px;
     padding-block: 2px;
     white-space: nowrap;
-    font-size: $type-body;
   }
 
   a {

@@ -33,7 +33,7 @@
   border: 1px solid var(--line);
   max-width: 90%;
 
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
 
   /* Kramdown's `{: .notice}` lands on a <p>, and inside .page__content the
      theme's `p` rules (0,1,1) outrank a bare class. Restate the contested

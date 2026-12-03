@@ -221,7 +221,7 @@ qsd-cat::part(say) {
   min-height: 40px; // the round tools' height, beside which it stands in the lightbox (and a finger's size)
   padding: 0.36rem 0.8rem 0.36rem 0.6rem;
   border: 1px solid var(--glass-edge);
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
@@ -254,7 +254,7 @@ qsd-cat::part(say) {
   place-items: center;
   padding: 0;
   border: 1px solid var(--glass-edge);
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: var(--photobook-button);
   @include backdrop-blur($glass-blur);
   color: $primary-color;
@@ -292,7 +292,7 @@ qsd-cat::part(say) {
   min-height: $size;
   padding: 0;
   border: 0;
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: none;
   color: var(--ink-3);
   text-decoration: none;
@@ -347,7 +347,7 @@ qsd-cat::part(say) {
   min-height: 2.5rem;
   padding: 0.55em 1.1em;
   border: 1px solid if(sass($quiet): transparent; else: var(--glass-edge));
-  border-radius: $radius-card;
+  border-radius: $radius-soft;
   background: if(sass($quiet): transparent; else: var(--control));
   color: if(sass($quiet): var(--ink-2); else: var(--ink));
   font: 500 list.slash($type-text, 1.2) $barlow-font-family;
@@ -377,7 +377,7 @@ qsd-cat::part(say) {
 @mixin card($large: false) {
   display: block;
   overflow: hidden;
-  border-radius: if(sass($large): $radius-large; else: $radius-card);
+  border-radius: if(sass($large): $radius-large; else: $radius-soft);
   box-shadow: $shadow-rest;
   transition: transform $duration-base $cubic-bezier-standard, box-shadow $duration-base $cubic-bezier-standard;
 

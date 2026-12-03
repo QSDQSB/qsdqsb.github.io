@@ -52,11 +52,11 @@ $code-background-color      : #21212120;
 $text-color                 : $lighter-gray;
 $border-color               : $darker-gray;
 $primary-color              : #E6EEE8;
-$brass-lit                   : hsl(29, 65%, 70%); // the warm brass: a thing that is on (a tool switched on, the rail's tick)
+$brass-lit                  : hsl(29, 65%, 70%); // the warm brass: a thing that is on (a tool switched on, the rail's tick)
 $danger-color               : #a74f4c;
 
 /* brands */
-$brass    : #c3b498; // the pale brass: lines, rings and links
+$brass                     : #c3b498; // the pale brass: lines, rings and links
 $photobook-gold           : rgba(229, 207, 169, 0.85); // the sun's gold: a frame's sun and golden hour, in the book and in a colour figure
 
 /* links */
@@ -86,9 +86,9 @@ $right-sidebar-width: 15rem !default;
    ========================================================================== */
 
 
-$radius-card: 10px; // @keep — a scale step (0009, pick 2): a control, a card, a panel
+$radius-soft: 10px; // @keep — a scale step (0009, pick 2): a control, a card, a panel
 // The scales the owner's amounts set (decisions/0009, amending 0002). A step is a step whether one
-// rule or ten use it, so each is kept. Corners: a control, a card and a panel are $radius-card
+// rule or ten use it, so each is kept. Corners: a control, a card and a panel are $radius-soft
 // (10 px); a card that is itself the scene is large. A print is square; a picture inside an article
 // is 8 px; a pill and a circle are dots and discs, not a control's shape. The controls still built so
 // (the nav buttons, the quiet icon button) wait for the corner sorting (0009, "Not settled").
