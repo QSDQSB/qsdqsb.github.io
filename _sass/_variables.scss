@@ -11,18 +11,19 @@
    name each. A Chinese character beside the serif is drawn in Song where the device has it, before
    any system sans; beside Barlow it keeps the system's sans. No Roboto: it is never loaded (audit C10). */
 // Beside Playfair's Latin, Chinese falls to a Song face (the same thin horizontals and wedged ends),
-// not to the system's sans: the device's own where it has one (Songti on a Mac, Source Han or Noto
-// Serif CJK on many phones, SimSun on Windows), else the slices of Noto Serif SC the site carries
-// (_noto-serif-sc.scss; an iPhone lets a page use no Songti of its own).
-$han-serif                  : "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", "SimSun", "Noto Serif SC";
+// not to the system's sans: FandolSong, in the slices the site carries (_fandol-song.scss), on every
+// device alike; behind it the device's own (Songti on a Mac, Source Han or Noto Serif CJK on many
+// phones, SimSun on Windows), and last the slices of Noto Serif SC, for a character Fandol's are not
+// yet cut for (_noto-serif-sc.scss).
+$han-serif                  : "FandolSong", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", "SimSun", "Noto Serif SC";
 $global-font-family         : "Playfair Display", $han-serif, ".SFNSText-Regular", "San Francisco", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
 $barlow-font-family         : "Barlow", ".SFNSText-Regular", "San Francisco", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
 $sans-serif                 : $global-font-family; // shortcut: the old name, kept for _home.scss's four uses (Home's batch); delete once they move
 $monospace                  : "Monaco", ui-monospace, Menlo, Consolas, "Lucida Console", monospace; // ui-monospace: SF Mono on an iPhone
-$didot-family              : "Didot", "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;
-$cmu-serif-family           : "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;
+$didot-family              : "Didot", "CMU Serif", "Playfair Display", "FandolSong", "Songti SC", "STSong", serif;
+$cmu-serif-family           : "CMU Serif", "Playfair Display", "FandolSong", "Songti SC", "STSong", serif;
 $fa-font-path               : "../fonts"; // the self-hosted faces (_custom.scss, _noto-serif-sc.scss, _screenplay.scss)
-$line-serif-family          : "Playfair Display", "Songti SC", "STSong", serif; // a post's or voyage's line: its Chinese in Song, not the system sans
+$line-serif-family          : "Playfair Display", "FandolSong", "Songti SC", "STSong", serif; // a post's or voyage's line: its Chinese in Song, not the system sans
 
 /* type scale — rem-based (root-relative), so sizes never compound through
    nesting. Root font-size is 16px on mobile / 18px from tablet up (see

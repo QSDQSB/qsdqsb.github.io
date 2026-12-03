@@ -23,13 +23,14 @@
 @use "chrome/search";
 @use "chrome/bilingual-switch";
 @use "base/custom";
-// Noto Serif SC (Google's release of Source Han Serif, OFL 1.1): a Song face for Chinese beside
-// Playfair on a device with no serif Chinese of its own a page may use (an iPhone, most Android
-// phones). The characters the site's text uses and no others, in slices of about 60, each asked for
-// by the characters it holds, so a page fetches only the slices it draws (scripts/essay-font.py cuts
-// them and writes the rules; the gate checks they still cover the text). Only a stack that names it
-// after the device's own Song faces asks for it ($global-font-family; _bestiary.scss), so a Mac, or a
-// phone with Source Han Serif, never fetches it.
+// FandolSong (the CTeX community's Song, GPL 3 with the font exception): the Song face for Chinese
+// beside Playfair, the same on every device, first in each stack that sets Chinese in Song
+// ($han-serif; _bestiary.scss). Noto Serif SC (Google's release of Source Han Serif, OFL 1.1) stays
+// last in those stacks, behind the device's own Song faces, for a character Fandol's slices are not
+// yet cut for. Each holds the characters the site's text uses and no others, in slices of about 60,
+// each asked for by the characters it holds, so a page fetches only the slices it draws
+// (scripts/essay-font.py cuts them and writes the rules; the gate checks they still cover the text).
+@use "base/fandol-song";
 @use "base/noto-serif-sc";
 @use "content/syntax";
 @use "content/code-copy";

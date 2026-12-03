@@ -18,9 +18,9 @@
    ========================================================================== */
 
 // The faces a fable's two languages are read in: Playfair for the Latin, and for the Chinese the
-// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_noto-serif-sc.scss).
+// subset of FandolSong the site carries (_fandol-song.scss), else the device's own Song, else Noto Serif SC's.
 @mixin bestiary-reading-face {
-  font-family: "Playfair Display", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-family: "Playfair Display", "FandolSong", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   font-variant-numeric: lining-nums;
 }
 
@@ -195,7 +195,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   grid-area: zh;
   align-self: start;
   margin-top: 0.4rem;
-  font: 400 0.95rem/1.4 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font: 400 0.95rem/1.4 "FandolSong", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   letter-spacing: 0.08em;
   color: var(--fable-ink-2);
 }
@@ -478,7 +478,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 // it stands on the centre.
 .fable__zh {
   margin: 0.7rem -0.2em 0 0;
-  font: 400 1.3rem/1.5 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font: 400 1.3rem/1.5 "FandolSong", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   letter-spacing: 0.2em;
   color: var(--fable-ink-2);
 }
@@ -532,7 +532,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
     box-shadow: none;
 
     &:hover { background: none; color: var(--fable-ink); }
-    &[lang="zh"] { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; font-size: 14px; letter-spacing: 0; } // a Song glyph at 11px is a smudge
+    &[lang="zh"] { font-family: "FandolSong", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; font-size: 14px; letter-spacing: 0; } // a Song glyph at 11px is a smudge
   }
 
   .bilingual-switch__button.is-active {
@@ -653,7 +653,7 @@ body.bestiary-sheet #main.atlas-plate {
 
   p {
     margin: 0.2rem 0 0;
-    font: 400 0.8rem/1.3 "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+    font: 400 0.8rem/1.3 "FandolSong", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
     letter-spacing: 0.3em;
     color: var(--fable-ink-2);
   }
