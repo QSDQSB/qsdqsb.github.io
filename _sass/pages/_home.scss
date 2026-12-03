@@ -548,7 +548,7 @@ body.layout--home { padding-bottom: 0; }
 // The board's height follows its width (each tile of a set shape): on a shorter window it is drawn
 // smaller, whole, rather than scrolled inside its panel.
 @include responsive-up(tablet-wide) {
-  .home__panel--new .home__panel-body > .home__whatsnew { max-width: string.unquote("min(1600px, calc((100svh - 17.5rem) * 1.75))"); } // the panel's room, less the ways up and on
+  .home__panel--new .home__panel-body > .home__whatsnew { max-width: string.unquote("min(1600px, calc((100svh - 17.5rem * var(--wn-k)) * 1.75))"); } // the panel's room, less the ways up and on
 }
 /* the panel owns the vertical rhythm now — drop the sections' own block padding */
 .home__panel .home__index,
@@ -714,7 +714,18 @@ body.layout--home { padding-bottom: 0; }
    different sizes, each of a set shape, so the board is as tall as its width makes it
    (never stretched to the screen; the panel scrolls a board taller than it). Wider
    than the site's measure: a board wants the room. */
-.home__whatsnew { padding: clamp(2rem, 5vh, 4rem) 0 clamp(2rem, 5vh, 4rem); }
+// The board keeps the size it was drawn at when the root was 18 px above a phone: its lengths are that
+// drawing's, times the root's change (1 below 768 px, where the root did not move).
+@function -wn($v) { @return calc(#{$v} * var(--wn-k)); }
+.home__whatsnew {
+  --wn-k: 1;
+  font-size: -wn(1rem);
+  padding: clamp(2rem, 5vh, 4rem) 0 clamp(2rem, 5vh, 4rem);
+  @include responsive-up(tablet) { --wn-k: calc(18 / 17); }
+}
+// The shared head and labels, at the board's size too.
+.home__whatsnew .home__section-head { gap: -wn(1rem); margin-bottom: clamp(-wn(0.7rem), 1.8vw, -wn(1.3rem)); }
+.home__whatsnew :is(.home__plate, .home__note, .wn-named) { font-size: max(-wn(0.62rem), 11px); }
 
 /* Hard-reset link styling on the tiles (they are <a>): no link-blue, no underline. */
 .wn-card, .wn-card:link, .wn-card:visited, .wn-card:hover, .wn-card:focus, .wn-card:focus-visible {
@@ -725,7 +736,7 @@ body.layout--home { padding-bottom: 0; }
 .wn-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: -wn(0.85rem);
 }
 
 // The shared card: 10 px corners (18 on the feature, below), the short shadow; its rise is below.
@@ -737,24 +748,24 @@ body.layout--home { padding-bottom: 0; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.3rem;
+  padding: -wn(1.3rem);
 }
 .wn-media { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: var(--cover-pos, center); background-image: var(--cover); background-color: #14121a; filter: brightness(0.86) saturate(0.92); transform: scale(1.03); }
 .wn-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 9, 12, 0.28) 0%, rgba(9, 9, 12, 0.55) 45%, rgba(9, 9, 12, 0.9) 100%); }
 
 .wn-body { position: relative; display: flex; flex-direction: column; }
 // A card's title in the voyage cards' own face, Playfair bold (the owner, 2026-10-17); Didot is for the Reverie's hex alone.
-.wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: $type-prose; line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
-.wn-ex { display: none; font-family: $global-font-family; color: rgba($primary-color, 0.72); margin: 0.5rem 0 0; max-width: 34ch; }
+.wn-card h3 { font-family: $global-font-family; font-weight: 700; font-size: -wn(1.15rem); line-height: 1.03; letter-spacing: -0.01em; margin: 0; color: $primary-color; }
+.wn-ex { display: none; font-family: $global-font-family; color: rgba($primary-color, 0.72); margin: -wn(0.5rem) 0 0; max-width: 34ch; }
 
 /* 1 — feature: large, left, two rows; its shape the rows' (about 3:2). */
 .wn-card--1 {
   grid-column: 1 / 7;
   grid-row: 1 / 3;
-  padding: 1.8rem;
+  padding: -wn(1.8rem);
   border-radius: $radius-large; // the feature is the scene
   .wn-scrim { background: linear-gradient(180deg, rgba(9, 9, 12, 0.05) 0%, rgba(9, 9, 12, 0.55) 55%, rgba(9, 9, 12, 0.9) 100%); }
-  h3 { font-size: clamp($type-section, 3.4vw, $type-display-l); }
+  h3 { font-size: clamp(-wn(1.8rem), 3.4vw, -wn(2.7rem)); }
   .wn-ex { display: block; }
 }
 
@@ -768,11 +779,11 @@ body.layout--home { padding-bottom: 0; }
   grid-column: 1 / 8;
   grid-row: 3;
   aspect-ratio: 5 / 2;
-  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.6rem, 3.4vw, 2.4rem);
+  padding: clamp(-wn(1.4rem), 3vw, -wn(2rem)) clamp(-wn(1.6rem), 3.4vw, -wn(2.4rem));
   justify-content: center;
   .wn-scrim { background: linear-gradient(90deg, rgba(9, 9, 12, 0.9) 0%, rgba(9, 9, 12, 0.62) 42%, rgba(9, 9, 12, 0.12) 100%); }
   .wn-body { max-width: 70%; }
-  h3 { font-size: clamp($type-heading, 2.6vw, $type-display); }
+  h3 { font-size: clamp(-wn(1.4rem), 2.6vw, -wn(2rem)); }
   .wn-ex { display: block; }
 }
 
@@ -786,12 +797,12 @@ body.layout--home { padding-bottom: 0; }
   margin: 0;
   border: 1px solid rgba($primary-color, 0.1); // its plain ground wants an edge the photographs do not
   justify-content: center;
-  padding: 1.3rem 1.5rem 2.2rem;
+  padding: -wn(1.3rem) -wn(1.5rem) -wn(2.2rem);
   border-radius: $radius-large;
   box-shadow: 0 1px 1px rgba(7, 7, 7, 0.25), 0 10px 10px rgba(12, 12, 12, 0.5), 0 1px 6px rgba(0, 0, 0, 0.3);
-  h2 { margin: 0; font-size: clamp($type-heading, 1.8vw, $type-section); line-height: 1.08; } // an h2: the page's h1 is the wordmark
-  .word_card__origin { margin: 0.3em 0 0.7em; }
-  p { margin: 0; padding: 0; }
+  h2 { margin: 0; font-size: clamp(-wn(1.35rem), 1.8vw, -wn(1.8rem)); line-height: 1.08; } // an h2: the page's h1 is the wordmark
+  .word_card__origin { margin: 0.3em 0 0.7em; font-size: -wn(0.65rem); }
+  p { margin: 0; padding: 0; font-size: -wn(1rem); }
   // The word card's own look, as on a post: its corner and its shadow at rest.
 }
 
@@ -814,7 +825,7 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   background: var(--dye, #14121a);
   .wn-scrim { @include colour-shade; z-index: -1; }
   // Its words on the dye, however light: a soft shadow as deep as the colour needs (--shade).
-  .wn-body { gap: 0.4rem; text-shadow: 0 1px 14px rgba(10, 10, 12, calc(var(--shade, 0) * 0.9)); }
+  .wn-body { gap: -wn(0.4rem); text-shadow: 0 1px 14px rgba(10, 10, 12, calc(var(--shade, 0) * 0.9)); }
 }
 .wn-dye {
   position: absolute;
@@ -829,13 +840,13 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
 .wn-kind {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.15rem;
+  gap: -wn(0.4rem);
+  margin-bottom: -wn(0.15rem);
   // The small print's step: a quiet word over a title, not a second heading (the owner, 2026-12-02:
   // "the font should be smaller for the page type").
   // Regular Barlow that reads as regular over a photograph: nearly opaque and unspaced, so the small
   // word does not thin out (the owner, 2026-12-02: "it shouldn't use thin font, regular Barlow is ok").
-  font: 400 $type-small $barlow-font-family;
+  font: 400 -wn(0.72rem) $barlow-font-family;
   color: rgba($primary-color, 0.92);
 
   // The type's mark (_data/type_marks.yml), in the word's ink. 14 px beside a 13 px word: its line about
@@ -852,7 +863,7 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
 .wn-card .wn-hex {
   font-family: $didot-family; // a figure: Playfair's digits read badly (PRINCIPLES, 2026-09-28)
   font-weight: 400;
-  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  font-size: clamp(-wn(1.9rem), 3.2vw, -wn(2.9rem));
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -917,17 +928,17 @@ html.home-reveal-ready .home__index.is-in .home__doors .door:focus-visible { opa
      `.wn-card--N .wn-ex` show-rules' specificity so this reliably wins. */
   .wn-card--1 .wn-ex,
   .wn-card--4 .wn-ex { display: none; }
-  .wn-card--1 { min-height: 13rem; }
-  .wn-card--2, .wn-card--3 { min-height: 10rem; }
+  .wn-card--1 { min-height: -wn(13rem); }
+  .wn-card--2, .wn-card--3 { min-height: -wn(10rem); }
   .wn-card--4 { aspect-ratio: 16 / 9; }
   .wn-card--4 .wn-body { max-width: 100%; }
-  .wn-card--reverie { min-height: 10rem; }
+  .wn-card--reverie { min-height: -wn(10rem); }
   /* One inset for every tile in the column, and one title size after the first. */
-  .wn-card--1, .wn-card--4 { padding: 1.3rem; }
-  .wn-card--4 h3 { font-size: $type-prose; }
+  .wn-card--1, .wn-card--4 { padding: -wn(1.3rem); }
+  .wn-card--4 h3 { font-size: -wn(1.15rem); }
   /* The word, its lines beneath one another again: a column is too narrow to set them side by side. */
-  .wn-card--word { padding: 1.2rem 1.3rem 2.1rem; }
-  .wn-card--word p { font-size: 0.9rem; }
+  .wn-card--word { padding: -wn(1.2rem) -wn(1.3rem) -wn(2.1rem); }
+  .wn-card--word p { font-size: -wn(0.9rem); }
 }
 @include responsive-down(tablet) {
   // Below the masthead's mark, which stays over the panels: the panels' heads start clear of it.
