@@ -208,7 +208,7 @@ def self_test() -> int:
         return len(scan_scss(rel, text)[kind])
     probes = [
         ("a px radius", "a { border-radius: 6px; }", "radius", 1),
-        ("a token radius", "a { border-radius: $border-radius; }", "radius", 0),
+        ("a token radius", "a { border-radius: $radius-card; }", "radius", 0),
         ("a var radius", "a { border-radius: var(--r, 10px); }", "radius", 0),
         ("radius 0", "a { border-radius: 0; }", "radius", 0),
         ("one corner", "a { border-top-left-radius: 50%; }", "radius", 1),

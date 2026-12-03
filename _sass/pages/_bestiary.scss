@@ -82,7 +82,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 // The rings' links, laid over them in the frame (map-window.js): drawn as nothing, the ring and its words
 // being the svg's; a story's own corners for the keyboard's ring.
 .bestiary-map { position: relative; }
-.bestiary-map__story { position: absolute; border-radius: $border-radius; translate: 0 var(--map-scroll, 0px); } // held on the fixed rings as the page scrolls (map-window.js)
+.bestiary-map__story { position: absolute; border-radius: $radius-card; translate: 0 var(--map-scroll, 0px); } // held on the fixed rings as the page scrolls (map-window.js)
 
 // The hero's wrapper's measure and gutters (_page.scss, .page__hero--overlay .wrapper), less a row's own
 // inset. On a wide screen, a column that scrolls in itself, without a bar where the platform allows,
@@ -141,7 +141,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   column-gap: 0.75rem;
   align-items: baseline;
   padding: 1rem clamp(0.5rem, 2vw, 0.75rem);
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   color: var(--fable-ink);
   text-decoration: none;
   transition: background-color $duration-base $cubic-bezier-standard;

@@ -118,6 +118,12 @@ writing (least well), and the person (Home strongly, About weakly).
   ch for the reading measure; px for hairlines, the 11 px floor, radii, shadows and breakpoints; `svh`
   after a `vh` fallback for anything as tall as the screen (`dvh` only where it must follow the
   address bar). The root stays in two steps, not fluid.
+- 2026-12-03 · **Simplify, unify, name well.** On the profile's place set smaller than its links
+  (the theme sized every sidebar line small, then sized the links back up on the link): "that's
+  precisely the reason why we should proceed simplication, unification, and good naming convention."
+  A size or a space belongs to the thing that holds the words, and what sits inside inherits it; a
+  link differs from its text by its colour and its line, never its size. Inherited theme patches are
+  undone at their root rather than patched again, and a name says what a thing is or does.
 
 ### Settled on the sheets (2026-11-27, Q24 and Q25)
 

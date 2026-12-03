@@ -125,8 +125,8 @@
   "div.search-content > div.search-content__inner-wrap > div.search-suggestions": "hidden",
   "div.search-content > div.search-content__inner-wrap > div.results": "hidden",
   "div.search-content > div.search-content__inner-wrap > p.visually-hidden": "hidden",
-  "a.floating_tarot_card_container": ["26 128",55],
-  "div.floating_tarot_card": ["35 110",56],
-  "a.floating_tarot_card_container.floating_tarot_card_container--right.wheel_of_fortune": ["1288 125",55]
+  "a.tarot": ["26 128",55],
+  "div.tarot__card": ["35 110",56],
+  "a.tarot.tarot--right.wheel-of-fortune": ["1288 125",55]
  }
 }

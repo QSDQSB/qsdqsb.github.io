@@ -11,7 +11,7 @@ table {
   border: 1px solid $border-color;
   overflow: hidden;
   margin: 1em auto;
-  border-radius: $border-radius * 2;
+  border-radius: $radius-card * 2;
   font-family: $barlow-font-family;
   overflow-wrap: break-word; 
   hyphens: auto;

@@ -159,8 +159,8 @@
   "div.search-content > div.search-content__inner-wrap > div.search-suggestions": "hidden",
   "div.search-content > div.search-content__inner-wrap > div.results": "hidden",
   "div.search-content > div.search-content__inner-wrap > p.visually-hidden": "hidden",
-  "a.floating_tarot_card_container": ["26 128",64],
-  "div.floating_tarot_card": ["35 110",65],
-  "a.floating_tarot_card_container.floating_tarot_card_container--right": ["1287 128",64]
+  "a.tarot": ["26 128",64],
+  "div.tarot__card": ["35 110",65],
+  "a.tarot.tarot--right": ["1287 128",64]
  }
 }

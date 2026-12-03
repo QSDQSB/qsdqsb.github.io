@@ -100,8 +100,8 @@
 // A link in a page's text: brass on a hairline at half strength (Q9). The page's prose and the
 // specimen both wear it from here.
 @mixin prose-link {
-  color: $intriguing-word-color;
-  @include link-line(rgba($intriguing-word-color, 0.5));
+  color: $brass;
+  @include link-line(rgba($brass, 0.5));
 }
 
 @mixin link-line($rest: transparent, $inset: 0px, $lift: 0px, $self: true) {
@@ -221,7 +221,7 @@ qsd-cat::part(say) {
   min-height: 40px; // the round tools' height, beside which it stands in the lightbox (and a finger's size)
   padding: 0.36rem 0.8rem 0.36rem 0.6rem;
   border: 1px solid var(--glass-edge);
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
@@ -240,7 +240,7 @@ qsd-cat::part(say) {
 // The keyboard's mark on a swatch that may be any colour, pale or deep: the house's brass hairline
 // (as the map's), set off the edge so no swatch can hide it. :focus-visible only; the pointer keeps its own.
 @mixin brass-focus {
-  outline: 2px solid rgba($intriguing-word-color, 0.6);
+  outline: 2px solid rgba($brass, 0.6);
   outline-offset: 2px;
 }
 
@@ -254,7 +254,7 @@ qsd-cat::part(say) {
   place-items: center;
   padding: 0;
   border: 1px solid var(--glass-edge);
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background: var(--photobook-button);
   @include backdrop-blur($glass-blur);
   color: $primary-color;
@@ -262,7 +262,7 @@ qsd-cat::part(say) {
   transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
 
   &:hover { background: var(--photobook-button-hover); color: #fff; }
-  &[aria-pressed="true"] { color: $h2-color; border-color: rgba($h2-color, 0.35); }
+  &[aria-pressed="true"] { color: $brass-lit; border-color: rgba($brass-lit, 0.35); }
 
   svg { @include line-icon(18px); }
 }
@@ -292,7 +292,7 @@ qsd-cat::part(say) {
   min-height: $size;
   padding: 0;
   border: 0;
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background: none;
   color: var(--ink-3);
   text-decoration: none;
@@ -347,7 +347,7 @@ qsd-cat::part(say) {
   min-height: 2.5rem;
   padding: 0.55em 1.1em;
   border: 1px solid if(sass($quiet): transparent; else: var(--glass-edge));
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background: if(sass($quiet): transparent; else: var(--control));
   color: if(sass($quiet): var(--ink-2); else: var(--ink));
   font: 500 list.slash($type-text, 1.2) $barlow-font-family;
@@ -377,7 +377,7 @@ qsd-cat::part(say) {
 @mixin card($large: false) {
   display: block;
   overflow: hidden;
-  border-radius: if(sass($large): $radius-large; else: $border-radius);
+  border-radius: if(sass($large): $radius-large; else: $radius-card);
   box-shadow: $shadow-rest;
   transition: transform $duration-base $cubic-bezier-standard, box-shadow $duration-base $cubic-bezier-standard;
 
@@ -426,8 +426,8 @@ qsd-cat::part(say) {
   margin: 2.4em auto;
   border: 0;
   background:
-    linear-gradient(rgba($intriguing-word-color, 0.5), rgba($intriguing-word-color, 0.5)) left center / calc(50% - 19px) 1px no-repeat,
-    linear-gradient(rgba($intriguing-word-color, 0.5), rgba($intriguing-word-color, 0.5)) right center / calc(50% - 19px) 1px no-repeat;
+    linear-gradient(rgba($brass, 0.5), rgba($brass, 0.5)) left center / calc(50% - 19px) 1px no-repeat,
+    linear-gradient(rgba($brass, 0.5), rgba($brass, 0.5)) right center / calc(50% - 19px) 1px no-repeat;
 
   &::before,
   &::after {
@@ -439,8 +439,8 @@ qsd-cat::part(say) {
   }
 
   // 9.9 px a side is 14 px corner to corner.
-  &::before { width: 9.9px; height: 9.9px; border: 1px solid $intriguing-word-color; box-sizing: border-box; }
-  &::after { width: 3.5px; height: 3.5px; background: $intriguing-word-color; }
+  &::before { width: 9.9px; height: 9.9px; border: 1px solid $brass; box-sizing: border-box; }
+  &::after { width: 3.5px; height: 3.5px; background: $brass; }
 }
 
 // A layer that crossfades (assets/js/photobook/wash.js): it settles in from a slightly larger scale

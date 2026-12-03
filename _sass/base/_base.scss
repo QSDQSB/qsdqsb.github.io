@@ -45,10 +45,10 @@ body {
 
 // A link is the pale brass, ivory under the pointer (the prose's own dress is in _page.scss).
 a {
-  color: $intriguing-word-color;
+  color: $brass;
   text-decoration: none;
   &:visited {
-    color: $intriguing-word-color;
+    color: $brass;
   }
   &:hover {
     color: $lighter-gray;
@@ -154,7 +154,7 @@ blockquote {
   margin: 1em 0;
   padding: 0 0 0 2em;
   @include responsive-down(tablet) { padding-left: 0.75em; } // a phone's column has no letters to spare: the mark alone sets it apart
-  border-left: 1px solid $intriguing-word-color;
+  border-left: 1px solid $brass;
   font-family: "CMU Serif", "Kaiti SC", "STKaiti", "KaiTi", $han-serif, serif;
   font-style: italic;
   font-synthesis: weight;
@@ -202,7 +202,7 @@ td > code {
   font-size: $type-text;
   background: $code-background-color;
   border: 1px solid var(--line);
-  border-radius: $border-radius * 0.5;
+  border-radius: $radius-card * 0.5;
 
   &:before, &:after {
     letter-spacing: -0.2em;

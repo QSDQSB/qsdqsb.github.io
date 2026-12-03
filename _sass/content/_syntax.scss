@@ -9,9 +9,9 @@ div.highlighter-rouge, figure.highlight {
   margin-bottom: 1em;
   padding: 0.5em 1em;
   border: 1px solid $border-color;
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background-color: $code-background-color;
-  box-shadow: $box-shadow;
+  box-shadow: $shadow-hair;
 
   .highlight {
     margin: 0;

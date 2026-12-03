@@ -64,7 +64,7 @@
   right: 0.7em;
   bottom: 0.16em;
   height: 1px;
-  background: rgba($intriguing-word-color, 0.7);
+  background: rgba($brass, 0.7);
   pointer-events: none;
 }
 
@@ -87,7 +87,7 @@
 }
 
 // The corner's tarot card, while the tags pass beneath it (assets/js/tag-page.js), as while search is open.
-.floating_tarot_card_container.is-giving-way { pointer-events: none; }
+.tarot.is-giving-way { pointer-events: none; }
 
 /* ── a tag's list ────────────────────────────────────────────────────── */
 

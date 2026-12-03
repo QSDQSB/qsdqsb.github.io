@@ -82,8 +82,8 @@ select {
   color: $text-color;
   background-color: #000;
   border: 1px solid color.mix(#000, #fff, 80%);
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
+  border-radius: $radius-card;
+  box-shadow: $shadow-hair;
 
   &:hover {
     border-color: color.mix(#000, $primary-color, 50%);

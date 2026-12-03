@@ -19,7 +19,7 @@
   -webkit-backdrop-filter: blur(24px) saturate(130%);
   backdrop-filter: blur(24px) saturate(130%);
   border: 1px solid var(--glass-edge);
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   box-shadow: $shadow-floating;
   opacity: 0;
   transform: translateX(calc(100% + 1.5rem));
@@ -94,7 +94,7 @@
 .photobook-specs__no {
   font: 500 $type-label $barlow-font-family;
   letter-spacing: 0.2em;
-  color: $h2-color;
+  color: $brass-lit;
   font-variant-numeric: tabular-nums;
 }
 

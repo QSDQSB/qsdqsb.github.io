@@ -175,11 +175,11 @@
   "a.wn-card.wn-card--reverie > div.wn-body > span.visually-hidden": ["",52],
   "a.wn-card.wn-card--reverie > div.wn-body > p.wn-named": ["",56],
   "a.wn-card.wn-card--reverie > div.wn-body > h3.wn-hex": ["",57],
-  "section.home__whatsnew.reveal > div.wn-grid > a.wn-card.wn-card--word.word_card": ["814 418",58],
-  "div.wn-grid > a.wn-card.wn-card--word.word_card > span.visually-hidden": ["",52],
-  "div.wn-grid > a.wn-card.wn-card--word.word_card > h2": ["",59],
-  "div.wn-grid > a.wn-card.wn-card--word.word_card > span.word_card__origin": ["",60],
-  "div.wn-grid > a.wn-card.wn-card--word.word_card > p": ["",61],
+  "section.home__whatsnew.reveal > div.wn-grid > a.wn-card.wn-card--word.word-card": ["814 418",58],
+  "div.wn-grid > a.wn-card.wn-card--word.word-card > span.visually-hidden": ["",52],
+  "div.wn-grid > a.wn-card.wn-card--word.word-card > h2": ["",59],
+  "div.wn-grid > a.wn-card.wn-card--word.word-card > span.word-card__origin": ["",60],
+  "div.wn-grid > a.wn-card.wn-card--word.word-card > p": ["",61],
   "div.home.home--reel > section.home__panel.home__panel--new > a.home__hint.home__hint--up": ["673 95",62],
   "section.home__panel.home__panel--new > a.home__hint.home__hint--up > span.home__hint-word": ["",32],
   "div.home.home--reel > section.home__panel.home__panel--new > a.home__hint": ["673 95",62],
@@ -229,8 +229,8 @@
   "div.search-content > div.search-content__inner-wrap > div.search-suggestions": "hidden",
   "div.search-content > div.search-content__inner-wrap > div.results": "hidden",
   "div.search-content > div.search-content__inner-wrap > p.visually-hidden": "hidden",
-  "a.floating_tarot_card_container": ["26 128",87],
-  "div.floating_tarot_card": ["35 110",88],
-  "a.floating_tarot_card_container.floating_tarot_card_container--right.wheel_of_fortune": ["1288 125",87]
+  "a.tarot": ["26 128",87],
+  "div.tarot__card": ["35 110",88],
+  "a.tarot.tarot--right.wheel-of-fortune": ["1288 125",87]
  }
 }

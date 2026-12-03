@@ -22,7 +22,7 @@ header:
 ---
 
 # DAY ONE OF THIS SITE
-{: .barlow .color_light_grey_light_opacity}
+{: .barlow .faint}
 
 As they say, whereof what is past is prologue.
 
@@ -45,11 +45,11 @@ I only wish to catch a glimpse of my own life, joyful or not, before it slips in
 ---
 
 *With all the best, QSD*
-{: .text-right .color_light_grey_light_opacity }
+{: .text-right .faint }
 
 Mar 1, 2022
-{: .p_right_thin .color_light_grey_light_opacity }
+{: .sign-off .faint }
 
 <div style="height: 8em;"></div>
 
-{% include qsd-logo.html extra_classes="wheel_of_fortune grey-hover" logo_name="splash.jpg" %}
+{% include qsd-logo.html extra_classes="wheel-of-fortune grey-hover" logo_name="splash.jpg" %}

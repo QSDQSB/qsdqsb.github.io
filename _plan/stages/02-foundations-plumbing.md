@@ -247,10 +247,10 @@ pick alone. They go to the owner together, from the specimen page, as pictures a
 - [ ] C05, the bilingual switch. Its glass is 4 px (`_sass/chrome/_bilingual-switch.scss:50`); `thin` is 6
       px. That is 2 px and 50 per cent: under the absolute threshold and over the relative one, so
       it is not tier 1. Shown with the panels.
-- [ ] F087 · Before C04 moves anything: `$cubic-bezier-default` now reads as `$duration-cover`, and
+- [ ] F087 · Before C04 moves anything: `$transition-settle` now reads as `$duration-cover`, and
       0009 narrows `cover` to the wide cover's words. Its callers are not all the cover
       (`design/audits/stylesheets.md`, H11, names eight outside it): sort them first. Tier 0.
-- [ ] C04, the one-second controls. `$cubic-bezier-default` puts one second on seven properties,
+- [ ] C04, the one-second controls. `$transition-settle` puts one second on seven properties,
       twenty uses in seven files, the navigation, the copy button and the sidebar among them. One second to `base` (0.3 s) is 70 per cent. "Snappy timings are for utility
       controls" is the owner's (Cards), but which of the twenty is a control is the lead's sorting:
       the list goes to the owner, each with a capture, before a timing moves. The wide cover's use
@@ -352,7 +352,7 @@ The `tag`, the `card` and the ornament get theirs where a page first uses them.
 What the owner saw and picked, from `design/choices/link-colour/choice.json`, option B, shot on
 `/about/` at 1440 and 390:
 
-- The brass, `#c3b498`, which is the site's brass already (`$intriguing-word-color`). A link that has
+- The brass, `#c3b498`, which is the site's brass already (`$brass`). A link that has
   been visited looks the same as one that has not.
 - An underline at rest: one pixel, set 0.22em under the text, in the same brass at half strength.
 - Under the pointer it brightens to ivory. This was written on the option ("Hover brightens to

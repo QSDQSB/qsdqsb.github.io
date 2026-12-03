@@ -123,8 +123,8 @@
   "footer.page__meta": ["0 1440",46],
   "p.page__date": ["0 1440",47],
   "footer.page__meta > p.page__date > time": ["",48],
-  "a.floating_tarot_card_container.floating_tarot_card_container--right.wheel_of_fortune": ["1288 125",49],
-  "div.floating_tarot_card": ["1297 107",50],
+  "a.tarot.tarot--right.wheel-of-fortune": ["1288 125",49],
+  "div.tarot__card": ["1297 107",50],
   "footer.site-colophon": ["0 1440",51],
   "a.site-colophon__top": ["639 162",52],
   "footer.site-colophon > a.site-colophon__top > span.site-colophon__mark": ["703 34",53],
@@ -132,6 +132,6 @@
   "footer.site-colophon > a.site-colophon__top > span.visually-hidden": ["",55],
   "nav.site-colophon__links": ["",56],
   "nav.site-colophon__links a": ["",57],
-  "a.floating_tarot_card_container": ["26 128",49]
+  "a.tarot": ["26 128",49]
  }
 }

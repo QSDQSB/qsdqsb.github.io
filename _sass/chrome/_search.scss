@@ -31,7 +31,7 @@
     right: 0.35rem;
     bottom: 0.15rem;
     height: 1px;
-    background: rgba($intriguing-word-color, 0.7);
+    background: rgba($brass, 0.7);
     pointer-events: none;
   }
 
@@ -47,7 +47,7 @@
 
 // The tarot cards wait unseen in the lower corners, above everything: while the panel is open a click
 // there is meant for a result, so they stand down.
-body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-events: none; }
+body:has(.search-content.is--visible) .tarot { pointer-events: none; }
 
 .search-content {
   position: fixed;
@@ -77,7 +77,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     animation: intro $duration-base both;
     animation-delay: 0.15s;
     border: 1px solid var(--glass-edge);
-    border-radius: $border-radius;
+    border-radius: $radius-card;
     background: rgba(18, 18, 18, 0.92); // dense enough to read on its own: Safari did not blur here
     box-shadow: $shadow-floating;
     @include backdrop-blur($glass-blur);
@@ -104,7 +104,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     margin-bottom: 0;
     padding: 0.6rem 0.9rem;
     border: 1px solid var(--line);
-    border-radius: $border-radius;
+    border-radius: $radius-card;
     box-shadow: none;
     background-color: $code-background-color;
     color: $primary-color;
@@ -121,7 +121,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     // Where the reader is typing: the brass hairline, which is the ring a keyboard would bring.
     &:focus-visible {
       outline: none;
-      border-color: var(--search-field-lit, #{$intriguing-word-color}); // the paper search sets its own brass
+      border-color: var(--search-field-lit, #{$brass}); // the paper search sets its own brass
     }
   }
 
@@ -269,7 +269,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
   width: 100%;
   padding: 0.72rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   background: transparent;
   color: $text-color;
   cursor: pointer;

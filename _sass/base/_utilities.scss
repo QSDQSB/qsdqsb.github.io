@@ -69,8 +69,8 @@ body:hover .visually-hidden button {
   left: 0.75rem;
   z-index: 10000;
   padding: 0.55rem 0.95rem;
-  border: 1px solid rgba($intriguing-word-color, 0.6);
-  border-radius: $border-radius;
+  border: 1px solid rgba($brass, 0.6);
+  border-radius: $radius-card;
   background: rgba(10, 10, 12, 0.9);
   color: $lighter-gray;
   font: 500 $type-label $barlow-font-family; // the eyebrow's size and spacing
@@ -98,21 +98,16 @@ body:hover .visually-hidden button {
     color: $primary-color;
   }
 }
-.h3_right_thin {
-  color: $text-color;
+// A letter's closing line or its date, set off at the right in thin Barlow.
+.sign-off {
+  color: $primary-color;
   text-align: right;
-  font-family: 'Barlow';
+  font-family: $barlow-font-family;
   font-weight: 300;
 }
 
-.p_right_thin {
-  color: $primary-color;
-  text-align: right;
-  font-family: 'Barlow';
-}
-
 .barlow {
-    font-family: 'Barlow';
+    font-family: $barlow-font-family;
     font-weight: 400;
 }
 .text-center {
@@ -287,7 +282,7 @@ a.reversefootnote {
 }
 
 
-.color_light_grey_light_opacity {
+.faint {
   color: $light-gray;
   opacity: 0.75;
 }
@@ -426,7 +421,7 @@ html.motion-off .text-type-writer span span { animation: none; }
   &-block {
     margin-bottom: 1.5rem;
     padding: 0.5em 1em;
-    border-radius: $border-radius;
+    border-radius: $radius-card;
     transition: background-color $duration-base $cubic-bezier-standard;
     &:focus, &:hover, &:active {
       background-color: $code-background-color;

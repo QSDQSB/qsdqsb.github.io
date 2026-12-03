@@ -262,7 +262,7 @@ body.layout--home {
 .home__plate {
   @include eyebrow;
   margin: 0 0 1.5rem;
-  color: rgba($h2-color, 0.72);
+  color: rgba($brass-lit, 0.72);
   opacity: 0;
   animation: home-rise $duration-scene $cubic-bezier-smooth 0.15s forwards;
 }
@@ -298,7 +298,7 @@ body.layout--home {
   .home__wm-qsd { font-family: $global-font-family; }
 
   .gold {
-    color: $intriguing-word-color;
+    color: $brass;
     filter: drop-shadow(0 4px 26px rgba(0, 0, 0, 0.55));
   }
 }
@@ -349,7 +349,7 @@ body.layout--home {
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.8rem;
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   color: var(--ink-2);
   text-decoration: none;
   transition: color $duration-base $cubic-bezier-standard;
@@ -426,7 +426,7 @@ body.layout--home {
   inset: clamp(1.4rem, 3vw, 2.6rem);
   z-index: 2;
   pointer-events: none;
-  --mk: #{rgba($h2-color, 0.26)};
+  --mk: #{rgba($brass-lit, 0.26)};
   --mk-len: 15px;
   background-image:
     linear-gradient(var(--mk), var(--mk)), linear-gradient(var(--mk), var(--mk)),
@@ -565,7 +565,7 @@ body.layout--home { padding-bottom: 0; }
 .home__section-head .home__plate { margin: 0; }   /* the plate mark heads the section here — no stacked gap */
 // The plate's words in Chinese: its size, ink and spacing, so the two read as one label (the owner, 2026-12-02:
 // "this new-folder Chinese note should follow the size / colour of the recent release text").
-.home__note { @include eyebrow; color: rgba($h2-color, 0.72); }
+.home__note { @include eyebrow; color: rgba($brass-lit, 0.72); }
 
 /* ---------------- The destination index ---------------- */
 .home__index { padding: clamp(4rem, 10vh, 9rem) 0 clamp(3.5rem, 8vh, 6rem); }
@@ -622,7 +622,7 @@ body.layout--home { padding-bottom: 0; }
 .door:hover .door__title,
 .door:focus-visible .door__title,
 .door:hover .door__fig,
-.door:focus-visible .door__fig { color: $h2-color; }
+.door:focus-visible .door__fig { color: $brass-lit; }
 .door:hover .door__desc,
 .door:focus-visible .door__desc { color: rgba($primary-color, 0.85); }
 
@@ -652,7 +652,7 @@ body.layout--home { padding-bottom: 0; }
   background: #0b0b0f;
   box-shadow:
     0 42px 80px -34px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba($intriguing-word-color, 0.34),
+    0 0 0 1px rgba($brass, 0.34),
     inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
@@ -696,7 +696,7 @@ body.layout--home { padding-bottom: 0; }
   pointer-events: none;
 
   &::before,
-  &::after { content: ""; position: absolute; background: rgba($intriguing-word-color, 0.6); }
+  &::after { content: ""; position: absolute; background: rgba($brass, 0.6); }
   &::before { width: 12px; height: 1px; }
   &::after { width: 1px; height: 12px; }
 }
@@ -787,7 +787,7 @@ body.layout--home { padding-bottom: 0; }
   .wn-ex { display: block; }
 }
 
-/* The word — the site's word card (_archive.scss .word_card), the smaller share of the
+/* The word — the site's word card (_archive.scss .word-card), the smaller share of the
    bottom row: words on a plain ground, beside the photographs, not before them. */
 .wn-card--word {
   grid-column: 8 / 13;
@@ -801,14 +801,14 @@ body.layout--home { padding-bottom: 0; }
   border-radius: $radius-large;
   box-shadow: 0 1px 1px rgba(7, 7, 7, 0.25), 0 10px 10px rgba(12, 12, 12, 0.5), 0 1px 6px rgba(0, 0, 0, 0.3);
   h2 { margin: 0; font-size: clamp(-wn(1.35rem), 1.8vw, -wn(1.8rem)); line-height: 1.08; } // an h2: the page's h1 is the wordmark
-  .word_card__origin { margin: 0.3em 0 0.7em; font-size: -wn(0.65rem); }
+  .word-card__origin { margin: 0.3em 0 0.7em; font-size: -wn(0.65rem); }
   p { margin: 0; padding: 0; font-size: -wn(1rem); }
   // The word card's own look, as on a post: its corner and its shadow at rest.
 }
 
 // Under the pointer or the keyboard every card on the board rises and grows, gradually, as the
 // cover cards on Posts and Voyage do, in place of the shared card's small lift.
-.wn-card { transition: $cubic-bezier-default-05s; }
+.wn-card { transition: $transition-settle-quick; }
 .wn-card:hover, .wn-card:focus-visible { transform: scale(1.03) translateY(-0.25em); }
 @include responsive-reduced-motion {
   .wn-card { transition: none; }

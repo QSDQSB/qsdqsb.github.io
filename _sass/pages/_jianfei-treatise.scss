@@ -137,7 +137,7 @@ body.jianfei-treatise {
      top rule and a lighter bottom rule (booktabs \toprule / \bottomrule), the
      centred title sitting under its own hairline \midrule — no side borders, no
      fill. Reads as a printed contract clause, not a UI card. */
-  .page__content .translucent_border,
+  .page__content .hairline-box,
   .page__content .paragraph-center-wrapper {
     font-family: $cmu-serif-family;
     background: transparent;
@@ -480,17 +480,17 @@ body.jianfei-treatise .page__inner-wrap .page__content { max-width: 38rem; }
    already responsive (auto-fill), so it needs no width switch here. */
 body.jianfei-treatise {
   @include responsive-down(mobile) {
-    .page__content .translucent_border,
+    .page__content .hairline-box,
     .page__content .paragraph-center-wrapper { padding: 1.1rem 1.1rem; }
     .page__content > p { text-indent: 0; }
 
     // ragged-right on the narrow column: justified CM tears rivers at ~330px, so
     // drop justification for prose, commitments, and the enumerated clauses.
     .page__content,
-    .page__content .translucent_border,
+    .page__content .hairline-box,
     .page__content .paragraph-center-wrapper,
-    .page__content .translucent_border ol > li,
-    .page__content .translucent_border ul > li,
+    .page__content .hairline-box ol > li,
+    .page__content .hairline-box ul > li,
     .page__content .paragraph-center-wrapper ol > li,
     .page__content .paragraph-center-wrapper ul > li { text-align: left; }
 

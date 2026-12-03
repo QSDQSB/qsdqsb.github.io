@@ -138,7 +138,7 @@ body.has-overlay-hero {
   float: left;
   margin-left: 0;
   margin-right: 0;
-  transition: $cubic-bezier-default-05s;
+  transition: $transition-settle-quick;
   @include responsive-up(wide) {
     float: right;
     padding-right: $right-sidebar-width;
@@ -465,7 +465,7 @@ body.essay .page__content {
   blockquote,
   .notice,
   .paragraph-center-wrapper,
-  .word_card,
+  .word-card,
   section[data-bilingual-lang] {
     > p:last-child {
       margin-bottom: 0;
@@ -509,13 +509,13 @@ body.essay .page__content {
       font-size: 1.22em; // beneath the title's size: the motto leads, its translation follows
       line-height: 1.35; // room for an italic's descenders
       letter-spacing: 0.01em;
-      color: $intriguing-word-color;
+      color: $brass;
     }
   }
 }
 
 .page__hero {
-  transition: $cubic-bezier-default-05s;
+  transition: $transition-settle-quick;
   position: relative;
   margin-bottom: 1.5rem;
   @include clearfix;
@@ -838,7 +838,7 @@ html.is-resizing {
   z-index: 5;
   opacity: 0;
   transform: translate3d(0, $hero-caption-reveal-offset-y, 0);
-  border-radius: $border-radius 0 $border-radius 0;
+  border-radius: $radius-card 0 $radius-card 0;
   -webkit-animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
           animation: hero-caption-reveal 0.42s $cubic-bezier-smooth both;
   -webkit-animation-delay: 0.5s;
@@ -918,7 +918,7 @@ html.is-resizing {
     list-style-position: inside;
   }
 }
-.translucent_border {
+.hairline-box {
   border: 1px solid var(--line);
 }
 
@@ -1031,7 +1031,7 @@ body.collection--posts .page__ending {
   justify-items: center;
   gap: 0.7rem;
   padding: 0.3rem 0.6rem;
-  border-radius: $border-radius;
+  border-radius: $radius-card;
   text-decoration: none;
 
   &:hover .site-colophon__line,
@@ -1059,7 +1059,7 @@ body.collection--posts .page__ending {
   display: block;
   width: 2rem;
   height: 2rem;
-  background: rgba($intriguing-word-color, 0.85);
+  background: rgba($brass, 0.85);
   -webkit-mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
           mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
 }

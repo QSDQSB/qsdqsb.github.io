@@ -74,7 +74,7 @@ Audit ids are sections of `design/audits/stylesheets.md` (S), findings of
       title's. It is R025, whose branch `work/r025` is on GitHub: read it first. With it F103's
       journey: the title starts at the list's edge at 1152 and at 1440. Tier 1; the moves are 9 to
       16 px, so they are shown.
-- [ ] The grid card (`.card_grid_view .list__item`) grows by 5 per cent on a fancy shadow (S, B3):
+- [ ] The grid card (`.card-grid .list__item`) grows by 5 per cent on a fancy shadow (S, B3):
       the audit found no page that draws it (M, table 3). Delete it if none does; else the `card` piece. Tier 0 or 1.
 
 **A voyage in parts**

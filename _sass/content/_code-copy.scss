@@ -25,7 +25,7 @@ figure.highlight {
     opacity: 0;
     transform: translateY(-2px);
     pointer-events: none;
-    transition: $cubic-bezier-default-05s;
+    transition: $transition-settle-quick;
     html.motion-off & { transition: none; }
 
 
