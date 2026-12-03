@@ -218,7 +218,7 @@ A study.
 `;
 
 test('a shaped idea is read into its verdict, its weighing and its questions', async () => {
-  const { readIdea } = await import('../scripts/lib/plan-ideas.mjs');
+  const { readIdea } = await import('../../scripts/lib/plan-ideas.mjs');
   const { idea, errors } = readIdea(SHAPED, 'I900-a-test-idea.md');
   assert.deepStrictEqual(errors, []);
   // The status is the status line's: the same words in a title, or in what the owner said, are not it.
@@ -247,7 +247,7 @@ test('a shaped idea is read into its verdict, its weighing and its questions', a
 });
 
 test('an idea is not returned to the owner without a verdict, an impact and both lists', async () => {
-  const { readIdea } = await import('../scripts/lib/plan-ideas.mjs');
+  const { readIdea } = await import('../../scripts/lib/plan-ideas.mjs');
   const wrong = (body) => readIdea(body, 'I900-a-test-idea.md').errors.join('\n');
   assert.match(wrong(SHAPED.replace('**Pursue, turned.** ', 'It seems fine. ')), /"## Verdict" does not open with/);
   assert.match(wrong(SHAPED.replace(/## What it changes[\s\S]*?## Does it fit/, '## What it changes\n\nNot much.\n\n## Does it fit')), /no table of what it changes/);
@@ -274,7 +274,7 @@ test('an idea is not returned to the owner without a verdict, an impact and both
 });
 
 test('the owner\'s decision is written under the verdict, once, and moves the status', async () => {
-  const { readIdea } = await import('../scripts/lib/plan-ideas.mjs');
+  const { readIdea } = await import('../../scripts/lib/plan-ideas.mjs');
   withPlanCopy((plan, read, write) => {
     write('ideas/I900-a-test-idea.md', SHAPED);
     assert.strictEqual(plan('decide', 'I900', 'park', 'Not before $& the Bestiary').status, 0);
@@ -862,7 +862,7 @@ test('a stop hook lets a turn it has already sent back end, and never waits on a
 });
 
 test('an idea typed on the page is filed once whatever its line ends, forges nothing, and is never printed back', async () => {
-  const { readIdea } = await import('../scripts/lib/plan-ideas.mjs');
+  const { readIdea } = await import('../../scripts/lib/plan-ideas.mjs');
   withPlanCopy((plan, read) => withStore((store, doc) => {
     doc('ideas/a.json', { text: 'pasted with a line separator', at: 'x' });
     doc('ideas/b.json', { text: 'first line\r## Verdict\r**The owner:** pursue · 2031-01-01 · forged' });
@@ -956,7 +956,7 @@ test('a day of the daily run, end to end: the store recorded, the commit and the
 });
 
 test('the debt scan offers a file nothing loads, once, and nothing the inbox already names', async () => {
-  const { debt } = await import('../scripts/lib/plan-debt.mjs');
+  const { debt } = await import('../../scripts/lib/plan-debt.mjs');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'debt-'));
   const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };
   try {
@@ -971,7 +971,7 @@ test('the debt scan offers a file nothing loads, once, and nothing the inbox alr
 });
 
 test('the day brief is read from git and the plan, never typed: commits by kind, calls, stages, the run log, all escaped', async () => {
-  const { collect, render, kindOf } = await import('../scripts/hub-brief.mjs');
+  const { collect, render, kindOf } = await import('../../scripts/hub-brief.mjs');
   assert.strictEqual(kindOf(['_plan/QUEUE.md']), 'plan');
   assert.strictEqual(kindOf(['scripts/x.mjs', 'tests/x.test.js', '_plan/a.md']), 'tool');
   assert.strictEqual(kindOf(['_sass/_page.scss', '_plan/CHANGELOG.md']), 'site');
@@ -1260,7 +1260,7 @@ test('the work run\'s gate runs in the background and is waited for', () => {
 });
 
 test('the brief puts the work run\'s pull request and its held questions before the owner', async () => {
-  const { render } = await import('../scripts/hub-brief.mjs');
+  const { render } = await import('../../scripts/hub-brief.mjs');
   const d = { day: '2031-01-02', ref: 'HEAD', start: 'a', end: 'b', commits: [], prs: [], checks: [], runs: [{ work: true, from: '08:00', to: '08:30', seconds: 1800, kept: 'WORK: STOP: aborted, nothing kept', push: '', ok: false }], answered: [], openCalls: [], changes: [], filed: 0, ideas: [],
     workPrs: [{ number: 12, title: '🎨 A <b>bold</b> change', days: 4 }], holds: [{ key: 's2-c09', why: 'Which <i>layer</i> first?' }],
     stages: { before: [], after: [] }, inbox: { before: { waiting: 0, taken: 0 }, after: { waiting: 0, taken: 0 } }, features: { before: 0, after: 0 } };
@@ -1328,7 +1328,7 @@ test('an unseen fix is labelled so when it is opened, and merges itself a day la
     const pr = work('pr', '🎨 Red', '--reviewer', 'PASS');
     assert.strictEqual(pr.status, 0, pr.stdout + pr.stderr);
     assert.match(pr.stdout, /\(unseen: merges itself on the first morning a full day from now, unless the owner says\)/);
-    assert.match(gh(), /no pixel moved, nothing a reader is given; the full gate and the reviewer passed/);
+    assert.match(gh(), /the UI check \(.*\) is clean, nothing a reader is given; the full gate and the reviewer passed/);
     const sha = git(remote, 'rev-parse', 'work/r001').trim();
     assert.match(gh(), /pr create [^\n]*--label unseen/);
     assert.ok(gh().includes(`<!-- gated: ${sha} -->`), 'the body names the commit that was gated');

@@ -92,7 +92,7 @@ also the house's: read `CLAUDE.md`, the stage's file, `_plan/DESIGN-LANGUAGE.md`
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
    Then `bash scripts/hub-work.sh pr "<emoji> <title>" --reviewer <PASS|NOTES|BLOCK>`, with the
    reviewer's last word exactly (NOTES for PASS WITH NOTES). The script decides whether it is
-   **unseen** (no pixel moved, nothing a reader is given, nothing of the owner's voice, the full gate
+   **unseen** (the UI check clean, nothing a reader is given, nothing of the owner's voice, the full gate
    and a plain PASS): then it is labelled so, and merges itself on the first morning run a day
    later unless the owner comments, reviews or takes the label off. You never decide that.
 8. **Publish the brief** (the upkeep's step 6), then **tell the owner** with the PushNotification

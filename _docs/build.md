@@ -127,9 +127,10 @@ line, and a divergence names the element and what moved or changed.
 
 What it does not judge, on purpose: a swapped image, an SVG's drawing, a
 canvas or WebGL frame, a font file. What it cannot judge, by being blind to
-content: any element's height, the extent of words, and the second and later
+content: any element's height, the extent of words, the second and later
 elements of a kind (the first stands for all, as the stylesheet styles them
-alike). A new shared piece goes on the specimen
+alike), and one element gone where the rest of the page stands (a contents
+list, a pager): that is the journeys' to see. A new shared piece goes on the specimen
 page, so it is read in every state. Re-capture only after a change meant to
 be seen, only the ids it meant to change, and commit the rewritten files.
 A change a reader sees still arrives with before-and-after shots of its pages

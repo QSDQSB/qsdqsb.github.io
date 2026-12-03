@@ -94,7 +94,8 @@ const PIECES = [
   { id: 'search', page: 'specimen', selector: '.search-content', setup: openSearch },
 ];
 
-const LAYOUT_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'line-height', 'color', 'background-color', 'background-image', 'border-radius', 'box-shadow', 'text-decoration-line'];
+const LAYOUT_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing',
+  'text-transform', 'text-decoration-line', 'color', 'background-color', 'background-image', 'border-top', 'border-bottom', 'border-left', 'border-radius', 'box-shadow', 'opacity'];
 const PIECE_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
   'letter-spacing', 'text-transform', 'text-decoration-line', 'text-align', 'color', 'background-color', 'background-image', 'background-size',
   'border-top', 'border-right', 'border-bottom', 'border-left', 'border-radius', 'box-shadow', 'outline', 'outline-offset', 'opacity',
@@ -149,7 +150,7 @@ async function openPage(browser, baseUrl, pageDef, viewportName, photos = false)
       keyOf: (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).filter((c) => !/^(is-|has-|js-)/.test(c)).sort().join('.') : ''),
       // Values left at their default are not written: the line names only what the style sets.
       styleOf: (cs, props, dyed) => props.map((p) => {
-        const v = dyed && /color|image/.test(p) ? '·' : cs.getPropertyValue(p).replace(/(-?\d+\.\d+)px/g, (m, n) => `${Math.round(n)}px`).replace(/url\("?[^)"]*"?\)/g, 'url()'); // which picture is the content's; that there is one, and any gradient, the style's
+        const v = dyed && /color|image|opacity/.test(p) ? '·' : cs.getPropertyValue(p).replace(/(-?\d+\.\d+)px/g, (m, n) => `${Math.round(n)}px`).replace(/url\("?[^)"]*"?\)/g, 'url()'); // which picture is the content's; that there is one, and any gradient, the style's
         return /^(none|normal|auto|static|start|0px|1|rgba\(0, 0, 0, 0\))$/.test(v) || (/^(border-|outline$)/.test(p) && /(^| )none( |$)/.test(v)) ? null : `${p}: ${v}`;
       }).filter(Boolean).join(' | '),
     };
@@ -196,7 +197,8 @@ function readLayout(page) {
         if (((typeof child.className === 'string' && child.className.trim()) || words) && !(key in out)) {
           const cs = getComputedStyle(child);
           const box = child.getBoundingClientRect();
-          // A colour or picture the page sets inline (a card dyed from its photograph) is the content's.
+          // A colour, picture or fade the page sets inline (a card dyed from its photograph, a canvas a script
+          // brings in) is the content's or the script's, not the stylesheet's.
           out[key] = cs.display === 'none' || cs.visibility === 'hidden' ? 'hidden'
             : [words ? '' : `${Math.round(box.left + scrollX)} ${Math.round(box.width)}`, styleOf(cs, words ? props.filter((p) => p !== 'margin') : props, child.hasAttribute('style'))]; // an auto margin beside words resolves by their length
         }

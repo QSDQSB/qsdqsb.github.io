@@ -395,7 +395,7 @@ case "${1:-}" in
     label=()
     if [ -n "$unseen" ]; then
       limit 30 gh label create unseen --repo "$SLUG" --color 6b6b6b --description "No reader sees it; merges itself a day after it opened unless the owner says (decisions/0011)" </dev/null >/dev/null 2>&1
-      printf '\n---\n**Unseen** (decisions/0011): the UI check (every page's layout and type, the shared pieces' styles, motion-off) is clean, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
+      printf '\n---\n**Unseen** (decisions/0011): the UI check (the layout and type of every page, the styles of the shared pieces, motion-off) is clean, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
       label=(--label unseen)
     fi
     url="$(limit 60 gh pr create --repo "$SLUG" --base master --head "$b" --title "$title" --body-file "$STATE.body" ${label[@]+"${label[@]}"} </dev/null 2>&1 | tail -1)"
