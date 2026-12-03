@@ -111,9 +111,6 @@
   padding-right: 0;
 }
 
-/* zidingyi */
-
-
 // The covers' column. No inset of its own: a cover's edge is the page's column, level with the
 // page's title (Posts, Voyage, Portfolio), as on a voyage in parts below.
 .container {
@@ -314,18 +311,6 @@
 
 }
 
-
-// .grid__item, .feature__wrapper, .feature__item rules removed 2026-05.
-// All three were orphan: no live HTML in this codebase emits those classes
-// (the matching includes either weren't called or didn't read include.type).
-// Deletion retires the three @include gallery() Susy callsites plus the
-// span()/full()/prefix()/suffix()/clearfix() chain in the .feature__item
-// variants. If a feature-row layout is ever revived, rebuild on CSS Grid.
-
-// .container .card span::after rule + @keyframes animate were removed
-// together with the empty <span> inside .card markup (Commit 1).
-// They animated a small "comet" pseudo-element parked on a now-deleted
-// child element, so the entire block became orphan.
 
 .card_grid_view {
   display: grid;

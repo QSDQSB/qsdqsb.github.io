@@ -106,7 +106,7 @@ h6 {
   font-size: $type-body;
 }
 
-small, .small {
+small {
   font-size: $type-text;
 }
 
@@ -170,13 +170,6 @@ blockquote {
 
 .date {
   font-family: $barlow-font-family;
-}
-
-
-@include responsive-landscape {
-  body {
-    grid-auto-flow: column;
-  }
 }
 
 
@@ -291,32 +284,6 @@ figure {
   
   > a {
     display: block;
-  }
-
-  &.half {
-    > a,
-    > img {
-      @include responsive-up(mobile) {
-        width: calc(50% - 0.5em);
-      }
-    }
-
-    figcaption {
-      width: 100%;
-    }
-  }
-
-  &.third {
-    > a,
-    > img {
-      @include responsive-up(mobile) {
-        width: calc(33.3333% - 0.5em);
-      }
-    }
-
-    figcaption {
-      width: 100%;
-    }
   }
 }
 

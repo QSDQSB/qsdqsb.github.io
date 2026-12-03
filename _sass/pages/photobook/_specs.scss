@@ -80,7 +80,6 @@
 
   > * { margin: 0; padding: 1rem 0; border-top: 1px dotted var(--photobook-line); }
   > :first-child { padding-top: 0; border-top: 0; }
-  > .photobook-specs__id { padding-top: 0.2rem; border-top: 0; }
 }
 
 .photobook-specs__head {
@@ -307,12 +306,6 @@
 
   dt { font: 500 $type-label $barlow-font-family; letter-spacing: $tracking-caption; text-transform: uppercase; color: var(--photobook-ink-3); }
   dd { margin: 0; font: 400 $type-small $barlow-font-family; color: $lighter-gray; overflow-wrap: anywhere; }
-}
-
-.photobook-specs__id {
-  font: list.slash($type-label, 1.5) ui-monospace, Menlo, monospace;
-  color: var(--photobook-ink-3);
-  overflow-wrap: anywhere;
 }
 
 /* Picture only: the print as full as the screen allows, nothing else; the tools return while the
