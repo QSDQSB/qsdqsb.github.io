@@ -153,6 +153,7 @@ blockquote {
   position: relative;
   margin: 1em 0;
   padding: 0 0 0 2em;
+  @include responsive-down(tablet) { padding-left: 0.75em; } // a phone's column has no letters to spare: the mark alone sets it apart
   border-left: 1px solid $intriguing-word-color;
   font-family: "CMU Serif", "Kaiti SC", "STKaiti", "KaiTi", $han-serif, serif;
   font-style: italic;

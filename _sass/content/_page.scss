@@ -346,9 +346,9 @@ body.collection--posts.list-post .page__content h2 { margin-top: 0.5em; margin-b
 // site already does between a phone and a desktop. The type is in rem, so the one number moves the
 // text, the measure, the rails and the pictures together, and a line still holds its 44 glyphs.
 // Posts only, for now: on these windows the masthead grows with a post and not yet with other pages.
-@include responsive-up(120rem) { html:has(body.collection--posts) { font-size: 20px; } } // from 1920px
-@include responsive-up(150rem) { html:has(body.collection--posts) { font-size: 22px; } } // from 2400px
-@include responsive-up(180rem) { html:has(body.collection--posts) { font-size: 24px; } } // from 2880px
+@include responsive-up(120rem) { html:has(body.collection--posts) { font-size: 19px; } } // from 1920px
+@include responsive-up(150rem) { html:has(body.collection--posts) { font-size: 21px; } } // from 2400px
+@include responsive-up(180rem) { html:has(body.collection--posts) { font-size: 23px; } } // from 2880px
 
 /* ==========================================================================
    A LINK IN A PAGE'S TEXT (Q9, the owner's pick of 2026-10-01, option B)
