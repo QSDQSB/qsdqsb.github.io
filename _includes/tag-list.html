@@ -24,7 +24,7 @@
       {% assign keyValue = hash | split: '#' %}
       {% capture tag_word %}{{ keyValue[1] | strip_newlines }}{% endcapture %}
       {%- assign tag_name = tag_word | slice: 1, 200 | url_encode | remove: "%EF%B8%8F" | url_decode | strip -%}
-      <a href="{{ base_path }}{{ tag_word | slugify | prepend: path_type | prepend: path_to_tag }}"
+      <a href="{{ base_path }}{{ tag_name | slugify | prepend: path_type | prepend: path_to_tag }}"
           class="page__taxonomy-item" rel="tag"><span class="page__taxonomy-emoji" aria-hidden="true">{{ tag_word | slice: 0, 1 }}&#xFE0F;</span>{{ tag_name }}</a>{% unless forloop.last %}<span class="sep"> </span>{% endunless %}
     {% endfor %}
     </span>

@@ -122,8 +122,7 @@ their galleries, and the build's clock. Before Jekyll runs,
 photographs (a book that has gained some is laid out again; Palette, Reverie
 and Home's Reverie are worked out again from the pinned books) into
 `tests/visual/content/` (gitignored), and `scripts/visual-content.rb`, loaded
-ahead of Jekyll with `ruby -r` (the github-pages gem's safe mode loads no
-plugin of the site's own), leaves out every document the pin does not name,
+ahead of Jekyll with `ruby -r` (so the live build never loads it), leaves out every document the pin does not name,
 puts back the pinned dates, and reads those manifests. So a pull request that
 only adds a voyage, a part, a post or photographs, or moves a date, leaves the
 pixel diff clean and needs no re-capture.

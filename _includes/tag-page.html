@@ -32,7 +32,7 @@
 {%- for tag in group_names -%}
   {%- assign tag_name = tag | slice: 1, 200 | url_encode | remove: "%EF%B8%8F" | url_decode | strip -%}
   {%- assign tag_key = 1000 | minus: group_items[forloop.index0].size -%}
-  {%- capture tag_row -%}{{ tag_key }}{{ tag_name | downcase }}|{{ tag_name }}|{{ tag | slugify }}|{{ forloop.index0 }}|{{ tag | slice: 0, 1 }}{%- endcapture -%}
+  {%- capture tag_row -%}{{ tag_key }}{{ tag_name | downcase }}|{{ tag_name }}|{{ tag_name | slugify }}|{{ forloop.index0 }}|{{ tag | slice: 0, 1 }}{%- endcapture -%}
   {%- assign tag_rows = tag_rows | push: tag_row -%}
 {%- endfor -%}
 {%- assign tag_rows = tag_rows | sort -%}

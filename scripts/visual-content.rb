@@ -1,6 +1,6 @@
 # The visual build's content, held to the pin (scripts/visual-content.mjs says why and how it is
-# made). Loaded by `npm run visual:build` alone, with `ruby -r` ahead of Jekyll: the github-pages gem
-# builds in safe mode, which loads no plugin of the site's own, and the live build never reads this.
+# made). Loaded by `npm run visual:build` alone, with `ruby -r` ahead of Jekyll, so the live build
+# never reads this.
 # It acts only on a build with `visual_baseline` set (_config_visual.yml).
 #
 # On reset, the build's clock is set to the pin's moment: a page with no date of its own (the voyage
@@ -15,6 +15,7 @@
 #   - the photograph manifests are read from tests/visual/content/photo_manifests (the pinned ones,
 #     written by `visual-content.mjs freeze`) in place of _data/photo_manifests;
 #   - a map's points for documents the build does not hold are dropped from its GeoJSON.
+require "bundler/setup" # before any gem, or a newer json than the lockfile's is activated
 require "json"
 require "yaml"
 require "jekyll"
