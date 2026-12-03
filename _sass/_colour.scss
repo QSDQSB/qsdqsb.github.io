@@ -1,11 +1,8 @@
 
 @use "sass:color";
 @use "sass:string";
-@use "components" as *;
-@use "mixins" as *;
+@use "design" as *;
 @use "photobook" as *;
-@use "responsive-policy" as *;
-@use "variables" as *;
 
 /* ==========================================================================
    COLOUR — the pages that look across every voyage by colour: QSD's Palette,

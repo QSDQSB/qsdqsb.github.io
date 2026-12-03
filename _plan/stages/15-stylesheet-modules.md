@@ -65,7 +65,8 @@ should change no byte is never mixed with one that changes the text.
       throwaway `_sass/probe/_probe.scss` holding `@media (` fails the check, `_sass/vendor/` is not read,
       the tree passes, and the probe is gone; fast gate. Releases the hold on stage 2's split (that hold
       asked for this, in a session with the owner). Tooling: held for a session the owner opens.
-- [ ] M02 · `_sass/_design.scss` forwards `variables`, `tokens`, `mixins`, `responsive-policy`,
+- [x] M02 · Done 2026-12-03: 34 partials and `main.scss` load `design`; the compiled stylesheet hashes the
+      same (389,684 bytes, 65,604 compressed). As first written: `_sass/_design.scss` forwards `variables`, `tokens`, `mixins`, `responsive-policy`,
       `components`, in that order; every partial's head loads it with `@use "design" as *;` in place of
       its own list of the five (built-ins such as `sass:color` and the three borrowings M06 removes stay);
       `main.scss` loads `design` where it loaded the five. A name defined twice is hidden in the index,

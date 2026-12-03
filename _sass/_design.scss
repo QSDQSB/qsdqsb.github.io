@@ -1,0 +1,7 @@
+// The design layer: the scales, the custom properties on :root, the mixins, the breakpoints and the
+// shared pieces. A partial loads it with one line, `@use "design" as *;`.
+@forward "variables";
+@forward "tokens";
+@forward "mixins";
+@forward "responsive-policy";
+@forward "components";

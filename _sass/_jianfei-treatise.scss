@@ -1,6 +1,5 @@
 @use "sass:color";
-@use "responsive-policy" as *;
-@use "variables" as *;
+@use "design" as *;
 @use "utilities"; // .visually-hidden, extended below
 
 /* ==========================================================================

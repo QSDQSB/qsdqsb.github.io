@@ -8,13 +8,9 @@
  *  - https://twitter.com/mmistakes
  *
 */
-@use "variables";
-@use "tokens";
-@use "mixins";
-@use "responsive-policy";
-// The shared pieces come before anything that could use them (decisions/0003, A01): they emit only
-// mixins, so their place changes no rule's effect.
-@use "components";
+// The design layer first: the scales, the custom properties on :root, the mixins, the breakpoints and
+// the shared pieces (_design.scss forwards them in that order).
+@use "design";
 
 @use "reset";
 @use "base";
