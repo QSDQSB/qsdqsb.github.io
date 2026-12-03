@@ -94,7 +94,9 @@ should change no byte is never mixed with one that changes the text.
       M03. **Done when** the hash is the same. Site only.
 - [ ] M05 · `_colour.scss` split into `_sass/pages/colour/`: `_palette`, `_reverie`, `_drift`, `_ridgway`,
       `_shared`, the same way. Waits on M01 and M03. **Done when** the hash is the same. Site only.
-- [ ] M06 · The three borrowed mixins moved to the design layer: `photobook-inks` (used by archive and
+- [x] M06 · Done 2026-12-03, before the splits so they cut no borrowing: `photobook-inks` in `_mixins.scss`,
+      `photobook-specs-band` and `colour-shade` in `_components.scss` and the catalogue; no page loads another;
+      the hash is the same. As first written: The three borrowed mixins moved to the design layer: `photobook-inks` (used by archive and
       colour) and `photobook-specs-band` (colour) from the Photobook, `colour-shade` (Home) from the colour
       pages; to `_components.scss` if a piece, entered in `_docs/components.md`, or to `_mixins.scss` if
       plumbing (0015 §3). The borrowers' `@use "photobook"` and `@use "colour"` lines go.

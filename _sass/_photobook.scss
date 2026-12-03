@@ -17,17 +17,6 @@
    _variables.scss. Breakpoints through _responsive-policy.scss only.
    ========================================================================== */
 
-// The inks, the hairline and the sun's gold: the book's, and a colour figure's in a post's column (_colour.scss),
-// where the book's pieces stand outside a book. The inks are the site's (_tokens.scss); these names
-// are their aliases until every use has moved to the plain ones.
-@mixin photobook-inks {
-  --photobook-ink: var(--ink);
-  --photobook-ink-2: var(--ink-2);
-  --photobook-ink-3: var(--ink-3);
-  --photobook-line: var(--line);
-  --photobook-gold: rgba(229, 207, 169, 0.85);
-}
-
 .photobook {
   @include photobook-inks;
   --photobook-night: #7f9cc0;
@@ -1511,33 +1500,6 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   .photobook-specs__print { padding: 0.42rem 0.6rem; font-size: max(0.6rem, 11px); }
   .photobook-specs__gear { font-size: max(#{$type-ui-small}, 11px); }
   .photobook-specs__settings { gap: 0.45rem 0.4rem; > div { gap: 0.15rem; } dd { font-size: max(0.66rem, 11px); } }
-}
-
-// The specs as a low band across a width, in three columns: the place and the camera; the figures in
-// one row with the film strip; the settings, flowing into as many columns as fit. Under the print in
-// the lightbox, and under a frame in a post's column (_colour.scss), which cuts the columns to its width.
-@mixin photobook-specs-band($columns: minmax(12rem, 1fr) minmax(0, 2.3fr) minmax(0, 1.9fr), $padding: 1rem 1.3rem) {
-  .photobook-specs__inner {
-    grid-template-columns: $columns;
-    align-items: start;
-    column-gap: 1.6rem;
-    padding: $padding;
-
-    > * { padding: 0; border-top: 0; }
-  }
-
-  .photobook-specs__head { grid-column: 1; grid-row: 1; }
-  .photobook-specs__gear { grid-column: 1; grid-row: 2; padding-top: 0.9rem; }
-
-  .photobook-specs__highlights,
-  .photobook-specs__settings {
-    grid-row: 1 / span 2;
-    padding-left: 1.6rem;
-    border-left: 1px dotted var(--photobook-line);
-  }
-
-  .photobook-specs__highlights { grid-column: 2; grid-template-columns: repeat(auto-fit, minmax(5.8rem, 1fr)); gap: 0.9rem 0.6rem; }
-  .photobook-specs__settings { grid-column: 3; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
 }
 
 // Beneath the print (lightbox.js placeSpecs, when that leaves the print larger): the band.

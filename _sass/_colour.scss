@@ -2,7 +2,6 @@
 @use "sass:color";
 @use "sass:string";
 @use "design" as *;
-@use "photobook" as *;
 
 /* ==========================================================================
    COLOUR — the pages that look across every voyage by colour: QSD's Palette,
@@ -53,26 +52,6 @@
   a,
   a:visited { color: inherit; @include link-line(var(--photobook-line, #{$darker-gray})); }
   a:hover { color: var(--photobook-ink); }
-}
-
-// The shade at a colour field's foot, as deep as its colour needs (--shade) for ivory words; above
-// the dye, beneath the words. Measured up from the foot, not in parts of the field's height, so it
-// stands behind the words however tall the field (a wide screen's 3:1 is taller), the small labels
-// above the hex included.
-@mixin colour-shade {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  // Eased out over many stops: two straight segments meet in a crease the eye can find.
-  background: linear-gradient(0deg,
-    rgba(10, 10, 12, var(--shade, 0)) 0,
-    rgba(10, 10, 12, var(--shade, 0)) 5rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.85)) 8rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.6)) 11rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.32)) 14rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.12)) 17rem,
-    transparent 20rem);
 }
 
 // A colour field (Reverie's opening, Drift's colour stop, the lightbox's painted frame): the colour's
