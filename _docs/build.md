@@ -58,8 +58,8 @@ npm run check:plan                # _plan/ still true: roadmap, links, features,
 ## The gate
 
 ```bash
-npm run gate         # every static check above, one verdict, a few seconds
-npm run gate:full    # + seeded build, pixel diff, motion audit, journeys, iPhone overflow
+npm run gate         # every static check above, at once, one verdict, a few seconds
+npm run gate:full    # + build, UI check (with motion-off), journeys, iPhone overflow, at once
 ```
 
 `scripts/gate.sh` is what a change passes before the owner sees it; the
@@ -76,80 +76,51 @@ node scripts/choice-page.mjs design/choices/<id>/choice.json   # a choice, shot 
 Most of these also run automatically via hooks — see the Guards section in
 CLAUDE.md.
 
-## Visual regression
+## The UI check
 
 ```bash
-npm run visual:build        # seeded Jekyll build of _site/, its content held to the pin (see below)
-npm run visual:capture      # (re)shoot, store the pictures in R2, write tests/visual/hashes/<shot>.sha
-npm run visual:diff         # render again, pixel-diff, exit 1 on any delta
-npm run visual:audit        # under motion-off, nothing may still animate
-npm run visual:pin          # move the pin to the content as it stands (rare: see below)
+npm run visual:build        # _site/ with the specimen page (_config_visual.yml layered on)
+npm run visual:diff         # read every page again, exit 1 on any divergence (about 5 s)
+npm run visual:capture      # rewrite the baseline: --only <page or piece ids> for what was meant to change
+npm run visual:shoot        # every page whole, with its photographs, to look at (the Sunday scout)
 ```
 
-`scripts/visual-baseline.mjs` shoots a fixed page set (home, a TOC post, the
-Jianfei treatise, a bilingual post, a post with `{: .notice}` paragraphs,
-`/voyage/`, `/voyage/prague/`, `/voyage-by-tags/`, about, portfolio, 404,
-and the search overlay) at 1440×900 and 390×844, full page,
-with `?motion=off` so animations land on their final frame; the motion-heavy
-pages are shot a second time with the OS reduced-motion preference on. Map
-tiles are blanked before the shot — they come from the network and would
-drift the diff. The baseline's pictures live in R2 (the private originals
-bucket, `.visual-baseline/<sha256>.png`, through the `r2:` rclone remote; the
-leading dot keeps the photo pipeline from taking it for a gallery);
-git keeps only `tests/visual/hashes/<shot>.sha`, one small file a shot holding its hash (so two
-branches that re-capture different pages never touch the same file), so a commit
-still names what it is judged against and a branch's re-capture never moves
-master's. `visual:diff` fetches what the index names into
-`tests/visual/baseline/` (gitignored, like `current/`, `diff/` and the
-`.store/` cache). Runs against the pre-installed Chromium (`CHROMIUM_PATH`
-overrides). Re-capture only after a change that is *meant* to be visible,
-and commit the new `hashes/*.sha` with it.
+A unit test of the layout and the shared pieces, in text, blind to content
+(`scripts/visual-baseline.mjs`). Every page of its list (one of each kind the
+site has) is loaded once at 1440×900 and 390×844, several at once, under
+`?motion=off`, with the page's clock fixed and run forward, `Math.random`
+seeded, every photograph answered with a flat tone, and the faces only a Mac
+has (Didot, Monaco, Songti) set aside, so a Mac and a Linux session read the
+same. Nothing comes from R2. On that load it reads:
 
-Use `visual:build`, not `build:fast`, before a diff: several layouts pick
-content with Liquid's `sample` (the QSD logo, related and random posts, the
-word card), so an ordinary build never matches the previous one.
-`visual:build` seeds Ruby's PRNG first, and layers `_config_visual.yml` on
-top of `_config.yml`: its `visual_baseline: true` pins the sign-off logo
-(`_includes/qsd-logo.html`) to the first candidate, so the logo is compared
-rather than masked. The live build never reads that file and still draws a
-logo at random.
+- **Layout.** Each structural element's left edge, width, whether it shows,
+  and its box as the style resolves it (flow, margins, paddings, gap, type,
+  colour, corners), keyed by its last three steps of classes. Heights are not
+  read, and prose, elements holding words, elements only some content brings,
+  and colours a page dyes inline are left out, so new words, posts, voyages
+  and photographs change nothing.
+- **Pieces.** The parts whose content belongs to the design: the specimen's
+  pieces in every state (`_specimen/`), the colophon and the search panel on
+  the specimen page, the masthead on About. Every element and `::before`/`::after`
+  in them, its box from the piece's corner and its full resolved style (type,
+  colour, borders, shadows, gradients, transforms, filters).
+- **Motion-off.** Every element whose computed style still carries a running
+  animation or a live transition; the list must be empty. That is the
+  guarantee the motion kill switches used to make with `!important`: the
+  universal `html.motion-off *` floor is (0,1,1), and any motion rule written
+  with more specificity owns a `html.motion-off` counterpart beside it in its
+  component file.
 
-**The shots test code, not content.** `visual:build` holds its content to
-`tests/visual/content-pin.json`: the voyages, parts, posts and portfolio pages
-that stood when it was pinned, each one's `updated:` line, every photograph of
-their galleries, and the build's clock. Before Jekyll runs,
-`scripts/visual-content.mjs freeze` narrows the merged manifests to the pinned
-photographs (a book that has gained some is laid out again; Palette, Reverie
-and Home's Reverie are worked out again from the pinned books) into
-`tests/visual/content/` (gitignored), and `scripts/visual-content.rb`, loaded
-ahead of Jekyll with `ruby -r` (so the live build never loads it), leaves out every document the pin does not name,
-puts back the pinned dates, and reads those manifests. So a pull request that
-only adds a voyage, a part, a post or photographs, or moves a date, leaves the
-pixel diff clean and needs no re-capture.
+Each reading is a file, `tests/visual/layout/<page>--<width>.json` (one per
+reading, so two branches never meet in one: decision 0014), one element a
+line, and a divergence names the element and what moved or changed.
 
-What the pin does not hold: an edit to a pinned page's own words or captions,
-and a pinned photograph removed, re-processed or re-ordered, or a cover
-changed. The diff shows each on that page alone; re-capture it. (A pinned
-photograph the local manifests lack is named by `freeze` as it builds; if
-`photos:fetch` has not run since it was added, run it.) Move the pin only on
-purpose, with `npm run visual:pin` and a full re-capture in the same change:
-re-pinning brings in every page added since.
-
-The full gate's other checks on the built site (the reader journeys, the
-motion-off audit, the iPhone overflow check) walk the same pinned build, so a
-page newer than the pin is not among them: a new voyage's card is not checked
-for overflow, and a journey written for a new page fails until the pin moves.
-The same holds for a prototype, an idea's trial or the Sunday scout built with
-`visual:build`: it shows the site as pinned. For the site as it stands, build
-with `npm run build`.
-
-`visual:audit` is the behavioural half. It loads every page under motion-off
-and lists each element whose computed style still carries a running
-animation or a live transition; the list must be empty. That is the
-guarantee the motion kill switches used to make with `!important`: the
-universal `html.motion-off *` floor is (0,1,1), and any motion rule written
-with more specificity owns a `html.motion-off` counterpart beside it in its
-component file. Add one, run the audit.
+What it does not judge, on purpose: a swapped image, an SVG's drawing, a
+canvas or WebGL frame, a font file. A new shared piece goes on the specimen
+page, so it is read in every state. Re-capture only after a change meant to
+be seen, only the ids it meant to change, and commit the rewritten files.
+A change a reader sees still arrives with before-and-after shots of its pages
+(`visual:shoot`).
 
 ## Rake shim
 

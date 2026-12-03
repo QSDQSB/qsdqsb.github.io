@@ -76,7 +76,7 @@ subscribe and cards), each candidate verified in context and sorted:
   include was never rendered. Verification is most of the work.
 
 Two false claims in the first version of this page were caught by the
-trial and are corrected below: `visual:audit` does **not** test reduced
+trial and are corrected below: the motion-off check does **not** test reduced
 motion, and there is **no** reader-facing motion toggle.
 
 ## What is already mechanical
@@ -84,7 +84,7 @@ motion, and there is **no** reader-facing motion toggle.
 Where a rule is deterministic it belongs in a script (CLAUDE.md → Guards).
 
 - `transition: all` → `check-house-style.py` (`css-default`), blocking.
-- `npm run visual:audit` → nothing moves under **`?motion=off`**. That is
+- `npm run visual:diff` → nothing moves under **`?motion=off`**. That is
   the kill switch for bots and screenshots, stamped only by the query or a
   bot user-agent (`_includes/head/custom.html`). It says nothing about a
   reader whose system asks for reduced motion — see *Motion*.

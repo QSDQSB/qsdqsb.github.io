@@ -11,7 +11,7 @@ name: Gate
 # breakpoint policy, the plan's structure, and on a pull request the changelog rule over the whole
 # branch.
 #
-# Not here: the seeded build, the pixel diff, the reader journeys and the iPhone check
+# Not here: the build, the UI check, the reader journeys and the iPhone check
 # (scripts/gate.sh --full). They need the photo manifests, which are private, and Ruby; they run
 # on the machine that makes the change, before the owner sees it. See _plan/decisions/0007.
 

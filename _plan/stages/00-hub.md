@@ -140,7 +140,7 @@ takes these by itself: a session that is in the file anyway mends the one beside
       before its own hash is recorded), and is 360 KB because every document is inside it.
 - [ ] F086 · `scripts/hub-daily.sh`, `limit()`: on a cut-off it kills only the direct child; run it
       in its own process group as `hub-work.sh` does.
-- [ ] F085, F061, F090 · `tests/plan-hub.test.js`: the lease on a restarted push, the count behind
+- [ ] F085, F061, F090 · `tests/hub/plan-hub.test.js`: the lease on a restarted push, the count behind
       the daily warning and the fetch before the hand-over are untested; the stop-hook test's first
       assertion passes with its case removed when the tree is clean; and it allows 15 s where a
       loaded Mac took 20.

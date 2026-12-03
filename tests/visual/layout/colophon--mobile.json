@@ -1,0 +1,33 @@
+{
+ "styles": [
+  "display: grid | margin: 48px 0px 0px | padding: 32px 16px 44px | gap: 11px | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(228, 229, 230) | border-top: 1px solid rgb(49, 52, 54)",
+  "display: grid | position: relative | padding: 5px 10px | gap: 11px | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(195, 180, 152) | border-radius: 10px",
+  "display: block | position: absolute | margin: 0px 0px 0px -8px | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(189, 193, 196)",
+  "display: inline | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(189, 193, 196) | opacity: 0.7",
+  "display: block | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(195, 180, 152) | background-color: rgba(195, 180, 152, 0.85)",
+  "display: block | font-family: Barlow, \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 11px | font-weight: 500 | line-height: 11px | letter-spacing: 2px | text-transform: uppercase | color: rgb(139, 146, 150)",
+  "display: block | position: absolute | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(195, 180, 152)",
+  "display: flex | gap: 0px 26px | font-family: \"Playfair Display\", \"Songti SC\", \"Source Han Serif SC\", \"Noto Serif CJK SC\", STSong, SimSun, \"Noto Serif SC\", \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 16px | font-weight: 400 | line-height: 24px | color: rgb(228, 229, 230)",
+  "display: flex | padding: 0px 0px 5px | font-family: Barlow, \".SFNSText-Regular\", \"San Francisco\", \"Segoe UI\", \"Helvetica Neue\", \"Lucida Grande\", Arial, sans-serif | font-size: 11px | font-weight: 500 | letter-spacing: 2px | text-transform: uppercase | color: rgb(189, 193, 196) | background-image: linear-gradient(rgb(189, 193, 196), rgb(189, 193, 196)), linear-gradient(rgb(49, 52, 54), rgb(49, 52, 54)) | background-size: 0px 1px, 100% 1px"
+ ],
+ "els": {
+  "footer.site-colophon": ["0 0 390 240",0],
+  "footer.site-colophon > 0:a.site-colophon__top": ["115 33 160 64",1],
+  "footer.site-colophon > 0:a.site-colophon__top > 0:svg": ["187 -1 24 36",2],
+  "footer.site-colophon > 0:a.site-colophon__top > 0:svg > 0:path": ["193 5 12 6",3],
+  "footer.site-colophon > 0:a.site-colophon__top > 0:svg > 1:path": ["193 14 12 6",3],
+  "footer.site-colophon > 0:a.site-colophon__top > 0:svg > 2:path": ["193 23 12 6",3],
+  "footer.site-colophon > 0:a.site-colophon__top > 1:span.site-colophon__mark": ["179 38 32 32",4],
+  "footer.site-colophon > 0:a.site-colophon__top > 2:span.site-colophon__line": ["124 81 141 11",5],
+  "footer.site-colophon > 0:a.site-colophon__top > 3:span.visually-hidden": ["195 33 1 1",6],
+  "footer.site-colophon > 1:nav.site-colophon__links": ["16 108 358 88",7],
+  "footer.site-colophon > 1:nav.site-colophon__links > 0:a": ["43 108 44 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 1:a": ["113 108 53 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 2:a": ["191 108 62 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 3:a": ["279 108 68 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 4:a": ["58 152 46 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 5:a": ["130 152 78 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 6:a": ["234 152 27 44",8],
+  "footer.site-colophon > 1:nav.site-colophon__links > 7:a": ["286 152 46 44",8]
+ }
+}

@@ -62,7 +62,7 @@ That is what made it look like a different site (2026-09-27).
 | Ornament | `ornament` | A lozenge on a brass rule, drawn on an `<hr>`, only between passages of prose (0009, picks 8 and 9) | the specimen page; a post's `---` in stage 6 |
 
 Every piece is drawn in every state on the specimen page (`_specimen/`, built by
-`npm run visual:build` only and shot by the pixel harness as `specimen`), so a change to a piece
+`npm run visual:build` only and shot by the UI check, section by section), so a change to a piece
 shows there before any page adopts it.
 
 ## The way back

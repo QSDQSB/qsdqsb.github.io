@@ -54,7 +54,7 @@ A page that needs a control no piece provides adds the piece to the shared layer
 6. **Weight has a budget** ([0004](decisions/0004-budgets-that-only-fall.md)). What grows with the
    archive is measured per photograph.
 7. **Motion is opt-out at the root.** A new animation ships with its reduced-motion and
-   `html.motion-off` rules beside it; `npm run visual:audit` proves it.
+   `html.motion-off` rules beside it; `npm run visual:diff` proves the latter.
 8. **Desktop and phone are one design.** A difference between them is the owner's call.
 9. **A change readers get is written down** in [`CHANGELOG.md`](CHANGELOG.md), in the same commit.
 10. **Nothing reaches the owner unchecked.** `npm run gate:full`, then the site reviewer.

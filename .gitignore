@@ -34,12 +34,8 @@ design/
 # Python bytecode from importing a scripts/check-*.py module
 __pycache__/
 
-# Visual regression harness: only the baseline's hashes (tests/visual/hashes/, one file a picture) are tracked; its pictures live in R2.
+# The UI check's readings (tests/visual/layout/) are tracked; the Sunday scout's pictures are not.
 tests/visual/current/
-tests/visual/diff/
-tests/visual/content/
-tests/visual/baseline/
-tests/visual/.store/
 
 # The 24-dot lab (scripts/photos/dots-lab.mjs): generated, local only.
 /lab/

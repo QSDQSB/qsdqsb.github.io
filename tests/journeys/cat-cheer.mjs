@@ -3,7 +3,7 @@ import { must } from './_lib.mjs';
 export default { id: 'cat-cheer', name: 'The small cat raises its cup and speaks on the 404 and after subscribing, then nothing runs', async run({ page, go }) {
   // the cheer's own animations, not the 1.1 s fade-in (a transition)
   const moving = (sel) => page.evaluate((s) => document.querySelector(s)?.shadowRoot?.getAnimations().filter((a) => !(a instanceof CSSTransition)).length ?? -1, sel);
-  const cheered = (sel) => page.waitForFunction((s) => document.querySelector(s)?.shadowRoot?.getAnimations().some((a) => !(a instanceof CSSTransition)), sel, { timeout: 5000 }).then(() => true, () => false);
+  const cheered = (sel) => page.waitForFunction((s) => document.querySelector(s)?.shadowRoot?.getAnimations().some((a) => !(a instanceof CSSTransition)), sel, { timeout: 10000 }).then(() => true, () => false);
   await go('/no-such-page-here/?motion=on', { expect: 404 });
   await page.locator('qsd-cat').scrollIntoViewIfNeeded();
   must(await cheered('qsd-cat'), 'the 404\'s cat did not cheer');

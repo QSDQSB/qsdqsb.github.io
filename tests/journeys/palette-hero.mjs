@@ -37,6 +37,7 @@ export default { id: 'palette-hero', name: "Palette's head is the dye: choosing 
   await page.waitForTimeout(1500);
   must(await cover() !== rest, 'pointing at the round vat did not stir the cover');
   await page.mouse.move(2, 2);
-  await page.waitForTimeout(4000);
-  must(await cover() === rest, 'the cover did not settle back once the pointer left the round vat');
+  let settled = false; // the settle eases out, slower on a loaded machine: watched, not timed
+  for (let t = 0; t < 12000 && !(settled = await cover() === rest); t += 500) await page.waitForTimeout(500);
+  must(settled, 'the cover did not settle back once the pointer left the round vat');
 } };

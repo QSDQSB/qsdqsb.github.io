@@ -7,7 +7,7 @@ fight names its elements more precisely, a state (hover, motion-off,
 reduced motion) is declared beside the rule it counters, inline styles are
 kept out of content, and third-party CSS is outranked by one more class.
 The motion kill switches, the last to go, are guaranteed by
-`npm run visual:audit` instead of by shouting.
+`npm run visual:diff` instead of by shouting.
 
 So this guard has one job: refuse any increase. The ceiling is computed
 from git HEAD rather than a checked-in figure, so it drops automatically

@@ -140,7 +140,7 @@ Many sessions each work a `work/` branch and the owner merges them as pull reque
 ([0014](decisions/0014-one-file-per-entry.md)). What a branch adds is a file of its own, so two
 branches meet only where they change the same thing:
 
-- **A picture re-captured** is `tests/visual/hashes/<shot>.sha`; **a journey** is
+- **A page re-captured** is `tests/visual/layout/<page>--<width>.json`; **a journey** is
   `tests/journeys/<id>.mjs`. Add yours; never edit another's.
 - **Update a branch by merging master into it.** Never rebase, and never force-push, a branch
   another session holds: a rebase rewrites commits someone may have merged or built on (2026-11-28, a

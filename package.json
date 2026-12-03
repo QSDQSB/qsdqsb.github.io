@@ -28,15 +28,14 @@
     "leaflet": "^1.9.4",
     "onchange": "^7.1.0",
     "piexifjs": "^1.0.6",
-    "pixelmatch": "^7.2.0",
     "playwright-core": "^1.63.0",
-    "pngjs": "^7.0.0",
     "sharp": "^0.35.4",
     "terser": "^5.43.1",
     "thumbhash": "^0.1.1"
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "test:hub": "node --test tests/hub/",
     "uglify": "terser assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js -c -m -o assets/js/main.min.js",
     "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
     "build:js": "npm run uglify",
@@ -84,11 +83,10 @@
     "check:mobile-overflow": "node scripts/check-mobile-overflow.mjs",
     "check:served": "node scripts/check-served-files.mjs",
     "letter:card": "node scripts/letter-card.mjs",
-    "visual:build": "node scripts/visual-content.mjs freeze && RUBYOPT=\"-E utf-8:utf-8\" bundle exec ruby -r ./scripts/visual-content.rb -e 'srand(7); load Gem.bin_path(\"jekyll\", \"jekyll\")' -- build --config _config.yml,_config_visual.yml",
-    "visual:pin": "node scripts/visual-content.mjs pin",
+    "visual:build": "RUBYOPT=\"-E utf-8:utf-8\" bundle exec jekyll build --config _config.yml,_config_visual.yml",
     "visual:capture": "node scripts/visual-baseline.mjs capture",
     "visual:diff": "node scripts/visual-baseline.mjs diff",
-    "visual:audit": "node scripts/visual-baseline.mjs audit"
+    "visual:shoot": "node scripts/visual-baseline.mjs shoot"
   },
   "dependencies": {
     "js-yaml": "^4.3.2"
