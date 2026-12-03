@@ -137,7 +137,7 @@ npm test
 
 ## SCSS Authoring
 
-**The core rule — variables are for multi-use.** `_sass/_variables.scss` is the home for *shared* design decisions. It is not a parking lot for component-specific knobs. If a value is used in exactly one selector in one file, **leave it inline at that selector**. Promote on the second use, not the first.
+**The core rule — variables are for multi-use.** `_sass/_variables.scss` is the home for *shared* design decisions. It is not a parking lot for component-specific knobs. If a value is used in exactly one selector in one file, **leave it inline at that selector**. Promote on the second use, not the first. A value used by more than one rule of one partial, and by no other file, is a private member (`$-name`) at that partial's head; `_variables.scss` holds only what two or more files use (decision 0015 §4).
 
 This site has historical drift the wrong way — the latter half of `_variables.scss` holds many single-use entries (`$nav-action-sweep-duration`, `$search-panel-offset-y`…). Don't add to that pile.
 

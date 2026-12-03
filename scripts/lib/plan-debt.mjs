@@ -34,7 +34,8 @@ export function debt(root, inbox = '') {
 
   // A partial is imported by its name without the underscore or the extension: @import "colour";
   for (const f of walk(path.join(root, '_sass')).filter((x) => x.endsWith('.scss'))) {
-    const self = rel(f), name = path.basename(f, '.scss').replace(/^_/, '');
+    // A folder's _index.scss is loaded by the folder's name: @use "pages/photobook";
+    const base = path.basename(f, '.scss').replace(/^_/, ''), self = rel(f), name = base === 'index' ? path.basename(path.dirname(f)) : base;
     if (!namedElsewhere(self, new RegExp(`@(import|use|forward)[^;]*["'/]_?${esc(name)}(\\.scss)?["']`))) found.push({ file: self, why: `no stylesheet imports ${name}` });
   }
   // A script is loaded by its file name: a script tag, an import, a line of the bundle's list.

@@ -960,7 +960,8 @@ test('the debt scan offers a file nothing loads, once, and nothing the inbox alr
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'debt-'));
   const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };
   try {
-    put('assets/css/main.scss', '@import "used", "sub/also-used";\n');
+    put('assets/css/main.scss', '@import "used", "sub/also-used";\n@use "pages/book";\n');
+    put('_sass/pages/book/_index.scss', '@use "cover";\n'); put('_sass/pages/book/_cover.scss', 'e { color: red; }\n');
     put('_sass/_used.scss', 'a { color: red; }\n'); put('_sass/sub/_also-used.scss', 'b { color: red; }\n'); put('_sass/_orphan.scss', 'c { color: red; }\n');
     put('_sass/vendor/_theirs.scss', 'd { color: red; }\n');
     put('_includes/scripts.html', '<script src="/assets/js/lib.min.js"></script><script src="/assets/js/loaded.js"></script>\n');

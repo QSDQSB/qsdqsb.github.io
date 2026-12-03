@@ -11,7 +11,7 @@ description: Token-first CSS/SCSS authoring discipline for this Jekyll site. Use
 
 This site has historical drift in the other direction — the latter half of `_variables.scss` contains many entries like `$nav-action-sweep-duration`, `$overlay-hero-mobile-aspect-ratio`, `$search-panel-offset-y` that are used in exactly one selector in one file. Those don't belong in the token file. They expand the design-system surface area without adding reusability, and they make every theme change harder to reason about.
 
-**Promote on the second use, not the first.** Default to inline. When you find yourself reaching for the same value in a second location, *that's* when it earns a token.
+**Promote on the second use, not the first.** Default to inline. When you find yourself reaching for the same value in a second location, *that's* when it earns a token. If the second use is in the same partial, it earns a private member there (`$-name` at the partial's head), not an entry in `_variables.scss`: a token in `_variables.scss` is for values two or more files share (decision 0015 §4).
 
 ## What to do when a theme value enters a component file
 

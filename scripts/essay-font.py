@@ -37,7 +37,7 @@ CHARS = OUT / "chars.txt"
 SCSS = ROOT / "_sass" / "base" / "_noto-serif-sc.scss"
 SLICE = 60  # characters a slice: about 15 KB
 
-HEAD = """@use "variables" as *;
+HEAD = """@use "design" as *;
 
 // Written by scripts/essay-font.py: do not edit. The site's Noto Serif SC, in slices. Each slice
 // names its characters, so a page fetches only the slices it draws (assets/css/main.scss says when).
