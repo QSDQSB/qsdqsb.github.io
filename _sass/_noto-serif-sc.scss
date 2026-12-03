@@ -1,5 +1,7 @@
+@use "variables" as *;
+
 // Written by scripts/essay-font.py: do not edit. The site's Noto Serif SC, in slices. Each slice
-// names its characters, so a page fetches only the slices it draws (_custom.scss says when).
+// names its characters, so a page fetches only the slices it draws (assets/css/main.scss says when).
 @font-face {
   font-family: 'Noto Serif SC';
   src: url('#{$fa-font-path}/NotoSerifSC/NotoSerifSC-Regular-00.woff2') format('woff2');

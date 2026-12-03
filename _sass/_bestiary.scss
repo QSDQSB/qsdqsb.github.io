@@ -1,3 +1,10 @@
+@use "sass:list";
+
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    THE BESTIARY — Dolomiti Errata Bestiary: its door (/bestiary/,
    _layouts/bestiary.html) and its fables (_layouts/fable.html).
@@ -14,7 +21,7 @@
    ========================================================================== */
 
 // The faces a fable's two languages are read in: Playfair for the Latin, and for the Chinese the
-// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_custom.scss).
+// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_noto-serif-sc.scss).
 @mixin bestiary-reading-face {
   font-family: "Playfair Display", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   font-variant-numeric: lining-nums;
@@ -572,7 +579,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
-  font: 400 #{$type-ui-small}/1.35 $barlow-font-family;
+  font: 400 list.slash($type-ui-small, 1.35) $barlow-font-family;
   letter-spacing: $tracking-small;
 
   a,

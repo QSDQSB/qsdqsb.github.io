@@ -1,3 +1,9 @@
+@use "sass:color";
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /**
  * Map Styling
  * Dark, minimalist Leaflet CSS overrides
@@ -172,7 +178,7 @@ html.map-unfolded { overflow: hidden; }
   padding: 2px 4px;
 
   a {
-    color: mix(#000, $gray, 40%);
+    color: color.mix(#000, $gray, 40%);
     text-decoration: none;
 
     &:hover {

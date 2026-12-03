@@ -1,3 +1,9 @@
+@use "sass:color";
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    NAVIGATION
    ========================================================================== */
@@ -470,7 +476,7 @@
     border-radius: $radius-hair;
     padding: 0.5em 1em 0.5em 1.5em; // the list's indent is in the words, so the row runs to the frame's edge
     line-height: 1.2; // a second line, where a name needs one, still clears the first
-    border-bottom: 1px solid darken($border-color, 0.5);
+    border-bottom: 1px solid color.adjust($border-color, $lightness: -0.5%);
     // A row of a table, as a room of the menu: under the pointer it answers with a soft, still fill.
     background: none;
     transition: color $duration-base $cubic-bezier-standard, background-color $duration-base $cubic-bezier-standard;

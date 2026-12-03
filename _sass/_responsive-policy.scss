@@ -1,3 +1,8 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "variables" as *;
+
 /* ==========================================================================
    Responsive Policy Hub
    ========================================================================== */
@@ -37,12 +42,12 @@ $responsive-single-min-content-width: 46rem !default;
   // Several callsites legitimately pass lengths (e.g. `72rem`,
   // `$responsive-single-dual-rail-min-width`), so we must short-circuit
   // those before any map lookup.
-  @if type-of($point) == number and unit($point) != "" {
+  @if meta.type-of($point) == number and math.unit($point) != "" {
     @return $point;
   }
 
-  @if type-of($point) == string and map-has-key($responsive-breakpoints, $point) {
-    @return map-get($responsive-breakpoints, $point);
+  @if meta.type-of($point) == string and map.has-key($responsive-breakpoints, $point) {
+    @return map.get($responsive-breakpoints, $point);
   }
 
   @error "Unknown responsive point `#{$point}`. Add it to $responsive-breakpoints or pass a length.";

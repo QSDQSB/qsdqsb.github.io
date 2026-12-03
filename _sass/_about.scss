@@ -1,3 +1,8 @@
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    ABOUT — editorial self-intro page at `/about/`
    The relocated scrapbook: clustered self-intro, coda asides, banner + logo.

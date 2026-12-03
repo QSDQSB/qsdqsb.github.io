@@ -1,3 +1,9 @@
+@use "sass:color";
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    SIDEBAR
    ========================================================================== */
@@ -328,7 +334,7 @@
 
   a {
     display: inline-block; // the line runs under the mark and the words, not the column
-    color: darken($primary-color, 0.25);
+    color: color.adjust($primary-color, $lightness: -0.25%);
     margin-bottom: 5px;
     padding-right: 2px;
     padding-top: 2px;

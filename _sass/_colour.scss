@@ -1,3 +1,12 @@
+
+@use "sass:color";
+@use "sass:string";
+@use "components" as *;
+@use "mixins" as *;
+@use "photobook" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    COLOUR — the pages that look across every voyage by colour: QSD's Palette,
    Reverie, Drift and Ridgway's colour book (_pages/palette.html, reverie.html,
@@ -828,7 +837,7 @@ body.colour-page--drift { padding-bottom: 0; }
 .colour-drift__colour .colour-drift__hex {
   position: absolute;
   z-index: 1;
-  font-size: unquote("clamp(min(3.4rem, 14vw), 9vw, 8.6rem)"); // on the narrowest phone, the hex and its disc still fit
+  font-size: string.unquote("clamp(min(3.4rem, 14vw), 9vw, 8.6rem)"); // on the narrowest phone, the hex and its disc still fit
   left: clamp(1.2rem, 3vw, 2.4rem);
   bottom: clamp(1rem, 3vw, 2rem);
 }
@@ -1273,7 +1282,7 @@ body.colour-page--drift { padding-bottom: 0; }
 
 .ridgway-swatch.is-unnamed b { color: var(--photobook-ink-3); }
 
-$plate-ground: mix(#fff, $background-color, 3%); // a hair above the page's ground
+$plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page's ground
 
 // A plate: a piece of a colour page set in a post, as a card on a card's short shadow and as wide as
 // the column, so its edge says where the page's own design begins and ends. Its head names the page

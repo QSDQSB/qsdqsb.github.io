@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "variables" as *;
+
 /* ==========================================================================
    Forms
    ========================================================================== */
@@ -19,7 +22,7 @@ form {
     padding: 0;
     color: $text-color;
     border: 0;
-    border-bottom: 1px solid mix(#fff, #000, 80%);
+    border-bottom: 1px solid color.mix(#fff, #000, 80%);
     white-space: normal;
   }
 
@@ -81,12 +84,12 @@ select {
   margin-bottom: 0.5em;
   color: $text-color;
   background-color: #000;
-  border: 1px solid mix(#000, #fff, 80%);
+  border: 1px solid color.mix(#000, #fff, 80%);
   border-radius: $border-radius;
   box-shadow: $box-shadow;
 
   &:hover {
-    border-color: mix(#000, $primary-color, 50%);
+    border-color: color.mix(#000, $primary-color, 50%);
   }
 }
 

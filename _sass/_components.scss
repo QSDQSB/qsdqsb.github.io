@@ -1,3 +1,9 @@
+@use "sass:list";
+
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    COMPONENTS — the site's shared pieces, from the Photobook's design (the canonical system).
 
@@ -315,7 +321,7 @@ qsd-cat::part(say) {
   border-radius: $radius-small; // a small rectangle (the owner, 2026-12-02: 6 px, over 3 and 4)
   background: none;
   color: var(--ink-2);
-  font: 500 #{$type-ui}/1.2 $barlow-font-family;
+  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: color $duration-fast $cubic-bezier-standard, border-color $duration-fast $cubic-bezier-standard;
@@ -338,11 +344,11 @@ qsd-cat::part(say) {
   gap: 0.5em;
   min-height: 2.5rem;
   padding: 0.55em 1.1em;
-  border: 1px solid if($quiet, transparent, var(--glass-edge));
+  border: 1px solid if(sass($quiet): transparent; else: var(--glass-edge));
   border-radius: $border-radius;
-  background: if($quiet, transparent, var(--control));
-  color: if($quiet, var(--ink-2), var(--ink));
-  font: 500 #{$type-ui}/1.2 $barlow-font-family;
+  background: if(sass($quiet): transparent; else: var(--control));
+  color: if(sass($quiet): var(--ink-2); else: var(--ink));
+  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
@@ -351,7 +357,7 @@ qsd-cat::part(say) {
   &:hover { @include text-button-lit; }
   &:active { @include text-button-pressed; }
   &:disabled,
-  &[aria-disabled="true"] { @include text-button-unavailable; background: if($quiet, transparent, var(--control)); }
+  &[aria-disabled="true"] { @include text-button-unavailable; background: if(sass($quiet): transparent; else: var(--control)); }
 }
 
 /* ── surfaces ────────────────────────────────────────────────────────── */
@@ -369,7 +375,7 @@ qsd-cat::part(say) {
 @mixin card($large: false) {
   display: block;
   overflow: hidden;
-  border-radius: if($large, $radius-large, $border-radius);
+  border-radius: if(sass($large): $radius-large; else: $border-radius);
   box-shadow: $shadow-rest;
   transition: transform $duration-base $cubic-bezier-standard, box-shadow $duration-base $cubic-bezier-standard;
 

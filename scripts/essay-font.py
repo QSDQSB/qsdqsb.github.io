@@ -37,8 +37,10 @@ CHARS = OUT / "chars.txt"
 SCSS = ROOT / "_sass" / "_noto-serif-sc.scss"
 SLICE = 60  # characters a slice: about 15 KB
 
-HEAD = """// Written by scripts/essay-font.py: do not edit. The site's Noto Serif SC, in slices. Each slice
-// names its characters, so a page fetches only the slices it draws (_custom.scss says when).
+HEAD = """@use "variables" as *;
+
+// Written by scripts/essay-font.py: do not edit. The site's Noto Serif SC, in slices. Each slice
+// names its characters, so a page fetches only the slices it draws (assets/css/main.scss says when).
 """
 FACE = """@font-face {{
   font-family: 'Noto Serif SC';
@@ -52,7 +54,7 @@ FACE = """@font-face {{
 SOURCE = Path.home() / ".cache" / "qsdqsb" / "fonts" / "NotoSerifSC-Regular.otf"
 SOURCE_URL = "https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf"
 
-# What the face is asked for (its @font-face unicode-range, _sass/_custom.scss): Han characters and
+# What the face is asked for (its @font-face unicode-range, _sass/_noto-serif-sc.scss): Han characters and
 # the punctuation set with them. Latin, figures and Western punctuation stay Playfair's.
 RANGES = [(0x2E80, 0x2FDF), (0x3000, 0x303F), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF), (0xFE30, 0xFE4F), (0xFF00, 0xFFEF)]
 

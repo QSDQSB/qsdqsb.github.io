@@ -8,49 +8,57 @@
  *  - https://twitter.com/mmistakes
  *
 */
-@import "variables";
-@import "tokens";
-@import "mixins";
-@import "responsive-policy";
+@use "variables";
+@use "tokens";
+@use "mixins";
+@use "responsive-policy";
 // The shared pieces come before anything that could use them (decisions/0003, A01): they emit only
 // mixins, so their place changes no rule's effect.
-@import "components";
+@use "components";
 
-@import "reset";
-@import "base";
+@use "reset";
+@use "base";
 
-@import "utilities";
-@import "animations";
-@import "tables";
-@import "buttons";
-@import "notices";
-@import "masthead";
-@import "navigation";
-@import "search";
-@import "bilingual-switch";
-@import "custom";
-@import "syntax";
-@import "code-copy";
-@import "photobook";
-@import "colour";
-@import "forms";
+@use "utilities";
+@use "animations";
+@use "tables";
+@use "buttons";
+@use "notices";
+@use "masthead";
+@use "navigation";
+@use "search";
+@use "bilingual-switch";
+@use "custom";
+// Noto Serif SC (Google's release of Source Han Serif, OFL 1.1): a Song face for Chinese beside
+// Playfair on a device with no serif Chinese of its own a page may use (an iPhone, most Android
+// phones). The characters the site's text uses and no others, in slices of about 60, each asked for
+// by the characters it holds, so a page fetches only the slices it draws (scripts/essay-font.py cuts
+// them and writes the rules; the gate checks they still cover the text). Only a stack that names it
+// after the device's own Song faces asks for it ($global-font-family; _bestiary.scss), so a Mac, or a
+// phone with Source Han Serif, never fetches it.
+@use "noto-serif-sc";
+@use "syntax";
+@use "code-copy";
+@use "photobook";
+@use "colour";
+@use "forms";
 
-@import "page";
-@import "archive";
-@import "tags";
-@import "home";
-@import "about";
-@import "sidebar";
-@import "toc-progress";
-@import "scroll-animations";
-@import "view-transitions";
-@import "nocturne";
-@import "map";
-@import "subscribe";
-@import "bestiary";
-@import "motion-off";
-@import "jianfei-treatise";
-@import "proclamation";
-@import "screenplay";
+@use "page";
+@use "archive";
+@use "tags";
+@use "home";
+@use "about";
+@use "sidebar";
+@use "toc-progress";
+@use "scroll-animations";
+@use "view-transitions";
+@use "nocturne";
+@use "map";
+@use "subscribe";
+@use "bestiary";
+@use "motion-off";
+@use "jianfei-treatise";
+@use "proclamation";
+@use "screenplay";
 
-@import "print";
+@use "print";
