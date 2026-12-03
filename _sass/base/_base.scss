@@ -145,13 +145,14 @@ abbr[data-original-title] {
 
 /* blockquotes */
 
-// A quotation set in on both sides as a book sets it, in another hand: the Latin in CMU Serif's italic (the fourth
-// face keeps this one job), the Chinese in Kai where the device has it, else in the text's own Song
-// (never slanted). No box and no fill; one mark says it is quoted, a brass hairline at its left edge.
+// A quotation two letters in from the text's edge and as wide as it needs, in another hand: the Latin in CMU
+// Serif's italic (the fourth face keeps this one job), the Chinese in Kai where the device has it, else in
+// the text's own Song (never slanted). No box and no fill; one mark says it is quoted, a brass hairline at
+// the text's edge.
 blockquote {
   position: relative;
-  margin: 1.6em 2.3em;
-  padding: 0 0 0 1.2em;
+  margin: 1em 0;
+  padding: 0 0 0 2em;
   border-left: 1px solid $intriguing-word-color;
   font-family: "CMU Serif", "Kaiti SC", "STKaiti", "KaiTi", $han-serif, serif;
   font-style: italic;

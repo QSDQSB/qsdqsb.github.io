@@ -88,10 +88,8 @@ header:
 
 Don't know what this is? It's quite simple — just get a maths degree and you'll see.
 
-<div class="center-wrapper" style="max-width: 90%;">
-<blockquote><div class='text-center'><i>I know, I know, it's kindergarten-level university maths. Forgive me for being a naive second-year undergrad in Feb 2022.</i></div></blockquote>
+<blockquote><i>I know, I know, it's kindergarten-level university maths. Forgive me for being a naive second-year undergrad in Feb 2022.</i></blockquote>
 <div class='text-right' style="margin-left: 0;margin-right: 0;"><span class="barlow">-- QSD in late 2025.</span><br><span class="barlow">(Yes, somehow he graduated)</span><br><span class="barlow">(and is still alive)</span></div>
-</div>
 
 #### Something Utterly Ludicrous
 {: .barlow}

@@ -220,11 +220,17 @@ body.collection--posts .page__inner-wrap .page__content {
 
 // A line of Latin prose about 68 characters long, set from the column's left edge; Chinese keeps the
 // 44-glyph measure; a list (its indent already narrows it), a picture, a figure and a table keep the
-// column's width.
+// column's width. The measure is taken once, on the column in the prose's regular face (60 of its zeros,
+// at the prose's size, hold about 68 letters), and inherited as a length, so a quote in another face, a
+// paragraph in Barlow and a centred title all end where the prose ends.
+@property --prose-measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) {
+  --prose-measure: calc(60ch * #{math.div($type-prose, $type-body)});
+}
 :is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
 :is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > .barlow > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
 :is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > [data-bilingual] > [data-bilingual-lang] > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)) {
-  max-width: 60ch; // a ch is a zero, wider than the run of letters: 60 of them hold about 68
+  max-width: var(--prose-measure);
 }
 
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
@@ -278,12 +284,8 @@ body.collection--posts .page__content :is(h1, h2, h3, h4, h5, h6) {
 // A post's own title line (a written h1 above its chapters, often its Chinese title): a step above the
 // chapters (as they stand above the prose, by 4:3), with a chapter's air below it.
 body.collection--posts:not(.jianfei-treatise) .page__content > h1[id] { text-wrap: balance; font-size: 2rem; margin-bottom: 2.5rem; }
-// Centred where the post asks for it (`title_align: center`). Over Latin prose it is centred on the
-// prose's measure: the width is taken on the text column, in the prose's regular face, and inherited
-// as a length, since a heading's own (bold, larger) ch would be wider.
-@property --prose-measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
+// Centred where the post asks for it (`title_align: center`); over Latin prose, on the prose's measure.
 body.collection--posts .page__content--title-center {
-  --prose-measure: calc(60ch * #{math.div($type-prose, $type-body)});
   > h1[id] { text-align: center; }
   > h1[id]:not(:lang(zh)) { max-width: var(--prose-measure); }
 }
@@ -485,12 +487,6 @@ body.essay .page__content {
 
   .small {
     font-size: $type-prose;
-  }
-
-  /* blockquote citations */
-  blockquote + .small {
-    margin-top: -1.5em;
-    padding-left: 1.25rem;
   }
 
   // A heading's gloss: what it says in the reader's languages, set beneath it as an inscription is, in
