@@ -10,7 +10,7 @@
 html:has(body.bestiary-sheet) { overflow: hidden; overscroll-behavior: none; }
 body.bestiary-sheet { padding-bottom: 0; }
 
-// #main is a size container (_page.scss), which would hold the fixed sheet to the column.
+// #main is a size container (content/page/), which would hold the fixed sheet to the column.
 body.bestiary-sheet #main.atlas-plate {
   container-type: normal;
   max-width: none;

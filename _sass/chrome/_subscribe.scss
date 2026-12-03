@@ -443,7 +443,8 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   color: #e4e5e5;
   text-align: center;
 
-  p { margin: 0; }
+  // One class more than a post's prose (.page__content p), whose layer loads after this one.
+  .subscribe-mail & p { margin: 0; }
 
   // The keyboard lifts it too, from any link inside.
   &:has(:focus-visible) { @include card-lifted; }
@@ -591,13 +592,13 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
 
   a { color: inherit; @include link-line(rgba($primary-color, 0.45)); }
 }
-.subscribe-mail__quote p {
+.subscribe-mail .subscribe-mail__quote p {
   // The Didot stack with the site's Song faces before the generic: an iPhone draws Chinese in them.
   font: 400 1.0625em/1.9 "Didot", "CMU Serif", "Playfair Display", $han-serif, serif;
   letter-spacing: 0.03em;
   color: $primary-color;
 }
-.subscribe-mail__gloss p {
+.subscribe-mail .subscribe-mail__gloss p {
   font: italic 400 0.9375em/1.7 $didot-family;
   color: #8a8d8f;
 }

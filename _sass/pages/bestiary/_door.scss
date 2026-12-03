@@ -60,7 +60,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 .bestiary-map { position: relative; }
 .bestiary-map__story { position: absolute; border-radius: $radius-soft; }
 
-// The hero's wrapper's measure and gutters (_page.scss, .page__hero--overlay .wrapper), less a row's own
+// The hero's wrapper's measure and gutters (content/page/, .page__hero--overlay .wrapper), less a row's own
 // inset. On a wide screen, a column that scrolls in itself, without a bar where the platform allows,
 // thinning at its foot while there is more below, and at its head once scrolled.
 .bestiary-index {

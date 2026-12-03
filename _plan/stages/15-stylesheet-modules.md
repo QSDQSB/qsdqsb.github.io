@@ -147,8 +147,14 @@ should change no byte is never mixed with one that changes the text.
       when** the UI check is clean and the journeys pass (the hash changes, and should). Site only.
 - [x] M10 · Done 2026-12-03: `main.scss` loads design, base (8), chrome (7), content (10), pages (9), then
       `motion-off` and `print`; seventeen files moved one at a time, each followed by the UI check, and every
-      one came back clean (motion-off included), so none stayed behind and the inbox gains nothing. The raw
-      bytes are the same (377,186); gzip -9 gives 63,470 for 63,377, the cost of rules in a new order. As
+      one came back clean (motion-off included). The UI check was blind to two clashes the review found by
+      comparing every built page's computed styles, old stylesheet against new: with chrome before content, a
+      post's prose (`.page__content p`) took the subscribe page's specimen letter (its size, face and margins);
+      with the pages last, `.photobook-facts` took a voyage in parts' hero facts (their shade, and on a phone
+      their place). Each was mended in place rather than left behind, by one class more on the losing rule
+      (`.subscribe-mail …`, `.page__hero--overlay .page__hero-facts`), and the comparison then came back clean.
+      Under `?motion=off` only, `html.motion-off *` now also outranks the nav icon's transition, the way the
+      switch is meant to point. The raw bytes are the same (377,186); gzip -9 gives 63,470 for 63,377. As
       first written: `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
       **Done when** the UI check is clean, motion-off included. A file whose move changes a resolved value
       stays where it was, with one comment naming the rule it must follow, and the clash is a line in the
@@ -189,7 +195,7 @@ should change no byte is never mixed with one that changes the text.
       `_updates` 158, `_reveal` 45, `_phones` 76 (`_shared`: the board's `wn()`, which the phones' rules also
       use). `pages/bestiary/`: `_door` 307, `_fable` 271 (the map window stays inside it, in its run),
       `_atlas` 300 (/bestiary/map/) (`_shared`: `bestiary-reading-face`). The compiled stylesheet hashes the
-      same (377,172 bytes); `check:layers` passes; the paths in `_docs/`, the templates' and scripts' notes,
+      same (377,172 bytes) before the paths in notes were rewritten (one CSS comment in `_about` names one); `check:layers` passes; the paths in `_docs/`, the templates' and scripts' notes,
       the feature files, the open findings and open stage tasks name the folder, or the part where a note
       names its section. As first written: Split `_sass/content/_page.scss` (about 1,100 lines),
       `_sass/pages/_home.scss` (990) and `_sass/pages/_bestiary.scss` (900) into folders of parts along their
