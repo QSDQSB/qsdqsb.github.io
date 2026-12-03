@@ -224,11 +224,12 @@ body.collection--posts .page__inner-wrap .page__content {
   margin-right: auto;
 }
 
-// A line of prose about 68 characters long, set from the column's left edge; a picture, a figure and a
-// table keep the column's width.
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > :is(p, ul, ol, blockquote):not(:has(img, picture, iframe, video, canvas)),
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > .barlow > :is(p, ul, ol, blockquote):not(:has(img, picture, iframe, video, canvas)),
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > [data-bilingual] > [data-bilingual-lang] > :is(p, ul, ol, blockquote):not(:has(img, picture, iframe, video, canvas)) {
+// A line of Latin prose about 68 characters long, set from the column's left edge; Chinese keeps the
+// 44-glyph measure; a list (its indent already narrows it), a picture, a figure and a table keep the
+// column's width.
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > .barlow > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
+:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > [data-bilingual] > [data-bilingual-lang] > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)) {
   max-width: 60ch; // a ch is a zero, wider than the run of letters: 60 of them hold about 68
 }
 
