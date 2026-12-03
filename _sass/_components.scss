@@ -162,8 +162,7 @@ html.motion-off .chevrons path { opacity: 0.7; animation: none; }
   a,
   a:visited {
     padding-bottom: 0.3rem;
-    // The Photobook's inks, or their values where a page has not set them (About): the hairline at
-    // rest, lit from the left under the pointer.
+    // The hairline at rest, lit from the left under the pointer.
     @include link-line(var(--line));
     font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
@@ -528,7 +527,7 @@ qsd-cat::part(say) {
 // the dye, beneath the words. Measured up from the foot, not in parts of the field's height, so it
 // stands behind the words however tall the field (a wide screen's 3:1 is taller), the small labels
 // above the hex included.
-@mixin colour-shade {
+@mixin colour-shade($k: 1) {
   content: "";
   position: absolute;
   inset: 0;
@@ -536,10 +535,10 @@ qsd-cat::part(say) {
   // Eased out over many stops: two straight segments meet in a crease the eye can find.
   background: linear-gradient(0deg,
     rgba(10, 10, 12, var(--shade, 0)) 0,
-    rgba(10, 10, 12, var(--shade, 0)) 5rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.85)) 8rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.6)) 11rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.32)) 14rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.12)) 17rem,
-    transparent 20rem);
+    rgba(10, 10, 12, var(--shade, 0)) calc(5rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.85)) calc(8rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.6)) calc(11rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.32)) calc(14rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.12)) calc(17rem * $k),
+    transparent calc(20rem * $k));
 }

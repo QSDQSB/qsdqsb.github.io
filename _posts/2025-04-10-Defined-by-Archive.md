@@ -145,7 +145,7 @@ Not “this defined me.” Not “this was who I was.” Simply *this was*. And 
 This frightens me and steadies me in equal measure, and I have stopped trying to resolve the contradiction. A person's archive is not a record of what happened to them. It is a record of what they refused to let dissolve. That refusal — its shape, its selections, its silences — is the closest thing to a self-portrait that honest autobiography can produce.
 
 </section>
-<section data-bilingual-lang="中" class="didot" markdown="1" style="color: #d0d0d0;">
+<section data-bilingual-lang="中" lang="zh" class="didot" markdown="1" style="color: #d0d0d0;">
 
 ## I. 漂移
 

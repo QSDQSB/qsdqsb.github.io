@@ -823,7 +823,7 @@ html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
   grid-row: 2;
   aspect-ratio: 3 / 1; // as tall as 2 and 3 above it; Reverie's own opening's shape
   background: var(--dye, #14121a);
-  .wn-scrim { @include colour-shade; z-index: -1; }
+  .wn-scrim { @include colour-shade(var(--wn-k)); z-index: -1; }
   // Its words on the dye, however light: a soft shadow as deep as the colour needs (--shade).
   .wn-body { gap: -wn(0.4rem); text-shadow: 0 1px 14px rgba(10, 10, 12, calc(var(--shade, 0) * 0.9)); }
 }

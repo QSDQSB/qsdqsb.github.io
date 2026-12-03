@@ -33,9 +33,8 @@ $type-body: 1rem; // @keep — a scale step: words at rest outside a post
 $type-prose: 1.125rem; // @keep — a scale step: a post's text
 $type-heading: 1.3rem; // @keep — a scale step: a small heading, a card's title, an h3
 $type-section: 1.5rem; // @keep — a scale step: an h1 and an h2
-$type-display: 2.2rem; // @keep — a scale step: the largest fixed heading
 $type-display-l: 2.75rem; // @keep — a scale step: only as the top of a fluid size
-$type-title: clamp(1.45rem, 1.1rem + 1.25vw, 2.75rem); // @keep — a scale step: every page's title
+$type-title: clamp(1.45rem, 1.1rem + 1.25vw, $type-display-l); // @keep — a scale step: every page's title
 $type-lede: clamp(1.02rem, 1.34vw, 1.34rem); // @keep — a scale step: the line under a title
 $type-lede-phone: clamp(0.9rem, 3.15vw, 1.04rem); // @keep — a scale step: the line under a title, on a phone
 
