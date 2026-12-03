@@ -107,8 +107,13 @@ same. Nothing comes from R2. On that load it reads:
 - **Pieces.** The parts whose content belongs to the design: the specimen's
   pieces in every state (`_specimen/`), the colophon and the search panel on
   the specimen page, the masthead on About. Every element and `::before`/`::after`
-  in them, its box from the piece's corner and its full resolved style (type,
-  colour, borders, shadows, gradients, transforms, filters).
+  in them, its box from the piece's corner and its resolved style across a
+  fixed list of about sixty properties (type, colour, borders, shadows,
+  gradients, transforms, filters, stacking, clipping, sizing limits, flex and
+  grid). Fixed on purpose: a browser that adds properties would otherwise move
+  every reading with nothing on the site changed. A property worth guarding is
+  one more word in `PIECE_STYLE` and one re-capture; the browser itself only
+  changes when `package-lock.json` does.
 - **Motion-off.** Every element whose computed style still carries a running
   animation or a live transition; the list must be empty. That is the
   guarantee the motion kill switches used to make with `!important`: the

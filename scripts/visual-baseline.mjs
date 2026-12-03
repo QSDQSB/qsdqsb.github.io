@@ -98,7 +98,13 @@ const LAYOUT_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap'
 const PIECE_STYLE = ['display', 'position', 'float', 'margin', 'padding', 'gap', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
   'letter-spacing', 'text-transform', 'text-decoration-line', 'text-align', 'color', 'background-color', 'background-image', 'background-size',
   'border-top', 'border-right', 'border-bottom', 'border-left', 'border-radius', 'box-shadow', 'outline', 'outline-offset', 'opacity',
-  'transform', 'filter', 'backdrop-filter', 'content'];
+  'transform', 'filter', 'backdrop-filter', 'content',
+  'z-index', 'overflow-x', 'overflow-y', 'clip-path', 'mask-image', 'mix-blend-mode', 'isolation', 'visibility', 'pointer-events', 'cursor',
+  'text-shadow', 'white-space', 'text-wrap', 'vertical-align', 'font-feature-settings', 'font-variant-numeric', 'object-fit', 'object-position',
+  'min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio',
+  'flex-direction', 'flex-wrap', 'align-items', 'justify-content', 'grid-template-columns', 'grid-template-rows'];
+// A fixed list, never "every property": a browser that adds properties would otherwise move every reading
+// with nothing on the site changed. A property worth guarding is one more word here and one re-capture.
 
 async function openSearch(page) {
   await page.click('.search__toggle');
