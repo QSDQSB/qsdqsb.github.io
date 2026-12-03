@@ -13,14 +13,14 @@ table {
   border: 1px solid $border-color;
   overflow: hidden;
   margin: 1em auto;
-  & + table {
-    margin-top: 1em;
-  }
   border-radius: $border-radius * 2;
   font-family: $barlow-font-family;
   overflow-wrap: break-word; 
   hyphens: auto;
   -webkit-hyphens: auto;
+  & + table {
+    margin-top: 1em;
+  }
 }
 
 thead {

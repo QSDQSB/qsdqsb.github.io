@@ -1640,10 +1640,10 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 
   // In the specs the mark illustrates the word under the temperature, at the label's size; the
   // temperature stays a numeral like the figures above it. (The sun keeps its diagram by the angle.)
-  .photobook-specs__weather span & { width: calc(var(--glyph-w, 1.25) * 1.7em); height: 1.7em; margin-right: 0.45em; vertical-align: -0.55em; }
-  .photobook-specs__weather span & .w-ink { stroke-width: 1.3; }
   flex: none;
   overflow: visible;
+  .photobook-specs__weather span & { width: calc(var(--glyph-w, 1.25) * 1.7em); height: 1.7em; margin-right: 0.45em; vertical-align: -0.55em; }
+  .photobook-specs__weather span & .w-ink { stroke-width: 1.3; }
 
   // One ink for every mark: gold in the panel belongs to the sun's position alone.
   .w-ink { fill: none; stroke: var(--photobook-ink-3); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
@@ -1740,13 +1740,13 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 1rem;
 
-    @include responsive-down(mobile) { margin: -0.8rem -0.7rem; } // inside a phone's gutter
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 34px rgba(0, 0, 0, 0.28);
     opacity: 0;
     transform: scale(0.985);
     transition: opacity $ease, transform $ease;
     pointer-events: none;
+    @include responsive-down(mobile) { margin: -0.8rem -0.7rem; } // inside a phone's gutter
   }
 
   &.is-pointing::before { opacity: 1; transform: none; }
@@ -1920,9 +1920,9 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     scroll-padding-inline: var(--photobook-gutter);
     scrollbar-width: none;
 
+    align-items: flex-start;
     &::-webkit-scrollbar { display: none; }
 
-    align-items: flex-start;
 
     // One height for the strip (a 16:9 print at 86% of the screen); each frame's width follows its shape.
     .photobook-frame { flex: 0 0 auto; width: min(86%, calc((100vw - 2 * var(--photobook-gutter)) * 0.86 / 1.78 * var(--ratio))); scroll-snap-align: start; }

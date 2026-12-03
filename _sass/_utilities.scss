@@ -472,11 +472,11 @@ html.motion-off .text-type-writer span span { animation: none; }
   padding: 1em 2em;
 
   max-width: 50%;
+  transition: transform 0.3s ease-in-out;
   @include responsive-up(wide) {
     max-width: 30%;
   }
 
-  transition: transform 0.3s ease-in-out;
   &:hover {
     transform: scale(1.05);
   }

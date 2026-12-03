@@ -127,12 +127,6 @@
   margin-bottom: 1em;
 
   // A post's date is a fact: a label, not a title.
-  .page__date {
-    @include eyebrow;
-    margin-bottom: 0.7rem;
-    font-variant-numeric: tabular-nums;
-  }
-
   position: relative;
   width: 100%;
   top: auto;
@@ -140,6 +134,12 @@
   bottom: auto;
   padding-left: 0;
   z-index: 10;
+  .page__date {
+    @include eyebrow;
+    margin-bottom: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
 
   &.sticky {
     @include clearfix();
