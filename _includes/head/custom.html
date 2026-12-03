@@ -47,6 +47,8 @@
   // stands down (_sass/_masthead.scss).
   window.addEventListener("pagereveal", function (e) {
     document.documentElement.classList.toggle("by-transition", !!e.viewTransition); // each reveal decides, a page restored from the cache too
+    // A transition cut short (a second click mid-way) rejects its promises: an expected end, not an error.
+    if (e.viewTransition) { e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.catch(function () {}); }
   });
 
   window.QSD = window.QSD || {};
