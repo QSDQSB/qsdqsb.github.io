@@ -1,0 +1,188 @@
+# Stage 15 · The stylesheet in modules
+
+**Status:** building (from 2026-12-03) · **Tier:** 0 throughout. Five tasks change tooling and are done in
+a session the owner opens, merged by the owner ([0010](../decisions/0010-the-merge-is-the-yes.md),
+[0011](../decisions/0011-unseen-work-merges-itself.md)).
+
+## Goal
+
+Nothing a reader sees: every page stays as it is. For the next session that opens `_sass/`: files of a few
+hundred lines in folders that say what they are, one line at each head to load the design, a guard that
+refuses a page borrowing from another page, and a linter that catches the faults the house's own checks do
+not. Done before the six batches of 2026-11-27 work in these files again; on 2026-12-03 only one open
+branch (`work/picks-home-hint`, one file) holds `_sass/` edits, so moving files is cheapest now.
+
+Implements [0015](../decisions/0015-the-stylesheet-in-sass-modules.md), and with it 0003 §1 and §2.
+Asked for by the owner, in session, 2026-12-03 (request `2026-12-03-start-the-dart-sass-stage-improve-the`).
+
+## What is already decided
+
+- **[0015](../decisions/0015-the-stylesheet-in-sass-modules.md)**, accepted under delegation: the design
+  layer stays where it is behind `_sass/_design.scss`; every other partial goes in `base/`, `chrome/`,
+  `content/` or `pages/`; "a page never loads another page; chrome and content never load a page; the
+  design layer loads nothing outside itself"; "A value used by more than one rule of one partial, and by
+  no other file, is a private member"; "A conversion that nothing overrides is a mechanism that changes
+  nothing, and is not made"; Stylelint by what it finds, Lightning CSS only if a trial earns it, no
+  Prettier. Its §7 says what proves each step.
+- **[0003](../decisions/0003-stylesheet-organisation.md)**: "Everything here is tier 0: no reader sees a
+  difference". §2: "Same rules in the same order, so the output is byte-identical. Before splitting,
+  confirm every guard walks subfolders". Consequences: "Step 2 changes file paths: update
+  `_docs/components.md`, `_docs/layouts.md` and the Repo Map in `CLAUDE.md` in the same change." Deferred:
+  page bundles, "if the first-page stylesheet is still over 200 KB raw, do it".
+- **[0001](../decisions/0001-who-decides-what.md)**: tier 0 is "refactors, tooling, docs" where "No reader
+  sees a difference"; Claude decides, the reviewer and the full gate check.
+- **[0010](../decisions/0010-the-merge-is-the-yes.md)**: "A work run changes the site and never its
+  tooling (scripts, tests, packages, settings): a task that needs those is held for a session the owner
+  opens." **[0011](../decisions/0011-unseen-work-merges-itself.md)**: what merges itself has "no tooling".
+- **`CLAUDE.md`, SCSS Authoring**: "If a value is used in exactly one selector in one file, leave it inline
+  at that selector. Promote on the second use, not the first." "`_sass/_responsive-policy.scss` owns all
+  breakpoint mixins." "Removing a token means tracing it across all of `_sass/**`." "Pure inlining
+  doesn't" need the owner. "No `!important`." **Guards**: "all scoped to changes vs `HEAD`".
+- **`PRINCIPLES.md`**, The eye, pick 16, line 3: "A mechanism or a dependency that changes nothing the eye
+  sees." The lead's reading, a draft until the owner says otherwise: the line tests what the site ships to a
+  reader; a development tool ships nothing, so Stylelint does not fall under it. A sweep that changes
+  nothing (0015 §5) does, by its spirit, and is not made.
+
+- **The owner, in session, 2026-12-03**, four answers: the design layer is forwarded in place by
+  `_sass/_design.scss` (no `design/` folder); no Prettier; Stylelint with the rules that find real faults,
+  and Lightning CSS measured first and adopted only if it earns it; this session takes M01 to M08 as one
+  pull request, M09 to M12 after.
+
+## The order of work
+
+Each task is claimable by its key (`s15-m01` and on) and is one commit; M01 to M08 go together as one pull
+request (the owner, in session, 2026-12-03). One cause per diff: a step that
+should change no byte is never mixed with one that changes the text.
+
+## Scope
+
+- [x] M01 · Done 2026-12-03: `check-responsive-policy.sh` prunes `_sass/vendor` and reads every folder below
+      `_sass/`; a probe in `_sass/probe/` failed it, one in `_sass/vendor/` did not, the tree passes. As first
+      written: Every guard walks `_sass/`'s folders; `_sass/vendor/` stays exempt. Read 2026-12-03: only
+      `scripts/check-responsive-policy.sh` stops at the top (`find _sass -maxdepth 1`). The house-style,
+      `!important`, vocabulary and single-use checks already walk with `rglob`; the edit hook's
+      `case *_sass/*.scss` matches nested paths; `check-new-components.sh` takes any path. **Done when** a
+      throwaway `_sass/probe/_probe.scss` holding `@media (` fails the check, `_sass/vendor/` is not read,
+      the tree passes, and the probe is gone; fast gate. Releases the hold on stage 2's split (that hold
+      asked for this, in a session with the owner). Tooling: held for a session the owner opens.
+- [ ] M02 · `_sass/_design.scss` forwards `variables`, `tokens`, `mixins`, `responsive-policy`,
+      `components`, in that order; every partial's head loads it with `@use "design" as *;` in place of
+      its own list of the five (built-ins such as `sass:color` and the three borrowings M06 removes stay);
+      `main.scss` loads `design` where it loaded the five. A name defined twice is hidden in the index,
+      never renamed in this step. **Done when** `_site/assets/css/main.css` hashes the same before and
+      after (0015 §7), and `gate:full` passes. Site only.
+- [ ] M03 · Every other partial moved into its folder, as 0015 §2 lists, by `git mv` alone: no rule
+      edited, `main.scss`'s `@use` lines changed to the new paths in the same order. In the same change:
+      `_docs/components.md`, `_docs/layouts.md`, the files in `_plan/features/` that name a moved file,
+      open stage tasks that cite a moved file (`_sass/_page.scss:208` in stage 2's C09 and the like), the
+      skills and agents under `.claude/` that name one, `scripts/essay-font.py`'s path to the Chinese face,
+      and `CLAUDE.md`'s Repo Map (the main session's edit). First, see that no open branch holds `_sass/`
+      edits beyond `work/picks-home-hint`; merge master into that one afterwards (git follows renames).
+      **Done when** the hash is the same, `node scripts/check-plan.mjs` is clean, and a search for the old
+      paths outside `_plan/changelog/`, `_plan/studies/` and closed tasks finds nothing. Tooling: held for
+      a session the owner opens.
+- [ ] M04 · `_photobook.scss` split into `_sass/pages/photobook/`: `_cover`, `_bar`, `_book`, `_sheet`,
+      `_colophon`, `_lightbox`, `_specs`, loaded in order by its `_index.scss` (0003 §2). Each part loads
+      `design` and nothing else outside its folder. Same rules in the same order: where a part is not one
+      run of the old file, the run stays in order (a part in two files, or the run with its neighbour),
+      never moved to make a part tidy. `_docs/components.md` and the feature files follow. Waits on M01 and
+      M03. **Done when** the hash is the same. Site only.
+- [ ] M05 · `_colour.scss` split into `_sass/pages/colour/`: `_palette`, `_reverie`, `_drift`, `_ridgway`,
+      `_shared`, the same way. Waits on M01 and M03. **Done when** the hash is the same. Site only.
+- [ ] M06 · The three borrowed mixins moved to the design layer: `photobook-inks` (used by archive and
+      colour) and `photobook-specs-band` (colour) from the Photobook, `colour-shade` (Home) from the colour
+      pages; to `_components.scss` if a piece, entered in `_docs/components.md`, or to `_mixins.scss` if
+      plumbing (0015 §3). The borrowers' `@use "photobook"` and `@use "colour"` lines go.
+      `jianfei-treatise`'s `@use "utilities"` loads a lower layer, and stays. **Done when** the hash is the
+      same (a mixin emits nothing where it is defined, and `main.scss` already loads both pages before any
+      borrower) and no file loads a file of its own layer outside its folder. Site only.
+- [ ] M07 · The layer guard: `scripts/check-sass-layers.mjs`, `npm run check:layers`, in `gate.sh`'s fast
+      pass. It reads each partial's `@use` lines and applies 0015 §3, naming the file, the line and the
+      rule; `--self-test` plants one breach of each rule and expects each refused. A row in `CLAUDE.md`'s
+      Guards table (the main session's edit). Waits on M03 and M06, so it reports nothing on its first day.
+      **Done when** the self-test passes, the tree passes, and the fast gate runs it. Tooling: held for a
+      session the owner opens.
+- [ ] M08 · Private members. `check-single-use-variables.py` lists five today: the two used nowhere
+      (`$info-color`, `$link-color-hover`) deleted, the three used once inlined at their use (pure
+      inlining, traced across all of `_sass/**` first). Then each top-level variable a partial defines and
+      only that partial uses becomes `$-name`, and each entry of `_variables.scss` that one file alone uses,
+      more than once, moves to that file as `$-name`. `CLAUDE.md`'s SCSS Authoring and the
+      `css-token-steward` skill gain the private-member line (the main session's edit). **Done when** the
+      hash is the same and the single-use check reports nothing. Site only.
+- [ ] M09 · The Photobook's ink aliases retired (0015 §5): the 109 uses in `_sass/` (none in scripts,
+      2026-12-03) of `--photobook-ink`, `-ink-2`, `-ink-3`, `-line` and `-glass` take `--ink`, `--ink-2`,
+      `--ink-3`, `--line` and `--glass`, and the alias lines go from the Photobook's head. First, find every
+      rule that sets one of the five: where a scope gives one a value of its own, it is not an alias there,
+      and stays. The Photobook's own properties (`--photobook-gold`, `-night`, `-gutter`, `-button`) are a
+      page's, not aliases, and stay. No other Sass value becomes a custom property in this stage. **Done
+      when** the UI check is clean and the journeys pass (the hash changes, and should). Site only.
+- [ ] M10 · `main.scss` loads in 0003's order of layers: design, base, chrome, content, pages, the frame.
+      **Done when** the UI check is clean, motion-off included. A file whose move changes a resolved value
+      stays where it was, with one comment naming the rule it must follow, and the clash is a line in the
+      inbox; it is never mended in this step. Site only.
+- [ ] M11 · Measure, then try Lightning CSS. Write the raw and compressed bytes of `main.css` as they stand
+      after M10, beside today's, in this file's Log and on stage 9's A04 line (0003: bundles if over 200 KB
+      raw). From the scratchpad, without installing: Lightning CSS's minifier on the built file, and again
+      with targets for the oldest Safari the site already relies on (read from what the stylesheet uses).
+      Adopt only at 5 per cent or more off the compressed file, or for a Safari fault it mends: then a
+      development dependency and one post-build step that `npm run build`, the visual build and
+      Cloudflare's build all run, proved by the UI check and `check:mobile-overflow`. Otherwise the numbers
+      go in the Log and the task closes. Tooling: held for a session the owner opens.
+- [ ] M12 · Stylelint, small. Development dependencies `stylelint` and `stylelint-scss`, not a shared
+      config. Candidates: `declaration-block-no-duplicate-properties`,
+      `declaration-block-no-shorthand-property-overrides`, `property-no-unknown`, `unit-no-unknown`,
+      `color-no-invalid-hex`, `selector-pseudo-class-no-unknown`,
+      `font-family-no-missing-generic-family-keyword`, `no-duplicate-selectors`, `scss/at-rule-no-unknown`,
+      `scss/no-duplicate-mixins`, `scss/no-global-function-names` (Dart Sass 3 drops the global
+      built-ins). Run each on the whole tree first: a rule whose findings are faults stays, the faults
+      mended in this change if the UI check stays clean, otherwise each a line in the inbox; a rule whose
+      findings are noise is cut and named in the Log. Nothing the house ratchets do, nothing about layout
+      or naming. `npm run check:stylelint` on files changed against `HEAD`, in the fast gate; a row in
+      `CLAUDE.md`'s Guards table. With it: the build's output holds no Sass deprecation warning, read once
+      now; any found are mended here. **Done when** the tree passes, a planted duplicate property fails, and
+      the fast gate runs it. Tooling: held for a session the owner opens.
+
+**Not in this stage**
+- Prettier (0015 §6, and what would bring it back).
+- The five design files in a folder of their own (0015 §1).
+- Sass values turned into custom properties where nothing overrides them (0015 §5). A variant that needs
+  one makes it in its own stage: the Bestiary's paper ([5](05-bestiary.md)), the dye hero
+  ([11](11-colour-pages.md)).
+- Page bundles: [stage 9](09-weight-and-scale.md), A04, decided by M11's number.
+
+## Which shared pieces it uses
+
+No new look and no new piece. `_components.scss` receives the mixins a second page already uses (M06),
+each entered in `_docs/components.md` as it stands; by the language's test ("would a second page ever need
+this?") they are grammar already. `_sass/_design.scss` is new plumbing, not a piece.
+
+## What needs the owner
+
+- **Nothing before it starts.** The queue is empty and stays so.
+- **Five tasks change tooling** (M01, M03, M07, M11, M12): done in a session the owner opens, and their
+  pull requests are merged by the owner. The development dependencies of M11 (if adopted) and M12 are tier
+  0 under 0001; that merge is the owner's yes.
+- **The lead's reading of pick 16's line 3** (above) is marked as a draft. If the owner reads it to cover
+  development tools, M12 and any adoption in M11 drop, and the guards stay the house's own scripts.
+- **Prettier was on the request and is left out** (0015 §6). If the owner wants it, they say so, and it is
+  one commit on a day no branch holds `_sass/` edits.
+
+## Journeys
+
+None added: no reader's route changes. Every journey in `tests/journeys/` passes at every step, inside
+`gate:full`.
+
+## Exit
+
+Every task ticked. Each byte-for-byte step names its matching hash in its pull request. The top of `_sass/`
+holds the five design files, `_design.scss`, `_motion-off.scss` and `_print.scss`, and nothing else but the
+four folders and `vendor/`. `check:layers` and `check:stylelint` run in the fast gate and find nothing. No
+file loads another of its own layer outside its folder; the single-use check reports nothing; no
+`--photobook-ink`, `-ink-2`, `-ink-3`, `-line` or `-glass` alias remains. `npm run gate:full` passes and
+the site reviewer returns PASS. Each pull request carries a tier 0 changelog line (`check-plan` asks one of
+any change under `_sass/`). `_docs/`, `_plan/features/` and `CLAUDE.md` name the new paths.
+
+## Log
+
+- 2026-12-03 · Stage written by the lead, on the owner's request. Stage 2's split task moved here (M04,
+  M05) and its hold released by M01.

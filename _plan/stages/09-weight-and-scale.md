@@ -20,6 +20,7 @@ A site that stays fast as the archive grows. Implements
       a book nears 100 frames).
 - [ ] C11 · One shared module for the colour pages' keys, way back and rendition choice.
 - [ ] A04 · Page bundles: a base stylesheet and one per kind of page (marked Fix). After stage 2.
+      Decided by the size [stage 15](15-stylesheet-modules.md)'s M11 measures: 0003's bar is 200 KB raw.
 - [ ] S01, second half · Renditions for the 13 post covers outside `images/cover/`.
 - [ ] S16 · Three surfaces that repaint for effects that could be composited: measure first.
 

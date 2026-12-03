@@ -3,7 +3,7 @@
 The stages in order. One line each; the detail is in the stage's file. Read
 [`QUEUE.md`](QUEUE.md) next: it lists what is waiting on the owner.
 
-Last reviewed: 2026-11-27.
+Last reviewed: 2026-12-03.
 
 | # | Stage | What a reader gets | Status | Mostly tier |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Last reviewed: 2026-11-27.
 | 12 | [Inside a voyage](stages/12-inside-a-voyage.md) | The book as picked: marked full-width prints, a data plate, a print at eye level, an ending on the sign-off (batch 2) | planned (answered 2026-11-27) | 2, answered |
 | 13 | [Home](stages/13-home.md) | What is new before the rooms, true counts, a clear hint to scroll (batch 4) | planned (answered 2026-11-27) | 2, answered |
 | 14 | [The shell and the small pages](stages/14-shell-and-small-pages.md) | One ending, one hero, one focus ring; About, CV and Terms in the site's grammar (batch 6) | planned (answered 2026-11-27) | 2, answered; 0, 1 |
+| 15 | [The stylesheet in modules](stages/15-stylesheet-modules.md) | Nothing visible: the same pages, from stylesheets in folders a session can read in parts, with a guard on what may load what | building | 0 |
 
 ## The six batches of 2026-11-27
 
@@ -72,6 +73,9 @@ re-proposed.
   the owner, 2026-10-01), and the wayfinding walk decides what tags are for. Taking the colour off
   today's tags waits on 2 alone.
 - **11 is small and can run beside 1.** Its faults are marked Fix; only its taste calls wait on the owner.
+- **15 before the six batches touch `_sass/` again** (the owner asked for it, 2026-12-03). Moving and
+  splitting files is cheapest while almost no branch holds edits to them; the batches then work in
+  files of a few hundred lines. Tier 0 throughout ([0015](decisions/0015-the-stylesheet-in-sass-modules.md)).
 - **9 runs in the background.** Its budgets start with stage 1; its larger changes wait for 2.
 
 ## Recently done
