@@ -16,10 +16,13 @@
   display: none;
 }
 
+// The film's edge print: the head of a book filtered to one film, and the film in the specs panel.
+.photobook-book__film,
+.photobook-specs__print { @include photobook-edge-print; }
+
 // A book filtered to one film opens on that film's name: a short length of edge, as long as the name
 // needs, at the left, clear of the controls on the right.
 .photobook-book__film {
-  @include photobook-edge-print;
   width: max-content;
   margin: 0 var(--photobook-gutter) clamp(1.2rem, 2.4vw, 2rem);
   padding-inline: 0.9rem;
@@ -37,7 +40,7 @@ html.is-refiltering::view-transition-new(*) { animation-duration: 0.35s; }
 
 // Laying the sheet by colour, or back in sequence: every frame travels, so the move takes a little longer.
 html.is-reordering::view-transition-group(*) {
-  animation-duration: 0.7s;
+  animation-duration: $duration-arrive;
   animation-timing-function: $cubic-bezier-smooth;
 }
 
@@ -116,8 +119,8 @@ html.is-reordering::view-transition-group(*) {
   gap: 1rem;
   min-height: 2.2rem;
   padding-top: 0.7rem;
-  font: 400 0.72rem $barlow-font-family;
-  color: var(--photobook-ink-3);
+  font: 400 $type-small $barlow-font-family;
+  color: var(--ink-3);
 }
 
 .photobook-frame__place {
@@ -125,9 +128,9 @@ html.is-reordering::view-transition-group(*) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 400 0.86rem $barlow-font-family; // places in the UI face, like the city beneath them
+  font: 400 $type-text $barlow-font-family; // places in the UI face, like the city beneath them
   letter-spacing: 0.01em;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 .photobook-frame__specs {
@@ -135,18 +138,18 @@ html.is-reordering::view-transition-group(*) {
   align-items: center;
   gap: 0.6rem;
   margin-left: auto;
-  font: 400 max(0.68rem, 11px) $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.06em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 
-  b { font-weight: 500; color: var(--photobook-ink-2); }
+  b { font-weight: 500; color: var(--ink-2); }
 }
 
 // The sun sits after the specs, in their type.
 .photobook-frame__caption > .photobook-sun {
   margin-left: 0.6rem;
-  font: 400 max(0.68rem, 11px) $barlow-font-family;
+  font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.06em;
 }
 
@@ -158,15 +161,15 @@ html.is-reordering::view-transition-group(*) {
 .photobook-row--triple .photobook-frame__caption > * {
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.8s $cubic-bezier-smooth, transform 0.8s $cubic-bezier-smooth;
+  transition: opacity $duration-arrive $cubic-bezier-smooth, transform $duration-arrive $cubic-bezier-smooth;
 }
 
-// Up in half a second, away in a slower breath.
+// Up a little quicker than it goes.
 .photobook-frame:hover .photobook-frame__caption > *,
 .photobook-frame:focus-within .photobook-frame__caption > * {
   opacity: 1;
   transform: none;
-  transition-duration: 0.5s;
+  transition-duration: $duration-slow;
 }
 
 .photobook-row--triple .photobook-frame__specs,
@@ -200,11 +203,11 @@ html.is-reordering::view-transition-group(*) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 
   i { width: 0.65rem; height: 2px; background: var(--film); }
 }
@@ -221,7 +224,6 @@ html.is-reordering::view-transition-group(*) {
   width: 20px;
   height: 16px;
   flex: none;
-  overflow: visible;
 }
 
 .photobook-sun__arc { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 1.5 2; opacity: 0.45; }

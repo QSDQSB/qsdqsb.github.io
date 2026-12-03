@@ -98,7 +98,7 @@ if (nav && line && fold && more && toggle) {
 
 // The corner's tarot card waits unseen, above everything, over the page's foot: while the tags pass
 // beneath it, it takes no click, so a click on a tag is the tag's.
-const card = document.querySelector('.floating_tarot_card_container:not(.floating_tarot_card_container--right)');
+const card = document.querySelector('.tarot:not(.tarot--right)');
 if (card && nav) {
   let queued = false;
   const giveWay = () => {

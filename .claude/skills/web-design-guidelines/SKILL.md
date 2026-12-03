@@ -29,7 +29,7 @@ unchanged**. The fix shapes that pass:
 - An invisible hit area (`::after` with negative inset), `inert`,
   `tabindex="-1"`, `lang`, `overscroll-behavior`, a preconnect.
 - A focus mark in the house's own material: the brass hairline,
-  `outline: 2px solid rgba($intriguing-word-color, 0.6)` (`_sass/pages/_map.scss`).
+  `outline: 2px solid rgba($brass, 0.6)` (`_sass/pages/_map.scss`).
 
 The fixes that never pass, whatever a rule says:
 

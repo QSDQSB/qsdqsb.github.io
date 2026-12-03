@@ -21,16 +21,6 @@ $-navicon-height: 0.25rem;
   visibility: hidden;
 }
 
-/* for preloading images */
-
-.load {
-  display: none;
-}
-
-.transparent {
-  opacity: 0;
-}
-
 /* https://developer.yahoo.com/blogs/ydn/clip-hidden-content-better-accessibility-53456.html */
 
 .visually-hidden,
@@ -79,11 +69,11 @@ body:hover .visually-hidden button {
   left: 0.75rem;
   z-index: 10000;
   padding: 0.55rem 0.95rem;
-  border: 1px solid rgba($intriguing-word-color, 0.6);
-  border-radius: $border-radius;
+  border: 1px solid rgba($brass, 0.6);
+  border-radius: $radius-soft;
   background: rgba(10, 10, 12, 0.9);
   color: $lighter-gray;
-  font: 500 max(0.62rem, 11px) $barlow-font-family; // the eyebrow's size and spacing
+  font: 500 $type-label $barlow-font-family; // the eyebrow's size and spacing
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   text-decoration: none;
@@ -108,21 +98,20 @@ body:hover .visually-hidden button {
     color: $primary-color;
   }
 }
-.h3_right_thin {
+// A letter's closing line, set off at the right in thin Barlow; its date beneath, at the regular weight.
+.sign-off {
   color: $text-color;
   text-align: right;
-  font-family: 'Barlow';
+  font-family: $barlow-font-family;
   font-weight: 300;
 }
-
-.p_right_thin {
+.sign-off--date {
   color: $primary-color;
-  text-align: right;
-  font-family: 'Barlow';
+  font-weight: 400;
 }
 
 .barlow {
-    font-family: 'Barlow';
+    font-family: $barlow-font-family;
     font-weight: 400;
 }
 .text-center {
@@ -137,10 +126,6 @@ body:hover .visually-hidden button {
    Alignment
    ========================================================================== */
 
-/* clearfix */
-
-.cf { clear: both; }
-
 .wrapper {
   @include container;
 }
@@ -149,12 +134,6 @@ body:hover .visually-hidden button {
 /*
    Images
    ========================================================================== */
-
-/* image align left */
-
-/* image align right */
-
-/* image align center */
 
 .align-center {
   display: block;
@@ -175,14 +154,8 @@ body:hover .visually-hidden button {
    ========================================================================== */
 
 .icon {
-  display: inline-block;
   fill: currentColor;
-  width: 1em;
-  height: 1.1em;
-  line-height: 1;
-  position: relative;
-  top: -0.1em;
-  vertical-align: middle;
+  vertical-align: -0.125em; // the glyph's descent: its baseline sits on the text's (_includes/icon.html)
 }
 
 
@@ -198,8 +171,6 @@ body:hover .visually-hidden button {
   background: currentColor;
   margin: auto;
   // hamburger→X morph: transform + bar positions; unqualified shorthand meant `all`
-  -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
-              top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
   transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
               top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
 
@@ -211,8 +182,6 @@ body:hover .visually-hidden button {
     width: $-navicon-width;
     height: $-navicon-height;
     background: currentColor;
-    -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
-                top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
     transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
                 top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
   }
@@ -232,21 +201,17 @@ body:hover .visually-hidden button {
 
   /* overlay the lines by setting both their top values to 0*/
   &:before, &:after{
-    -webkit-transform-origin: 50% 50%;
-        -ms-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
+    transform-origin: 50% 50%;
     top: 0;
     width: $-navicon-width;
   }
 
   /* rotate the lines to form the x shape*/
   &:before{
-    -webkit-transform: rotate3d(0,0,1,45deg);
-            transform: rotate3d(0,0,1,45deg);
+    transform: rotate3d(0,0,1,45deg);
   }
   &:after{
-    -webkit-transform: rotate3d(0,0,1,-45deg);
-            transform: rotate3d(0,0,1,-45deg);
+    transform: rotate3d(0,0,1,-45deg);
   }
 }
 
@@ -294,26 +259,6 @@ body:hover .visually-hidden button {
   }
 }
 /*
-   Wells
-   ========================================================================== */
-
-.well {
-  min-height: 20px;
-  padding: 19px;
-  margin-bottom: 20px;
-  background-color: #050505;
-  border: 1px solid #232323;
-  border-radius: $border-radius;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
-}
-
-
-/*
-   Modals
-   ========================================================================== */
-
-
-/*
    Footnotes
    ========================================================================== */
 
@@ -327,7 +272,7 @@ body:hover .visually-hidden button {
 
   ol, li, p {
     margin-bottom: 0;
-    font-size: $type-size-6;
+    font-size: $type-prose;
   }
 }
 
@@ -341,23 +286,14 @@ a.reversefootnote {
 }
 
 
-/*
-   Required
-   ========================================================================== */
-
-.required {
-  color: $danger-color;
-  font-weight: bold;
-}
-
-.color_light_grey_light_opacity {
+.faint {
   color: $light-gray;
   opacity: 0.75;
 }
 
 .grey-hover {
   filter: grayscale(95%);
-  transition: filter ($global-transition-time*3) ease-in-out;
+  transition: filter 1.5s $cubic-bezier-standard;
   &:hover {
     filter: grayscale(0%);
   }
@@ -375,7 +311,7 @@ a.reversefootnote {
   overflow: hidden;
   // One-line viewport for the scrolling typewriter: must track THIS element's
   // own font-size (it lives inside an <h1>), so it stays em — not the rem
-  // $type-size-4 token, which would size the window to the root, not the h1.
+  // $type-heading token, which would size the window to the root, not the h1.
   height: 1.3em;
   }
 }
@@ -457,21 +393,13 @@ html.motion-off .text-type-writer span span { animation: none; }
   .text-type-writer span span:not(:first-child) { display: none; }
 }
 
-.svg-with-drop-shadow {
-  filter: drop-shadow(3px 3px 5px #0a0a0a57 );
-  transition: filter ease-in-out 0.3s;
-  &:hover {
-    filter: drop-shadow(5px 5px 10px #0a0a0ab5);
-  }
-}
-
 .svg-display-center-wrapper {
   display: block;
   margin: 1em auto;
   padding: 1em 2em;
 
   max-width: 50%;
-  transition: transform 0.3s ease-in-out;
+  transition: transform $duration-base $cubic-bezier-standard;
   @include responsive-up(wide) {
     max-width: 30%;
   }
@@ -497,8 +425,8 @@ html.motion-off .text-type-writer span span { animation: none; }
   &-block {
     margin-bottom: 1.5rem;
     padding: 0.5em 1em;
-    border-radius: $border-radius;
-    transition: background-color ease-in-out 0.3s;
+    border-radius: $radius-soft;
+    transition: background-color $duration-base $cubic-bezier-standard;
     &:focus, &:hover, &:active {
       background-color: $code-background-color;
     }
@@ -508,7 +436,7 @@ html.motion-off .text-type-writer span span { animation: none; }
   }
   &-en, &-cn {
     color: $gray;
-    font-size: $type-size-8;
+    font-size: $type-text;
   }
   &-cn {
     font-family: $didot-family;
@@ -518,7 +446,5 @@ html.motion-off .text-type-writer span span { animation: none; }
 .unselectable-div {
   -webkit-touch-callout: none; /* iOS Safari */
   -webkit-user-select: none;   /* Safari, Chrome, Opera, Android */
-  -khtml-user-select: none;    /* Konqueror HTML */
-  -moz-user-select: none;      /* Old Firefox */
   user-select: none;           /* Non-prefixed version, currently supported by all modern browsers */
 }

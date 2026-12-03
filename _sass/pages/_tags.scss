@@ -64,7 +64,7 @@
   right: 0.7em;
   bottom: 0.16em;
   height: 1px;
-  background: rgba($intriguing-word-color, 0.7);
+  background: rgba($brass, 0.7);
   pointer-events: none;
 }
 
@@ -87,7 +87,7 @@
 }
 
 // The corner's tarot card, while the tags pass beneath it (assets/js/tag-page.js), as while search is open.
-.floating_tarot_card_container.is-giving-way { pointer-events: none; }
+.tarot.is-giving-way { pointer-events: none; }
 
 /* ── a tag's list ────────────────────────────────────────────────────── */
 
@@ -110,7 +110,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  font: 400 $type-size-4 $barlow-font-family;
+  font: 400 $type-heading $barlow-font-family;
   color: var(--ink);
 
   .tag-page__emoji { margin-right: 0.35em; }
@@ -121,7 +121,7 @@
 .tag-page__room-line {
   @include lede;
   margin: 0.3rem 0 0;
-  font-size: clamp(1.02rem, 1.34vw, $type-size-5); // the lede's, held under the name's $type-size-4 at any width
+  font-size: $type-lede;
   color: var(--ink-2);
   text-wrap: pretty;
 }

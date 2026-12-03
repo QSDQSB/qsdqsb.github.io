@@ -20,26 +20,23 @@
 // A label above a title or a section: the UI face in spaced capitals. Never under 11px.
 @mixin eyebrow {
   margin: 0;
-  font: 500 max(0.62rem, 11px)/1 $barlow-font-family;
+  font: 500 list.slash($type-label, 1) $barlow-font-family;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 // A page's title, as every hero page and every book sets it (_page.scss, the cover's).
 @mixin display-title {
   margin: 1rem 0 0;
   color: $lighter-gray;
-  font: 700 clamp(1.75rem, 2.8vw, 2.85rem)/1 $global-font-family;
+  font: 700 list.slash($type-title, 1) $global-font-family;
   letter-spacing: 0.015em;
-  @include responsive-up(desktop) { font-size: clamp(1.95rem, 2.6vw, 3rem); }
-  @include responsive-up(wide) { font-size: clamp(2.1rem, 2.35vw, 3.1rem); }
-  @include responsive-down(tablet) { font-size: clamp(1.2rem, 5vw, 1.65rem); }
 }
 
 // The line beneath a title: Playfair upright, as every hero's line (0012).
 @mixin lede {
-  font: 400 clamp(1.02rem, 1.34vw, 1.34rem)/1.26 $line-serif-family;
+  font: 400 list.slash($type-lede, 1.26) $line-serif-family;
 }
 
 // A room's head: the overlay hero (_page.scss), Reverie's dye, the Bestiary's door. One height on
@@ -103,8 +100,8 @@
 // A link in a page's text: brass on a hairline at half strength (Q9). The page's prose and the
 // specimen both wear it from here.
 @mixin prose-link {
-  color: $intriguing-word-color;
-  @include link-line(rgba($intriguing-word-color, 0.5));
+  color: $brass;
+  @include link-line(rgba($brass, 0.5));
 }
 
 @mixin link-line($rest: transparent, $inset: 0px, $lift: 0px, $self: true) {
@@ -128,7 +125,6 @@
 .chevrons {
   width: 24px;
   height: 36px;
-  overflow: visible;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -166,17 +162,16 @@ html.motion-off .chevrons path { opacity: 0.7; animation: none; }
   a,
   a:visited {
     padding-bottom: 0.3rem;
-    // The Photobook's inks, or their values where a page has not set them (About): the hairline at
-    // rest, lit from the left under the pointer.
-    @include link-line(var(--photobook-line, #{$darker-gray}));
-    font: 500 max(0.62rem, 11px) $barlow-font-family;
+    // The hairline at rest, lit from the left under the pointer.
+    @include link-line(var(--line));
+    font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
-    color: var(--photobook-ink-2, #{$light-gray});
+    color: var(--ink-2);
   }
 
   a:hover,
-  a:focus-visible { color: var(--photobook-ink, #{$lighter-gray}); }
+  a:focus-visible { color: var(--ink); }
 }
 
 // What the orange cat says (<qsd-cat say="…">, assets/js/qsd-cat.js): a comic bubble from above its
@@ -225,13 +220,13 @@ qsd-cat::part(say) {
   gap: 0.5rem;
   min-height: 40px; // the round tools' height, beside which it stands in the lightbox (and a finger's size)
   padding: 0.36rem 0.8rem 0.36rem 0.6rem;
-  border: 1px solid var(--photobook-glass-edge);
-  border-radius: $border-radius;
-  background: var(--photobook-glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: $radius-soft;
+  background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   color: $primary-color;
-  font: 500 $type-ui $barlow-font-family;
+  font: 500 $type-text $barlow-font-family;
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
@@ -245,7 +240,7 @@ qsd-cat::part(say) {
 // The keyboard's mark on a swatch that may be any colour, pale or deep: the house's brass hairline
 // (as the map's), set off the edge so no swatch can hide it. :focus-visible only; the pointer keeps its own.
 @mixin brass-focus {
-  outline: 2px solid rgba($intriguing-word-color, 0.6);
+  outline: 2px solid rgba($brass, 0.6);
   outline-offset: 2px;
 }
 
@@ -259,15 +254,15 @@ qsd-cat::part(say) {
   place-items: center;
   padding: 0;
   border: 1px solid var(--glass-edge);
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   background: var(--photobook-button);
   @include backdrop-blur($glass-blur);
   color: $primary-color;
   cursor: pointer;
-  transition: background 0.3s $cubic-bezier-smooth, color 0.3s $cubic-bezier-smooth;
+  transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
 
   &:hover { background: var(--photobook-button-hover); color: #fff; }
-  &[aria-pressed="true"] { color: $h2-color; border-color: rgba($h2-color, 0.35); }
+  &[aria-pressed="true"] { color: $brass-lit; border-color: rgba($brass-lit, 0.35); }
 
   svg { @include line-icon(18px); }
 }
@@ -286,7 +281,7 @@ qsd-cat::part(say) {
   // One image over the whole field, never a repeated tile: a lighting filter works out each point's
   // slope from its neighbours, and at a tile's edge, having none, draws a seam that repeats as a grid.
   // The filter reaches past the image on every side, so its own edge never shows either.
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='600' viewBox='0 0 1800 600'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='-40' y='-40' width='1880' height='680'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' seed='7' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2.6' diffuseConstant='1.1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='38'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect x='-40' y='-40' width='1880' height='680' filter='url(%23r)'/%3E%3C/svg%3E") center / cover no-repeat;
+  background: var(--surface-relief) center / cover no-repeat;
 }
 
 // A quiet control: a mark in the label's ink, lit under the pointer; no ring, no fill.
@@ -297,12 +292,12 @@ qsd-cat::part(say) {
   min-height: $size;
   padding: 0;
   border: 0;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   background: none;
   color: var(--ink-3);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.3s $cubic-bezier-smooth, background-color 0.3s $cubic-bezier-smooth;
+  transition: color $duration-base $cubic-bezier-smooth, background-color $duration-base $cubic-bezier-smooth;
 
   svg { @include line-icon(15px); }
 
@@ -328,7 +323,7 @@ qsd-cat::part(say) {
   border-radius: $radius-small; // a small rectangle (the owner, 2026-12-02: 6 px, over 3 and 4)
   background: none;
   color: var(--ink-2);
-  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
+  font: 500 list.slash($type-text, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: color $duration-fast $cubic-bezier-standard, border-color $duration-fast $cubic-bezier-standard;
@@ -352,10 +347,10 @@ qsd-cat::part(say) {
   min-height: 2.5rem;
   padding: 0.55em 1.1em;
   border: 1px solid if(sass($quiet): transparent; else: var(--glass-edge));
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   background: if(sass($quiet): transparent; else: var(--control));
   color: if(sass($quiet): var(--ink-2); else: var(--ink));
-  font: 500 list.slash($type-ui, 1.2) $barlow-font-family;
+  font: 500 list.slash($type-text, 1.2) $barlow-font-family;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
@@ -382,7 +377,7 @@ qsd-cat::part(say) {
 @mixin card($large: false) {
   display: block;
   overflow: hidden;
-  border-radius: if(sass($large): $radius-large; else: $border-radius);
+  border-radius: if(sass($large): $radius-large; else: $radius-soft);
   box-shadow: $shadow-rest;
   transition: transform $duration-base $cubic-bezier-standard, box-shadow $duration-base $cubic-bezier-standard;
 
@@ -412,10 +407,10 @@ qsd-cat::part(say) {
 
 // The glass both controls sit in, darkened behind so their marks keep contrast over a white sky.
 @mixin glass-bar {
-  background: var(--photobook-glass);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%) brightness(0.62);
   backdrop-filter: blur(18px) saturate(140%) brightness(0.62);
-  border: 1px solid var(--photobook-glass-edge);
+  border: 1px solid var(--glass-edge);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16), 0 5px 16px rgba(0, 0, 0, 0.12);
 }
 
@@ -431,8 +426,8 @@ qsd-cat::part(say) {
   margin: 2.4em auto;
   border: 0;
   background:
-    linear-gradient(rgba($intriguing-word-color, 0.5), rgba($intriguing-word-color, 0.5)) left center / calc(50% - 19px) 1px no-repeat,
-    linear-gradient(rgba($intriguing-word-color, 0.5), rgba($intriguing-word-color, 0.5)) right center / calc(50% - 19px) 1px no-repeat;
+    linear-gradient(rgba($brass, 0.5), rgba($brass, 0.5)) left center / calc(50% - 19px) 1px no-repeat,
+    linear-gradient(rgba($brass, 0.5), rgba($brass, 0.5)) right center / calc(50% - 19px) 1px no-repeat;
 
   &::before,
   &::after {
@@ -444,8 +439,8 @@ qsd-cat::part(say) {
   }
 
   // 9.9 px a side is 14 px corner to corner.
-  &::before { width: 9.9px; height: 9.9px; border: 1px solid $intriguing-word-color; box-sizing: border-box; }
-  &::after { width: 3.5px; height: 3.5px; background: $intriguing-word-color; }
+  &::before { width: 9.9px; height: 9.9px; border: 1px solid $brass; box-sizing: border-box; }
+  &::after { width: 3.5px; height: 3.5px; background: $brass; }
 }
 
 // A layer that crossfades (assets/js/photobook/wash.js): it settles in from a slightly larger scale
@@ -521,7 +516,7 @@ qsd-cat::part(say) {
   .photobook-specs__settings {
     grid-row: 1 / span 2;
     padding-left: 1.6rem;
-    border-left: 1px dotted var(--photobook-line);
+    border-left: 1px dotted var(--line);
   }
 
   .photobook-specs__highlights { grid-column: 2; grid-template-columns: repeat(auto-fit, minmax(5.8rem, 1fr)); gap: 0.9rem 0.6rem; }
@@ -532,7 +527,7 @@ qsd-cat::part(say) {
 // the dye, beneath the words. Measured up from the foot, not in parts of the field's height, so it
 // stands behind the words however tall the field (a wide screen's 3:1 is taller), the small labels
 // above the hex included.
-@mixin colour-shade {
+@mixin colour-shade($k: 1) {
   content: "";
   position: absolute;
   inset: 0;
@@ -540,10 +535,10 @@ qsd-cat::part(say) {
   // Eased out over many stops: two straight segments meet in a crease the eye can find.
   background: linear-gradient(0deg,
     rgba(10, 10, 12, var(--shade, 0)) 0,
-    rgba(10, 10, 12, var(--shade, 0)) 5rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.85)) 8rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.6)) 11rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.32)) 14rem,
-    rgba(10, 10, 12, calc(var(--shade, 0) * 0.12)) 17rem,
-    transparent 20rem);
+    rgba(10, 10, 12, var(--shade, 0)) calc(5rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.85)) calc(8rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.6)) calc(11rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.32)) calc(14rem * $k),
+    rgba(10, 10, 12, calc(var(--shade, 0) * 0.12)) calc(17rem * $k),
+    transparent calc(20rem * $k));
 }

@@ -10,7 +10,7 @@
 
   h3 {
     margin: 0 0 1rem;
-    font: 600 1.1rem $didot-family;
+    font: 600 $type-prose $didot-family;
     color: $lighter-gray;
   }
 }
@@ -21,7 +21,7 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   margin-top: 1.4rem;
   padding-top: 1.6rem;
-  border-top: 1px dotted var(--photobook-line);
+  border-top: 1px dotted var(--line);
 
   > div { min-width: 0; }
 }
@@ -65,7 +65,7 @@
   width: 5px;
   height: 5px;
   border-radius: $radius-round;
-  background: var(--photobook-ink-3);
+  background: var(--ink-3);
 
   .photobook-hours & { position: absolute; margin-left: -2.5px; }
 }
@@ -77,9 +77,9 @@
   display: flex;
   justify-content: space-between;
   margin: -0.55rem 0 0.9rem;
-  font: 400 max(0.6rem, 11px) $barlow-font-family;
+  font: 400 $type-label $barlow-font-family;
   letter-spacing: 0.08em;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 
@@ -88,15 +88,15 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 0.55rem 0.8rem;
-  font: 400 0.74rem $barlow-font-family;
-  color: var(--photobook-ink-2);
+  font: 400 $type-small $barlow-font-family;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 
   > i:not(.photobook-hours__dot) { width: 0.7rem; height: 2px; background: var(--film); }
   > .photobook-hours__dot { justify-self: center; }
 }
 
-.photobook-legend__n { color: var(--photobook-ink); }
+.photobook-legend__n { color: var(--ink); }
 
 // The voyage's colours, the whole width beneath the three bars: the barcode (a sliver per frame in the
 // book's order, shaded top to bottom as its frame is), then the five colours of the whole voyage.
@@ -124,7 +124,7 @@
   width: 6rem;
   aspect-ratio: 1;
   border-radius: $radius-round;
-  transition: transform 0.3s $cubic-bezier-smooth, box-shadow 0.3s $cubic-bezier-smooth;
+  transition: transform $duration-base $cubic-bezier-smooth, box-shadow $duration-base $cubic-bezier-smooth;
 
   canvas { display: block; width: 100%; height: auto; }
 
@@ -147,7 +147,7 @@
   // One size for all, from the number of frames (--n): as large as one row allows, never past
   // 3.6rem, nor under 1.8rem, where a longer book wraps, every row alike.
   > * { flex: 0 0 clamp(1.8rem, calc((100% - (var(--n, 20) - 1) * 0.45rem) / var(--n, 20)), 3.6rem); aspect-ratio: 1; border-radius: 50%; }
-  > span { background: var(--photobook-line); }
+  > span { background: var(--line); }
 
   button {
     position: relative;
@@ -155,7 +155,7 @@
     border: 0;
     background: linear-gradient(var(--t), var(--m), var(--b));
     cursor: pointer;
-    transition: opacity 0.3s $cubic-bezier-smooth, transform 0.3s $cubic-bezier-smooth;
+    transition: opacity $duration-base $cubic-bezier-smooth, transform $duration-base $cubic-bezier-smooth;
 
     // A finger's target, larger than the vat, overlapping its neighbour's a little across the gap.
     &::after { content: ""; position: absolute; inset: -6px; }
@@ -189,7 +189,7 @@
 .photobook-end__more { margin-top: 0; }
 
 .photobook-end__title {
-  font: 600 1.1rem $didot-family;
+  font: 600 $type-prose $didot-family;
   color: $lighter-gray;
 }
 

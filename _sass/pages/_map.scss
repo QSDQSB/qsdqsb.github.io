@@ -11,6 +11,7 @@
   width: 100%;
   min-height: 500px;
   max-height: 80vh;
+  max-height: 80svh;
   height: auto;
   margin: 2rem 0;
   overflow: hidden;
@@ -18,7 +19,7 @@
   background-color: $obsidian-gray;
   // On-system framing: the borderless-glass language of the voyage cards — a
   // cover's corner (18 px, as theirs since 2026-12-02), a single hairline, and the shared soft-depth
-  // shadow — in place of the old hard 2px border + flat $box-shadow "widget" frame.
+  // shadow — in place of the old hard 2px border + flat $shadow-hair "widget" frame.
   border-radius: $radius-large;
   border: 1px solid rgba($lighter-gray, 0.09);
   box-shadow: $shadow-soft;
@@ -62,8 +63,8 @@
   letter-spacing: 0.02em;
   color: $text-color;
 
-  i {
-    color: $intriguing-word-color;
+  .icon {
+    color: $brass;
     font-size: 0.9em;
   }
 }
@@ -145,7 +146,7 @@ html.map-unfolded { overflow: hidden; }
     left: 12px;
     bottom: 12px;
     padding: 0.5rem 0.75rem;
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     background: var(--photobook-button);
     @include eyebrow;
     color: $lighter-gray;
@@ -190,7 +191,7 @@ html.map-unfolded { overflow: hidden; }
   .leaflet-popup-content-wrapper {
     background-color: $obsidian-gray;
     border: 1px solid rgba($lighter-gray, 0.09);
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
     padding: 0;
 
@@ -257,7 +258,7 @@ html.map-unfolded { overflow: hidden; }
   bottom: 24px;
   background-color: $obsidian-gray;
   border: 1px solid rgba($lighter-gray, 0.09);
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
 
   &[hidden] { display: none; }
@@ -352,7 +353,7 @@ html.map-unfolded { overflow: hidden; }
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: $intriguing-word-color;
+    background: $brass;
     margin-left: 2px;
     flex-shrink: 0;
   }
@@ -375,7 +376,7 @@ html.map-unfolded { overflow: hidden; }
   background: rgba(16, 16, 16, 0.82); // Tier 3: glass palette surface
   @include backdrop-blur(blur(18px));
   border: 1px solid rgba($lighter-gray, 0.08);
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
   z-index: 1005;
   overflow: hidden;
@@ -404,7 +405,7 @@ html.map-unfolded { overflow: hidden; }
     width: 100%;
     padding: 1px 8px;
     border: 1px solid transparent;
-    border-radius: $border-radius;
+    border-radius: $radius-soft;
     background: transparent;
     color: $text-color;
     font-family: $barlow-font-family;

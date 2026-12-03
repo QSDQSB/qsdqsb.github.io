@@ -43,7 +43,7 @@ body.page--about {
 /* --- self-deprecating label row above the self-intro list --- */
 .about__labels {
   font-family: $barlow-font-family;
-  font-size: $type-size-7;
+  font-size: $type-body;
   text-align: center;
   line-height: 2.1;
   color: rgba($primary-color, 0.6);
@@ -60,7 +60,7 @@ body.page--about {
 /* --- coda asides (post-scriptum): quiet marginalia --- */
 .about__aside {
   font-family: $barlow-font-family;
-  font-size: $type-size-6;
+  font-size: $type-prose;
   line-height: 1.55;
   color: rgba($primary-color, 0.72);
   border-left: 2px solid $border-color;

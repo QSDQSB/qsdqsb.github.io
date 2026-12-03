@@ -20,8 +20,8 @@
   width: 9.9px;
   height: 9.9px;
   box-sizing: border-box;
-  border: 1px solid $intriguing-word-color;
-  background: linear-gradient($intriguing-word-color, $intriguing-word-color) center / 3.5px 3.5px no-repeat;
+  border: 1px solid $brass;
+  background: linear-gradient($brass, $brass) center / 3.5px 3.5px no-repeat;
   transform: rotate(45deg);
 }
 
@@ -31,14 +31,14 @@ body.proclamation .page__content {
     position: relative;
     margin: 2rem 0 3rem;
     padding: clamp(2.6rem, 7vw, 4.2rem) clamp(1.4rem, 6vw, 4.2rem);
-    border: 3px double $intriguing-word-color;
+    border: 3px double $brass;
 
     // The hairline is the first thing drawn in the frame, so the seal, drawn later, lies over it.
     &::before {
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid $intriguing-word-color;
+      border: 1px solid $brass;
       pointer-events: none;
     }
   }
@@ -88,7 +88,7 @@ body.proclamation .page__content {
     font: 400 max(0.78rem, 12px)/1 $didot-family;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: $intriguing-word-color;
+    color: $brass;
   }
 
   // The title of the paper over a short brass rule; the left side holds the tracking's trailing
@@ -100,7 +100,7 @@ body.proclamation .page__content {
     padding: 0 0 0.9rem 0.16em;
     border: 0;
     text-align: center; // said here: a post's headings are set left unless they name themselves
-    background: linear-gradient($intriguing-word-color, $intriguing-word-color) center bottom / 2.5rem 1px no-repeat;
+    background: linear-gradient($brass, $brass) center bottom / 2.5rem 1px no-repeat;
     font: 400 clamp(1.05rem, 4.2vw, 1.9rem)/1.15 $didot-family;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -122,7 +122,7 @@ body.proclamation .page__content {
       margin: 0.04em 0.12em 0 0;
       padding: 0 0 0.12em;
       font: 400 3.4em/0.8 $global-font-family; // the initial in Playfair, as the site's titles
-      color: $intriguing-word-color;
+      color: $brass;
     }
   }
 
@@ -131,7 +131,7 @@ body.proclamation .page__content {
     font-size: 0.84em;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: $intriguing-word-color;
+    color: $brass;
   }
 
   // A letter in Chinese (the post's 中 panel): the Song face for the Han wherever the letter sets Didot, Playfair
@@ -209,7 +209,7 @@ body.proclamation .page__content {
       position: absolute;
       inset: 5px;
       padding: 6px;
-      background: radial-gradient(circle, $intriguing-word-color 0 1px, transparent 1.4px) 0 0 / 6px 6px round;
+      background: radial-gradient(circle, $brass 0 1px, transparent 1.4px) 0 0 / 6px 6px round;
       -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000);
@@ -265,7 +265,7 @@ body.proclamation .page__content {
     font: 400 max(0.82rem, 13px)/1.4 $didot-family;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: $intriguing-word-color;
+    color: $brass;
   }
 
   .proclamation-head + h3 { margin-top: 0; }
@@ -276,7 +276,7 @@ body.proclamation .page__content {
     display: table;
     margin: 2.4rem auto 0;
     padding: 0.7rem 1.2rem 0;
-    border-top: 1px solid $intriguing-word-color;
+    border-top: 1px solid $brass;
     font: italic 400 2rem/1.2 $global-font-family;
     letter-spacing: 0.06em;
     color: var(--ink);
@@ -292,7 +292,7 @@ body.proclamation .page__content {
   /* ---- an intelligence report: plainer still. No arms, no corners: a single rule ---- */
   .proclamation--intelligence {
     padding: clamp(2.2rem, 6vw, 3.6rem) clamp(1.4rem, 6vw, 4.2rem);
-    border: 1px solid $intriguing-word-color;
+    border: 1px solid $brass;
 
     &::before { content: none; }
 

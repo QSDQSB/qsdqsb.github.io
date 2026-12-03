@@ -14,12 +14,13 @@
   visibility: hidden;
   width: auto;
   align-self: flex-start;
-  -webkit-transform: translate3d(0, 0 , 0);
-          transform: translate3d(0, 0 , 0);
-  border-radius: $border-radius*2;
+  transform: translate3d(0, 0 , 0);
+  border-radius: $radius-soft*2;
   @include clearfix();
   margin-bottom: 1rem;
   margin-right: 0;
+  font-size: $type-text;
+  line-height: 1.3;
 
   h2, h3, h4, h5, h6 {
     margin-bottom: 0.25rem;
@@ -27,12 +28,7 @@
   }
 
   h3, h4 {
-    font-size: $type-size-5;
-  }
-
-  p, li {
-    font-size: $type-size-8;
-    line-height: 1.3;
+    font-size: $type-prose;
   }
 
   img {
@@ -44,20 +40,19 @@
   }
 }
 
-#main.has-sidebar > .sidebar {
+// The author rail, beside an archive (.has-sidebar) or a page (.has-left-sidebar).
+#main:is(.has-sidebar, .has-left-sidebar) > .sidebar {
   @include responsive-up($responsive-left-rail-breakpoint) {
     display: block;
     visibility: visible;
-    @include responsive-shell-left-rail;
     padding-right: 0;
     opacity: 0.8;
-    transition: $cubic-bezier-default;
+    transition: $transition-settle;
     html.motion-off & { transition: none; }
     @include responsive-reduced-motion { transition: none; }
 
     &:hover {
       opacity: 1;
-      border-color: white;
       box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
                 0 1px  6px  rgba(0, 0, 0, .15),
                 0 8px  8px  rgba(0, 0, 0, .25), 
@@ -72,35 +67,16 @@
   }
 }
 
+#main.has-sidebar > .sidebar {
+  @include responsive-shell-left-rail;
+}
+
 #main.has-left-sidebar > .sidebar {
   @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
-    display: block;
-    visibility: visible;
     width: $responsive-single-left-rail-width-compact;
     min-width: $responsive-single-left-rail-width-compact;
     max-width: $responsive-single-left-rail-width-compact;
     flex: 0 0 $responsive-single-left-rail-width-compact;
-    padding-right: 0;
-    margin-right: 0;
-    opacity: 0.8;
-    transition: $cubic-bezier-default;
-    html.motion-off & { transition: none; }
-    @include responsive-reduced-motion { transition: none; }
-
-    &:hover {
-      opacity: 1;
-      border-color: white;
-      box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
-                0 1px  6px  rgba(0, 0, 0, .15),
-                0 8px  8px  rgba(0, 0, 0, .25), 
-                0 16px 16px rgba(0, 0, 0, .25), 
-                8px 32px 32px rgba(0, 0, 0, .35), 
-                8px 64px 64px rgba(0, 0, 0, .35); 
-
-      transform: scale(1.05);
-    }
-
-    overflow: hidden;
   }
 
   @include responsive-up($responsive-single-left-rail-full-breakpoint) {
@@ -133,6 +109,7 @@
   z-index: 10;
   .page__date {
     @include eyebrow;
+    color: var(--ink);
     margin-bottom: 0.7rem;
     font-variant-numeric: tabular-nums;
   }
@@ -160,14 +137,6 @@
         top: 2rem;
       }
     }
-  }
-}
-
-.splash .sidebar__right {
-  @include responsive-up(wide) {
-    position: relative;
-    float: right;
-    margin-right: 0;
   }
 }
 /*
@@ -227,7 +196,7 @@
   }
 }
 .sidebar .author__name {
-  font-size: $type-size-4;
+  font-size: $type-heading;
 }
 
 
@@ -238,6 +207,7 @@
   text-align: center;
   cursor: default;
   font-weight: 400;
+  line-height: 1.3;
   @include responsive-up(wide) {
     display: block;
     margin-top: 8px;
@@ -255,11 +225,7 @@
   position: relative;
   cursor: pointer;
 
-  li:last-child {
-    a {
-      margin-bottom: 0;
-    }
-  }
+  li:last-child { margin-bottom: 0; }
 
   @include responsive-up(desktop) {
     display: block;
@@ -275,11 +241,12 @@
   margin-top: 10px;
   padding: 5px;
   list-style-type: none;
+  font-size: $type-body; // the profile's own size; its lines and links take it
   border: 1px solid $border-color;
-  border-radius: $border-radius;
+  border-radius: $radius-soft;
   box-shadow: 0 0 10px rgba(rgb(30, 23, 23), 0.25);
   cursor: default;
-  transition: $cubic-bezier-default;
+  transition: $transition-settle;
 
   @include responsive-up(desktop) {
     display: block;
@@ -326,17 +293,15 @@
   }
 
   li {
+    margin-bottom: 5px;
+    padding-block: 2px;
     white-space: nowrap;
   }
 
   a {
     display: inline-block; // the line runs under the mark and the words, not the column
     color: color.adjust($primary-color, $lightness: -0.25%);
-    margin-bottom: 5px;
     padding-right: 2px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    font-size: $type-size-7;
     background: none; // the line is the name's, not the mark's
     &:hover { color: #fff; }
 
@@ -347,10 +312,10 @@
 
 // The links' marks, in their own colours.
 .social-icons {
-  .fa { color: #fff; }
-  .fa-location-arrow { color: #e0a432; }
-  .fa-envelope { color: #59c0f5; }
-  .fa-github { color: #d2d2d2; }
-  .fa-instagram { color: #ff88d1; }
-  .fa-linkedin { color: #007bb6; } // @style-ok: the network's own blue, as the owner brought the card's coloured logos back (inlined from its one use, 2026-12-02)
+  .icon--map-marker { color: #fff; }
+  .icon--location-arrow { color: #e0a432; }
+  .icon--envelope { color: #59c0f5; }
+  .icon--github { color: #d2d2d2; }
+  .icon--instagram { color: #ff88d1; }
+  .icon--linkedin { color: #007bb6; } // @style-ok: the network's own blue
 }

@@ -5,15 +5,13 @@
    ========================================================================== */
 
 table {
-  margin-bottom: 1em;
   max-width: 90%;
-  font-family: $global-font-family;
-  font-size: $type-size-8;
+  font-size: $type-text;
   border-spacing: 0;
   border: 1px solid $border-color;
   overflow: hidden;
   margin: 1em auto;
-  border-radius: $border-radius * 2;
+  border-radius: $radius-soft * 2;
   font-family: $barlow-font-family;
   overflow-wrap: break-word; 
   hyphens: auto;
@@ -46,7 +44,7 @@ td {
   padding: 0.5em 1em;
   border-bottom: 1px solid $border-color;
   border-right: 1px solid $border-color;
-  transition: background-color 0.1s ease;
+  transition: background-color 0.1s $cubic-bezier-standard;
   &:hover {
     background-color: $obsidian-gray;
   }

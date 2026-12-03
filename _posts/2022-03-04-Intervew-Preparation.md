@@ -22,7 +22,7 @@ header:
 
 ## What is your greatest weakness?
 
-#### General Tips
+### General Tips
 - Turn a negative into a positive
 - Be honest
 - Don’t go overboard

@@ -23,7 +23,7 @@
     max-width: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-width 0.4s $cubic-bezier-smooth, opacity 0.3s $cubic-bezier-smooth;
+    transition: max-width 0.4s $cubic-bezier-smooth, opacity $duration-base $cubic-bezier-smooth;
   }
 
   .photobook-frame:hover .photobook-film span { max-width: 12rem; opacity: 1; }
@@ -42,11 +42,10 @@
     position: relative;
     padding: 0.35rem 0;
     border: 0;
-    background: none;
-    font: 500 max(0.62rem, 11px) $barlow-font-family;
+    font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
     cursor: pointer;
     @include link-line($self: false); // the order not chosen draws its line from the left under the pointer
 
@@ -57,30 +56,30 @@
       right: 0.22em; // the tracking after the last letter
       bottom: 0;
       height: 1px;
-      background: var(--ramp, var(--photobook-ink-3));
+      background: var(--ramp, var(--ink-3));
       opacity: 0;
-      transition: opacity 0.3s $cubic-bezier-smooth;
+      transition: opacity $duration-base $cubic-bezier-smooth;
     }
 
-    &:hover { color: var(--photobook-ink); }
+    &:hover { color: var(--ink); }
     &:not([aria-pressed="true"]):is(:hover, :focus-visible) { @include link-line-drawn; }
-    &[aria-pressed="true"] { color: var(--photobook-ink); }
+    &[aria-pressed="true"] { color: var(--ink); }
     &[aria-pressed="true"]::after { opacity: 1; }
   }
 }
 
 .photobook-sheet__frame-no {
-  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 }
 
 .photobook-empty {
   max-width: 40rem;
   margin: 0 auto;
   padding: 4rem var(--photobook-gutter);
-  font: italic 400 1.1rem $didot-family;
-  color: var(--photobook-ink-2);
+  font: italic 400 $type-prose $didot-family;
+  color: var(--ink-2);
   text-align: center;
 }
 

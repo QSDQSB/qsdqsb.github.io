@@ -182,13 +182,16 @@ screenshot workflow.
   A post (`body.collection--posts`) keeps a reading measure of 50rem, about 44 CJK glyphs a line.
   From 1536 px it is one spread on the window's centre line: profile, text and contents list side
   by side, either side of the article the same width, the hero's words over the text's left edge;
-  from 1920 px the post's root size steps up with the window (20, 22, 24 px), so the whole spread
+  from 1920 px the post's root size steps up with the window (19, 21, 23 px), so the whole spread
   grows and the line still holds its measure (`_sass/content/_page.scss`, "POST READING MODE"; the owner's
-  pick, Q12, 2026-10-02). Other pages keep the 18 px root on those windows.
+  pick, Q12, 2026-10-02). Other pages keep the 17 px root on those windows.
   `body_class: essay` sets a post to the owner's standing calls for a reading page ahead of
   their site-wide build: brass links on a hairline, white chapter titles, air at chapter breaks,
   one rhythm for pictures (`_sass/content/_page.scss`, "ESSAY"). `blockquote.gloss` and the colour
   figures are in `_docs/components.md`.
+  A post's own title line (a `#` heading above its chapters) is set a step above them, ragged left;
+  `title_align: center` centres it (over Latin prose, on the prose's measure). The nocturne posts
+  use it.
   Wherever the Latin is Playfair (every post, by default), Chinese is a Song face behind it
   (`$global-font-family`): the device's Songti on a Mac, else a subset of Noto Serif SC the site
   carries (`assets/fonts/NotoSerifSC/`, about 410 KB for the characters the site's text uses; OFL).

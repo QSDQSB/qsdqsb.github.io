@@ -16,7 +16,7 @@
 // phone has no dependable Courier of its own.
 @font-face {
   font-family: "Courier Prime";
-  src: url("#{$fa-font-path}/CourierPrime/CourierPrime-Regular.woff2") format("woff2");
+  src: url("#{$font-path}/CourierPrime/CourierPrime-Regular.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -26,8 +26,8 @@
   display: block;
   margin: 3.4rem 0 2.4rem;
   padding: 0 clamp(1.1rem, 7%, 3.5rem) clamp(1.8rem, 6%, 3rem);
-  border: 1px solid rgba($intriguing-word-color, 0.35);
-  border-radius: $border-radius;
+  border: 1px solid rgba($brass, 0.35);
+  border-radius: $radius-soft;
   font-family: "Courier Prime", "Courier New", Courier, monospace;
   font-size: clamp(0.85rem, 2.6vw, 0.95rem);
   line-height: 1.45;
@@ -50,7 +50,7 @@
     margin: -0.7em auto 2.6rem;
     padding: 0 1ch;
     background: $background-color;
-    color: $intriguing-word-color;
+    color: $brass;
     font: inherit;
     text-align: center;
   }
@@ -73,7 +73,7 @@
   // In characters on a wide screen, the same shares of a narrow one.
   p.screenplay__cue {
     padding-left: min(18ch, 31.6%);
-    color: $intriguing-word-color;
+    color: $brass;
   }
 
   p.screenplay__aside {

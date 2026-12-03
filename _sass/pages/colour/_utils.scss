@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "design" as *;
 
 /* ── Utilities ─────────────────────────────────────────────────────────── */
@@ -14,16 +15,16 @@
   margin: clamp(2rem, 5vw, 3rem) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px dotted var(--photobook-line);
+  border-top: 1px dotted var(--line);
 
-  li { padding: 1.4rem 0; border-bottom: 1px dotted var(--photobook-line); }
+  li { padding: 1.4rem 0; border-bottom: 1px dotted var(--line); }
 
   a,
-  a:visited { font: 700 clamp(1.3rem, 2.2vw, 1.8rem)/1.2 $global-font-family; color: var(--photobook-ink); text-decoration: none; }
+  a:visited { font: 700 list.slash(clamp($type-heading, 2.2vw, $type-section), 1.2) $global-font-family; color: var(--ink); text-decoration: none; }
   a:hover,
   a:focus-visible { color: #fff; }
 
-  p { max-width: 44rem; margin: 0.55rem 0 0; @include lede; font-size: clamp(0.98rem, 1.2vw, 1.12rem); color: var(--photobook-ink-2); }
+  p { max-width: 44rem; margin: 0.55rem 0 0; @include lede; font-size: clamp($type-body, 1.2vw, $type-prose); color: var(--ink-2); }
 }
 
 // Ridgway's colour book: each plate as the book sets it, three hues across and seven steps down, pale
@@ -41,7 +42,7 @@
 
 .ridgway-plate {
   padding: clamp(1.4rem, 3vw, 2rem) 0;
-  border-top: 1px dotted var(--photobook-line);
+  border-top: 1px dotted var(--line);
   // Laid out and painted only near the screen: fifty-three plates cost as little as one.
   content-visibility: auto;
   contain-intrinsic-size: auto 52rem;
@@ -59,19 +60,19 @@
   li.is-alone { grid-column: 1 / -1; width: calc((100% - 1rem) / 3); }
 }
 
-.ridgway-plate__no { @include eyebrow; margin: 0; }
+.ridgway-plate__no { @include eyebrow; }
 
 .ridgway-swatch,
 .ridgway-swatch:visited {
   display: block;
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.3s $cubic-bezier-smooth;
+  transition: opacity $duration-base $cubic-bezier-smooth;
 
-  i { display: block; aspect-ratio: 3 / 2; background: var(--c); transition: box-shadow 0.3s $cubic-bezier-smooth; }
-  b { display: block; margin-top: 0.55rem; font: 500 0.8rem/1.3 $barlow-font-family; color: var(--photobook-ink); }
-  .ridgway-plate & b { margin-top: 0.4rem; font-size: 0.72rem; } // a plate's three abreast
-  span { display: block; margin-top: 0.15rem; font: 500 max(0.62rem, 11px) $barlow-font-family; letter-spacing: 0.14em; color: var(--photobook-ink-3); font-variant-numeric: tabular-nums; }
+  i { display: block; aspect-ratio: 3 / 2; background: var(--c); transition: box-shadow $duration-base $cubic-bezier-smooth; }
+  b { display: block; margin-top: 0.55rem; font: 500 list.slash($type-small, 1.3) $barlow-font-family; color: var(--ink); }
+  .ridgway-plate & b { margin-top: 0.4rem; font-size: $type-small; } // a plate's three abreast
+  span { display: block; margin-top: 0.15rem; font: 500 $type-label $barlow-font-family; letter-spacing: 0.14em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
   // The door shows itself as a chosen block is marked: a white line inside the colour.
   &:hover i,
@@ -79,6 +80,6 @@
   &:focus-visible { @include brass-focus; }
 
   // Held by no photograph: its words dimmed, never its colour (a colour book must show each true).
-  &.is-unheld :is(b, span) { opacity: 0.4; transition: opacity 0.3s $cubic-bezier-smooth; }
+  &.is-unheld :is(b, span) { opacity: 0.4; transition: opacity $duration-base $cubic-bezier-smooth; }
   &.is-unheld:is(:hover, :focus-visible) :is(b, span) { opacity: 0.8; }
 }

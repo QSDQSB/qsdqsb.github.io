@@ -80,7 +80,7 @@
   align-items: center;
   gap: 0.9rem 1.4rem;
   padding-bottom: clamp(1.4rem, 3vw, 2rem);
-  border-bottom: 1px dotted var(--photobook-line);
+  border-bottom: 1px dotted var(--line);
 
   ol { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
 
@@ -105,11 +105,11 @@
   a::after { content: ""; position: absolute; inset: -0.27rem; border-radius: 50%; }
 }
 
-.reverie__near-label { @include eyebrow; margin: 0; }
+.reverie__near-label { @include eyebrow; }
 
 // The photographs, bare: the print and its words. The first, where the colour was found, keeps its ring.
 .palette-card.is-plain .palette-card__row { grid-template-columns: minmax(0, 1fr); }
-:is(.reverie, .reverie-card) .palette-card.is-from .palette-card__print img { animation: none; outline-width: 1px; outline-color: var(--photobook-ink-3); }
+:is(.reverie, .reverie-card) .palette-card.is-from .palette-card__print img { animation: none; outline-width: 1px; outline-color: var(--ink-3); }
 
 
 .reverie__chip {

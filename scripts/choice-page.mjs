@@ -99,7 +99,7 @@ for (const o of spec.options) {
         if (!(await part.count())) fail(`Option ${o.key}: nothing matches ${o.element}.`);
         // The part alone: whatever is fixed over the page (the masthead, the corner cards) is put aside,
         // and a long part is cut to its first `maxHeight` pixels.
-        await page.addStyleTag({ content: '.masthead, .floating_tarot_card_container, .subscribe-slip { visibility: hidden !important; }' });
+        await page.addStyleTag({ content: '.masthead, .tarot, .subscribe-slip { visibility: hidden !important; }' });
         // Its top brought to the top of the screen, so a cut of its first pixels is on screen to be shot.
         await part.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'instant' }));
         await page.waitForTimeout(300);

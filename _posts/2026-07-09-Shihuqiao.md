@@ -16,6 +16,7 @@ header:
   overlay_filter: 0.35
   caption: "*Le città invisibili*, Italo Calvino."
 body_class: nocturne
+title_align: center # its title line stands centred over the text
 toc: true
 toc_sticky: true
 author_profile: false
