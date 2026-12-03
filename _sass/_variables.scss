@@ -126,6 +126,13 @@ $glass-blur-thin: blur(6px); // @keep — a scale step (0009, pick 11): a small 
 // the two the owner was shown.
 $shadow-rest: 0 6px 18px rgba(0, 0, 0, 0.45); // @keep — a scale step (0009, pick 3): a card at rest
 $shadow-lifted: 0 14px 32px rgba(0, 0, 0, 0.5); // @keep — a scale step (0009, the lead's): a card under the pointer
+// Depth at the page's level (0002); a z-index inside a piece's own stacking context stays local.
+$z-base: 1; // @keep — a scale step (0002)
+$z-sticky: 20; // @keep — a scale step (0002)
+$z-masthead: 40; // @keep — a scale step (0002)
+$z-overlay: 60; // @keep — a scale step (0002)
+$z-modal: 100; // @keep — a scale step (0002)
+$z-tip: 1000; // @keep — a scale step (0002)
 $box-shadow: 0 1px 1px rgba(50, 50, 50, 0.25);
 $cubic-bezier-param: cubic-bezier(.33,.11,.02,.99);
 $cubic-bezier-default:

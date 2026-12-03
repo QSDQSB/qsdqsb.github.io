@@ -60,7 +60,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 45;
+  z-index: $z-masthead + 5;
   display: block;
   visibility: hidden;
   opacity: 0;

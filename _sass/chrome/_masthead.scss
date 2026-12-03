@@ -16,7 +16,7 @@ $-nav-auto-fade-duration: 0.25s;
   right: 0;
   height: 0;
   overflow: visible;
-  z-index: 40;
+  z-index: $z-masthead;
   pointer-events: none;
   background: transparent;
   box-shadow: none;

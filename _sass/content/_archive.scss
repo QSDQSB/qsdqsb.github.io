@@ -531,7 +531,7 @@ a.word_card--link {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.4),
     0 7px 14px rgba(0, 0, 0, 0.2),
     0 14px 28px rgba(12, 12, 12, 0.2);
-  z-index: 1100;
+  z-index: $z-overlay; // under the unfolded map
   transform-style: preserve-3d;
   display: none;
   justify-content: center;

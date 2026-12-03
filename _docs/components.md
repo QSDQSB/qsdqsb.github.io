@@ -101,6 +101,7 @@ In `_sass/_variables.scss`, as [0002](../_plan/decisions/0002-one-control-vocabu
 | Shadows | `$shadow-rest` `0 6px 18px rgba(0, 0, 0, 0.45)` a card at rest (0009, pick 3) · `$shadow-lifted` `0 14px 32px rgba(0, 0, 0, 0.5)` a card under the pointer (0009, the lead's) |
 | Glass | `$glass-blur` `blur(14px) saturate(1.2)` the default glass (0009, pick 11) · `$glass-blur-thin` `blur(6px)` a small mark over a picture or code (0009, pick 11) |
 | Lines | `$icon-line` `1.5px` a chevron, a cross, a viewer's tool, the search mark (the owner, 2026-12-02) |
+| Depth | `$z-base` `1` (0002) · `$z-sticky` `20` (0002) · `$z-masthead` `40` (0002) · `$z-overlay` `60` (0002) · `$z-modal` `100` (0002) · `$z-tip` `1000` (0002) |
 <!-- scales:end -->
 
 The table is written from the steps' own comments in `_sass/_variables.scss` and `_sass/_tokens.scss`

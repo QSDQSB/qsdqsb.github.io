@@ -57,7 +57,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
 // While the list of voyages is open as a sheet, the page (its own layer, for the ambience) rises over
 // the masthead, so the sheet does too.
-.palette-page:has(.palette-voyages.is-open) { z-index: 61; }
+.palette-page:has(.palette-voyages.is-open) { z-index: $z-overlay + 1; }
 
 // Below the rail breakpoint, the way to every voyage: a pill at the top, beside the rail. (The way
 // back is the masthead's ‹.)
@@ -99,7 +99,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   @include responsive-down($responsive-left-rail-breakpoint) {
     position: fixed;
     inset: 0;
-    z-index: 60; // over the masthead (40) and its menus
+    z-index: $z-overlay; // over the masthead and its menus
     padding: max(1.2rem, env(safe-area-inset-top, 0px)) var(--photobook-gutter) 0;
     background: rgba(12, 12, 16, 0.96);
     @include backdrop-blur(blur(18px) saturate(140%));

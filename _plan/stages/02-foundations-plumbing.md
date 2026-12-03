@@ -127,7 +127,15 @@ local, not in git). What that changes here:
       #125, skipped the diff for it). The owner, 2026-10-29: a new voyage with no CSS, HTML or JS
       change should not need a pixel diff. The visual build reads a pinned set of voyages, posts,
       `updated:` lines and photographs, so content added after the pin never reaches the shots.
-- [ ] C09 · Depth as six named layers; every literal z-index mapped to one.
+- [x] C09 · Done 2026-12-03 (with stage 15's pull request): 0002's six layers are steps in `_variables.scss`
+      (`$z-base` 1, `$z-sticky` 20, `$z-masthead` 40, `$z-overlay` 60, `$z-modal` 100, `$z-tip` 1000) and in
+      the catalogue's Scales. Every z-index at the page's level takes one: the Photobook's bar, the masthead,
+      search (`$z-masthead + 5`), the palette's rail (`$z-overlay`, `+ 1` open), the hover tip, the unfolded
+      map (`$z-modal`, was 999,999) and the tarot card (`$z-overlay`, was 1,100: at `$z-tip` it would have stood
+      over the unfolded map on a voyage). The skip link stays above every layer, as 0002 allows. A z-index
+      inside a piece's own stacking context (the masthead's menus, the map's panes, a print's layers) orders
+      that piece alone and stays local. Literal z-index 82 to 74. UI check and journeys clean. As first
+      written: Depth as six named layers; every literal z-index mapped to one.
 - [x] The ratchet: `scripts/check-vocabulary-ratchet.py` (2026-10-03), counts against HEAD as the
       `!important` ratchet does, in the gate, the edit hook and the stop hook. Today: radius 95, curve 90,
       overshoot 1 (the bubbles), blur 19, focus 40, z-index 99 (focus counts only a block that draws a ring of its

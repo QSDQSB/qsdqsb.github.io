@@ -27,7 +27,7 @@
 // The hover label of an icon control (tip.js): a small glass label in the UI face.
 .photobook-tip {
   position: fixed;
-  z-index: 1000;
+  z-index: $z-tip;
   left: 0;
   top: 0;
   padding: 0.38rem 0.62rem;

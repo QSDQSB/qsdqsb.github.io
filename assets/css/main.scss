@@ -8,8 +8,6 @@
  *  - https://twitter.com/mmistakes
  *
 */
-// The design layer first: the scales, the custom properties on :root, the mixins, the breakpoints and
-// the shared pieces (_design.scss forwards them in that order).
 @use "design";
 
 @use "base/reset";
