@@ -46,7 +46,7 @@ td {
   padding: 0.5em 1em;
   border-bottom: 1px solid $border-color;
   border-right: 1px solid $border-color;
-  transition: background-color 0.1s ease;
+  transition: background-color 0.1s $cubic-bezier-standard;
   &:hover {
     background-color: $obsidian-gray;
   }

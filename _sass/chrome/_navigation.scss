@@ -147,9 +147,9 @@ $-nav-overflow-icon-height: 1.5px;
     background-color 0.35s $cubic-bezier-smooth,
     border-color 0.35s $cubic-bezier-smooth,
     box-shadow 0.35s $cubic-bezier-smooth,
-    transform ($global-transition-time * 3) $nav-shell-ease,
-    clip-path ($global-transition-time * 3) $nav-shell-ease,
-    opacity ($global-transition-time * 3) $nav-shell-ease;
+    transform $nav-shell-duration $nav-shell-ease,
+    clip-path $nav-shell-duration $nav-shell-ease,
+    opacity $nav-shell-duration $nav-shell-ease;
 
   &.greedy-nav--has-overflow {
     padding-right: 2.55rem;
@@ -177,7 +177,7 @@ $-nav-overflow-icon-height: 1.5px;
     transition:
       color $duration-base $cubic-bezier-standard,
       background-color $duration-base $cubic-bezier-standard,
-      opacity 0.28s $cubic-bezier-smooth;
+      opacity $duration-base $cubic-bezier-smooth;
 
     // Only under a real pointer: a tap would leave the fill behind.
     @include responsive-hover {
@@ -463,7 +463,7 @@ $-nav-overflow-icon-height: 1.5px;
 }
 
 .toc__menu {
-  transition: opacity 0.5s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition: opacity $duration-slow $cubic-bezier-smooth;
   list-style: none;
   // As dense as it was on 2026-11-27, which the owner asked back (2026-12-02: "we didn't have this extra
   // padding and the font was not this thin"): Barlow at 0.8rem, rows one line tall.

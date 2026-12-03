@@ -153,7 +153,6 @@ $cubic-bezier-default-05s:
   scale 0.5s $cubic-bezier-param;
 $cubic-bezier-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 $cubic-bezier-standard: cubic-bezier(0.4, 0, 0.2, 1);
-$global-transition-time: 0.5s;
 $shadow-soft:
    0 14px 32px rgba(0, 0, 0, 0.22),
    0 4px 12px rgba(0, 0, 0, 0.18);
@@ -171,6 +170,7 @@ $nav-brand-logo-shell-size: $nav-brand-mark-size + (0.34rem * 2);
 $nav-brand-logo-shell-size-mobile: $nav-brand-mark-size-mobile + (0.32rem * 2);
 $nav-action-size: 1.82rem;
 $nav-shell-ease: cubic-bezier(0.18, 1, 0.32, 1);
+$nav-shell-duration: 1.5s;
 $nav-content-fade-duration: 0.72s;
 $resize-runtime-transition-duration: 0.1s;
 $overlay-hero-excerpt-max-width: 58rem;

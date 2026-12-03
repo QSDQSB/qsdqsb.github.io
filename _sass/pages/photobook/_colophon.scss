@@ -124,7 +124,7 @@
   width: 6rem;
   aspect-ratio: 1;
   border-radius: $radius-round;
-  transition: transform 0.3s $cubic-bezier-smooth, box-shadow 0.3s $cubic-bezier-smooth;
+  transition: transform $duration-base $cubic-bezier-smooth, box-shadow $duration-base $cubic-bezier-smooth;
 
   canvas { display: block; width: 100%; height: auto; }
 
@@ -155,7 +155,7 @@
     border: 0;
     background: linear-gradient(var(--t), var(--m), var(--b));
     cursor: pointer;
-    transition: opacity 0.3s $cubic-bezier-smooth, transform 0.3s $cubic-bezier-smooth;
+    transition: opacity $duration-base $cubic-bezier-smooth, transform $duration-base $cubic-bezier-smooth;
 
     // A finger's target, larger than the vat, overlapping its neighbour's a little across the gap.
     &::after { content: ""; position: absolute; inset: -6px; }
