@@ -405,6 +405,7 @@ $-nav-overflow-icon-height: 1.5px;
 .toc {
   transition: $cubic-bezier-default;
   max-height: 60vh;
+  max-height: 60svh;
   overflow: hidden;
   font-family: $barlow-font-family;
   color: $light-gray;
