@@ -35,3 +35,9 @@ The design lead's note, 2026-10-01; not a decision. These are marked Fix on the
 P08 (a palette with no way on), P09 (Drift's small frictions). Their neighbours are elsewhere: C11 in
 stage 9, C13 in stage 2, Ridgway's jump and the 320 px faults in stage 3, the salient-colour weighting
 in stage 8. If the colour pages are given a stage, it gathers these.
+
+## Open ideas of their own
+
+- [I010 · What a colour is, between a photograph and its Reverie](I010-what-a-colour-is-between-a-photograph-and-its-re.md):
+  a strip colour drops its own photograph from its Reverie 53% of the time; the owner asked for the
+  product answer (when a colour works alone, when the photograph is a whole). Kept open, 2026-12-03.
