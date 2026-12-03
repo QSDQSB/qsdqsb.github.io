@@ -46,20 +46,18 @@
    hero's own measure, so the list starts where the title does. The row pointed at or focused shows its
    cover in the hero and lights its circle on the map (assets/js/bestiary/door.js, map-window.js).
 
-   From 1024 px the door is one screen (the owner, 2026-12-01, I008: "page doesnt' need to be
-   scrollable"): the hero over the map, the list in a column at the map's left, scrolling in itself when
-   the fables outgrow it, and the whole region fitted into the rest
-   (.bestiary-map, the frame map-window.js fits it into). On a phone the page scrolls: the hero, the map,
-   the list. */
+   From 1024 px the door is the house's hero, then the map: the list in a column at the map's left,
+   scrolling in itself when the fables outgrow it, and the whole region fitted beside it (.bestiary-map,
+   the frame map-window.js fits it into). On a phone: the hero, the map, the list. */
 
-// The door on a wide screen: the hero a fixed share of the screen, the rest the list and the map.
+// The door on a wide screen: under the hero, the list and the map.
 html body.bestiary-door #main.fable-main { // over the fable rule below, which sets the column for both
   @include responsive-up(desktop) {
     display: grid;
     grid-template-columns: clamp(22rem, 34vw, 32rem) minmax(0, 1fr);
     align-items: stretch; // the shell sets flex-start; the list and the map take the whole height
     row-gap: 0; // the shell's clearfix takes a further row, of nothing
-    grid-template-rows: 60dvh auto; // the first screen's list and map, then the notes below it
+    grid-template-rows: 60dvh auto; // the list and the map, then the notes below them
     // the list's left edge on the hero title's, both on the gutter at every width (less a row's inset)
     padding-left: calc(clamp(1rem, 3vw, 2.4rem) - 0.75rem);
   }
@@ -82,7 +80,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 // The rings' links, laid over them in the frame (map-window.js): drawn as nothing, the ring and its words
 // being the svg's; a story's own corners for the keyboard's ring.
 .bestiary-map { position: relative; }
-.bestiary-map__story { position: absolute; border-radius: $radius-soft; translate: 0 var(--map-scroll, 0px); } // held on the fixed rings as the page scrolls (map-window.js)
+.bestiary-map__story { position: absolute; border-radius: $radius-soft; }
 
 // The hero's wrapper's measure and gutters (_page.scss, .page__hero--overlay .wrapper), less a row's own
 // inset. On a wide screen, a column that scrolls in itself, without a bar where the platform allows,
@@ -250,7 +248,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 }
 
 // Every fable's place on the door's map, a small ring in oxblood; the row pointed at grows its ring. At full strength over the faint map (map-window.js), once the window
-// has landed. On a phone it scrolls with the map, as the map does.
+// has landed. It scrolls with the map, as the map does.
 .map-window__lit {
   position: fixed;
   inset: 0;
@@ -284,12 +282,12 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 body.bestiary-door {
   --bestiary-number: color-mix(in srgb, var(--fable-brass) 60%, var(--fable-ink)); // a story's number, in the list and by its ring: the brass deepened, 4.5:1 over the map's darkest line
   @include responsive-down(desktop) { position: relative; }
-  @include responsive-up(desktop) { padding-bottom: 0; } // the page's foot room (_base.scss): the door's first screen is the hero, the map and the list, its sign-off just below
+  @include responsive-up(desktop) { padding-bottom: 0; } // the page's foot room (_base.scss): under the hero, the map and the list, its sign-off just below
 }
 .map-window.map-window--whole { @include responsive-down(desktop) { position: absolute; bottom: 0; } } // over the layer's own fixed, set below: it scrolls with the page, no overhang
 
 
-// The door's notes, below its first screen: numbered, small and calm, the words on the map ground.
+// The door's notes, below the map: numbered, small and calm, the words on the map ground.
 // The notes are a card of the room's paper, as the subscribe slip on a fable is, and stand in the middle as it does.
 .bestiary-notes {
   @include paper-card;
@@ -358,15 +356,11 @@ body.fable-page #main.fable-main {
   padding: 0;
 }
 
-// The door's hero is the house's, its name and line on the picture where every hero sets them, the
-// house's distance above its foot, its words on the column as every room's (room-head). On a wide
-// screen it is two fifths of the screen, not a room's two thirds, so the map below shares the one
-// screen: the door is the one room whose head gives way (the owner's I008, kept 2026-12-02).
-.bestiary-door .page__hero--overlay {
-  @include responsive-up(desktop) {
-    height: 40dvh;
-    min-height: 0;
-  }
+// The door's hero is the house's, at the house's height. On a wide screen the map's layer lies on the page
+// and scrolls with it, so past the hero the whole region comes into view with the list beside it.
+@include responsive-up(desktop) {
+  body.bestiary-door { position: relative; }
+  body.bestiary-door :is(.map-window--whole, .map-window__lit) { position: absolute; inset: 0; } // the map and its rings
 }
 
 // Every Bestiary cover is a plate printed on the map's own sheet: its tones laid from a light ink (the page's
@@ -425,7 +419,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 /* The map window
    ==========================================================================
    A page's window on the Dolomites (_includes/map-window.html, assets/js/bestiary/map-window.js): one
-   fixed layer over the paper and under #main, the whole window at every width, laid into it by its blend:
+   layer over the paper and under #main (fixed on a fable, on the page on the door), the whole window at every width, laid into it by its blend:
    ink lines and the relief's shadows on the paper, at a quarter of their strength so the words stand on
    it bare. The door: the whole region, its paths in brass. A fable: the ground round its place, its place
    and paths in oxblood. */

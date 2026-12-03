@@ -14,8 +14,8 @@ layers from Copernicus heights and OpenStreetMap places, lakes and rivers; the c
 [I005](../ideas/I005-bestiary-creature-profiles-and-a-fantasised-cont.md)). It replaces the watercolour
 wash, the dyed room and `room.js` described further down, which are gone.
 
-- **The door** (`/bestiary/`) is the house hero over an index on the map: on a wide screen one screen,
-  hero above, the numbered list beside the map, the list scrolling inside itself. Each fable is a red ring
+- **The door** (`/bestiary/`) is the house hero over an index on the map: on a wide screen the house's
+  hero (2026-12-03), then, as the page scrolls, the map with its rings, the numbered list beside the map, the list scrolling inside itself. Each fable is a red ring
   on the map with its number and place; pointing at a row or a ring swaps the hero's picture and lights
   the ring; a ring is a link. No paths on the door. Below the fold, the **Notes** card: what is real and
   invented, that the book is still being written, and the map's credits.
