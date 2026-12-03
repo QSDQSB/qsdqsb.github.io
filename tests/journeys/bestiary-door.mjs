@@ -18,10 +18,17 @@ export default { id: 'bestiary-door', name: "On a laptop the Bestiary's door has
     const m = await page.evaluate(() => {
       const f = document.querySelector('.bestiary-map').getBoundingClientRect();
       const rings = [...document.querySelectorAll('.map-window__lit circle')].map((c) => { const r = c.getBoundingClientRect(); return [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; });
-      return { top: f.top, bottom: f.bottom, h: innerHeight, rings, out: rings.filter(([x, y]) => x < f.left || x > f.right || y < f.top || y > f.bottom).length };
+      // each ring's link over its own ring: the link at the ring's centre is named for the row of that place
+      const astray = [...document.querySelectorAll('.map-window__lit circle')].filter((c) => {
+        const r = c.getBoundingClientRect(), a = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)?.closest('a.bestiary-map__story');
+        const row = document.querySelector(`.bestiary-row[data-map-at="${c.dataset.at}"] .bestiary-row__title`);
+        return !a || !row || a.getAttribute('aria-label') !== row.textContent.trim();
+      }).length;
+      return { top: f.top, bottom: f.bottom, h: innerHeight, rings, astray, out: rings.filter(([x, y]) => x < f.left || x > f.right || y < f.top || y > f.bottom).length };
     });
     must(m.top >= 0 && m.bottom <= m.h + 1, `scrolled to at ${width}×${height}, the map runs ${Math.round(m.top)} to ${Math.round(m.bottom)} px on a ${m.h} px screen`);
     must(m.rings.length > 0, `the door's map at ${width}×${height} has no rings`);
     must(m.out === 0, `scrolled to at ${width}×${height}, ${m.out} of ${m.rings.length} rings stand outside the map's frame`);
+    must(m.astray === 0, `scrolled to at ${width}×${height}, ${m.astray} of ${m.rings.length} rings have no link of their own over them`);
   }
 } };

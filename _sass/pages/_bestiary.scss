@@ -80,7 +80,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 // The rings' links, laid over them in the frame (map-window.js): drawn as nothing, the ring and its words
 // being the svg's; a story's own corners for the keyboard's ring.
 .bestiary-map { position: relative; }
-.bestiary-map__story { position: absolute; border-radius: $border-radius; translate: 0 var(--map-scroll, 0px); } // held on the fixed rings as the page scrolls (map-window.js)
+.bestiary-map__story { position: absolute; border-radius: $border-radius; }
 
 // The hero's wrapper's measure and gutters (_page.scss, .page__hero--overlay .wrapper), less a row's own
 // inset. On a wide screen, a column that scrolls in itself, without a bar where the platform allows,
@@ -249,7 +249,7 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 }
 
 // Every fable's place on the door's map, a small ring in oxblood; the row pointed at grows its ring. At full strength over the faint map (map-window.js), once the window
-// has landed. On a phone it scrolls with the map, as the map does.
+// has landed. It scrolls with the map, as the map does.
 .map-window__lit {
   position: fixed;
   inset: 0;
@@ -283,12 +283,12 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
 body.bestiary-door {
   --bestiary-number: color-mix(in srgb, var(--fable-brass) 60%, var(--fable-ink)); // a story's number, in the list and by its ring: the brass deepened, 4.5:1 over the map's darkest line
   @include responsive-down(desktop) { position: relative; }
-  @include responsive-up(desktop) { padding-bottom: 0; } // the page's foot room (_base.scss): the door's first screen is the hero, the map and the list, its sign-off just below
+  @include responsive-up(desktop) { padding-bottom: 0; } // the page's foot room (_base.scss): under the hero, the map and the list, its sign-off just below
 }
 .map-window.map-window--whole { @include responsive-down(desktop) { position: absolute; bottom: 0; } } // over the layer's own fixed, set below: it scrolls with the page, no overhang
 
 
-// The door's notes, below its first screen: numbered, small and calm, the words on the map ground.
+// The door's notes, below the map: numbered, small and calm, the words on the map ground.
 // The notes are a card of the room's paper, as the subscribe slip on a fable is, and stand in the middle as it does.
 .bestiary-notes {
   @include paper-card;
@@ -420,7 +420,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 /* The map window
    ==========================================================================
    A page's window on the Dolomites (_includes/map-window.html, assets/js/bestiary/map-window.js): one
-   fixed layer over the paper and under #main, the whole window at every width, laid into it by its blend:
+   layer over the paper and under #main (fixed on a fable, on the page on the door), the whole window at every width, laid into it by its blend:
    ink lines and the relief's shadows on the paper, at a quarter of their strength so the words stand on
    it bare. The door: the whole region, its paths in brass. A fable: the ground round its place, its place
    and paths in oxblood. */

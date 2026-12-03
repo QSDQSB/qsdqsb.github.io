@@ -1,7 +1,7 @@
 /**
  * A Bestiary page's window on the Dolomites (_includes/map-window.html, _sass/pages/_bestiary.scss "The map
- * window"): one fixed layer behind the page, the whole region on the door, the ground round its place on
- * a fable. At rest it is a still picture: drawn once into a canvas at the screen's own pixels and kept,
+ * window"): one layer behind the page, the whole region on the door (laid on the page, scrolling with it),
+ * the ground round its place on a fable (fixed, drifting gently). At rest it is a still picture: drawn once into a canvas at the screen's own pixels and kept,
  * so scrolling costs nothing. It moves only between pages: arriving from another Bestiary page by a view
  * transition, the window starts where that page's window was on the screen and travels to its own over a
  * scene (1.1 s), zooming about the one point the two windows share. The travel is pictures moved, not
@@ -80,8 +80,8 @@ async function start() {
   const core = corner.length === 4 && corner.every(isFinite)
     ? (([a, b, c, d]) => { const q = [[a, b], [a, d], [c, b], [c, d]].map(([la, lo]) => project(la, lo)), xs = q.map((v) => v[0]), ys = q.map((v) => v[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; })(corner)
     : [0, 0, W, H];
-  // the frame against the layer as both stand with the page at its top, wherever it is scrolled to now
-  const framed = (box) => { const f = frame && frame.getBoundingClientRect(), z = behind(); return f && f.width && f.height ? { l: f.left - box.left, t: f.top - box.top + z, r: f.right - box.left, b: f.bottom - box.top + z } : null; };
+  // the frame against the layer: the door's layer lies on the page, so the two scroll together
+  const framed = (box) => { const f = frame && frame.getBoundingClientRect(); return f && f.width && f.height ? { l: f.left - box.left, t: f.top - box.top, r: f.right - box.left, b: f.bottom - box.top } : null; };
   function own(box) {
     const f = framed(box);
     if (f) {
@@ -286,8 +286,7 @@ async function start() {
   }
   // Where the layer is fixed, it follows the page's scroll gently: at most DRIFT of it, and slower on a long
   // page, so its overhang below the screen (_sass/pages/_bestiary.scss, .map-window) lasts to the page's foot.
-  // Still for a reader who asked for less motion. The rings go with it; their links, laid in the frame,
-  // which moves with the page, are moved back by what the map lags behind it.
+  // Still for a reader who asked for less motion. The door's layer and its rings lie on the page and never drift.
   const DRIFT = 0.15;
   let fixed = false, speed = 0; // measured when the page or the screen changes size, never on a scroll
   function gauge() {
@@ -296,13 +295,7 @@ async function start() {
       : Math.max(0, Math.min(DRIFT, (el.offsetHeight - innerHeight) / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
     glide();
   }
-  const behind = () => (fixed ? scrollY * (1 - speed) : 0);
-  function glide() {
-    const y = -scrollY * speed + 'px';
-    el.style.translate = `0 ${y}`;
-    if (lit) lit.style.translate = `0 ${y}`;
-    if (frame) frame.style.setProperty('--map-scroll', behind() + 'px');
-  }
+  function glide() { el.style.translate = `0 ${-scrollY * speed}px`; }
   addEventListener('scroll', glide, { passive: true });
   new ResizeObserver(gauge).observe(document.body); // a page growing as its pictures and fonts arrive
   addEventListener('resize', gauge);
@@ -387,7 +380,7 @@ async function start() {
   addEventListener('pageshow', (e) => { if (e.persisted) addEventListener('pagereveal', arrive, { once: true }); });
 
   // A new width (a phone turned, a window resized): the window again, at once.
-  // A framed map on a wide screen follows the height too (the door is one screen there); elsewhere a phone's
+  // A framed map on a wide screen follows the height too (its row is a share of the screen); elsewhere a phone's
   // bar coming and going would redraw it as the page scrolls.
   const size = () => innerWidth + (frame && innerWidth >= 1024 ? 'x' + innerHeight : '');
   let seen = size(), t;
