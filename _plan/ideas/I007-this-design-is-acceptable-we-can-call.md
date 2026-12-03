@@ -129,7 +129,7 @@ is open, under its name stands one line of its own, where the name does not alre
   writes it, emoji and all; a tag with no entry shows no line.
 - In `_includes/tag-page.html`, after each `.tag-page__room-name`, a `<p class="tag-page__room-line">`
   when the tag has a line (+6/−1).
-- In `_sass/_tags.scss`, `@include lede`, then the family set back to Playfair and the style to upright
+- In `_sass/pages/_tags.scss`, `@include lede`, then the family set back to Playfair and the style to upright
   (+11), as `.photobook-cover__lede` does: the shared `lede` is still Didot italic in code
   (`_components.scss:36`) until 0013's change to it is built, and the owner turned that face away for
   every such line ("The Didot italic line: Playfair upright everywhere", Q24). In `--ink-2`, 19.3 px at
@@ -162,7 +162,7 @@ rows say, and B's are the ones that stand.
 | Posts index `/year-archive/` (kept "as today", Q25) | Hero, the years in Didot, one column of covers, the author column | B: none. C: tags under the author; on a phone a second copy of the list after the covers (+195 px at 390, +325 at 320) | none (B), medium (C) |
 | Voyage index `/voyage/` (kept "as today", Q25) | The wall as one run, then the atlas; the author column | B: none. C: as Posts (+276 / +466 px on a phone); a chosen tag shows voyages and parts, which "All" never does | none (B), medium (C) |
 | The atlas | Its own Tags list filters the markers (`assets/js/map.js:612-760`); F121 open | B: none. C: follows the column through the address, with a 300 ms hold against Safari's second jump to the fragment | none (B), small (C) |
-| Shared pieces | `_includes/tag-page.html`, `_includes/sidebar.html`, `_sass/_tags.scss`, `assets/js/tag-page.js`; `tag-lit`, `brass-focus`, `eyebrow`, `onward-links`, `lede` | B: `lede` reused, its face set back to Playfair upright until 0013 changes the piece itself; when it does, the two overriding lines go. No new piece | small |
+| Shared pieces | `_includes/tag-page.html`, `_includes/sidebar.html`, `_sass/pages/_tags.scss`, `assets/js/tag-page.js`; `tag-lit`, `brass-focus`, `eyebrow`, `onward-links`, `lede` | B: `lede` reused, its face set back to Playfair upright until 0013 changes the piece itself; when it does, the two overriding lines go. No new piece | small |
 | The tags under a post and a voyage | `_includes/tag-list.html` links to the tag pages | Unchanged (C would have moved the path through `_config.yml`) | none |
 | Search | Tags in a result link to `#<tag>` on the tag pages | Unchanged | none |
 | Data | `_data/tag_colours.yml`, read by the atlas alone | B: new `_data/tag_lines.yml`, the owner's words only, as many as kept | small |

@@ -18,7 +18,7 @@ Detailed procedure lives in skills (which auto-load when relevant) and `_docs/` 
 _config.yml          Jekyll config — collections, defaults, plugins, site vars
 _layouts/            Page layouts (12) → _docs/layouts.md
 _includes/           50+ partials — masthead, gallery, map, hero, sidebar…
-_sass/               SCSS partials — _variables.scss is the token authority
+_sass/               SCSS — _design.scss forwards the design layer (_variables.scss is the token authority); base/, chrome/, content/, pages/ by layer → _plan/decisions/0015
 assets/js/           Custom JS (_main.js → main.min.js) + vendor (jQuery, Three.js)
 _posts/              Blog posts
 _pages/              Static pages (about, cv, portfolio…)

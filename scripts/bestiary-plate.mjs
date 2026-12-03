@@ -5,7 +5,7 @@
  * Each pixel's lightness (Rec. 709 weights on the sRGB values) is held under the paper by a table, then laid
  * between a light ink of the page's own (its first ink warmed 40% toward its brass, then let 33% toward
  * white) and white: out = dark + l × (1 − dark). The page multiplies the plate onto its map
- * (_sass/_bestiary.scss), so its white is the map itself. Done in the browser as an SVG filter, this redrew a
+ * (_sass/pages/_bestiary.scss), so its white is the map itself. Done in the browser as an SVG filter, this redrew a
  * 2880 px picture whenever the hero was painted again, and Safari stalled on it as the page scrolled.
  *
  * Reads the door's and each fable's cover and `room:` (_pages/bestiary.md, _bestiary/*.md) and writes,

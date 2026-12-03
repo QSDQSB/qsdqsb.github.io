@@ -11,7 +11,7 @@ const {
   resolveAtlasMarkerStyle,
 } = require('../assets/js/map.js');
 
-const mapStylesheet = fs.readFileSync(path.join(__dirname, '..', '_sass', '_map.scss'), 'utf8');
+const mapStylesheet = fs.readFileSync(path.join(__dirname, '..', '_sass', 'pages', '_map.scss'), 'utf8');
 
 test('buildAtlasLegendMarkup renders a quiet hero tags pill with a hidden floating palette', () => {
   const markup = buildAtlasLegendMarkup({

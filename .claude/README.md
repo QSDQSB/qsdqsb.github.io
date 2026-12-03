@@ -39,7 +39,7 @@ Different primitives serve different needs. The mental model:
 | **Agents** | Explicit invocation | Work that wants its own context window (e.g. surveying every SCSS file). |
 | **Slash commands** | User types `/<name>` | Manual entrypoints — when the user wants to *deliberately* run a workflow. |
 
-A typical "edit `_sass/_navigation.scss`" flow:
+A typical "edit `_sass/chrome/_navigation.scss`" flow:
 
 1. Claude opens the file.
 2. **`css-token-steward` skill** auto-fires (description matches `_sass/` edits).

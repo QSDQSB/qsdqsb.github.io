@@ -72,10 +72,14 @@ should change no byte is never mixed with one that changes the text.
       `main.scss` loads `design` where it loaded the five. A name defined twice is hidden in the index,
       never renamed in this step. **Done when** `_site/assets/css/main.css` hashes the same before and
       after (0015 §7), and `gate:full` passes. Site only.
-- [ ] M03 · Every other partial moved into its folder, as 0015 §2 lists, by `git mv` alone: no rule
+- [x] M03 · Done 2026-12-03: 32 partials in `base/`, `chrome/`, `content/` and `pages/` (the Photobook and
+      colour stylesheets wait at the top for M04 and M05, so they move once); 147 paths rewritten outside the
+      decisions, the changelog, the studies and the 2026-10-01 audit, plus two built in code
+      (`essay-font.py`, `tests/map-atlas-ui.test.js`); the hash is the same; `work/picks-home-hint` holds
+      `_home.scss` and takes master after the merge. As first written: Every other partial moved into its folder, as 0015 §2 lists, by `git mv` alone: no rule
       edited, `main.scss`'s `@use` lines changed to the new paths in the same order. In the same change:
       `_docs/components.md`, `_docs/layouts.md`, the files in `_plan/features/` that name a moved file,
-      open stage tasks that cite a moved file (`_sass/_page.scss:208` in stage 2's C09 and the like), the
+      open stage tasks that cite a moved file (`_sass/content/_page.scss:208` in stage 2's C09 and the like), the
       skills and agents under `.claude/` that name one, `scripts/essay-font.py`'s path to the Chinese face,
       and `CLAUDE.md`'s Repo Map (the main session's edit). First, see that no open branch holds `_sass/`
       edits beyond `work/picks-home-hint`; merge master into that one afterwards (git follows renames).

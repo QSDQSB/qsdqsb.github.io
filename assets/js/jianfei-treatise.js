@@ -10,7 +10,7 @@
      3. draws the weight figure on scroll-in and gently reveals the two exhibits.
 
    All motion bails under prefers-reduced-motion (paired with the SCSS guard in
-   _sass/_jianfei-treatise.scss). Companion styles: `.jf-*` classes there.
+   _sass/pages/_jianfei-treatise.scss). Companion styles: `.jf-*` classes there.
    ========================================================================== */
 (function () {
   "use strict";

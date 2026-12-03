@@ -29,7 +29,7 @@ unchanged**. The fix shapes that pass:
 - An invisible hit area (`::after` with negative inset), `inert`,
   `tabindex="-1"`, `lang`, `overscroll-behavior`, a preconnect.
 - A focus mark in the house's own material: the brass hairline,
-  `outline: 2px solid rgba($intriguing-word-color, 0.6)` (`_sass/_map.scss`).
+  `outline: 2px solid rgba($intriguing-word-color, 0.6)` (`_sass/pages/_map.scss`).
 
 The fixes that never pass, whatever a rule says:
 
@@ -247,17 +247,17 @@ Group by file, `file:line`, terse. Every finding names who is hurt and a
 fix from the passing shapes above. No preamble.
 
 ```text
-## _sass/_subscribe.scss
+## _sass/chrome/_subscribe.scss
 
-_sass/_subscribe.scss:132 - input :focus clears outline, border, shadow; no :focus-within on the form — keyboard reader can't see the field has focus → brass border on .subscribe-slip__form:focus-within
+_sass/chrome/_subscribe.scss:132 - input :focus clears outline, border, shadow; no :focus-within on the form — keyboard reader can't see the field has focus → brass border on .subscribe-slip__form:focus-within
 
-## _sass/_archive.scss
+## _sass/content/_archive.scss
 
-_sass/_archive.scss:615 - tarot link opacity:0 until :hover — keyboard focus lands on an invisible link → add :focus-visible to the hover selector
+_sass/content/_archive.scss:615 - tarot link opacity:0 until :hover — keyboard focus lands on an invisible link → add :focus-visible to the hover selector
 
 ## Tensions
 
-_sass/_home.scss:141 - hero blobs loop >5s with no pause; the only stop is reduced motion — a pause control would make the hero a player. Author's call.
+_sass/pages/_home.scss:141 - hero blobs loop >5s with no pause; the only stop is reduced motion — a pause control would make the hero a player. Author's call.
 ```
 
 A fix that changes what the page looks like at all — even a focus-only

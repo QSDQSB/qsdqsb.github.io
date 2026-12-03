@@ -58,7 +58,7 @@ Return a structured report:
 - ...
 
 ## Top offenders (by file)
-- _sass/_navigation.scss — N issues (single-use refs ×N, magic spacing ×N, ...)
+- _sass/chrome/_navigation.scss — N issues (single-use refs ×N, magic spacing ×N, ...)
 - ...
 
 ## Detailed findings

@@ -48,7 +48,7 @@ not extraordinary. "Through the doors": fine as the moment of entering, must not
 - The map's tags: "One slim list, no title bar". Its markers: "Colour stays, on the map alone" (Q24).
 - The map stands "After the covers, on both pages" (Q24).
 
-**Which is the cover and which is a card.** The wide cover is the `card` of `_sass/_archive.scss`,
+**Which is the cover and which is a card.** The wide cover is the `card` of `_sass/content/_archive.scss`,
 drawn the width of its column (`_includes/archive-single.html`). It is on `/voyage/`, a voyage in
 parts, `/year-archive/`, `/portfolio/` and, until batches 1 and 2 land, under a post and at the end
 of a book.

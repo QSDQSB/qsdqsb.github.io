@@ -1,5 +1,5 @@
 /**
- * A Bestiary page's window on the Dolomites (_includes/map-window.html, _sass/_bestiary.scss "The map
+ * A Bestiary page's window on the Dolomites (_includes/map-window.html, _sass/pages/_bestiary.scss "The map
  * window"): one fixed layer behind the page, the whole region on the door, the ground round its place on
  * a fable. At rest it is a still picture: drawn once into a canvas at the screen's own pixels and kept,
  * so scrolling costs nothing. It moves only between pages: arriving from another Bestiary page by a view
@@ -16,7 +16,7 @@
 const el = document.querySelector('[data-map-window]');
 const KEY = 'bestiary-map-window';
 const SCENE = 1100; // the motion scale's Scene step (DESIGN-LANGUAGE, Motion)
-// The layer is at half strength (_sass/_bestiary.scss, .map-window) and the names are drawn at its whole, to
+// The layer is at half strength (_sass/pages/_bestiary.scss, .map-window) and the names are drawn at its whole, to
 // read at a glance. Everything else is drawn so it looks as the map did at a quarter: on a fable, its lines
 // and paths at half; on the door, its relief and the lines over it at 0.78, the strength that matched the
 // quarter's look by measure (the relief and the lines on it do not darken in proportion).
@@ -285,7 +285,7 @@ async function start() {
     glide();
   }
   // Where the layer is fixed, it follows the page's scroll gently: at most DRIFT of it, and slower on a long
-  // page, so its overhang below the screen (_sass/_bestiary.scss, .map-window) lasts to the page's foot.
+  // page, so its overhang below the screen (_sass/pages/_bestiary.scss, .map-window) lasts to the page's foot.
   // Still for a reader who asked for less motion. The rings go with it; their links, laid in the frame,
   // which moves with the page, are moved back by what the map lags behind it.
   const DRIFT = 0.15;

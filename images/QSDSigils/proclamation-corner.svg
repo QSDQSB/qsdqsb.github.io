@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#c3b498" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-  <!-- The corner piece of a royal letter (_sass/_proclamation.scss): drawn for the top left, mirrored for the others. -->
+  <!-- The corner piece of a royal letter (_sass/content/_proclamation.scss): drawn for the top left, mirrored for the others. -->
   <path d="M7 1.5L12.5 7L7 12.5L1.5 7Z"/>
   <circle cx="7" cy="7" r="1.4" fill="#c3b498" stroke="none"/>
   <path d="M18 7H64C74 7 79 12 77 18C75.5 23 69 23 69.5 18.5C70 15.5 73.5 15.5 74 18"/>

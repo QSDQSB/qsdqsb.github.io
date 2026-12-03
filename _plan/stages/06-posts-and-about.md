@@ -92,13 +92,13 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
       lead's, tier 1). Hyphens need each language's panel to say its language (`lang`), and are
       checked in Safari's engine. Tier 2.
 - [x] Q25, post-quotes, with the fourth face · A quotation is set in on both sides, with no box and
-      no double line (`_sass/_base.scss`, `blockquote`; 20 px corners today), and carries a mark a
+      no double line (`_sass/base/_base.scss`, `blockquote`; 20 px corners today), and carries a mark a
       reader can see: "There should be a style to indicate it's the quote". The lead's, tier 1,
       shown: a brass hairline at its leading edge; its Latin in CMU italic, the one job the fourth
       face keeps; its Chinese in Kai where the device has it, in Songti where it does not. The
       chapter gloss (`blockquote.gloss`, the owner's of 2026-10-02) is not a quotation and stays.
 - [x] Q25, post-notices · A note set apart is a quiet panel: a hairline frame on a slightly lighter
-      ground, ivory words, links in brass; no colour, no shadow (`_sass/_notices.scss`; F081: the
+      ground, ivory words, links in brass; no colour, no shadow (`_sass/content/_notices.scss`; F081: the
       brass link on teal is answered by the teal going). The unused notice colours are deleted (S,
       G); Barlow at a weight the site loads (S, A1.4 and A1.5). About uses the same notices and
       changes with them: shot there too. Tier 2.
@@ -131,8 +131,8 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
       2026-11-27 (#138), but for F113 above.
 
 **Pictures and passages** (answered on 2026-10-01; never built)
-- [x] A picture in an article takes 8 px (pick 7). Today: `figure img` is 10 px (`_sass/_base.scss`);
-      `.article-image img` is 1em (`_sass/_page.scss`). `$radius-picture` exists and nothing uses it
+- [x] A picture in an article takes 8 px (pick 7). Today: `figure img` is 10 px (`_sass/base/_base.scss`);
+      `.article-image img` is 1em (`_sass/content/_page.scss`). `$radius-picture` exists and nothing uses it
       (S, D; R16).
 - [x] The same picture no longer grows by 5 per cent onto six shadows under the pointer (S, B7; M4):
       "never zoomed or filtered on hover". Tier 1.
@@ -140,7 +140,7 @@ English, one in Chinese and one in both. Audit ids are sections of `design/audit
       site never loads, so it shows in Georgia italic (F115; S, A1.3), and its link turns black
       under the pointer (S, H16). `$caption-font-family` is deleted with it. Tier 2, answered by the pair.
 - [ ] The ornament between passages of prose (picks 8 and 9). A thematic break is written `---` and
-      drawn as a grey bar (`_sass/_base.scss`, `hr`; R22); inside an article's text it becomes the
+      drawn as a grey bar (`_sass/base/_base.scss`, `hr`; R22); inside an article's text it becomes the
       lozenge on its rule. First sort every `hr` a page draws: one between two passages takes the
       ornament; one that closes a title or parts a list stays a line. The emblem rule in two posts
       is a signature and stays. With it: the War Declaration's own `hr` rule styles nothing (F107)

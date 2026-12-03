@@ -65,7 +65,7 @@ point (`cover:` in its YAML; `_docs/photos-pipeline.md` → *The voyage cover*).
 voyage cover is drawn reads it there: `photobook/cover.html` (a `<picture>`,
 AVIF to 1920 then the 2880 WebP; `--pos-wide` → `--pos-portrait` as the box
 narrows, `_sass/_photobook.scss`), `page__hero.html` (`.page__hero-media--cover`,
-2880 / 1920 WebP, `_sass/_page.scss`), `archive-single.html` (the 1280 tier and
+2880 / 1920 WebP, `_sass/content/_page.scss`), `archive-single.html` (the 1280 tier and
 `--bg-pos`), `home/whats-new.html` and `seo.html` (the 1200 × 630 link
 preview, `og:image` and `twitter:image`). `head.html` preconnects to the photo
 host on such a page and preloads a hero's background. The cover also turns the
@@ -183,11 +183,11 @@ screenshot workflow.
   From 1536 px it is one spread on the window's centre line: profile, text and contents list side
   by side, either side of the article the same width, the hero's words over the text's left edge;
   from 1920 px the post's root size steps up with the window (20, 22, 24 px), so the whole spread
-  grows and the line still holds its measure (`_sass/_page.scss`, "POST READING MODE"; the owner's
+  grows and the line still holds its measure (`_sass/content/_page.scss`, "POST READING MODE"; the owner's
   pick, Q12, 2026-10-02). Other pages keep the 18 px root on those windows.
   `body_class: essay` sets a post to the owner's standing calls for a reading page ahead of
   their site-wide build: brass links on a hairline, white chapter titles, air at chapter breaks,
-  one rhythm for pictures (`_sass/_page.scss`, "ESSAY"). `blockquote.gloss` and the colour
+  one rhythm for pictures (`_sass/content/_page.scss`, "ESSAY"). `blockquote.gloss` and the colour
   figures are in `_docs/components.md`.
   Wherever the Latin is Playfair (every post, by default), Chinese is a Song face behind it
   (`$global-font-family`): the device's Songti on a Mac, else a subset of Noto Serif SC the site
@@ -226,7 +226,7 @@ screenshot workflow.
   collection in `_config.yml`). The text is brought in from QSDQSB/dolomite-errata-bestiary by
   `node scripts/bestiary-import.mjs` (never the design notes). A new story: `--new "NN. Title"`, finish the
   front matter, run it again, then `bestiary-room.py` and `npm run fonts:essay`. Styles:
-  `_sass/_bestiary.scss`.
+  `_sass/pages/_bestiary.scss`.
 - `splash.html` — hero/landing.
 - `archive.html`, `archive-taxonomy.html` — tag/category archives.
 - `search.html`, `compress.html` — specialised.

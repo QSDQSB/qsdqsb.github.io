@@ -9,7 +9,7 @@
  *
  * Automated renderers (window.QSD_MOTION_OFF: crawlers, screenshot baselines) and browsers
  * without IntersectionObserver take every cover at once, so a full-page render is complete.
- * Without JS, `.no-js .card` in _sass/_archive.scss reads --bg-later directly.
+ * Without JS, `.no-js .card` in _sass/content/_archive.scss reads --bg-later directly.
  */
 (function () {
   'use strict';

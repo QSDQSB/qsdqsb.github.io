@@ -212,7 +212,7 @@ own page has them); a change to the map's own page; anything that moves while th
    `map: { at: <place, default the page's place:>, scale: <m/px>, layers: [contours, paths, shaded], strength: <0–1> }`.
 3. **The window that follows the reader in.** Shape 2, and when a door card is opened, the door's region
    closes in on the fable's place: one move on arrival, in the cross-document view transition the site
-   already runs (`_sass/_view-transitions.scss`, `@view-transition { navigation: auto; }`), about a
+   already runs (`_sass/base/_view-transitions.scss`, `@view-transition { navigation: auto; }`), about a
    second, still under reduced motion and `?motion=off`. This is a new motion (a scene) and a new
    signature, and the costliest in WebKit.
 
@@ -230,7 +230,7 @@ element on both pages and its motion rules.
 |---|---|---|---|
 | Pages and addresses | The door (`_pages/bestiary.md`, `_layouts/bestiary.html`) in its watercolour dusk; the fables (`_layouts/fable.html`) in their dyed rooms; the map's own page, `/bestiary/map/` (I005, built, uncommitted) | The door and every fable gain a window. No address changes; the map's page is untouched | medium |
 | The room (`_includes/fable-room.html`, `assets/js/bestiary/room.js`) | Three layers outside `#main`: the dye (a fixed canvas), the sheet, the surface relief (fixed, soft light, opacity 0.05) | A fourth, the window, between the dye and the sheet on a fable and in the wash on the door, read from the page's `map:` or its `place:`. On a fable, masked to the room beside the words; on a phone, absent | medium |
-| Styles (`_sass/_bestiary.scss`, 354 lines) | The room's layers and their phone rules | One block for the window: its ink from `room:`, its strength, its mask, its phone rule | small |
+| Styles (`_sass/pages/_bestiary.scss`, 354 lines) | The room's layers and their phone rules | One block for the window: its ink from `room:`, its strength, its mask, its phone rule | small |
 | Shared pieces (`_sass/_components.scss`) | — | None. A window is part of the Bestiary's room, a signature's part: no second section of the site would need it | none |
 | Scripts | `scripts/atlas/generate.mjs` draws the region; `scripts/bestiary-room.py` writes each fable's `room:` and checks its inks | The generator also cuts each page's window (by its front matter) into a small SVG. `bestiary-room.py` checks the inks against the window's darkest line as well as the ground, so contrast stays the owner's (row 4) | medium |
 | Data and front matter | `_bestiary` requires `place:` (`scripts/check-frontmatter.js:44`); `places.json` holds both fables' places | An optional `map:` key on a fable and on the door. `check-frontmatter` warns when `at:` names no place in `places.json`. No new required key | small |

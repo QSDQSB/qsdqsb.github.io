@@ -204,7 +204,7 @@ NEON_EXEMPT_RE = re.compile(
 
 # Solarized is a fixed external colour scheme reproduced verbatim; its values
 # are not ours to mute.
-NEON_EXEMPT_FILES = ("_sass/_syntax.scss",)
+NEON_EXEMPT_FILES = ("_sass/content/_syntax.scss",)
 
 
 def hex_to_hsl(h: str) -> tuple[float, float, float]:
