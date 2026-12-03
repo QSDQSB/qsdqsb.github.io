@@ -35,7 +35,7 @@
 .subscribe-slip__body {
   display: grid;
   grid-template-rows: 1fr;
-  transition: grid-template-rows 0.8s $cubic-bezier-smooth, opacity 0.55s ease;
+  transition: grid-template-rows $duration-arrive $cubic-bezier-smooth, opacity $duration-slow $cubic-bezier-standard;
 }
 .subscribe-slip__inner {
   overflow: hidden;
@@ -178,7 +178,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
   color: $intriguing-word-color;
-  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  transition: color $duration-base $cubic-bezier-standard, border-color $duration-base $cubic-bezier-standard, background $duration-base $cubic-bezier-standard;
 
   &:hover,
   &:focus-visible {
@@ -243,7 +243,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   opacity: 0;
   overflow: hidden;
   pointer-events: none;
-  transition: max-height 0.8s $cubic-bezier-smooth, opacity 0.55s ease 0.15s;
+  transition: max-height $duration-arrive $cubic-bezier-smooth, opacity $duration-slow $cubic-bezier-standard 0.15s;
 }
 .subscribe-slip.is-folded .subscribe-slip__summary,
 html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) .subscribe-slip__summary {
@@ -257,7 +257,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   flex: 1;
   height: 1px;
   background: rgba($intriguing-word-color, 0.28);
-  transition: background 0.4s ease;
+  transition: background 0.4s $cubic-bezier-standard;
 }
 .subscribe-slip__summary-mark {
   flex: none;
@@ -266,7 +266,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   background-color: rgba($intriguing-word-color, 0.65);
   -webkit-mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
           mask: url("/images/QSDLogos/QSD_logo_stroke_hexagon.svg") no-repeat center / contain;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.4s $cubic-bezier-standard;
 }
 .subscribe-slip__summary:hover .subscribe-slip__summary-mark,
 .subscribe-slip__summary:focus-visible .subscribe-slip__summary-mark {
@@ -301,7 +301,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     color: rgba($text-color, 0.38);
     text-decoration: none;
     border-bottom: 1px solid rgba($text-color, 0.2);
-    transition: color 0.3s ease, border-color 0.3s ease;
+    transition: color $duration-base $cubic-bezier-standard, border-color $duration-base $cubic-bezier-standard;
     html.motion-off & { transition: none; }
 
     &:hover,
@@ -335,7 +335,7 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   .subscribe-slip,
   .subscribe-slip.is-in {
     transform: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.4s $cubic-bezier-standard;
   }
   .subscribe-slip__body,
   .subscribe-slip__summary {

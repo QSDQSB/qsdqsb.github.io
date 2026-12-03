@@ -23,7 +23,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  transition: translate 0.35s $cubic-bezier-smooth, opacity 0.35s $cubic-bezier-smooth;
+  transition: translate $duration-base $cubic-bezier-smooth, opacity $duration-base $cubic-bezier-smooth;
 }
 
 // The view switch: a slide of the same glass, as tall as the dial beside it, its thumb over the view
@@ -49,7 +49,7 @@
     background: none;
     color: var(--photobook-ink-3);
     cursor: pointer;
-    transition: color 0.3s $cubic-bezier-smooth;
+    transition: color $duration-base $cubic-bezier-smooth;
 
     &:hover { color: var(--photobook-ink); }
     &[aria-pressed="true"] { color: #fff; }
@@ -153,7 +153,7 @@
     opacity: 0.55;
     cursor: pointer;
     transform: rotate(var(--at)) translateY(-27px) scale(var(--mark, 1));
-    transition: transform 0.3s $cubic-bezier-smooth, opacity 0.3s $cubic-bezier-smooth;
+    transition: transform $duration-base $cubic-bezier-smooth, opacity $duration-base $cubic-bezier-smooth;
 
     // the dot at rest
     &::before {
@@ -166,11 +166,11 @@
       margin: -2.5px;
       border-radius: 50%;
       background: currentColor;
-      transition: opacity 0.3s $cubic-bezier-smooth;
+      transition: opacity $duration-base $cubic-bezier-smooth;
     }
 
     // the letters, in their place
-    span { display: block; opacity: 0; transition: opacity 0.3s $cubic-bezier-smooth; }
+    span { display: block; opacity: 0; transition: opacity $duration-base $cubic-bezier-smooth; }
 
     // What a finger may hit: its slice of the face, unseen, from the rim (40 px out) to near the
     // centre (8 px), 45° wide, so neighbouring slices meet without overlapping.
@@ -205,7 +205,7 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); // over a photograph once it follows the reader
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.25s $cubic-bezier-smooth;
+  transition: opacity $duration-base $cubic-bezier-smooth;
 
   > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: flex-end; gap: 0.5em; visibility: hidden; }
   > span.is-on { visibility: visible; }
@@ -248,7 +248,7 @@
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s $cubic-bezier-smooth, translate 0.35s $cubic-bezier-smooth;
+  transition: opacity $duration-base $cubic-bezier-smooth, translate $duration-base $cubic-bezier-smooth;
 
   &::before,
   &::after { content: ""; border-radius: 50%; }

@@ -24,7 +24,7 @@
   transform: translateX(calc(100% + 1.5rem));
   // Folded away it takes no focus either: hidden once it has slid out, shown before it slides in.
   visibility: hidden;
-  transition: transform 0.55s $cubic-bezier-smooth, opacity 0.4s $cubic-bezier-smooth, visibility 0s 0.55s;
+  transition: transform $duration-slow $cubic-bezier-smooth, opacity 0.4s $cubic-bezier-smooth, visibility 0s $duration-slow;
 
   &::-webkit-scrollbar { display: none; }
 }
@@ -207,7 +207,7 @@
   font-variant-numeric: tabular-nums;
   user-select: text;
   opacity: 0;
-  transition: opacity 0.35s $cubic-bezier-smooth;
+  transition: opacity $duration-base $cubic-bezier-smooth;
 
   span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
   b { margin-left: 0.15rem; font-weight: 400; color: var(--photobook-ink-3); }
@@ -232,8 +232,8 @@
   cursor: pointer;
 
   .palette-strip__bar i { height: 8px; }
-  .palette-strip__bar { transition: transform 0.3s $cubic-bezier-smooth; }
-  .palette-strip__hex { opacity: 1; transition: color 0.3s $cubic-bezier-smooth; }
+  .palette-strip__bar { transition: transform $duration-base $cubic-bezier-smooth; }
+  .palette-strip__hex { opacity: 1; transition: color $duration-base $cubic-bezier-smooth; }
 
   .is-pointing & {
     .palette-strip__bar { transform: scaleY(1.25); } // thicker, and nothing beneath it moves

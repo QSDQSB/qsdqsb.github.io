@@ -37,7 +37,7 @@ html.is-refiltering::view-transition-new(*) { animation-duration: 0.35s; }
 
 // Laying the sheet by colour, or back in sequence: every frame travels, so the move takes a little longer.
 html.is-reordering::view-transition-group(*) {
-  animation-duration: 0.7s;
+  animation-duration: $duration-arrive;
   animation-timing-function: $cubic-bezier-smooth;
 }
 
@@ -158,15 +158,15 @@ html.is-reordering::view-transition-group(*) {
 .photobook-row--triple .photobook-frame__caption > * {
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.8s $cubic-bezier-smooth, transform 0.8s $cubic-bezier-smooth;
+  transition: opacity $duration-arrive $cubic-bezier-smooth, transform $duration-arrive $cubic-bezier-smooth;
 }
 
-// Up in half a second, away in a slower breath.
+// Up a little quicker than it goes.
 .photobook-frame:hover .photobook-frame__caption > *,
 .photobook-frame:focus-within .photobook-frame__caption > * {
   opacity: 1;
   transform: none;
-  transition-duration: 0.5s;
+  transition-duration: $duration-slow;
 }
 
 .photobook-row--triple .photobook-frame__specs,

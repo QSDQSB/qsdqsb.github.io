@@ -79,7 +79,7 @@ body:has(.search-content.is--visible) .floating_tarot_card_container { pointer-e
     margin-left: auto;
     margin-right: auto;
     padding: 1rem 0.95rem;
-    animation: intro 0.3s both;
+    animation: intro $duration-base both;
     animation-delay: 0.15s;
     border: 1px solid var(--glass-edge);
     border-radius: $border-radius;

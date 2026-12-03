@@ -23,7 +23,7 @@
     max-width: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-width 0.4s $cubic-bezier-smooth, opacity 0.3s $cubic-bezier-smooth;
+    transition: max-width 0.4s $cubic-bezier-smooth, opacity $duration-base $cubic-bezier-smooth;
   }
 
   .photobook-frame:hover .photobook-film span { max-width: 12rem; opacity: 1; }
@@ -59,7 +59,7 @@
       height: 1px;
       background: var(--ramp, var(--photobook-ink-3));
       opacity: 0;
-      transition: opacity 0.3s $cubic-bezier-smooth;
+      transition: opacity $duration-base $cubic-bezier-smooth;
     }
 
     &:hover { color: var(--photobook-ink); }

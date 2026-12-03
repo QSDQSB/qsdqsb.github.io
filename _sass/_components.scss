@@ -264,7 +264,7 @@ qsd-cat::part(say) {
   @include backdrop-blur($glass-blur);
   color: $primary-color;
   cursor: pointer;
-  transition: background 0.3s $cubic-bezier-smooth, color 0.3s $cubic-bezier-smooth;
+  transition: background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
 
   &:hover { background: var(--photobook-button-hover); color: #fff; }
   &[aria-pressed="true"] { color: $h2-color; border-color: rgba($h2-color, 0.35); }
@@ -302,7 +302,7 @@ qsd-cat::part(say) {
   color: var(--ink-3);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.3s $cubic-bezier-smooth, background-color 0.3s $cubic-bezier-smooth;
+  transition: color $duration-base $cubic-bezier-smooth, background-color $duration-base $cubic-bezier-smooth;
 
   svg { @include line-icon(15px); }
 

@@ -93,7 +93,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     0 2px 6px rgba(0, 0, 0, 0.3),
     0 24px 60px rgba(0, 0, 0, 0.45),
     0 60px 120px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.5s $cubic-bezier-smooth, top 0.6s $cubic-bezier-smooth, translate 0.6s $cubic-bezier-smooth;
+  transition: opacity $duration-slow $cubic-bezier-smooth, top $duration-slow $cubic-bezier-smooth, translate $duration-slow $cubic-bezier-smooth;
 }
 
 .photobook-lightbox:is(.is-bare, .is-zoomed) .photobook-lightbox__mount { opacity: 0; }
@@ -164,7 +164,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M14 9l9 9-9 9' fill='none' stroke='%23e6eee8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 18 18, e-resize;
 }
 
-.photobook-lightbox__chrome { transition: opacity 0.5s $cubic-bezier-smooth; }
+.photobook-lightbox__chrome { transition: opacity $duration-slow $cubic-bezier-smooth; }
 
 .photobook-lightbox__top {
   position: absolute;
@@ -286,7 +286,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   padding: 0 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
   translate: -50% 0;
   touch-action: none;               // a finger along it scrubs (lightbox.js)
-  transition: left 0.6s $cubic-bezier-smooth;
+  transition: left $duration-slow $cubic-bezier-smooth;
 
   // Each mark answers across a tall column, so the pointer finds the rail without aiming at a hairline.
   button {
@@ -310,7 +310,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
       height: 14px;
       border-radius: 1px;
       background: var(--tick, var(--photobook-ink-3));
-      transition: height 0.3s $cubic-bezier-smooth;
+      transition: height $duration-base $cubic-bezier-smooth;
     }
 
     &.is-on::before { height: 30px; }
@@ -361,7 +361,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     border-radius: 50%;
     outline: 1px solid transparent;
     outline-offset: 2px;
-    transition: outline-color 0.3s $cubic-bezier-smooth;
+    transition: outline-color $duration-base $cubic-bezier-smooth;
   }
 
   button:is(.is-on, :hover, .is-scrub) canvas { outline-color: var(--photobook-ink); }
@@ -379,7 +379,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   box-shadow: $shadow-floating;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s, translate 0.25s $cubic-bezier-smooth;
+  transition: opacity $duration-base $cubic-bezier-smooth, translate $duration-base $cubic-bezier-smooth;
 
   button:hover > &,
   button.is-scrub > & { opacity: 1; translate: calc(-50% + var(--px, 0px)) 0; }

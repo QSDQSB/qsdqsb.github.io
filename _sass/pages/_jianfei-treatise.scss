@@ -364,9 +364,9 @@ body.jianfei-treatise {
     flex-direction: column;
     gap: 0.4rem;
     transition:
-      border-color ($global-transition-time * 0.5) ease,
-      background-color ($global-transition-time * 0.5) ease,
-      transform ($global-transition-time * 0.5) ease;
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.25s ease;
   }
   .jf-day.wknd { background: rgba($danger-color, 0.05); } // warm oxblood tint marks the weekend
   .jf-day:hover {
@@ -438,7 +438,7 @@ body.jianfei-treatise {
   // (no transition, so the pen tracks the scroll frame-for-frame); the area fills
   // with progress (--jf-p), and the points + endpoint labels land once fully drawn.
   .jf-area { opacity: var(--jf-p, 1); }
-  .jf-pt, .jf-el, .jf-base, .jf-dim, .jf-dim-l { opacity: 0; transition: opacity $global-transition-time ease; }
+  .jf-pt, .jf-el, .jf-base, .jf-dim, .jf-dim-l { opacity: 0; transition: opacity 0.5s ease; }
   .jf-plot.jf-drawn .jf-pt,
   .jf-plot.jf-drawn .jf-el,
   .jf-plot.jf-drawn .jf-base,

@@ -22,7 +22,7 @@ $-nav-auto-fade-duration: 0.25s;
   box-shadow: none;
   @include backdrop-blur(none);
   -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
+          animation: intro $duration-base both;
   -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
 
@@ -232,11 +232,9 @@ html.is-resizing {
   align-items: center;
   gap: $-nav-brand-gap-expanded;
   min-width: 0;
-  // Sass arithmetic, not CSS calc(): Ruby Sass emits calc($var…) literally,
-  // the browser drops the invalid declaration, and transition-property falls
-  // back to `all` — re-arming the load-time size-ramp bug on this element.
+  // transition-property stays explicit: `all` would re-arm the load-time size ramp.
   transition:
-    gap ($global-transition-time * 3) $nav-shell-ease;
+    gap $nav-shell-duration $nav-shell-ease;
 }
 
 .masthead__brand-logo,
@@ -262,7 +260,7 @@ html.is-resizing {
   margin: 0;
   border-radius: $border-radius;
   color: $primary-color;
-  transition: background-color 0.3s $cubic-bezier-smooth;
+  transition: background-color $duration-base $cubic-bezier-smooth;
 
   svg { @include line-icon(16px); }
 
@@ -302,12 +300,10 @@ html.is-resizing {
   line-height: 1;
   white-space: nowrap;
   opacity: 1;
-  // Sass arithmetic, not CSS calc() — same dropped-declaration hazard as
-  // .masthead__brand-group above.
   transition:
-    max-width ($global-transition-time * 3) $nav-shell-ease,
+    max-width $nav-shell-duration $nav-shell-ease,
     opacity $nav-content-fade-duration $nav-shell-ease,
-    color 0.35s $cubic-bezier-smooth;
+    color $duration-base $cubic-bezier-smooth;
 }
 
 /* Home already announces the site name as the hero wordmark, so the bar repeating

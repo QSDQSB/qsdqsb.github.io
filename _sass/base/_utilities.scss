@@ -357,7 +357,7 @@ a.reversefootnote {
 
 .grey-hover {
   filter: grayscale(95%);
-  transition: filter ($global-transition-time*3) ease-in-out;
+  transition: filter 1.5s $cubic-bezier-standard;
   &:hover {
     filter: grayscale(0%);
   }
@@ -459,7 +459,7 @@ html.motion-off .text-type-writer span span { animation: none; }
 
 .svg-with-drop-shadow {
   filter: drop-shadow(3px 3px 5px #0a0a0a57 );
-  transition: filter ease-in-out 0.3s;
+  transition: filter $duration-base $cubic-bezier-standard;
   &:hover {
     filter: drop-shadow(5px 5px 10px #0a0a0ab5);
   }
@@ -471,7 +471,7 @@ html.motion-off .text-type-writer span span { animation: none; }
   padding: 1em 2em;
 
   max-width: 50%;
-  transition: transform 0.3s ease-in-out;
+  transition: transform $duration-base $cubic-bezier-standard;
   @include responsive-up(wide) {
     max-width: 30%;
   }
@@ -498,7 +498,7 @@ html.motion-off .text-type-writer span span { animation: none; }
     margin-bottom: 1.5rem;
     padding: 0.5em 1em;
     border-radius: $border-radius;
-    transition: background-color ease-in-out 0.3s;
+    transition: background-color $duration-base $cubic-bezier-standard;
     &:focus, &:hover, &:active {
       background-color: $code-background-color;
     }
