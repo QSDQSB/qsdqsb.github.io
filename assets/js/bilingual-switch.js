@@ -83,8 +83,8 @@
   }
 
   // A first visit, with no choice remembered, reads in the device's language where the page has it (the
-  // owner, 2026-12-03): the first of the reader's languages that a panel is labelled for; a device in a
-  // language the page lacks reads the English, where there is one; else the page's first panel stands.
+  // owner, 2026-12-03): the first of the reader's languages that a panel is labelled for, else nothing.
+  // The order: the language the reader chose before, then the device's, then the page's first panel.
   function deviceLanguage() {
     var wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
     for (var i = 0; i < wanted.length; i += 1) {
@@ -93,7 +93,7 @@
         if (LANG_CODES[label] === code && hasLanguageInAnyBlock(label)) return label;
       }
     }
-    return hasLanguageInAnyBlock("EN") ? "EN" : null;
+    return null;
   }
 
   function getDirectLanguagePanels(container) {
