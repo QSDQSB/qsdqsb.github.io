@@ -275,14 +275,16 @@ body.collection--posts .page__content :is(h1, h2, h3, h4, h5, h6) {
 :where(body.collection--posts .page__content) :is(h1, h2, h3, h4, h5, h6) { text-align: left; }
 :where(body.collection--posts .page__content) h1 { margin-top: 2.6rem; }
 :where(body.collection--posts .page__content) h2 { margin-top: 4.5rem; }
-// A post's own title line (a written h1 above its chapters, often its Chinese title), centred in every post.
-// Over Latin prose it is centred on the prose's measure. The width is taken on the text column, in the
-// prose's regular face, and inherited as a length: a heading's own (bold, larger) ch would be wider.
+// A post's own title line (a written h1 above its chapters, often its Chinese title): a step above the
+// chapters (as they stand above the prose, by 4:3), with a chapter's air below it.
+body.collection--posts:not(.jianfei-treatise) .page__content > h1[id] { text-wrap: balance; font-size: 2rem; margin-bottom: 2.5rem; }
+// Centred where the post asks for it (`title_align: center`). Over Latin prose it is centred on the
+// prose's measure: the width is taken on the text column, in the prose's regular face, and inherited
+// as a length, since a heading's own (bold, larger) ch would be wider.
 @property --prose-measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
-body.collection--posts:not(.jianfei-treatise) .page__content {
+body.collection--posts .page__content--title-center {
   --prose-measure: calc(60ch * #{math.div($type-prose, $type-body)});
-  // A step above the chapters (as they stand above the prose, by 4:3), with a chapter's air below it.
-  > h1[id] { text-align: center; text-wrap: balance; font-size: 2rem; margin-bottom: 2.5rem; }
+  > h1[id] { text-align: center; }
   > h1[id]:not(:lang(zh)) { max-width: var(--prose-measure); }
 }
 

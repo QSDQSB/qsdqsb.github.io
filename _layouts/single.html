@@ -60,7 +60,7 @@ layout: default
           {% endif %}
         </header>
       {% endunless %}
-      <section class="page__content e-content" itemprop="text"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
+      <section class="page__content e-content{% if page.title_align == "center" %} page__content--title-center{% endif %}" itemprop="text"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
         {% if page.ticker-tape %}
           {% include ticker-tape.html %}
         {% endif %}

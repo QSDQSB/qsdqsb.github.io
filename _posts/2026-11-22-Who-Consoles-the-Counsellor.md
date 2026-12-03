@@ -14,6 +14,7 @@ header:
   overlay_filter: 0.35
   caption: "Franz Kafka, *The Zürau Aphorisms*."
 body_class: nocturne
+title_align: center # its title line stands centred over the text
 toc: true
 toc_sticky: true
 intriguing-word: false
