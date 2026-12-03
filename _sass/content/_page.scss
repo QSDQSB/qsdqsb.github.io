@@ -86,12 +86,10 @@
 
 body {
   display: -webkit-box;
-  display: -ms-flexbox;
   min-height: 100vh;
   min-height: 100svh;
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
-  -ms-flex-direction: column;
           flex-direction: column;
 }
 
@@ -134,7 +132,6 @@ body.has-overlay-hero {
 }
 
 .page {
-  float: right;
   position: relative;
   width: 100%;
   float: left;
@@ -177,11 +174,6 @@ body.has-overlay-hero {
 .page-no-right-sidebar {
   width: 100%;
   @include responsive-up(desktop) {
-    float: right;
-    padding-right: 0;
-  }
-
-  @include responsive-up(wide) {
     float: right;
     padding-right: 0;
   }
@@ -819,7 +811,6 @@ html.is-resizing {
 .page__hero-image {
   width: 100%;
   height: 100%;
-  -ms-interpolation-mode: bicubic;
 }
 
 .page__hero-caption {

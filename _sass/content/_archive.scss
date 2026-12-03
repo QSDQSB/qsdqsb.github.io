@@ -226,7 +226,6 @@
   // The deep shadow under the pointer only: the keyboard's mark is the brass ring.
   &:hover {
     text-decoration: none;
-    border-color: $border-color;
     box-shadow: $shadow-lifted;
   }
 
@@ -285,7 +284,6 @@
   }
   .date {
     transition: inherit;
-    font-family: $barlow-font-family;
     position: absolute;
     bottom: 0;
     right: 1rem;
@@ -479,7 +477,6 @@ a.word_card--link {
     }
     p .to-emphasise {
         color: hsl(40, 95%, 90%);
-        position: relative;
         &::after {
           width: 100%;
       }
@@ -548,7 +545,6 @@ a.word_card--link {
     &:hover,
     &:focus-visible {
       transform: rotate(180deg) rotateY(12deg) rotateX(8deg);
-      opacity: 1;  
     }
   }
 }

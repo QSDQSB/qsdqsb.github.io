@@ -18,7 +18,7 @@
     opacity $nav-content-fade-duration $nav-shell-ease;
   html.motion-off & { transition: none; }
 
-  svg { @include line-icon(17px); }
+  svg { width: 17px; height: 17px; }
 
   // Open, it shows that it is on (the brass hairline under it) and how to close it (its mark becomes a cross).
   .search__toggle-close { display: none; }

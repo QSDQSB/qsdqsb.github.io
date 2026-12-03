@@ -14,8 +14,7 @@
   visibility: hidden;
   width: auto;
   align-self: flex-start;
-  -webkit-transform: translate3d(0, 0 , 0);
-          transform: translate3d(0, 0 , 0);
+  transform: translate3d(0, 0 , 0);
   border-radius: $border-radius*2;
   @include clearfix();
   margin-bottom: 1rem;
@@ -57,7 +56,6 @@
 
     &:hover {
       opacity: 1;
-      border-color: white;
       box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
                 0 1px  6px  rgba(0, 0, 0, .15),
                 0 8px  8px  rgba(0, 0, 0, .25), 
@@ -81,7 +79,6 @@
     max-width: $responsive-single-left-rail-width-compact;
     flex: 0 0 $responsive-single-left-rail-width-compact;
     padding-right: 0;
-    margin-right: 0;
     opacity: 0.8;
     transition: $cubic-bezier-default;
     html.motion-off & { transition: none; }
@@ -89,7 +86,6 @@
 
     &:hover {
       opacity: 1;
-      border-color: white;
       box-shadow: 0 4px  4px  rgba(0, 0, 0, .25),
                 0 1px  6px  rgba(0, 0, 0, .15),
                 0 8px  8px  rgba(0, 0, 0, .25), 

@@ -799,15 +799,10 @@ body.layout--home { padding-bottom: 0; }
 // cover cards on Posts and Voyage do, in place of the shared card's small lift.
 .wn-card { transition: $cubic-bezier-default-05s; }
 .wn-card:hover, .wn-card:focus-visible { transform: scale(1.03) translateY(-0.25em); }
-// The deep shadow under the pointer only: the keyboard's mark is the brass ring.
-.wn-card:hover {
-  box-shadow: $shadow-lifted; // a card's one shadow, lifted (2026-11-29)
-}
 @include responsive-reduced-motion {
   .wn-card { transition: none; }
   .wn-card:hover, .wn-card:focus-visible { transform: none; }
 }
-html.motion-off .wn-card { transition: none; }
 html.motion-off :is(.wn-card:hover, .wn-card:focus-visible) { transform: none; }
 
 /* The Reverie — a colour of Ridgway's the photographs hold, its dye across the tile

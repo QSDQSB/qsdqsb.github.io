@@ -225,7 +225,6 @@ $-nav-overflow-icon-height: 1.5px;
     right: 0.3rem;
     width: $nav-action-size;
     height: $nav-action-size;
-    padding: 0;
     transform: translateY(-50%);
     @include icon-button-quiet($nav-action-size);
     display: none; // after the piece, whose own display would show it before the bar has measured

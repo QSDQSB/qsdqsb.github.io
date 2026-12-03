@@ -7,8 +7,6 @@
 *,
 *:before,
 *:after {
-  -moz-box-sizing: border-box;
-  -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -22,7 +20,6 @@ html {
   font-size: 16px;
   background-color: $background-color;
   -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
   @include responsive-up(tablet) { font-size: 17px; } // ≥768px
   /*background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
     background-size: 400% 400%;
@@ -48,11 +45,6 @@ html {
 body { margin: 0; }
 
 /* Selected elements */
-
-::-moz-selection {
-  color: #171717;
-  background: #FFF8E3;
-}
 
 ::selection {
   color: #171717;
@@ -81,8 +73,6 @@ audio,
 canvas,
 video {
   display: inline-block;
-  *display: inline;
-  *zoom: 1;
 }
 
 /* Prevents modern browsers from displaying 'audio' without controls */
@@ -118,12 +108,10 @@ sub {
 img {
   /* Responsive images (ensure images don't scale beyond their parents) */
   max-width: 100%; /* part 1: Set a maximum relative to the parent*/
-  width: auto\9; /* IE7-8 need help adjusting responsive images*/
   height: auto; /* part 2: Scale the height according to the width, otherwise you get stretching*/
 
   vertical-align: middle;
   border: 0;
-  -ms-interpolation-mode: bicubic;
 }
 
 /* Consistent form font size in all browsers, margin changes, misc */
@@ -139,7 +127,6 @@ textarea {
 
 button,
 input {
-  *overflow: visible; /* inner spacing ie IE6/7*/
   line-height: normal; /* FF3/4 have !important on line-height in UA stylesheet*/
 }
 
@@ -154,7 +141,6 @@ html input[type="button"], // avoid the WebKit bug in Android 4.0.* where (2) de
 input[type="reset"],
 input[type="submit"] {
     -webkit-appearance: button; /* corrects inability to style clickable `input` types in iOS*/
-    cursor: pointer; /* improves usability and consistency of cursor style between image-type `input` and others*/
 }
 
 label,

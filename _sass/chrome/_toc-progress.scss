@@ -51,8 +51,6 @@
   @include responsive-up(wide) { overscroll-behavior: contain; }
 }
 
-html.motion-off .toc__menu a { transition: none; }
-
 @include responsive-reduced-motion {
   .toc__menu a { transition: none; }
 }

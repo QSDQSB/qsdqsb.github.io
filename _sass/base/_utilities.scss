@@ -173,8 +173,6 @@ body:hover .visually-hidden button {
   background: currentColor;
   margin: auto;
   // hamburger→X morph: transform + bar positions; unqualified shorthand meant `all`
-  -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
-              top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
   transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
               top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
 
@@ -186,8 +184,6 @@ body:hover .visually-hidden button {
     width: $-navicon-width;
     height: $-navicon-height;
     background: currentColor;
-    -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
-                top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
     transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
                 top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
   }
@@ -207,21 +203,17 @@ body:hover .visually-hidden button {
 
   /* overlay the lines by setting both their top values to 0*/
   &:before, &:after{
-    -webkit-transform-origin: 50% 50%;
-        -ms-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
+    transform-origin: 50% 50%;
     top: 0;
     width: $-navicon-width;
   }
 
   /* rotate the lines to form the x shape*/
   &:before{
-    -webkit-transform: rotate3d(0,0,1,45deg);
-            transform: rotate3d(0,0,1,45deg);
+    transform: rotate3d(0,0,1,45deg);
   }
   &:after{
-    -webkit-transform: rotate3d(0,0,1,-45deg);
-            transform: rotate3d(0,0,1,-45deg);
+    transform: rotate3d(0,0,1,-45deg);
   }
 }
 
@@ -456,7 +448,5 @@ html.motion-off .text-type-writer span span { animation: none; }
 .unselectable-div {
   -webkit-touch-callout: none; /* iOS Safari */
   -webkit-user-select: none;   /* Safari, Chrome, Opera, Android */
-  -khtml-user-select: none;    /* Konqueror HTML */
-  -moz-user-select: none;      /* Old Firefox */
   user-select: none;           /* Non-prefixed version, currently supported by all modern browsers */
 }

@@ -60,7 +60,7 @@
   li.is-alone { grid-column: 1 / -1; width: calc((100% - 1rem) / 3); }
 }
 
-.ridgway-plate__no { @include eyebrow; margin: 0; }
+.ridgway-plate__no { @include eyebrow; }
 
 .ridgway-swatch,
 .ridgway-swatch:visited {

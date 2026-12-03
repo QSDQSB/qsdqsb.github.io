@@ -11,5 +11,9 @@
 .btn {
   @include text-button;
 
-  &--light-outline { @include text-button(true); border-color: var(--glass-edge); }
+  &--light-outline {
+    background: transparent;
+    color: var(--ink-2);
+    &:disabled, &[aria-disabled="true"] { background: transparent; }
+  }
 }
