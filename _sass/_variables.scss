@@ -21,7 +21,7 @@ $sans-serif                 : $global-font-family; // shortcut: the old name, ke
 $monospace                  : "Monaco", ui-monospace, Menlo, Consolas, "Lucida Console", monospace; // ui-monospace: SF Mono on an iPhone
 $didot-family              : "Didot", "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;
 $cmu-serif-family           : "CMU Serif", "Playfair Display", "Songti SC", "STSong", serif;
-$fa-font-path               : "../fonts"; // the self-hosted faces (_custom.scss, _noto-serif-sc.scss, _screenplay.scss)
+$font-path                  : "../fonts"; // the self-hosted faces (_custom.scss, _noto-serif-sc.scss, _screenplay.scss)
 $line-serif-family          : "Playfair Display", "Songti SC", "STSong", serif; // a post's or voyage's line: its Chinese in Song, not the system sans
 
 /* type scale — rem-based (root-relative), so sizes never compound through

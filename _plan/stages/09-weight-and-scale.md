@@ -12,7 +12,7 @@ A site that stays fast as the archive grows. Implements
 
 - [ ] `scripts/check-budgets.mjs`, with the baseline measured when it is written.
 - [ ] S02 · Heroes through the cover renditions, preloaded; the depth texture capped.
-- [ ] S08 · Font Awesome replaced by an inline sprite of the glyphs used (about 35).
+- [x] S08 · Done 2026-12-03: Font Awesome is gone (its 73 KB stylesheet, 21 KB compressed, blocked every page; its solid and brands fonts were 158 KB and 119 KB). The sixteen glyphs the site can show (eleven render today) are inline SVG from `_includes/icon.html`, traced from the shipped woff2 into `_data/icons.yml`, so each is the same glyph in the same box (compared on every built page, pixel for pixel at 8×: sub-pixel anti-aliasing only). A post's HTML grows by about 3 KB compressed. `$fa-font-path` is `$font-path`. As first written: Font Awesome replaced by an inline sprite of the glyphs used (about 35).
 - [ ] S12 · Each frame's own `sizes`, kept right after a film change.
 - [ ] S17 · Scripts loaded where they are used; Photobook modules preloaded.
 - [ ] A07 · The colour atlas and `frames.json` sharded by voyage where a page needs one voyage.

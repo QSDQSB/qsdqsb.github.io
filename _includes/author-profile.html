@@ -21,25 +21,25 @@
   <div class="author__urls-wrapper">
     <ul class="author__urls social-icons">
       {% if author.location %}
-        <li><i class="fa fa-fw fa-location-arrow" aria-hidden="true"></i> {{ author.location }}</li>
+        <li>{% include icon.html name="location-arrow" fw=true %} {{ author.location }}</li>
       {% endif %}
       {% if author.employer %}
-        <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.employer }}</li>
+        <li>{% include icon.html name="map-marker" fw=true %} {{ author.employer }}</li>
       {% endif %}
       {% if author.uri %}
-        <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> <span>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</span></a></li>
+        <li><a href="{{ author.uri }}">{% include icon.html name="link" fw=true %} <span>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</span></a></li>
       {% endif %}
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> <span>{{ site.data.ui-text[site.locale].email_label | default: "Email" }}</span></a></li>
+        <li><a href="mailto:{{ author.email }}">{% include icon.html name="envelope" fw=true %} <span>{{ site.data.ui-text[site.locale].email_label | default: "Email" }}</span></a></li>
       {% endif %}
       {% if author.instagram %}
-        <li><a href="https://instagram.com/{{ author.instagram }}"><i class="fab fa-fw fa-instagram" aria-hidden="true"></i> <span>Instagram</span></a></li>
+        <li><a href="https://instagram.com/{{ author.instagram }}">{% include icon.html name="instagram" fw=true %} <span>Instagram</span></a></li>
       {% endif %}
       {% if author.linkedin %}
-          <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span></a></li>
+          <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}">{% include icon.html name="linkedin" fw=true %} <span>LinkedIn</span></a></li>
       {% endif %}
       {% if author.github %}
-        <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i> <span>Github</span></a></li>
+        <li><a href="https://github.com/{{ author.github }}">{% include icon.html name="github" fw=true %} <span>Github</span></a></li>
       {% endif %}
     </ul>
   </div>

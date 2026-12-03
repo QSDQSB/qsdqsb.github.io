@@ -44,7 +44,7 @@ HEAD = """@use "design" as *;
 """
 FACE = """@font-face {{
   font-family: 'Noto Serif SC';
-  src: url('#{{$fa-font-path}}/NotoSerifSC/{file}') format('woff2');
+  src: url('#{{$font-path}}/NotoSerifSC/{file}') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
