@@ -7,7 +7,7 @@ cd "$ROOT_DIR"
 TARGETS=()
 while IFS= read -r file; do
   TARGETS+=("$file")
-done < <(find _sass -maxdepth 1 -name "*.scss" ! -name "_responsive-policy.scss" | sort)
+done < <(find _sass -path _sass/vendor -prune -o -name "*.scss" ! -name "_responsive-policy.scss" -print | sort)
 
 if [ ${#TARGETS[@]} -eq 0 ]; then
   echo "No SCSS files found for responsive policy check."
