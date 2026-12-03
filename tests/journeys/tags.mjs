@@ -101,6 +101,7 @@ export default { id: 'tags', name: 'A tag page lists its tags in one line over e
   await pick.click();
   await page.locator(`.tag-page__room[id="${slug}"]`).waitFor({ state: 'visible' });
   await fold.waitFor({ state: 'hidden' });
+  await page.locator(`.tag-page__tags ol a[href="#${slug}"][aria-current]`).waitFor(); // marked on hashchange, after the click
   const placed = await page.evaluate((s) => {
     const ol = document.querySelector('.tag-page__tags ol'), o = ol.getBoundingClientRect();
     const a = ol.querySelector(`a[href="#${s}"][aria-current]`), b = a?.getBoundingClientRect();

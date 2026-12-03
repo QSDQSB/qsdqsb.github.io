@@ -3,7 +3,7 @@
  * Does any page run wider than an iPhone? Loads each page in WebKit (Safari's engine) as an iPhone 14
  * (390 px) and an iPhone SE (320 px) and fails on any horizontal overflow, naming the widest elements.
  *
- * The pixel diff (npm run visual:diff) and the reviews run in Chromium, which forgives what Safari
+ * The UI check (npm run visual:diff) and the reviews run in Chromium, which forgives what Safari
  * does not: a 4:3 hero with a min-height above it was kept at 4:3 by Safari by widening it past the
  * screen, and the whole page zoomed out on every iPhone (fixed in _page.scss). This is the check
  * that would have caught it.
@@ -34,12 +34,18 @@ try { browser = await webkit.launch(); } catch {
   process.exit(2);
 }
 let failed = 0;
+const contexts = {};
 for (const [name, width] of [['iPhone 14', null], ['iPhone SE', 320]]) {
   const device = { ...devices[name] };
   if (width) device.viewport = { width, height: 568 };
-  const context = await browser.newContext(device);
-  const page = await context.newPage();
-  for (const path of PAGES) {
+  contexts[name] = await browser.newContext(device);
+}
+// Four pages at once, each in a tab of its phone's context.
+const queue = Object.keys(contexts).flatMap((name) => PAGES.map((path) => [name, path]));
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) {
+  const [name, path] = queue.shift();
+  const page = await contexts[name].newPage();
+  try {
     try { await page.goto(base + path, { waitUntil: 'networkidle', timeout: 45000 }); } catch { console.log(`?  ${name} ${path}: did not load`); failed++; continue; }
     await page.waitForTimeout(1000);
     const wide = await page.evaluate(() => {
@@ -49,9 +55,8 @@ for (const [name, width] of [['iPhone 14', null], ['iPhone SE', 320]]) {
       return `${sw}px on a ${W}px screen: ${over.slice(0, 3).map((e) => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).split(' ')[0]} (${Math.round(e.getBoundingClientRect().width)}px)`).join(', ')}`;
     });
     if (wide) { console.log(`✗  ${name} ${path}: ${wide}`); failed++; }
-  }
-  await context.close();
-}
+  } finally { await page.close(); }
+} }));
 await browser.close();
 console.log(failed ? `${failed} page(s) run wider than an iPhone.` : `Every page fits an iPhone (390 and 320 px, WebKit), ${PAGES.length} pages.`);
 process.exit(failed ? 1 : 0);

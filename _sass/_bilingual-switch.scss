@@ -1,3 +1,11 @@
+@use "sass:list";
+
+@use "sass:color";
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    BILINGUAL SWITCH
    ========================================================================== */
@@ -54,16 +62,16 @@
   appearance: none;
   border: 0;
   background: transparent;
-  color: mix($text-color, #fff, 56%);
+  color: color.mix($text-color, #fff, 56%);
   border-radius: $radius-picture; // inside the switch's own 10 px
   padding: 0.06rem 0.46rem;
-  font: 500 #{$type-ui-small}/1.35 $barlow-font-family;
+  font: 500 list.slash($type-ui-small, 1.35) $barlow-font-family;
   letter-spacing: $tracking-small;
   cursor: pointer;
   transition: background-color $duration-fast $cubic-bezier-standard, color $duration-fast $cubic-bezier-standard, box-shadow $duration-fast $cubic-bezier-standard;
 
   &:hover {
-    color: mix($text-color, #fff, 72%);
+    color: color.mix($text-color, #fff, 72%);
     background: rgba($light-gray, 0.08);
   }
 
@@ -71,7 +79,7 @@
 }
 
 .bilingual-switch__button.is-active {
-  background: rgba(mix(#fff, $primary-color, 76%), 0.86);
+  background: rgba(color.mix(#fff, $primary-color, 76%), 0.86);
   color: #171717;
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
 }

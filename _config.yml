@@ -29,7 +29,6 @@ search_full_content: true
 # SEO Related
 google_site_verification :
 bing_site_verification   :
-alexa_site_verification  :
 yandex_site_verification :
 
 # Social Sharing
@@ -50,13 +49,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  false # (default), "custom" — "google" (classic ga.js) and "google-universal"
-                                   # (analytics.js) provider partials were removed: both are permanently
-                                   # defunct (classic deprecated ~2012; Universal Analytics sunset by
-                                   # Google July 2023, stops processing all data). tracking_id below was
-                                   # blank anyway, so this was a live no-op script tag on every page load.
-  google:
-    tracking_id          :
+  provider               : false # false or "custom"
 
 
 # Site Author
@@ -65,12 +58,9 @@ author:
   avatar           : "QSDLogos/QSD_logo_profile.jpg"
   bio              : "不是，个人简介到底有什么存在的意义啊。"
   location         : "London"
-  googlescholar    : 
   email            : "qsdqsb@gmail.com"
-  flickr           :
   facebook         : 
   github           : "QSDQSB"
-  google_plus      :
   instagram        : "qsdqsbbb"
 
 
@@ -86,12 +76,11 @@ exclude:
   - .bundle
   - .jekyll-assets-cache
   - .sass-cache
-  - CHANGELOG
   - Capfile
   - Gemfile
   - Gruntfile.js
   - LICENSE
-  - README
+  - README.md
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -102,7 +91,6 @@ exclude:
   - config
   - gulpfile.js
   - log
-  - node_modules
   - package.json
   - tmp
   - vendor
@@ -125,16 +113,12 @@ exclude:
 keep_files:
   - .git
   - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 
 
 # Conversion
 markdown: kramdown
 highlighter: rouge
-lsi: false
 excerpt_separator: "\n\n"
-incremental: false
 
 # Markdown Processing
 kramdown:
@@ -145,7 +129,6 @@ kramdown:
   entity_output: as_char
   toc_levels: 1..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
 
 # Collections
@@ -226,33 +209,20 @@ image_position: "left center"
 # Sass/SCSS
 sass:
   sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-github: [metadata]
+  style: compressed
+  sourcemap: never
 
 # Outputting
 permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: GB # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Europe/London # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-include-cache
-
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
 
 
 # Archives

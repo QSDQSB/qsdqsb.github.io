@@ -9,6 +9,7 @@ export default { id: 'masthead-overflow', name: 'On a narrow screen the room you
   const bar = page.locator('.greedy-nav .visible-links');
   const panelList = page.locator('.greedy-nav .hidden-links');
   // The owner, 2026-12-02: a phone's bar always shows the room the page belongs to.
+  await bar.locator('a[aria-current="page"]').waitFor({ timeout: 5000 }).catch(() => {}); // the bar is fitted by its script, after load
   must(await bar.locator('a[aria-current="page"]').count() === 1, 'About, the room you are in, is not in the bar on a narrow screen');
   must(await panelList.locator('a[aria-current="page"]').count() === 0, 'About, the room you are in, was put away in the overflow panel');
   const all = [...await order(bar), ...await order(panelList)];

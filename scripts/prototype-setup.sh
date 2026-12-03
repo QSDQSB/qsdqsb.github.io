@@ -10,7 +10,7 @@
 #
 #   bash scripts/prototype-setup.sh <path-to-worktree>
 #
-# Then, in the worktree:  bash -lc 'npm run visual:build'   (the seeded build)
+# Then, in the worktree:  bash -lc 'npm run visual:build'   (with the specimen page)
 #                         node scripts/check-journeys.mjs
 #
 # Nothing here is committed: every path it writes is gitignored. The worktree

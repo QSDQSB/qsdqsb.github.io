@@ -4,10 +4,10 @@
 
 // The page lays the pieces out; every piece is the shared one, included, never restyled. A state a
 // pointer or a key would bring is drawn with a class, through the piece's own state mixin.
-@import "variables";
-@import "mixins";
-@import "responsive-policy";
-@import "components";
+@use "variables" as *;
+@use "mixins";
+@use "responsive-policy";
+@use "components" as *;
 
 .specimen {
   max-width: 72rem;
@@ -72,6 +72,11 @@
   &.is-focus { @include brass-focus; }
 }
 .spec-card--large { @include card($large: true); }
+
+.spec-prose-link {
+  @include prose-link;
+  &.is-lit { color: $lighter-gray; @include link-line-drawn; }
+}
 
 .spec-tag {
   @include tag;

@@ -1,3 +1,7 @@
+@use "components" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    TAG PAGES — /tags/ and /voyage-by-tags/, one layout (_includes/tag-page.html)
 

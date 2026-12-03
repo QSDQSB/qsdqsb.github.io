@@ -16,7 +16,7 @@
    own `html.motion-off` counterpart next to it in its component file, the
    same way it would own a hover or a reduced-motion state. Nothing here
    uses !important, so a stray rule cannot be silenced by accident either:
-   `npm run visual:audit` loads the page set under motion-off and fails on
+   `npm run visual:diff` loads every page under motion-off and fails on
    anything still moving.
    ========================================================================== */
 

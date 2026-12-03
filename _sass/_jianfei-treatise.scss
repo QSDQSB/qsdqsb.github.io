@@ -1,3 +1,8 @@
+@use "sass:color";
+@use "responsive-policy" as *;
+@use "variables" as *;
+@use "utilities"; // .visually-hidden, extended below
+
 /* ==========================================================================
    JIANFEI TREATISE — post-scoped, deadpan Computer-Modern academic treatment
 
@@ -312,31 +317,31 @@ body.jianfei-treatise {
     fill: none;
     // the descent stays oxblood — warmed a hair toward gold for presence on the
     // dark ground; only the payoff below is gilded.
-    stroke: mix($jf-gold, $danger-color, 18%);
+    stroke: color.mix($jf-gold, $danger-color, 18%);
     stroke-width: 1.8;
     stroke-linejoin: round;
     stroke-linecap: round;
   }
-  .jf-pt { fill: mix($jf-gold, $danger-color, 18%); }
+  .jf-pt { fill: color.mix($jf-gold, $danger-color, 18%); }
   // the endpoint marker + label are the gilded landing (antique gold = brass-aged geo gold)
-  .jf-pt-e { fill: mix($danger-color, $jf-gold, 15%); }
+  .jf-pt-e { fill: color.mix($danger-color, $jf-gold, 15%); }
   .jf-el {
     font-family: $cmu-serif-family;
     font-size: 13px;
     fill: rgba($text-color, 0.9);
   }
   .jf-el-s { text-anchor: start; }
-  .jf-el-e { text-anchor: end; fill: mix($danger-color, $jf-gold, 15%); }
+  .jf-el-e { text-anchor: end; fill: color.mix($danger-color, $jf-gold, 15%); }
   /* the payoff: a dashed oxblood reference line at the start weight + a right-edge
      dimension bracket measuring the total −6.0 kg descent, called out in antique gold */
   // visible enough to read as the reference the gold bracket measures from
   .jf-base { stroke: rgba($danger-color, 0.5); stroke-width: 1; stroke-dasharray: 3 3; }
   // the −6 kg payoff is the one gilded focal accent — the oxblood descent lands on it
-  .jf-dim { stroke: rgba(mix($danger-color, $jf-gold, 15%), 0.72); stroke-width: 1; }
+  .jf-dim { stroke: rgba(color.mix($danger-color, $jf-gold, 15%), 0.72); stroke-width: 1; }
   .jf-dim-l {
     font-family: $cmu-serif-family;
     font-size: 13px;
-    fill: mix($danger-color, $jf-gold, 15%);
+    fill: color.mix($danger-color, $jf-gold, 15%);
     text-anchor: middle;
   }
 
@@ -360,9 +365,9 @@ body.jianfei-treatise {
     flex-direction: column;
     gap: 0.4rem;
     transition:
-      border-color ($global-transition-time / 2) ease,
-      background-color ($global-transition-time / 2) ease,
-      transform ($global-transition-time / 2) ease;
+      border-color ($global-transition-time * 0.5) ease,
+      background-color ($global-transition-time * 0.5) ease,
+      transform ($global-transition-time * 0.5) ease;
   }
   .jf-day.wknd { background: rgba($danger-color, 0.05); } // warm oxblood tint marks the weekend
   .jf-day:hover {

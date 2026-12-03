@@ -4,7 +4,7 @@
  * step does not answer: a page that throws, a link that leads nowhere, a print that does not open,
  * a search that finds nothing, a Back that leaves the page.
  *
- * The pixel diff (npm run visual:diff) proves a page looks the same; nothing proved it still does
+ * The UI check (npm run visual:diff) proves a page is laid out the same; nothing proved it still does
  * what it did. This is that check, and the functional half of the gate (scripts/gate.sh, the
  * site-reviewer agent).
  *
@@ -93,8 +93,9 @@ try {
 const chosen = only ? JOURNEYS.filter((j) => only.includes(j.id)) : JOURNEYS;
 if (only && chosen.length !== only.length) { console.error(`Unknown journey in --only. Known: ${JOURNEYS.map((j) => j.id).join(', ')}`); process.exit(2); }
 
-let failed = 0;
-for (const journey of chosen) {
+// Four at once (each in its own context), reported in order.
+const lines = new Array(chosen.length);
+const walk = async (journey, n) => {
   const context = await browser.newContext(journey.phone
     ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, colorScheme: 'dark', locale: 'en-GB' }
     : { viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'en-GB' });
@@ -126,10 +127,13 @@ for (const journey of chosen) {
   } catch (e) {
     why = e instanceof Failed ? e.message : `${String(e.message).split('\n')[0]}`;
   }
-  console.log(why ? `✗  ${journey.id}: ${journey.name}\n     ${why}` : `✓  ${journey.id}: ${journey.name}`);
-  if (why) failed++;
+  lines[n] = why ? `✗  ${journey.id}: ${journey.name}\n     ${why}` : `✓  ${journey.id}: ${journey.name}`;
   await context.close();
-}
+};
+const queue = chosen.map((j, n) => [j, n]);
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await walk(...queue.shift()); }));
+for (const line of lines) console.log(line);
+const failed = lines.filter((l) => l.startsWith('✗')).length;
 await browser.close();
 server?.close();
 console.log(failed ? `${failed} of ${chosen.length} journeys failed.` : `All ${chosen.length} journeys pass.`);

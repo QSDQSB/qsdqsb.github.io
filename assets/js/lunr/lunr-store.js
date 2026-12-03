@@ -57,7 +57,7 @@ var store = [
         "search_tags": [
           {%- for tag in doc.tags -%}
             {%- assign tag_colour = tag_palette[tag] -%}
-            {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | slugify }}{%- endcapture -%}
+            {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | url_encode | remove: "%EF%B8%8F" | url_decode | slugify }}{%- endcapture -%}
             {
               "label": {{ tag | jsonify }},
               "url": {{ tag_url | jsonify }},
@@ -115,7 +115,7 @@ var store = [
       "search_tags": [
         {%- for tag in doc.tags -%}
           {%- assign tag_colour = tag_palette[tag] -%}
-          {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | slugify }}{%- endcapture -%}
+          {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | url_encode | remove: "%EF%B8%8F" | url_decode | slugify }}{%- endcapture -%}
           {
             "label": {{ tag | jsonify }},
             "url": {{ tag_url | jsonify }},

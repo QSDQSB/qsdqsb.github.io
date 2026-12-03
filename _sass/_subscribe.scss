@@ -1,3 +1,9 @@
+
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    SUBSCRIBE SLIP — glass card email subscription, shown after post endings
    (below the intriguing-word card) and after gallery tag lists.
@@ -14,12 +20,12 @@
 
 .subscribe-slip {
   max-width: 40rem; /* share the word-card column so post endings stay one spine */
-  body > & { width: calc(100% - 2rem); } /* straight in the body (a voyage of parts): inside the screen's gutter */
   margin: 3rem auto 0;
   clear: both; /* theme grids float cards (susy) — drop below them, never beside */
   opacity: 0;
   transform: translateY(0.65rem);
   transition: opacity 0.9s $cubic-bezier-smooth, transform 0.9s $cubic-bezier-smooth;
+  body > & { width: calc(100% - 2rem); } /* straight in the body (a voyage of parts): inside the screen's gutter */
 
   &.is-in,
   .no-js & { // without a script it never arrives, and its form posts on its own

@@ -31,7 +31,7 @@ _data/photos/        Authored photo layer: captions, order, stories (committed)
 images/              Site images: covers, hero depth maps (images/depth/), logos
 scripts/             Build scripts (geocode-maps.js, photos/*) + check-*.py|sh guards + hooks/
 workers/             Cloudflare Workers (photos-trigger: R2 upload → processing workflow)
-tests/               Node-test files (`node --test tests/*.test.js` via `npm test`)
+tests/               Node-test files (`node --test tests/*.test.js` via `npm test`); the hub's tooling suite in tests/hub/ (`npm run test:hub`), outside the gate
 _docs/               Reference docs — layouts.md, build.md
 _plan/               The command centre: roadmap, queue, principles, decisions, stages, findings, features, changelog
 for_agents/          Prior implementation notes + execution plans (gitignored — local only)
@@ -127,7 +127,7 @@ npm test
 
 **Rule:** Never hand-edit `main.min.js`. Edit `_main.js`, then run `npm run build:js`.
 
-**Visual changes are verified by pixel diff, not by eye.** `npm run visual:build && npm run visual:diff` against the baseline before committing anything under `_sass/`, `_layouts/` or `_includes/`; re-capture only for a change that is meant to be visible, and commit the new `tests/visual/hashes/*.sha` with it (the pictures go to R2, never git). The diff runs in Chromium: anything touching layout is also checked in Safari's engine, `npm run check:mobile-overflow` (WebKit iPhones, against a served site). The shots read a pinned set of content (`tests/visual/content-pin.json`): a change that only adds voyages, posts or photographs needs no re-capture, and the pin moves only on purpose (`npm run visual:pin`, with a full re-capture).
+**Layout and shared pieces are verified by the UI check, not by eye.** `npm run visual:build && npm run visual:diff` (seconds) before committing anything under `_sass/`, `_layouts/` or `_includes/`: every page's ground, layout and type and the fixed pieces' resolved CSS, read as text against `tests/visual/layout/` (one file a reading), an emptied page, and nothing moving under motion-off. It is blind to content (new words, voyages and photographs never move it), needs no R2, and reads the same on a Mac and in a remote session; images, SVG drawings, canvas and font files are outside it on purpose, and heights and the extent of words it cannot see (`_docs/build.md`). Re-capture (`visual:capture --only <ids>`) only for a change meant to be visible, and commit the rewritten files; a new shared piece goes on the specimen page. The check runs in Chromium: anything touching layout is also checked in Safari's engine, `npm run check:mobile-overflow` (WebKit iPhones, against a served site).
 
 **Photographs live in R2, not git.** `photos/` is the local mirror, `_data/photos/*.yml` the captions, and `_data/photo_manifests/` the build-time merge (`photos:fetch`, before every build). Pages load them from `img.qsdqsb.com`; nothing reads `gallery/` or generates thumbnails any more. Never commit image bytes or anything under `_data/photo_manifests/`. **Apple Photos is open to a session only through the album Voyage-of-QSDQSB** (the owner, 2026-10-10): `/harvest` brings it in; the scope hook refuses the direct ways to the rest (a guard against a slip, not a lock: macOS grants Photos whole).
 
@@ -146,9 +146,11 @@ Four rules that bite silently:
 1. **`_sass/_responsive-policy.scss` owns all breakpoint mixins.** Raw `@media`, `@container`, or `@include breakpoint(...)` anywhere else is a violation.
 2. **Removing a token means tracing it across all of `_sass/**`** — not just touched files. Incomplete traces are where janitor mistakes come from.
 3. **A cleanup replacement drifting ≥20% relative or ≥0.25rem absolute** is a major delta and needs explicit user confirmation. Pure inlining doesn't.
-4. **No `!important`.** A rule that loses a fight names its elements more precisely; a state (hover, `html.motion-off`, reduced motion) is declared beside the rule it counters, at the same specificity or more; third-party CSS is outranked by one more class; inline styles stay out of content. The motion kill switches are guaranteed by `npm run visual:audit`, not by shouting. The ratchet refuses any increase.
+4. **No `!important`.** A rule that loses a fight names its elements more precisely; a state (hover, `html.motion-off`, reduced motion) is declared beside the rule it counters, at the same specificity or more; third-party CSS is outranked by one more class; inline styles stay out of content. The motion kill switches are guaranteed by `npm run visual:diff`, not by shouting. The ratchet refuses any increase.
 
 `_sass/vendor/**` is exempt from all of the above.
+
+**Sass modules, no `@import`.** A partial loads what it uses at its head (`@use "variables" as *;`, likewise `mixins`, `components`, `responsive-policy`; built-ins namespaced: `@use "sass:color";` → `color.mix()`), and `assets/css/main.scss` `@use`s it in cascade order. A missing `@use` fails the build on an undefined name.
 
 **Reuse before you create.** The Photobook's design is the site's canonical system. Its shared pieces (eyebrow, display title, lede, onward links, pill, quiet icon button, glass, wash, motion curves) live in `_sass/_components.scss`. A new page uses them rather than restyling its own, and adds a piece there only for a need none of them meets.
 
@@ -217,13 +219,13 @@ Mechanical checks, all scoped to **changes vs `HEAD`** — never the existing ba
 | `check-responsive-policy.sh` | `check:responsive-policy` | Raw breakpoints outside `_responsive-policy.scss` |
 | `check-seo-descriptions.py` | `check:seo` | Pages with no real meta description |
 | `check-image-privacy.mjs` | `check:image-privacy` | A committed picture whose EXIF says where it was taken (every tracked picture, not only changes: the backlog is nil): `images/` is served as committed, and a GPS position can name a home (fifteen did until 2026-10-10) |
-| `check-mobile-overflow.mjs` | `check:mobile-overflow` | A page wider than an iPhone in Safari's engine (WebKit at 390 and 320 px) — Chromium, and so the pixel diff, forgives what Safari does not. Needs a served site and `npx playwright install webkit` |
+| `check-mobile-overflow.mjs` | `check:mobile-overflow` | A page wider than an iPhone in Safari's engine (WebKit at 390 and 320 px) — Chromium, and so the UI check, forgives what Safari does not. Needs a served site and `npx playwright install webkit` |
 | `check-new-components.sh` | — | A new component family styled in a page's partial instead of reusing `_components.scss` (a nudge, never a failure) |
 | `check-journeys.mjs` | `check:journeys` | A reader's route that no longer works: a print that does not open, a search that finds nothing, a Back that leaves the page. Walks the built site in Chromium; each journey is a file in `tests/journeys/` |
 | `check-served-files.mjs` | `check:served` | A file at the repository's root that the build serves and no reader is meant to open (`CLAUDE.md` was live until 2026-10-02): every root entry is named in `exclude:` or meant for readers. Reads the built site |
 | `check-plan.mjs` | `check:plan` | A plan that has stopped being true: a stage off the roadmap, a dead link, a feature naming a file that is gone, a change readers get with no changelog line |
 | `essay-font.py --check` | `check:essay-font` | A Chinese character in an essay (`body_class: essay`) that the shipped subset of Noto Serif SC lacks: it would show in the device's sans among the Song. `npm run fonts:essay` cuts the subset again |
-| `gate.sh` | `gate`, `gate:full` | Everything above in one pass with one verdict. `--full` adds the seeded build, pixel diff, motion audit, journeys, the served-files check and iPhone overflow. CI runs the fast gate on every push (`.github/workflows/gate.yml`) |
+| `gate.sh` | `gate`, `gate:full` | Everything above in one pass with one verdict. Every check runs at once. `--full` adds the build, the UI check (layout, pieces, motion-off), journeys, the served-files check and iPhone overflow. CI runs the fast gate on every push (`.github/workflows/gate.yml`) |
 
 **Hooks.** SessionStart (`session-start-plan.sh`) prints the plan's state. PreToolUse (`pre-tool-photos-scope.sh`) keeps Apple Photos to the album: it refuses `osascript`, enrich, ingest, the library's files and computer use on Photos, so `photos:harvest` is the only way in. PostToolUse (`post-tool-edit-nudges.sh`) runs whichever checks match the edited file and prints findings inline, non-blocking. Stop (`stop-variables-check.sh`, `stop-house-guards.sh`) exits 2 on violations introduced this session, once: a turn it has already sent back may end, so another session's unfinished work in the same checkout, or an unattended run told to fix nothing, is never held for ever.
 

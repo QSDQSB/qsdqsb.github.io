@@ -1,3 +1,12 @@
+
+@use "sass:color";
+@use "sass:string";
+@use "components" as *;
+@use "mixins" as *;
+@use "photobook" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    COLOUR — the pages that look across every voyage by colour: QSD's Palette,
    Reverie, Drift and Ridgway's colour book (_pages/palette.html, reverie.html,
@@ -156,15 +165,15 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 // Below the rail breakpoint, the way to every voyage: a pill at the top, beside the rail. (The way
 // back is the masthead's ‹.)
 .palette-page__bar {
-  @include responsive-up($responsive-left-rail-breakpoint) { display: none; }
-
-  // In its place at the top, not held on screen: nothing floats over the frames (the rail of
-  // vats, and scrolling back up, change voyage from further down).
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   width: fit-content;
   margin-bottom: clamp(1rem, 2.4vw, 1.6rem);
+  @include responsive-up($responsive-left-rail-breakpoint) { display: none; }
+
+  // In its place at the top, not held on screen: nothing floats over the frames (the rail of
+  // vats, and scrolling back up, change voyage from further down).
 }
 
 .palette-page__menu {
@@ -581,12 +590,12 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 }
 
 .palette-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--card-h, 34rem);
   &:focus { outline: none; } // focused only by script, on arrival from the book: the ring is its mark
   // Laid out and painted only near the screen: a voyage of forty frames changes as fast as one of four.
-  content-visibility: auto;
   // Held at the height its page measured from a drawn card (--card-h, set by the page's script), so
   // the cards not yet drawn are counted true and a glide to one far down lands where it aims.
-  contain-intrinsic-size: auto var(--card-h, 34rem);
 }
 
 .palette-card__print {
@@ -828,7 +837,7 @@ body.colour-page--drift { padding-bottom: 0; }
 .colour-drift__colour .colour-drift__hex {
   position: absolute;
   z-index: 1;
-  font-size: unquote("clamp(min(3.4rem, 14vw), 9vw, 8.6rem)"); // on the narrowest phone, the hex and its disc still fit
+  font-size: string.unquote("clamp(min(3.4rem, 14vw), 9vw, 8.6rem)"); // on the narrowest phone, the hex and its disc still fit
   left: clamp(1.2rem, 3vw, 2.4rem);
   bottom: clamp(1rem, 3vw, 2rem);
 }
@@ -933,7 +942,6 @@ body.colour-page--drift { padding-bottom: 0; }
 // its title. The book cover's proportions; its foot melting into what lies beneath (head-dissolve on
 // its page, a shadow in a card).
 .reverie__dye {
-  &:focus { outline: none; } // focused only by script, the lightbox handing back the colour frame
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -943,6 +951,7 @@ body.colour-page--drift { padding-bottom: 0; }
   padding: 5.5rem var(--photobook-gutter) clamp(2.2rem, 5vw, 3.6rem);
   overflow: hidden;
   isolation: isolate;
+  &:focus { outline: none; } // focused only by script, the lightbox handing back the colour frame
   @include colour-field;
   > .colour-vat { z-index: -1; }
 
@@ -1027,9 +1036,9 @@ body.colour-page--drift { padding-bottom: 0; }
 
 // In the opening the chip shows the colour: the hex carries no disc there, and is set a size down.
 .reverie__dye .reverie__hex {
-  &:focus { outline: none; } // focused only by script, a colour nearby taken: it says the new colour
   position: relative;
   font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  &:focus { outline: none; } // focused only by script, a colour nearby taken: it says the new colour
 
   &::after { content: none; }
 }
@@ -1273,7 +1282,7 @@ body.colour-page--drift { padding-bottom: 0; }
 
 .ridgway-swatch.is-unnamed b { color: var(--photobook-ink-3); }
 
-$plate-ground: mix(#fff, $background-color, 3%); // a hair above the page's ground
+$plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page's ground
 
 // A plate: a piece of a colour page set in a post, as a card on a card's short shadow and as wide as
 // the column, so its edge says where the page's own design begins and ends. Its head names the page

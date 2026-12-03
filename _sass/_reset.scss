@@ -1,3 +1,6 @@
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    STYLE RESETS
    ========================================================================== */
@@ -18,15 +21,15 @@ html {
   // site together — and nothing compounds. (20px desktop step intentionally
   // dropped: 1.125rem body copy at 20px root read too large on laptops.)
   font-size: 16px;
+  background-color: $background-color;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
   @include responsive-up(tablet) { font-size: 18px; } // ≥768px
   /*background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
     background-size: 400% 400%;
     animation: gradient 20s ease infinite;
 */
-  background-color: $background-color;
 
-  -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
 }
 
 @keyframes gradient {

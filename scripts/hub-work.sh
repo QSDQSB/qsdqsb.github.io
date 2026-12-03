@@ -15,7 +15,7 @@
 #
 #   bash scripts/hub-work.sh begin               # fetch; merge what the rule lets merge; stop at three open or one three days old; a fresh folder; what to take next
 #   bash scripts/hub-work.sh claim <key>         # take it: a branch work/<key> on GitHub, so nobody else does
-#   bash scripts/hub-work.sh run <script> [--only <ids> [--viewport desktop|mobile]]   # one of: test, build:js, check:<name>, visual:build, visual:diff, visual:audit, visual:capture --only <ids>
+#   bash scripts/hub-work.sh run <script> [--only <ids>]   # one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>, visual:shoot --only <ids>
 #   bash scripts/hub-work.sh gate                # start the full gate in the background (about fifteen minutes)
 #   bash scripts/hub-work.sh wait                # wait up to nine minutes for the gate or a long run; again until it says done
 #   bash scripts/hub-work.sh diff                # the change against GitHub's master, new files included, to a file the reviewer reads
@@ -31,7 +31,7 @@
 # Write tool, never on the command line: a `$` or a backtick there waits for an approval nobody gives.
 #
 # It never touches master or the owner's checkout and never writes to R2. It merges only by the rule
-# of decisions/0011: a work pull request labelled `unseen` when it was opened (no pixel moved, no
+# of decisions/0011: a work pull request labelled `unseen` when it was opened (the UI check clean, no
 # content, no changelog line, no tooling, the full gate and the reviewer's plain PASS), a day old,
 # untouched since, with no word from the owner on it, mergeable and green.
 # Exit codes: 0 done · 1 refused · 2 usage · 3 nothing to do today (pull requests wait) · 4 still running
@@ -105,9 +105,9 @@ changed() { byproducts; { "$GIT" -C "$WT" diff --no-renames --name-only "$BASE";
 TOOLING='^(scripts/|tests/|package(-lock)?\.json$|Gemfile|_plugins/|Rakefile$|\.github/|\.claude/|\.bundle/|workers/|functions/|wrangler|CLAUDE\.md$|\.[^/]+$)'
 # What git ignores that a build or the folder's setup leaves, and nothing else: an ignored file is
 # invisible to the diff, so one anywhere else (a node_modules under scripts/, say) could change what runs.
-IGNORED_OK='^(_site/|\.sass-cache/|\.jekyll-cache/|\.jekyll-metadata$|node_modules$|images/cover/sized/|_data/cover_sizes\.json$|images/og/|_data/photo_manifests/|tests/visual/(current|diff|content|baseline|\.store)/|_plan/(CHANGELOG\.md|FEATURES\.md|requests\.md|findings/inbox\.md)$|(.*/)?\.DS_Store$)'
+IGNORED_OK='^(_site/|\.sass-cache/|\.jekyll-cache/|\.jekyll-metadata$|node_modules$|images/cover/sized/|_data/cover_sizes\.json$|images/og/|_data/photo_manifests/|tests/visual/current/|_plan/(CHANGELOG\.md|FEATURES\.md|requests\.md|findings/inbox\.md)$|(.*/)?\.DS_Store$)'
 no_tooling() {
-  local t; t="$(changed | grep -E "$TOOLING" | grep -vE '^tests/visual/hashes/' || true)"
+  local t; t="$(changed | grep -E "$TOOLING" | grep -vE '^tests/visual/layout/' || true)"
   [ -z "$t" ] || { echo "REFUSED: this changes the site's tooling, which a work run never does: $(echo $t). Hold the task for a session ('hold')." >&2; exit 1; }
   local i; i="$("$GIT" -C "$WT" ls-files --others --ignored --exclude-standard --directory | grep -vE "$IGNORED_OK" || true)"
   [ -z "$i" ] || { echo "REFUSED: the folder holds files git ignores that no build leaves: $(echo $i). Remove them, or hold the task." >&2; exit 1; }
@@ -283,16 +283,15 @@ case "${1:-}" in
   run)
     in_wt; s="${2:-}"; shift 2 2>/dev/null || shift $#
     case "$s" in
-      test|build:js|visual:build|visual:diff|visual:audit) [ $# -eq 0 ] || { echo "$s takes no arguments here." >&2; exit 2; } ;;
+      test|build:js|visual:build|visual:diff) [ $# -eq 0 ] || { echo "$s takes no arguments here." >&2; exit 2; } ;;
       check:*) [[ "$s" =~ ^check:[a-z-]+$ ]] && [ $# -eq 0 ] || { echo "check: takes a plain name and no arguments." >&2; exit 2; } ;;
-      visual:capture)
+      visual:capture|visual:shoot)
         # Only the pages the task meant to change: a capture of all of them would swallow a regression elsewhere.
-        # And only the width it meant to change, when it meant one (10-05: a phone fix re-wrote the desktop shot).
-        [ "${1:-}" = --only ] && [ -n "${2:-}" ] && { [ $# -eq 2 ] || { [ $# -eq 4 ] && [ "$3" = --viewport ] && [[ "$4" =~ ^(desktop|mobile)$ ]]; }; } \
-          || { echo "visual:capture takes --only <id>[,<id>], and --viewport desktop|mobile when only one width is meant." >&2; exit 2; }
+        [ "${1:-}" = --only ] && [ -n "${2:-}" ] && [ $# -eq 2 ] \
+          || { echo "$s takes --only <id>[,<id>]." >&2; exit 2; }
         known="$(grep -oE "id: '[a-z0-9-]+'" "$WT/scripts/visual-baseline.mjs" | sed "s/id: '//; s/'//")"
-        for id in ${2//,/ }; do [[ "$id" =~ ^[a-z0-9-]+$ ]] && printf '%s\n' "$known" | grep -qxF "$id" || { echo "No page '$id' in the pixel harness." >&2; exit 2; }; done ;;
-      *) echo "run takes one of: test, build:js, check:<name>, visual:build, visual:diff, visual:audit, visual:capture --only <ids>." >&2; exit 2 ;;
+        for id in ${2//,/ }; do [[ "$id" =~ ^[a-z0-9-]+$ ]] && printf '%s\n' "$known" | grep -qxF "$id" || { echo "No page or piece '$id' in the UI check." >&2; exit 2; }; done ;;
+      *) echo "run takes one of: test, build:js, check:<name>, visual:build, visual:diff, visual:capture --only <ids>, visual:shoot --only <ids>." >&2; exit 2 ;;
     esac
     no_tooling
     [ -f "$STATE.pid" ] && kill -0 "$(cat "$STATE.pid")" 2>/dev/null && { echo "The $(cat "$STATE.job" 2>/dev/null || echo job) is still running: 'wait' for it first." >&2; exit 4; }
@@ -300,7 +299,7 @@ case "${1:-}" in
     [ "$s" = visual:build ] && rm -rf "$WT/.jekyll-cache"   # as at the gate
     # The script's name and its arguments go in as parameters, never inside the command's text.
     start_job "$log" run bash -lc 'npm run --silent "$0" -- "$@"' "$s" "$@" 2>/dev/null
-    # Up to nine minutes in this call; a longer one (a pixel diff, about eight) goes on into 'wait'.
+    # Up to nine minutes in this call; a longer one goes on into 'wait'.
     job_wait 540 1800; rc=$?
     case "$rc" in
       4) echo "Still running after nine minutes. Next: bash scripts/hub-work.sh wait"; exit 4 ;;
@@ -384,7 +383,7 @@ case "${1:-}" in
     else echo "REFUSED: the full gate has not passed on the folder as it is now. 'gate', then 'wait'." >&2; exit 1; fi
     # Unseen (decisions/0011) is a list of what may be: the plan (but the owner's own files, the changelog,
     # an owner's quote in an idea taken away or rewritten, and an owner's decision line touched at all), the docs, and the site's code, whose
-    # pixel diff is the test of tier 0. Anything else, a new served folder among it, is seen.
+    # UI check is the test of tier 0. Anything else, a new served folder among it, is seen.
     MAY_BE_UNSEEN='^(_plan/|_docs/|_sass/|_includes/|_layouts/|assets/js/|assets/css/)'
     OWNERS='^_plan/(changelog/|PRINCIPLES\.md|DESIGN-LANGUAGE\.md|QUEUE\.md|hub\.json|decisions/)'
     seen="$(changed | { grep -vE "$MAY_BE_UNSEEN" || true; }; changed | grep -E "$OWNERS" || true)"
@@ -396,7 +395,7 @@ case "${1:-}" in
     label=()
     if [ -n "$unseen" ]; then
       limit 30 gh label create unseen --repo "$SLUG" --color 6b6b6b --description "No reader sees it; merges itself a day after it opened unless the owner says (decisions/0011)" </dev/null >/dev/null 2>&1
-      printf '\n---\n**Unseen** (decisions/0011): no pixel moved, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
+      printf '\n---\n**Unseen** (decisions/0011): the UI check (the layout and type of every page, the styles of the shared pieces, motion-off) is clean, nothing a reader is given; %s and the reviewer passed. It merges itself on the first morning run a full day after it opened, unless you comment, review, or take off the label `unseen`.\n<!-- gated: %s -->\n' "$proof" "$("$GIT" -C "$WT" rev-parse HEAD)" >> "$STATE.body"
       label=(--label unseen)
     fi
     url="$(limit 60 gh pr create --repo "$SLUG" --base master --head "$b" --title "$title" --body-file "$STATE.body" ${label[@]+"${label[@]}"} </dev/null 2>&1 | tail -1)"
@@ -422,13 +421,13 @@ case "${1:-}" in
     ;;
 
   scout)
-    # Sunday (decisions/0011): no task; the site as built, every page of the pixel harness shot at both
+    # Sunday (decisions/0011): no task; the site as built, every page of the UI check shot whole at both
     # widths, for the run to read against the design language and the principles.
     in_wt; week="scout-$(date -u +%G-w%V)"
     HUB_WORK_HANDED=1 bash "$0" claim "$week" || exit 1
     rm -rf "$WT/.jekyll-cache" "$WT/tests/visual/current"
-    start_job "$STATE.scout.log" scout bash -lc 'npm run --silent visual:build && { npm run --silent visual:diff; true; }' 2>/dev/null
-    echo "Building the site and shooting every page (about fifteen minutes). Next: bash scripts/hub-work.sh wait"
+    start_job "$STATE.scout.log" scout bash -lc 'npm run --silent visual:build && { npm run --silent visual:shoot; true; }' 2>/dev/null
+    echo "Building the site and shooting every page (a minute or two). Next: bash scripts/hub-work.sh wait"
     ;;
 
   finding)

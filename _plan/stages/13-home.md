@@ -106,5 +106,5 @@ move. To add: `home-part` (F098).
 ## Exit
 
 `npm run gate:full` passes with Home's baseline re-captured and no other; `npm run
-check:mobile-overflow` at 390 and 320; `npm run visual:audit` for the hint; the reviewer returns
+check:mobile-overflow` at 390 and 320; `npm run visual:diff` (motion-off) for the hint; the reviewer returns
 PASS. The hint is the one the owner chose.

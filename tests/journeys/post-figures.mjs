@@ -22,8 +22,8 @@ export default { id: 'post-figures', name: "A post's colour figures are drawn fr
     must(/\/voyage\/.+#\w+/.test(await frame.locator('.palette-card__print').getAttribute('href') || ''), "the frame's print does not lead to its book");
   }
   // A link in the text wears its brass on a hairline (Q9), inside a language's panel too.
-  const dress = await page.locator('.page__content [data-bilingual-lang]:not([hidden]) > p a').first().evaluate((a) => [getComputedStyle(a).color, getComputedStyle(a).textDecorationLine]);
-  must(dress[0] === 'rgb(195, 180, 152)' && dress[1] === 'underline', `a link in the post's text is ${dress.join(', ')}, not brass on a hairline`);
+  const dress = await page.locator('.page__content [data-bilingual-lang]:not([hidden]) > p a:not([class])').first().evaluate((a) => [getComputedStyle(a).color, getComputedStyle(a).backgroundImage]);
+  must(dress[0] === 'rgb(195, 180, 152)' && /linear-gradient/.test(dress[1]), `a link in the post's text is ${dress.join(', ')}, not brass on a hairline`);
   // The other language's figures are drawn once it is chosen.
   await page.locator('.bilingual-switch__button[data-bilingual-option="EN"]').click();
   const other = page.locator('.colour-figure:visible');

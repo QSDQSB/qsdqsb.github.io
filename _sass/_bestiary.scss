@@ -1,3 +1,10 @@
+@use "sass:list";
+
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    THE BESTIARY — Dolomiti Errata Bestiary: its door (/bestiary/,
    _layouts/bestiary.html) and its fables (_layouts/fable.html).
@@ -14,7 +21,7 @@
    ========================================================================== */
 
 // The faces a fable's two languages are read in: Playfair for the Latin, and for the Chinese the
-// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_custom.scss).
+// device's own Song where it has one, else the subset of Noto Serif SC the essays carry (_noto-serif-sc.scss).
 @mixin bestiary-reading-face {
   font-family: "Playfair Display", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
   font-variant-numeric: lining-nums;
@@ -136,18 +143,18 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   grid-template-rows: auto 1fr; // a tall picture's room goes under the Chinese, never between the two titles
   column-gap: 0.75rem;
   align-items: baseline;
-  @include responsive-up(desktop) { grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: 1rem; }
   padding: 1rem clamp(0.5rem, 2vw, 0.75rem);
   border-radius: $border-radius;
   color: var(--fable-ink);
   text-decoration: none;
+  transition: background-color $duration-base $cubic-bezier-standard;
+  @include responsive-up(desktop) { grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: 1rem; }
 
   &,
   &:visited,
   &:hover { color: var(--fable-ink); text-decoration: none; }
 
   // A row of the index, as a room of the menu: lit, it answers with the soft, still fill, and its title turns brass.
-  transition: background-color $duration-base $cubic-bezier-standard;
   &.is-lit { background-color: var(--control-soft); }
   .bestiary-row__title { transition: color $duration-base $cubic-bezier-standard; }
   &.is-lit .bestiary-row__title { color: var(--bestiary-number); }
@@ -171,8 +178,8 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   align-items: flex-end;
   gap: 0.45em;
   font: 700 clamp(1.15rem, 5.4vw, 1.3rem)/1.2 $global-font-family;
-  @include responsive-up(desktop) { font-size: clamp(1.15rem, 1.5vw, 1.6rem); }
   letter-spacing: 0.01em;
+  @include responsive-up(desktop) { font-size: clamp(1.15rem, 1.5vw, 1.6rem); }
 
   > span { text-wrap: balance; }
 
@@ -201,11 +208,11 @@ html body.bestiary-door #main.fable-main { // over the fable rule below, which s
   grid-area: mount;
   align-self: start;
   width: clamp(4.5rem, 24vw, 6rem);
-  @include responsive-up(desktop) { width: clamp(4.5rem, 5.6vw, 6rem); }
   aspect-ratio: 3 / 2;
   padding: 3px;
   border: 1px solid color-mix(in srgb, var(--fable-ink) 28%, transparent);
   background: var(--fable-ground);
+  @include responsive-up(desktop) { width: clamp(4.5rem, 5.6vw, 6rem); }
 
   img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; }
 }
@@ -572,7 +579,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
 .fable__notes {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
-  font: 400 #{$type-ui-small}/1.35 $barlow-font-family;
+  font: 400 list.slash($type-ui-small, 1.35) $barlow-font-family;
   letter-spacing: $tracking-small;
 
   a,

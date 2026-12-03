@@ -51,14 +51,14 @@ function repo() {
   put('_plan/requests/_head.md', '# Requests\n\n');
   put('_plan/features/_head.md', '# Features\n\n');
   put('tests/journeys/a.mjs', "export default { id: 'a', name: 'A', async run() {} };\n");
-  put('tests/visual/hashes/home--desktop.sha', `${'a'.repeat(64)}\n`);
-  put('tests/visual/hashes/about--desktop.sha', `${'b'.repeat(64)}\n`);
+  put('tests/visual/layout/home--desktop.json', `${'a'.repeat(64)}\n`);
+  put('tests/visual/layout/about--desktop.json', `${'b'.repeat(64)}\n`);
   git('add', '-A'); git('commit', '-q', '-m', 'start');
   const plan = (...a) => spawnSync('node', [path.join(ROOT, 'scripts/plan.mjs'), ...a], { encoding: 'utf8', env: { ...process.env, PLAN_DIR: path.join(dir, '_plan'), PLAN_TODAY: '2031-01-02' } });
   return { dir, git, put, plan, done: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 
-test('two branches that each log a change, file a finding, ask for a request, add a journey and re-capture a picture merge without a conflict', () => {
+test('two branches that each log a change, file a finding, ask for a request, add a journey and re-capture a page merge without a conflict', () => {
   const r = repo();
   try {
     for (const [branch, n] of [['one', 1], ['two', 2]]) {
@@ -67,7 +67,7 @@ test('two branches that each log a change, file a finding, ask for a request, ad
       assert.strictEqual(r.plan('finding', '/page/', `finding number ${n}`).status, 0);
       assert.strictEqual(r.plan('request', `request number ${n}`).status, 0);
       r.put(`tests/journeys/j${n}.mjs`, `export default { id: 'j${n}', name: 'J', async run() {} };\n`);
-      r.put(n === 1 ? 'tests/visual/hashes/home--desktop.sha' : 'tests/visual/hashes/about--desktop.sha', `${String(n).repeat(64)}\n`);
+      r.put(n === 1 ? 'tests/visual/layout/home--desktop.json' : 'tests/visual/layout/about--desktop.json', `${String(n).repeat(64)}\n`);
       r.git('add', '-A'); r.git('commit', '-q', '-m', `branch ${n}`);
     }
     r.git('switch', '-q', 'master');
@@ -84,12 +84,12 @@ test('two branches that each log a change, file a finding, ask for a request, ad
   } finally { r.done(); }
 });
 
-test('two branches that re-capture the same picture do conflict: that is a real one', () => {
+test('two branches that re-capture the same page do conflict: that is a real one', () => {
   const r = repo();
   try {
     for (const [branch, n] of [['one', 1], ['two', 2]]) {
       r.git('switch', '-q', '-c', branch, 'master');
-      r.put('tests/visual/hashes/home--desktop.sha', `${String(n).repeat(64)}\n`);
+      r.put('tests/visual/layout/home--desktop.json', `${String(n).repeat(64)}\n`);
       r.git('add', '-A'); r.git('commit', '-q', '-m', `branch ${n}`);
     }
     r.git('switch', '-q', 'master'); r.git('merge', '-q', '--no-edit', 'one');

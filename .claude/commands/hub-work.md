@@ -48,13 +48,10 @@ also the house's: read `CLAUDE.md`, the stage's file, `_plan/DESIGN-LANGUAGE.md`
    question, in a sentence the owner can answer, to `NOTE.md`, then
    `bash scripts/hub-work.sh hold <key>`, then `begin` again and read the next. When you have one
    you can finish: `bash scripts/hub-work.sh claim <key>`. One task a run; a request counts as one.
-   **If GitHub's `master` itself fails the pixel diff** before you change anything (step 4 shows it
-   on pages your task does not touch), and every failing page shows a pinned page's own words,
-   captions, photographs or cover changed on `master` since its baselines were taken (voyages and
-   photographs added after `tests/visual/content-pin.json` never reach the shots), that is today's
-   task: `abort`, `begin`,
-   `claim baselines-<today, YYYY-MM-DD>`, re-capture exactly those pages, and open it (step 7) as
-   "🔧 Re-capture the baselines after …". It moves pictures, so it is the owner's to merge.
+   **If GitHub's `master` itself fails the UI check** before you change anything (step 4 shows it
+   on pages your task does not touch), that is a fault on `master`: file it as a finding and say so
+   in the report. The check reads layout and fixed pieces only, so new words, voyages and photographs
+   never move it.
 3. **Do it.** Edit only inside the folder. Build what it needs with
    `bash scripts/hub-work.sh run <script>`: `build:js` after an edit to `assets/js/_main.js`,
    `test`, `check:<name>`, `visual:build`, `visual:diff`. Nothing else runs. A `run` that says
@@ -64,14 +61,15 @@ also the house's: read `CLAUDE.md`, the stage's file, `_plan/DESIGN-LANGUAGE.md`
    `_plan/changelog/`), and for a request set its file in `_plan/requests/` to `status: done` with a
    `done:` line (`done 2026-11-28, #PR`). Use the Edit tool for the file. Do them before the gate when you can; a change
    to the plan alone after a passing gate costs only the fast gate at `pr`.
-4. **Pictures, when a reader would see it.** `bash scripts/hub-work.sh run visual:build`, then
-   `bash scripts/hub-work.sh run visual:diff`: it names the pages that changed. Every one must be a
-   page the task meant to change; any other is a fault to fix, not a picture to keep. Then
-   `bash scripts/hub-work.sh run visual:capture --only <those page ids, comma-separated>`, adding
-   `--viewport desktop` or `--viewport mobile` when the task meant only one width (2026-10-05: a
-   phone fix re-wrote the desktop shot, and the reviewer blocked it). The pictures go in the commit,
-   and GitHub shows them before and after in the pull request. Name the pages in the pull request's
-   body. A change no reader sees re-captures nothing; its pixel diff must be clean.
+4. **The UI check, when a reader would see it.** `bash scripts/hub-work.sh run visual:build`, then
+   `bash scripts/hub-work.sh run visual:diff`: it names each element that moved or changed style, on a
+   page or in a shared piece. Every one must be on a page the task meant to change; any other
+   is a fault to fix, not a baseline to keep. Then
+   `bash scripts/hub-work.sh run visual:capture --only <those page or piece ids, comma-separated>`.
+   The files it rewrites in `tests/visual/layout/` go in the commit; name the pages in the pull
+   request's body, with shots of them as they now are (`bash scripts/hub-work.sh run visual:shoot --only <ids>`, pictures in
+   `tests/visual/current/`, never committed). A change no reader sees re-captures nothing;
+   its check must be clean.
 5. **The gate.** `bash scripts/hub-work.sh gate` starts the full gate in the background (about
    fifteen minutes); then `bash scripts/hub-work.sh wait`, again each time it says it is still
    running, until it prints the verdict and the log's path. If it failed **and** says the Mac slept
@@ -94,7 +92,7 @@ also the house's: read `CLAUDE.md`, the stage's file, `_plan/DESIGN-LANGUAGE.md`
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
    Then `bash scripts/hub-work.sh pr "<emoji> <title>" --reviewer <PASS|NOTES|BLOCK>`, with the
    reviewer's last word exactly (NOTES for PASS WITH NOTES). The script decides whether it is
-   **unseen** (no pixel moved, nothing a reader is given, nothing of the owner's voice, the full gate
+   **unseen** (the UI check clean, nothing a reader is given, nothing of the owner's voice, the full gate
    and a plain PASS): then it is labelled so, and merges itself on the first morning run a day
    later unless the owner comments, reviews or takes the label off. You never decide that.
 8. **Publish the brief** (the upkeep's step 6), then **tell the owner** with the PushNotification
@@ -112,7 +110,7 @@ Once a week the run looks at the site as a reader would and says what is below t
 findings and ideas, and anything major is theirs to confirm on the command centre.
 
 1. `bash scripts/hub-work.sh scout`: it claims the week's scout and builds the site and shoots every
-   page of the pixel harness at desktop and phone width, in the background. `wait` until it prints
+   page of the UI check, whole, at desktop and phone width, in the background. `wait` until it prints
    where the pictures are.
 2. Read `_plan/DESIGN-LANGUAGE.md` (its head first: "What the eye turns away"), `_plan/PRINCIPLES.md`,
    `_plan/FEATURES.md`, the open ideas in `_plan/ideas/` and the findings inbox, so you do not raise

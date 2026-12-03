@@ -1,3 +1,9 @@
+@use "sass:color";
+@use "components" as *;
+@use "mixins" as *;
+@use "responsive-policy" as *;
+@use "variables" as *;
+
 /* ==========================================================================
    NAVIGATION
    ========================================================================== */
@@ -304,7 +310,6 @@
 
   // The rooms that did not fit: the same bar, continued beneath it. Its links are the bar's own.
   .hidden-links {
-    html.motion-off & { transition: none; }
     position: absolute;
     top: 100%;
     right: 0;
@@ -313,11 +318,8 @@
     padding: 0.16rem $nav-shell-padding-x;
     border: 1px solid var(--glass-edge);
     border-radius: $border-radius;
-    // Denser than the bar: a panel inside the bar gets no blur of its own from some browsers, and its
-    // rooms must stay clear of the prose beneath.
     background: rgba(10, 10, 12, 0.82);
     box-shadow: $shadow-soft;
-    @include backdrop-blur(blur(18px) saturate(140%));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -327,6 +329,10 @@
       opacity 0.24s $cubic-bezier-smooth,
       transform 0.24s $cubic-bezier-smooth,
       visibility 0s linear 0.24s;
+    html.motion-off & { transition: none; }
+    // Denser than the bar: a panel inside the bar gets no blur of its own from some browsers, and its
+    // rooms must stay clear of the prose beneath.
+    @include backdrop-blur(blur(18px) saturate(140%));
 
     li { display: block; }
   }
@@ -361,9 +367,9 @@
     --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile};
     max-width: calc(100vw - 1.2rem);
 
-    &.greedy-nav--has-back { --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile * 2}; }
     gap: 0.1rem;
     padding: 0.18rem $nav-shell-padding-x;
+    &.greedy-nav--has-back { --nav-collapsed-width: #{($nav-shell-padding-x * 2) + $nav-brand-logo-shell-size-mobile * 2}; }
 
     a {
       --room-inset: 0.52rem;
@@ -470,7 +476,7 @@
     border-radius: $radius-hair;
     padding: 0.5em 1em 0.5em 1.5em; // the list's indent is in the words, so the row runs to the frame's edge
     line-height: 1.2; // a second line, where a name needs one, still clears the first
-    border-bottom: 1px solid darken($border-color, 0.5);
+    border-bottom: 1px solid color.adjust($border-color, $lightness: -0.5%);
     // A row of a table, as a room of the menu: under the pointer it answers with a soft, still fill.
     background: none;
     transition: color $duration-base $cubic-bezier-standard, background-color $duration-base $cubic-bezier-standard;

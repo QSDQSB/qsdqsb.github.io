@@ -12,7 +12,7 @@ brew install ruby node rclone gh exiftool
 git clone --filter=blob:none https://github.com/QSDQSB/qsdqsb.github.io.git && cd qsdqsb.github.io   # every commit, but only the files you check out: the history holds ~1.2 GB of superseded screenshots
 npm ci
 bundle install
-npx playwright install chromium webkit   # the pixel diff (Chromium) and the iPhone check (WebKit)
+npx playwright install chromium webkit   # the UI check (Chromium) and the iPhone check (WebKit)
 ```
 
 - **Ruby:** `.ruby-version` names 3.4.4 for Cloudflare (→ `build.md`, *Ruby on Cloudflare*);
@@ -58,7 +58,7 @@ npm run photos:pull              # about 7 GB into photos/, never overwrites
 | Path | Rebuilt by |
 |---|---|
 | `_site/`, `_data/photo_manifests/`, `_data/cover_sizes.json`, `images/cover/sized/` | `npm run build` |
-| `tests/visual/current/`, `tests/visual/diff/` | `visual:capture` / `visual:diff` |
+| `tests/visual/current/` | `visual:shoot` |
 | `lab/` | `node scripts/photos/dots-lab.mjs` (templates in `scripts/photos/lab/`) |
 | `.photos-local/` | caches and logs of the photo scripts. `reverse-geocode.json` holds coordinates, so it never goes to git; `photos:locate` rebuilds it, and the place names it produced are committed in `_data/photo_locations/` |
 

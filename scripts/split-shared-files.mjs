@@ -6,23 +6,19 @@
  *   node scripts/split-shared-files.mjs journeys <old check-journeys.mjs> [<merge-base copy>]
  *     Writes each journey of the old array to tests/journeys/<id>.mjs. With the merge-base copy,
  *     only the journeys the branch added or changed since then (the rest are master's already).
- *   node scripts/split-shared-files.mjs baseline <old baseline.json> [<merge-base copy>]
- *     Writes each picture's hash to tests/visual/hashes/<name>.sha, likewise only what the
- *     branch re-captured when a merge-base copy is given.
  *
  *   node scripts/split-shared-files.mjs <changelog|features|inbox|requests> <old document> [<merge-base copy>]
  *     Writes each line of the old plan document to its own file in _plan/changelog/, features/,
  *     findings/inbox/ or requests/ (with `--head`, the folder's `_head.md` too). With the merge-base
  *     copy, only the lines the branch added or changed.
  *
- * A journey or a picture the branch removed is not carried: delete its file by hand.
+ * A journey the branch removed is not carried: delete its file by hand.
  * Run from the repository's root. Existing files are replaced only where the branch changed them.
  * `git show <ref>:scripts/check-journeys.mjs > /tmp/old.mjs` gets an old copy of either file.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeIndex } from './lib/visual-store.mjs';
 import { KINDS, docToEntries, writeEntry } from './lib/plan-entries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,14 +73,6 @@ function journeys(oldFile, baseFile) {
   console.log(`${written} journey file(s) written to tests/journeys/`);
 }
 
-function baseline(oldFile, baseFile) {
-  const mine = JSON.parse(fs.readFileSync(oldFile, 'utf8'));
-  const theirs = baseFile ? JSON.parse(fs.readFileSync(baseFile, 'utf8')) : {};
-  const changed = Object.fromEntries(Object.entries(mine).filter(([name, hash]) => theirs[name] !== hash));
-  writeIndex(changed);
-  console.log(`${Object.keys(changed).length} hash file(s) written to tests/visual/hashes/`);
-}
-
 const PLAN = path.join(ROOT, '_plan');
 const same = (a, b) => JSON.stringify({ ...a, name: 0, order: 0 }) === JSON.stringify({ ...b, name: 0, order: 0 });
 
@@ -105,10 +93,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [kind, oldFile, baseFile] = argv.filter((a) => a !== '--head');
   if (KINDS[kind] && oldFile) {
     console.log(`${planDocument(kind, oldFile, baseFile, { head })} entr(ies) written to _plan/${KINDS[kind].dir}/`);
-  } else if (['journeys', 'baseline'].includes(kind) && oldFile) {
-    (kind === 'journeys' ? journeys : baseline)(oldFile, baseFile);
+  } else if (kind === 'journeys' && oldFile) {
+    journeys(oldFile, baseFile);
   } else {
-    console.error('Usage: split-shared-files.mjs <journeys|baseline|changelog|features|inbox|requests> <old file> [<merge-base copy of it>] [--head]');
+    console.error('Usage: split-shared-files.mjs <journeys|changelog|features|inbox|requests> <old file> [<merge-base copy of it>] [--head]');
     process.exit(2);
   }
 }

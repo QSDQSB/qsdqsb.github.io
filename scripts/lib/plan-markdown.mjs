@@ -5,7 +5,7 @@
  * published page cannot open a file in the repo.
  *
  * Small on purpose. If the plan starts to use something this does not draw, add it here with a test
- * (tests/plan-hub.test.js): a block this walk does not recognise is still taken as prose, so the
+ * (tests/hub/plan-hub.test.js): a block this walk does not recognise is still taken as prose, so the
  * walk always moves on.
  */
 
