@@ -278,7 +278,7 @@ listed there and is not brought to these lines unasked.
 ## 7. The pieces
 
 The grammar's parts. Most are mixins in `_sass/_components.scss`; three are classes that still live in
-`_sass/_photobook.scss` (the segmented toggle, the palette strip and the tooltip) and move with stage 2.
+`_sass/pages/photobook/` (the segmented toggle, the palette strip and the tooltip) and move with stage 2.
 `_docs/components.md` says where each is used.
 
 | Kind | Pieces | State |

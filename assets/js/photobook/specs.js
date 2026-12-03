@@ -4,7 +4,7 @@
  * palette as a wall label, the camera and the film settings.
  *
  * Shared by the lightbox (./lightbox.js) and a post's frame figure (../colour/figures.js), so the
- * panel a post shows is the one the book shows. Styles: _sass/_photobook.scss (.photobook-specs__*).
+ * panel a post shows is the one the book shows. Styles: _sass/pages/photobook/ (.photobook-specs__*).
  */
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

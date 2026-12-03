@@ -1,0 +1,26 @@
+/* ==========================================================================
+   PHOTOBOOK — a voyage's gallery page (_includes/photobook.html).
+
+   A cover, then the book: a spread, a pair, a three, again (the rows are laid
+   out at build time by scripts/photos/lib/book.mjs); a colophon of films,
+   lenses and hours; and a lightbox that shows each frame as a matted print,
+   with a glass specs panel that can stay or slip away.
+
+   The room takes the colour of the photograph in view (.photobook-glow): two
+   fixed layers trade places by opacity alone, so a change costs the
+   compositor a crossfade and nothing else.
+
+   Component tokens live on .photobook; site-wide ones come from
+   _variables.scss. Breakpoints through _responsive-policy.scss only.
+   ========================================================================== */
+
+@use "shell";
+@use "cover";
+@use "bar";
+@use "book";
+@use "sheet";
+@use "colophon";
+@use "lightbox";
+@use "specs";
+@use "phones";
+@use "motion";

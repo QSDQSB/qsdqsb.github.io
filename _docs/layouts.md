@@ -31,7 +31,7 @@ the global atlas.
 `_includes/photobook.html` assembles `_includes/photobook/`: `cover`,
 `filmbar`, `book`, `frame`, `sun`, `colophon`, `lightbox`, `end` (the voyage's
 other parts — up to 3 siblings sampled from `gallery_name`'s first segment —
-then random voyages, tags, sign-off). Styles: `_sass/_photobook.scss`. Script:
+then random voyages, tags, sign-off). Styles: `_sass/pages/photobook/`. Script:
 `assets/js/photobook/` ES modules (`index.js`, `book.js`, `dial.js`, `glow.js`,
 `lightbox.js`, `rows.mjs`), loaded only on these pages; every frame is plain
 HTML without it.
@@ -64,7 +64,7 @@ point (`cover:` in its YAML; `_docs/photos-pipeline.md` → *The voyage cover*).
 `_includes/voyage-cover.html` resolves it for a page (`vc`), and every place a
 voyage cover is drawn reads it there: `photobook/cover.html` (a `<picture>`,
 AVIF to 1920 then the 2880 WebP; `--pos-wide` → `--pos-portrait` as the box
-narrows, `_sass/_photobook.scss`), `page__hero.html` (`.page__hero-media--cover`,
+narrows, `_sass/pages/photobook/`), `page__hero.html` (`.page__hero-media--cover`,
 2880 / 1920 WebP, `_sass/content/_page.scss`), `archive-single.html` (the 1280 tier and
 `--bg-pos`), `home/whats-new.html` and `seo.html` (the 1200 × 630 link
 preview, `og:image` and `twitter:image`). `head.html` preconnects to the photo

@@ -1,0 +1,105 @@
+@use "design" as *;
+
+/* ── cover: the site's overlay hero, given the whole first screen ─────── */
+.photobook-cover {
+  // The heroes are cut 3:1: the cover keeps their shape, and a floor for the title on phones.
+  // The width is stated: under the site's -webkit-box body, Safari otherwise takes the 26rem
+  // floor and derives the width from the ratio (78rem), and the whole page zooms out to fit it.
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 26rem;
+  padding-top: 5.5rem; // the masthead's room: a two-line title grows the cover instead
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  @include responsive-up(tablet) { overflow: visible; } // the figures hang below it (.photobook-facts)
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    // Over the scrim, on a phone, the shade under the figures (--facts-shade, below): an ellipse
+    // 24 by 9 rem, its centre on the figures' row (the title's foot padding and half a figure up).
+    background: var(--facts-shade, none) right -4rem bottom 1.6rem / 24rem 9rem no-repeat, linear-gradient(180deg, rgba(10, 10, 12, 0.34) 0%, rgba(10, 10, 12, 0.02) 18%, rgba(10, 10, 12, 0.11) 42%, rgba(10, 10, 12, 0.56) 86%, rgba(10, 10, 12, 0.64) 100%);
+  }
+}
+
+.photobook-cover__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // A cover named in the YAML brings a position per box shape (_includes/photobook/cover.html): the box
+  // is 3:1 here and narrows to near-square on a phone, and each step centres the subject for its shape.
+  // Without them (an overlay_image cover) every step falls back to the centre.
+  --pos: var(--pos-wide);
+  object-position: var(--pos, 50% 50%);
+  background: var(--pos, 50% 50%) / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.78) 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.78) 88%, transparent 100%);
+  @include responsive-down(wide) { --pos: var(--pos-hero); }
+  @include responsive-down(desktop) { --pos: var(--pos-screen); }
+  @include responsive-down(tablet) { --pos: var(--pos-tall); }
+  @include responsive-down(phone) { --pos: var(--pos-portrait); }
+}
+
+.photobook-cover__title {
+  width: 100%;
+  padding: 0 var(--photobook-gutter) clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem;
+  color: $lighter-gray;
+  text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
+
+  h1 { @include display-title; }
+}
+
+.photobook-cover__lede {
+  margin: clamp(0.72rem, 1.5vw, 1.08rem) 0 0;
+  max-width: min(100%, #{$overlay-hero-excerpt-max-width}); // as the hero pages' excerpt: one line where it fits
+  // The voyage's line in the voyage cards' own face, upright (the owner, 2026-10-17), at the lede's size;
+  // the shared lede (Didot italic) stays on the other heroes.
+  font: 400 clamp(1.02rem, 1.34vw, 1.34rem)/1.26 $global-font-family;
+  opacity: 0.9;
+}
+
+.photobook-facts {
+  // The book's data plate: the figures close together, a hairline between, never spread across the
+  // width. From a tablet up they leave the picture for the band beneath it, at the left, beside the
+  // dial; on a phone they stay in the cover's corner, over a darker shade.
+  display: flex;
+  justify-self: end;
+  margin: 0;
+  text-align: right;
+
+  @include responsive-up(tablet) {
+    position: absolute;
+    top: calc(100% + 1.1rem);
+    left: var(--photobook-gutter);
+    text-align: left;
+    text-shadow: none;
+  }
+
+  div { display: grid; gap: 0.45rem; padding-inline: 0.95rem; }
+  div:first-child { padding-left: 0; }
+  div:last-child { padding-right: 0; }
+  div + div { border-left: 1px solid rgba(255, 255, 255, 0.16); }
+
+  dt {
+    font: 500 max(0.6rem, 11px) $barlow-font-family;
+    letter-spacing: $tracking-caps;
+    text-transform: uppercase;
+    color: var(--photobook-ink-2);
+  }
+
+  dd {
+    margin: 0;
+    font: 600 1.3rem/1 $didot-family;
+  }
+}

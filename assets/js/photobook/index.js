@@ -3,7 +3,7 @@
  * is plain HTML. This adds the glow, the film filter and sheet, and the lightbox.
  *
  * Data: one JSON block (#photobook-data), what the lightbox needs per frame, written at build
- * time by scripts/photos/lib/book.mjs. Styles: _sass/_photobook.scss.
+ * time by scripts/photos/lib/book.mjs. Styles: _sass/pages/photobook/.
  */
 
 import { glow } from './glow.js';

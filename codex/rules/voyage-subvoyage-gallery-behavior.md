@@ -15,7 +15,7 @@ The `gallery` layout has two mutually exclusive branches:
    - Outcome: render hero, a subvoyage card list (via `archive-single.html`) and the atlas; no Photobook.
 2. Photobook mode:
    - Condition: all other cases (`page.subgalleries` missing/false)
-   - Outcome: include `_includes/photobook.html` (cover, film bar, book, colophon, end matter, lightbox), styled by `_sass/_photobook.scss`, scripted by the `assets/js/photobook/` ES modules.
+   - Outcome: include `_includes/photobook.html` (cover, film bar, book, colophon, end matter, lightbox), styled by `_sass/pages/photobook/`, scripted by the `assets/js/photobook/` ES modules.
 
 ## Parameter-To-Behavior Matrix
 
@@ -104,7 +104,7 @@ Primary behavior dependencies:
 - `_includes/archive-single.html`
 - `_includes/map.html`
 - `_includes/photobook.html`, `_includes/photobook/*.html`
-- `_sass/_photobook.scss`
+- `_sass/pages/photobook/`
 - `assets/js/photobook/*`
 - `scripts/photos/lib/book.mjs` (via `npm run photos:fetch`)
 - `_config.yml` (`collections`, `defaults`, `tag_voyage`)

@@ -2,7 +2,7 @@
   The Photobook: a voyage's gallery page. Its data is the gallery's merged manifest
   (_data/photo_manifests/<key>.json, written by `npm run photos:fetch` before every build), with the
   book's layer worked out by scripts/photos/lib/book.mjs: rows, cover, colophon, place, light, glow.
-  Styles: _sass/_photobook.scss. Script: assets/js/photobook/.
+  Styles: _sass/pages/photobook/. Script: assets/js/photobook/.
 {%- endcomment -%}
 {%- assign photobook_key = page.gallery_name | replace: "/", "_" -%}
 {%- assign book = site.data.photo_manifests[photobook_key] -%}

@@ -93,19 +93,19 @@ part. Audit ids are sections of `design/audits/stylesheets.md` (S), findings of
 - [ ] Q25, arrows · The ways on lose their arrows ("QSD's Palette for …", "Reverie from here"):
       `_includes/photobook/colophon.html`, `end.html`. The words wait on stage 3's drafted lines.
 - [ ] Q24, italic-lines · The colophon's Didot italic line is Playfair upright (S, F: `lede`
-      re-made at `_photobook.scss:809-816`). Its small headings stay Didot.
+      re-made at `pages/photobook/_colophon.scss`). Its small headings stay Didot.
 
 **The two fixes the owner asked of the book (Q24)**
 - [ ] Keyboard focus is the brass ring: the book's gold ring and its one-pixel ink rings give way
       to `brass-focus` (S, E; M2). Tier 2, answered.
-- [ ] No label under 11 px: eighteen sizes in `_photobook.scss` sit under the floor, most of them
+- [ ] No label under 11 px: eighteen sizes in `pages/photobook/` sit under the floor, most of them
       hand-set capitals of 8 to 11 px (S, A5 and H13). They take `eyebrow`, or its floor. The
       colophon's label and the link beside it share one spacing (M17). Tier 2, answered.
 
 **Brought into line, in these files** (tier 1 or 0)
 - [ ] Tap sizes on a phone: the view switch (26 px), a frame's dot (28.8), the rail (12 px wide), a
       way on (19 px high) (M22). The target grows, not the mark.
-- [ ] Dead styles deleted (S, G: `_photobook.scss`, `.photobook-specs__id` and the block after it);
+- [ ] Dead styles deleted (S, G: `pages/photobook/`, `.photobook-specs__id` and the block after it);
       a weight of Barlow the site does not load (S, A1.4). Tier 0.
 - [ ] F088 · A journey for the facts at 320 px: every fact inside its plate, none on two lines. The
       finding's second half (a baseline 3.6 MB larger) is moot: baselines left git on 2026-11-22.

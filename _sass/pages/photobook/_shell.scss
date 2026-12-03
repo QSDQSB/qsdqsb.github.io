@@ -1,0 +1,79 @@
+@use "design" as *;
+
+.photobook {
+  @include photobook-inks;
+  --photobook-night: #7f9cc0;
+  --photobook-glass: var(--glass);
+  --photobook-glass-edge: var(--glass-edge);
+  --photobook-button: var(--control);
+  --photobook-button-hover: var(--control-hover);
+  --photobook-gutter: clamp(1rem, 3vw, 2.4rem);
+  --photobook-gap: clamp(6px, 0.7vw, 12px);
+  background: $background-color;
+  overflow-x: hidden;
+}
+
+// Everything the reader scrolls sits above the glow.
+.photobook-cover,
+.photobook-main,
+.photobook-colophon,
+.photobook-end {
+  position: relative;
+  z-index: 1;
+}
+
+.photobook-kicker { @include eyebrow; }
+
+// The hover label of an icon control (tip.js): a small glass label in the UI face.
+.photobook-tip {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  padding: 0.38rem 0.62rem;
+  // The inks' values stand in where a page has not set them (the masthead's glosses, on any page).
+  border: 1px solid var(--photobook-glass-edge, rgba(255, 255, 255, 0.12));
+  border-radius: $border-radius; // a control's corner, as the tools it names (the owner, 2026-12-02)
+  @include dark-glass-fill;
+  color: var(--photobook-ink, #{$lighter-gray});
+  font: 500 max(0.6rem, 11px)/1 $barlow-font-family;
+  letter-spacing: $tracking-caption;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s $cubic-bezier-smooth;
+
+  &.is-on { opacity: 1; }
+}
+
+// Focus in the book and the lightbox: the house's brass ring; on a print, inside it.
+.photobook-bar,
+.photobook-main,
+.photobook-colophon,
+.photobook-end,
+.photobook-lightbox {
+  :focus-visible { @include brass-focus; }
+}
+
+.photobook-frame__print:focus-visible { outline-offset: -4px; }
+
+/* ── the glow ─────────────────────────────────────────────────────────── */
+.photobook-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.6s $cubic-bezier-standard;
+    will-change: opacity;
+  }
+
+  i.is-on {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,397 @@
+@use "design" as *;
+
+/* ── the lightbox: a matted print ─────────────────────────────────────── */
+// While the lightbox is open the page behind it stays where it was.
+html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: none; }
+
+.photobook-lightbox {
+  touch-action: none; // swipes are the lightbox's, not the page's
+  --bar: 4rem;          // the tools' band at the top
+  --top: var(--bar);     // the print's top margin: the band, except in picture only
+  --bot: 5.4rem;
+  --side: clamp(1rem, 1.6vw, 1.5rem);   // the print as large as the screen allows
+  --specs-w: clamp(19rem, 25vw, 20rem); // narrower in smaller windows, for the print; never past its labels' one line
+  --right: var(--side);
+  transition: --pr 0.55s $cubic-bezier-standard;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #08080a;
+  color: $lighter-gray;
+  font-size: 18px;
+
+  &::backdrop { background: #000; }
+  &[open] { animation: photobook-fade-in 0.45s $cubic-bezier-smooth; }
+}
+
+@keyframes photobook-fade-in {
+  from { opacity: 0; }
+}
+
+
+
+// The photograph's own placeholder is the colour: the room takes the print's.
+.photobook-lightbox__wash {
+  position: absolute;
+  inset: 0;
+  @include wash;
+
+  div { background: center / cover no-repeat; }
+}
+
+// The print's shape, animatable, so the mount beneath it morphs from one frame's shape to the next.
+@property --pr {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.5;
+}
+
+.photobook-lightbox__mat {
+  position: absolute;
+  inset: var(--top) var(--right) var(--bot) var(--side);
+  container-type: size;
+  transition: inset $duration-slow $cubic-bezier-smooth;
+
+  &:focus { outline: none; }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateX(calc(var(--d, 0) * 2.5%));
+    transition: opacity var(--xf, 0.55s) $cubic-bezier-standard, transform 0.9s $cubic-bezier-smooth, object-position 0.6s $cubic-bezier-smooth;
+    // No drop-shadow filter: Safari draws a filtered layer in tiles and, resizing it, can leave a
+    // hairline seam across the print. The glass behind gives the depth.
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  img.is-on { opacity: 1; transform: none; }
+}
+
+// The mount: a box exactly the print's size (the mat's size and the print's shape, in container
+// units, so it follows the specs folding without script), lifting the print off the glass with a
+// soft shadow and a hairline edge. A box-shadow, not a filter on the print (see above).
+.photobook-lightbox__mount {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 100cqh * var(--pr));
+  height: min(100cqh, 100cqw / var(--pr));
+  translate: -50% -50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 60px 120px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.5s $cubic-bezier-smooth, top 0.6s $cubic-bezier-smooth, translate 0.6s $cubic-bezier-smooth;
+}
+
+.photobook-lightbox:is(.is-bare, .is-zoomed) .photobook-lightbox__mount { opacity: 0; }
+
+// A frame's placeholder, held on the mount while its print is on a slow way in (lightbox.js).
+.photobook-lightbox__held {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity var(--xf, 0.55s) $cubic-bezier-standard;
+
+  &.is-on { opacity: 1; }
+}
+
+// A painted frame (away from the book: a colour, in Reverie): the print's own box, filled by the page.
+.photobook-lightbox__painted {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 100cqh * var(--pr));
+  height: min(100cqh, 100cqw / var(--pr));
+  translate: -50% -50%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--xf, 0.55s) $cubic-bezier-standard;
+
+  &.is-on { opacity: 1; }
+}
+
+.photobook-lightbox.is-playing .photobook-lightbox__mat img.is-on {
+  animation: photobook-push var(--dwell, 8.6s) linear forwards;
+}
+
+@keyframes photobook-push {
+  to { scale: 1.03; }
+}
+
+.photobook-lightbox.is-zoomed .photobook-lightbox__mat img.is-on {
+  transform: scale(var(--zoom, 2.2));
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition: transform 0.45s $cubic-bezier-smooth;
+  cursor: zoom-out;
+}
+
+.photobook-lightbox.is-pinching .photobook-lightbox__mat img.is-on { transition: none; }
+
+.photobook-lightbox__zone {
+  position: absolute;
+  top: var(--top);
+  bottom: var(--bot);
+  z-index: 3;
+  width: calc((100% - var(--side) - var(--right)) * 0.18); // the middle of the print is left to the loupe
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.photobook-lightbox__zone:focus-visible { outline: none; } // reached by the pointer only (tabindex -1)
+
+.photobook-lightbox__zone--prev {
+  left: var(--side);
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M22 9l-9 9 9 9' fill='none' stroke='%23e6eee8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 18 18, w-resize;
+}
+
+.photobook-lightbox__zone--next {
+  right: var(--right);
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M14 9l9 9-9 9' fill='none' stroke='%23e6eee8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 18 18, e-resize;
+}
+
+.photobook-lightbox__chrome { transition: opacity 0.5s $cubic-bezier-smooth; }
+
+.photobook-lightbox__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  // Its own height, not the print's margin (--top): picture only sets that to 0, and the tools,
+  // returning, would sit half off the top of the screen.
+  height: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px));
+}
+
+.photobook-lightbox__back,
+.photobook-lightbox__tool {
+  position: relative;
+
+  // A finger's target, larger than what is drawn.
+  &::after { content: ""; position: absolute; inset: -6px; }
+}
+
+
+.photobook-lightbox__back {
+  // A long film name gives way (…) before the tools are pushed off a phone's screen.
+  flex: 0 1 auto;
+  min-width: 0;
+  @include pill;
+
+  svg { flex: none; }
+  span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.photobook-lightbox__count {
+  flex: 0 1 auto;
+  min-width: min-content;   // the film's name gives way, never the frame's number (the back pill yields first)
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font: 500 max(#{$type-ui-small}, 11px) $barlow-font-family;
+  letter-spacing: 0.2em;
+  color: var(--photobook-ink-3);
+  font-variant-numeric: tabular-nums;
+
+  > span { flex: none; }
+  b { font-weight: 500; color: $lighter-gray; }
+
+  // The film chosen on the dial, when the lightbox holds only its frames.
+  i { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; color: var(--film); text-transform: uppercase; }
+  i::before { content: "·"; margin: 0 0.6em; color: var(--photobook-ink-3); }
+}
+
+.photobook-lightbox__tools {
+  flex: none;
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.photobook-lightbox__tool { @include round-tool; }
+
+.photobook-lightbox__caption {
+  position: absolute;
+  left: var(--side);
+  right: var(--right);
+  bottom: 0;
+  z-index: 6;
+  height: var(--bot);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+
+  h3 {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 300 1.2rem/1.15 $barlow-font-family;
+    color: $lighter-gray;
+  }
+}
+
+.photobook-lightbox__city {
+  font: 500 max(0.6rem, 11px) $barlow-font-family;
+  letter-spacing: $tracking-caption;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--photobook-ink-3);
+}
+
+.photobook-lightbox__caption h3 { flex: 0 1 auto; min-width: 8em; }
+
+.photobook-lightbox__specs-line {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+  margin-left: auto;
+  font: 400 $type-ui-small $barlow-font-family;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--photobook-ink-3);
+  font-variant-numeric: tabular-nums;
+
+  b { font-weight: 500; color: $lighter-gray; }
+}
+
+.photobook-lightbox__rail {
+  position: absolute;
+  left: calc((100% - var(--right) + var(--side)) / 2);
+  bottom: 0;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  max-width: calc(100vw - 1rem);   // on a phone the marks close up to fit the screen
+  padding: 0 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  touch-action: none;               // a finger along it scrubs (lightbox.js)
+  transition: left 0.6s $cubic-bezier-smooth;
+
+  // Each mark answers across a tall column, so the pointer finds the rail without aiming at a hairline.
+  button {
+    position: relative;
+    flex: 0 1 12px;
+    min-width: 0;
+    width: 12px;
+    height: 48px;
+    display: grid;
+    place-items: end center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    // Each mark in its frame's own colour (--tick, lightbox.js), so the rail reads as the voyage's
+    // light from first frame to last; a frame with no colour yet keeps the ink.
+    &::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      border-radius: 1px;
+      background: var(--tick, var(--photobook-ink-3));
+      transition: height 0.3s $cubic-bezier-smooth;
+    }
+
+    &.is-on::before { height: 30px; }
+  }
+
+  // The frame under the pointer, or under a scrubbing finger, stands up.
+  button:hover::before,
+  &.is-scrubbing button.is-scrub::before { height: 22px; }
+  button.is-on:hover::before,
+  &.is-scrubbing button.is-on::before { height: 30px; }
+}
+
+// Marks a page gives for the frames (away from the book: each photograph's dye vat, in Reverie): a
+// dot for each in place of the tick, the one on show ringed, as Drift's way is. Never squeezed to fit:
+// more than fit, and the rail scrolls, as the palette page's rail of vats does, its ends fading.
+.photobook-lightbox__rail.has-marks {
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+
+  padding-inline: 1.25rem;   // the fading ends clear of the first and last dot
+
+  &::-webkit-scrollbar { display: none; }
+
+  // A scrolling rail clips what rises above it: the previews stay with the book's ticks.
+  .photobook-lightbox__peek { display: none; }
+
+  button {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 40px;
+    place-items: center;
+
+    &::before { content: none; }
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    max-width: 16px;
+    height: auto;
+    border-radius: 50%;
+    outline: 1px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.3s $cubic-bezier-smooth;
+  }
+
+  button:is(.is-on, :hover, .is-scrub) canvas { outline-color: var(--photobook-ink); }
+}
+
+.photobook-lightbox__peek {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 168px;
+  aspect-ratio: 16 / 9;
+  translate: calc(-50% + var(--px, 0px)) 6px;   // --px keeps it on screen (lightbox.js)
+  border-radius: $radius-picture; // a picture's corner (the owner, 2026-12-02)
+  background: $background-color center / cover;
+  box-shadow: $shadow-floating;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.25s $cubic-bezier-smooth;
+
+  button:hover > &,
+  button.is-scrub > & { opacity: 1; translate: calc(-50% + var(--px, 0px)) 0; }
+}
+
+.photobook-lightbox__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--photobook-gold));
+  pointer-events: none;
+}

@@ -86,7 +86,11 @@ should change no byte is never mixed with one that changes the text.
       **Done when** the hash is the same, `node scripts/check-plan.mjs` is clean, and a search for the old
       paths outside `_plan/changelog/`, `_plan/studies/` and closed tasks finds nothing. Tooling: held for
       a session the owner opens.
-- [ ] M04 · `_photobook.scss` split into `_sass/pages/photobook/`: `_cover`, `_bar`, `_book`, `_sheet`,
+- [x] M04 · Done 2026-12-03: `_sass/pages/photobook/` holds `_shell`, `_cover`, `_bar`, `_book`, `_sheet`,
+      `_colophon`, `_lightbox`, `_specs`, `_phones`, `_motion` (consecutive runs of the old file, so the
+      phones' and motion's rules stay in one part each, in their place) and `_shared` (`photobook-edge-print`,
+      used by three parts; emits nothing), loaded in order by `_index.scss`; the longest is 397 lines; the hash
+      is the same. Four plan notes that cited old line numbers now name the part. As first written: `_photobook.scss` split into `_sass/pages/photobook/`: `_cover`, `_bar`, `_book`, `_sheet`,
       `_colophon`, `_lightbox`, `_specs`, loaded in order by its `_index.scss` (0003 §2). Each part loads
       `design` and nothing else outside its folder. Same rules in the same order: where a part is not one
       run of the old file, the run stays in order (a part in two files, or the run with its neighbour),

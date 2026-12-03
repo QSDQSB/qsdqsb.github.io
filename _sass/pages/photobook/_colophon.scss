@@ -1,0 +1,208 @@
+@use "design" as *;
+
+/* ── colophon: three bars on one baseline ─────────────────────────────── */
+.photobook-colophon {
+  // The site's body is a -webkit-box, which would shrink a centred block to its content.
+  width: 100%;
+  max-width: 80rem;
+  margin: clamp(4rem, 8vw, 7rem) auto 0;
+  padding: 0 var(--photobook-gutter);
+
+  h3 {
+    margin: 0 0 1rem;
+    font: 600 1.1rem $didot-family;
+    color: $lighter-gray;
+  }
+}
+
+.photobook-colophon__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: 1.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px dotted var(--photobook-line);
+
+  > div { min-width: 0; }
+}
+
+.photobook-colophon__bar {
+  position: relative;
+  height: 2.2rem;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.photobook-stack {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  gap: 2px;
+  border-radius: $radius-hair;
+  overflow: hidden;
+
+  i { background: var(--film); }
+}
+
+.photobook-hours {
+  position: absolute;
+  inset: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    border-radius: $radius-hair;
+    background: #232628;
+  }
+}
+
+.photobook-hours__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: $radius-round;
+  background: var(--photobook-ink-3);
+
+  .photobook-hours & { position: absolute; margin-left: -2.5px; }
+}
+
+.photobook-hours__dot--golden { background: var(--photobook-gold); }
+.photobook-hours__dot--night { background: var(--photobook-night); }
+
+.photobook-hours__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: -0.55rem 0 0.9rem;
+  font: 400 max(0.6rem, 11px) $barlow-font-family;
+  letter-spacing: 0.08em;
+  color: var(--photobook-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.photobook-legend {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  font: 400 0.74rem $barlow-font-family;
+  color: var(--photobook-ink-2);
+  font-variant-numeric: tabular-nums;
+
+  > i:not(.photobook-hours__dot) { width: 0.7rem; height: 2px; background: var(--film); }
+  > .photobook-hours__dot { justify-self: center; }
+}
+
+.photobook-legend__n { color: var(--photobook-ink); }
+
+// The voyage's colours, the whole width beneath the three bars: the barcode (a sliver per frame in the
+// book's order, shaded top to bottom as its frame is), then the five colours of the whole voyage.
+.photobook-colophon__colours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.4rem, 3vw, 2.4rem);
+  grid-column: 1 / -1;
+
+  > * { grid-column: 1; }
+
+  // Each in its own row, stated, so the glass (a grid item over rows 1 to 3, below) can lie under
+  // them rather than push them down.
+  > h3 { grid-row: 1; }
+  > .photobook-barcode { grid-row: 2; }
+  > .photobook-colophon__palette { grid-row: 3; }
+  > .photobook-colophon__onward { grid-row: 4; }
+}
+
+// The voyage's dye vat, beside its barcode and bar, leading to its palette page.
+.photobook-colophon__vat {
+  grid-column: 2;
+  grid-row: 1 / span 3; // beside the title, frames and palette, inside their glass
+  align-self: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  border-radius: $radius-round;
+  transition: transform 0.3s $cubic-bezier-smooth, box-shadow 0.3s $cubic-bezier-smooth;
+
+  canvas { display: block; width: 100%; height: auto; }
+
+  &:empty { visibility: hidden; }
+
+  // Lifted while the way to the palette page is pointed at: a hairline ring, a soft shadow.
+  .is-pointing & { transform: scale(1.04); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.4); }
+  .is-pressing & { transform: scale(1.01); }
+}
+
+.photobook-barcode {
+  display: flex;
+  flex-wrap: wrap; // a long book takes a second row rather than shrinking its vats past reading
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+
+  // Every frame as its own dye vat (poured by assets/js/photobook/index.js, the same vat its card on
+  // the palette page shows), in the book's order; until then, and without script, its colours top
+  // to bottom.
+  // One size for all, from the number of frames (--n): as large as one row allows, never past
+  // 3.6rem, nor under 1.8rem, where a longer book wraps, every row alike.
+  > * { flex: 0 0 clamp(1.8rem, calc((100% - (var(--n, 20) - 1) * 0.45rem) / var(--n, 20)), 3.6rem); aspect-ratio: 1; border-radius: 50%; }
+  > span { background: var(--photobook-line); }
+
+  button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(var(--t), var(--m), var(--b));
+    cursor: pointer;
+    transition: opacity 0.3s $cubic-bezier-smooth, transform 0.3s $cubic-bezier-smooth;
+
+    // A finger's target, larger than the vat, overlapping its neighbour's a little across the gap.
+    &::after { content: ""; position: absolute; inset: -6px; }
+
+    // Poured: the vat takes the place of the colours standing in for it.
+    &:has(canvas) { background: none; }
+
+    canvas { display: block; width: 100%; height: auto; }
+  }
+}
+
+@include responsive-hover {
+  .photobook-barcode:hover button:not(:hover) { opacity: 0.45; }
+}
+
+// Onward, to the pages that look across every voyage by colour.
+.photobook-colophon__onward {
+  margin: 1.6rem 0 0;
+  @include onward-links;
+}
+
+/* ── the end of the page ──────────────────────────────────────────────── */
+.photobook-end {
+  width: 100%;
+  max-width: 80rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  padding: 0 var(--photobook-gutter) calc(3rem + env(safe-area-inset-bottom, 0px));
+}
+
+// The ways on come first, under the end's own air; a part's Other <parent> and Elsewhere stay together.
+.photobook-end__more { margin-top: 0; }
+
+.photobook-end__title {
+  font: 600 1.1rem $didot-family;
+  color: $lighter-gray;
+}
+
+// The sign-off's rule stands clear of the subscribe slip above it.
+.photobook-end > hr { margin-top: 2.5rem; }
+
+// The tags and the date, on one line under the ways on.
+.photobook-end__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+
+  .photobook-end & .page__date { margin: 0; }
+}

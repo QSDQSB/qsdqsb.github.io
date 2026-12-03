@@ -163,7 +163,7 @@ local, not in git). What that changes here:
   [0015](../decisions/0015-the-stylesheet-in-sass-modules.md) amends 0003 §2. The hold on it
   (`hold/s2-split-photobook-scss-and-colour-scss-by-part`, 2026-11-26: may a session with the owner make
   the breakpoint guard walk subfolders) is released: that is stage 15's M01, in a session the owner opened.
-  As first written: Split `_photobook.scss` and `_colour.scss` by part, after confirming the guards walk subfolders.
+  As first written: Split `pages/photobook/` and `_colour.scss` by part, after confirming the guards walk subfolders.
 
 **The new pieces: tier 2, answered by the picks; each lead's value tier 1.** Written once, in the
 catalogue, with every state (rest, hover, focus, pressed, unavailable, on a photograph, on the

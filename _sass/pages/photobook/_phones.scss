@@ -1,0 +1,133 @@
+@use "design" as *;
+
+/* ── phones ───────────────────────────────────────────────────────────── */
+// The specs as a sheet from the foot of the screen, `$height` tall at most; the print moves up.
+@mixin photobook-specs-sheet($height) {
+  .photobook-specs {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-height: $height;
+    border-radius: $border-radius $border-radius 0 0; // a panel's corner (the owner, 2026-12-02)
+    transform: translateY(100%);
+    --sheet: 1;   // lightbox.js leaves a sheet where it is (placeSpecs)
+  }
+
+  .photobook-specs__highlights b { font-size: 1.45rem; } // a sheet has the screen's width
+
+  // The rail stands on the sheet's top edge, and the print makes room for both.
+  .photobook-lightbox.has-specs { --bot: calc(#{$height} + 3.4rem); }
+  .photobook-lightbox.has-specs .photobook-lightbox__rail { bottom: $height; padding-bottom: 0.35rem; }
+  .photobook-lightbox.has-specs.is-pinned {
+    --right: 0px;
+    --bot: calc(#{$height} + 3.4rem);
+
+    .photobook-specs { top: auto; max-height: $height; }
+  }
+  .photobook-specs__inner { padding: 1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+@include responsive-down(tablet) {
+  .photobook-bar { --bar-pad: 0.75rem; }
+
+  // The top bar has no room for the film's name; the caption under the print names it.
+  .photobook-lightbox__count i { display: none; }
+  .photobook-bar.is-under-masthead .photobook-bar__dock,
+  .photobook-bar.is-under-masthead .photobook-bar__mark { translate: 0 3.5rem; }
+
+  // Tracked capitals no smaller than about 11 px on a phone.
+  .photobook-film,
+  .photobook-kicker,
+  .photobook-facts dt,
+  .photobook-dial__name,
+  .photobook-sheet__frame-no,
+  .photobook-lightbox__city,
+  .photobook-specs__no,
+  .photobook-specs__city,
+  .photobook-specs__highlights > div > span,
+  .photobook-specs__settings dt { font-size: 0.7rem; }
+
+  // The sheet on a phone: two columns, a contact sheet rather than a smaller book.
+  .photobook-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.6rem; }
+  .photobook-cover__title { grid-template-columns: 1fr; }
+
+  // The facts wrap as whole facts, never mid-value. Each carries its hairline on its right, and the
+  // last of a row, always at the right edge, has its padding and hairline cut away: the list reaches
+  // that far past the corner and is clipped back to it, 5 px out, so the title's shadow keeps its edge.
+  .photobook-facts {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.9rem;
+    padding-right: 5px;
+    margin-right: calc(-0.7rem - 6px);
+    clip-path: inset(-1rem calc(0.7rem + 1px) -1rem -1rem);
+
+    div:nth-child(n) { padding-inline: 0.7rem; border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.16); }
+    dd { font-size: 1.1rem; white-space: nowrap; }
+  }
+
+  // Four figures on a phone: the camera body is in every photograph's specs.
+  .photobook-facts .photobook-facts__body { display: none; }
+
+  // The figures stand on the picture: a darker shade gathers under them, in the cover's lower right.
+  .photobook-cover:has(.photobook-facts) { --facts-shade: radial-gradient(closest-side, rgba(10, 10, 12, 0.78), rgba(10, 10, 12, 0.56) 55%, rgba(10, 10, 12, 0)); }
+
+  // Pairs and threes become a strip the reader swipes; spreads stay full width.
+  .photobook-row--pair,
+  .photobook-row--triple {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--photobook-gutter);
+    scrollbar-width: none;
+
+    align-items: flex-start;
+    &::-webkit-scrollbar { display: none; }
+
+
+    // One height for the strip (a 16:9 print at 86% of the screen); each frame's width follows its shape.
+    .photobook-frame { flex: 0 0 auto; width: min(86%, calc((100vw - 2 * var(--photobook-gutter)) * 0.86 / 1.78 * var(--ratio))); scroll-snap-align: start; }
+
+    .photobook-frame__caption > * { opacity: 1; transform: none; }
+
+    // A place's whole name, on a second line if it needs one, never cut short.
+    .photobook-frame__caption { flex-wrap: wrap; row-gap: 0.25rem; }
+    .photobook-frame__place { white-space: normal; }
+  }
+
+  .photobook-frame__specs,
+  .photobook-frame__caption > .photobook-sun { display: none; }
+  .photobook-colophon__grid { grid-template-columns: 1fr; }
+
+  .photobook-lightbox {
+    --bar: 3.6rem;
+    --top: var(--bar);
+    --bot: 9.2rem;          // the caption, and the scrubber beneath it
+    --side: 0px;
+    --right: 0px;
+  }
+
+  .photobook-lightbox__zone { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .photobook-lightbox__caption {
+    left: 1rem;
+    right: 1rem;
+    padding-bottom: calc(3.4rem + env(safe-area-inset-bottom, 0px)); // clear of the scrubber
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.4rem 0.8rem;
+
+    h3 { width: 100%; }
+  }
+
+  .photobook-lightbox__specs-line { flex-wrap: wrap; row-gap: 0.3rem; margin-left: 0; gap: 0.8rem; }
+
+  // On a phone the specs rise as a sheet and the print moves up to make room.
+  @include photobook-specs-sheet(54dvh);
+}
+
+// A tablet held upright takes the phone's sheet too: a side panel would leave the print a column.
+@include responsive-portrait-between(tablet, wide) {
+  @include photobook-specs-sheet(42dvh);
+}
