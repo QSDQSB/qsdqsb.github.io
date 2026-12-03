@@ -23,6 +23,10 @@ const SCENE = 1100; // the motion scale's Scene step (DESIGN-LANGUAGE, Motion)
 import { catmull, loadAtlas } from './geo.js';
 
 const LINES = { door: 0.78, fable: 0.5 }, RELIEF = 0.78;
+// Under a fable the ground is barely there (the owner, 2026-12-03): its lines and the other places' names at
+// a fifth of the strength above, a tenth of the map in all; the story's own ink, its paths, its place's ring
+// and its name, at the strength it always had, so the way walked stays when the travel lands.
+const GROUND = { door: 1, fable: 0.2 };
 
 // The contour files' lines, each with its extent, so a picture strokes only the lines in its window. The
 // files write a line as M x y and relative cubics (c), closed or not.
@@ -69,9 +73,8 @@ async function start() {
   let detail = null;
 
   // The window this page keeps, for the layer's box as it is laid out now. The door: the whole region
-  // across the width. A fable: its place in the middle of the width, just above where the cover dissolves
-  // as the page opens, so the travel lands on it in plain view; the words stand on their veil below it.
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  // across the width. A fable: its place in the middle of the screen as the page opens, its name beside it
+  // (the owner, 2026-12-03).
   // The door with a frame for its map (.bestiary-map, _layouts/bestiary.html): its core (map_window.core,
   // south west north east in degrees), else the whole region, fitted into the frame, contained; the window
   // is the rest of the layer round it, so a frame wider than the core shows more ground beside it.
@@ -92,19 +95,19 @@ async function start() {
     }
     if (whole) { const h = (W * box.height) / box.width; return [0, (H - h) / 2, W, h]; }
     const w = (+el.dataset.span * 1000) / unit, h = (w * box.height) / box.width;
-    const cover = document.querySelector('.page__hero--overlay');
-    const ay = Math.min(box.height * 0.9, (cover ? cover.getBoundingClientRect().bottom + scrollY : box.height / 2) - 2 * rem);
+    const ay = Math.min(box.height, innerHeight) / 2; // the layer overhangs the screen (.map-window): the middle of what is seen
     return [target[0] - w / 2, target[1] - (ay / box.height) * h, w, h];
   }
   const metres = (V, box) => (V[2] * unit) / box.width; // metres of ground per CSS pixel
   const strength = whole ? LINES.door : LINES.fable; // the strength the lines and paths are drawn at
+  const ground = whole ? GROUND.door : GROUND.fable; // and the ground's share of it
   const near = (V, box) => (whole ? 0 : Math.max(0, Math.min(1, (90 - metres(V, box)) / 40))); // how much of the 100 m lines a window shows (none on the door: 2.5 MB for lines at 85 m a pixel)
 
   // One still picture of a window, at the screen's pixels: the relief, the lines its scale shows (far out
   // only the 1000 m lines, which carry the shape; close in the 100 m lines too), the paths, and, on the
   // door, the region's edges faded (a tall window, the door on a phone, shows them). The inks are the
   // layer's: its colour for the lines, the page's oxblood (--fable-oxblood) for the paths.
-  function picture(V, box, atRest = false) { // atRest: the window at rest, not a step of the travel
+  function picture(V, box) {
     const dpr = Math.min(2, devicePixelRatio || 1), css = getComputedStyle(el);
     const c = document.createElement('canvas');
     c.width = Math.round(box.width * dpr); c.height = Math.round(box.height * dpr);
@@ -112,10 +115,10 @@ async function start() {
     const x = c.getContext('2d'), s = c.width / V[2], u = dpr / s, m = metres(V, box), o = near(V, box);
     const seen = (b) => b[2] > V[0] && b[0] < V[0] + V[2] && b[3] > V[1] && b[1] < V[1] + V[3];
     x.setTransform(s, 0, 0, s, -V[0] * s, -V[1] * s);
-    x.globalAlpha = RELIEF;
+    x.globalAlpha = RELIEF * ground;
     if (whole && relief.naturalWidth) x.drawImage(relief, 0, 0, W, H); // the door's ground only: close in, enlarged, its shadows blur behind a fable's words
     x.strokeStyle = css.color; x.lineCap = 'round';
-    const stroke = (list, width, alpha) => { x.globalAlpha = alpha * strength; x.lineWidth = width * u; for (const l of list) if (seen(l.b)) x.stroke(l.p); };
+    const stroke = (list, width, alpha) => { x.globalAlpha = alpha * strength * ground; x.lineWidth = width * u; for (const l of list) if (seen(l.b)) x.stroke(l.p); };
     if (detail && o > 0) { stroke(detail, 0.6, 0.42 * o); c.dataset.detail = '1'; }
     if (m <= 220) stroke(lines.filter((l) => !l.k), 1, 0.42);
     stroke(lines.filter((l) => l.k), 1.5, 0.82);
@@ -123,13 +126,7 @@ async function start() {
       const pc = document.createElement('canvas'); pc.width = c.width; pc.height = c.height; // the paths on a sheet of their own, so they alone can thin
       const y = pc.getContext('2d');
       y.setTransform(x.getTransform()); y.strokeStyle = css.getPropertyValue('--fable-oxblood').trim(); y.lineWidth = 2.2 * u; y.setLineDash([7 * u, 5 * u]); y.lineCap = 'round';
-      for (const t of trails) y.stroke(t);
-      const col = atRest && document.querySelector('.fable')?.getBoundingClientRect(); // at rest, the paths fade to nothing across the reading column, kept in the margins
-      if (col && col.width) {
-        const l = col.left - el.getBoundingClientRect().left, soft = 60, g = y.createLinearGradient(l - soft, 0, l + col.width + soft, 0), w = col.width + 2 * soft;
-        g.addColorStop(0, 'transparent'); g.addColorStop(soft / w, '#000'); g.addColorStop(1 - soft / w, '#000'); g.addColorStop(1, 'transparent');
-        y.setTransform(dpr, 0, 0, dpr, 0, 0); y.globalCompositeOperation = 'destination-out'; y.fillStyle = g; y.fillRect(l - soft, 0, w, box.height);
-      }
+      for (const t of trails) y.stroke(t); // whole at rest as on the travel, under the words too: the way stays where it was walked
       x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = strength; x.drawImage(pc, 0, 0); x.restore();
     }
     x.globalCompositeOperation = 'destination-in';
@@ -202,19 +199,20 @@ async function start() {
     const k = box.width / V[2], m = metres(V, box), er = el.getBoundingClientRect();
     const rect = (q, wide) => { const n = q && document.querySelector(q); if (!n) return null; const r = n.getBoundingClientRect(); return wide ? { l: r.left - er.left - 20, r: r.right - er.left + 20, t: -1e5, b: 1e5 } : { l: r.left - er.left, r: r.right - er.left, t: r.top - er.top, b: r.bottom - er.top }; };
     // the door's name and list stay where they are; a fable's words run the page's height
-    const out = (whole ? [rect('.page__hero-copy'), rect('.bestiary-index')] : [rect('.fable', true)]).filter(Boolean); // the door: clear of its name and line, and its list
+    const out = (whole ? [rect('.page__hero-copy'), rect('.bestiary-index')] : []).filter(Boolean); // the door: clear of its name and line, and its list
+    const words = whole ? null : rect('.fable', true); // a fable's words: the ground's names keep clear of them, the story's own place does not
     const S = ([px, py]) => [(px - V[0]) * k, (py - V[1]) * k];
     const f = framed(box), [ex0, ey0] = S([0.06 * W, 0.06 * H]), [ex1, ey1] = S([0.94 * W, 0.94 * H]); // inside the door's frame, and the region's faded edges
     const x0 = Math.max(ex0, f ? f.l : 8), y0 = Math.max(ey0, 8), x1 = Math.min(ex1, f ? f.r : box.width - 8), y1 = Math.min(ey1, f ? f.b : box.height - 8); // on the door, up under the hero too: its plate is printed over the map
     if (whole) for (const st of stories(V, box)) out.push(st.mark, { ...st.label, t: st.label.t - 6, b: st.label.b + 6 }); // the stories' rings, numbers and names, with room round them
     else for (const { p, at: q } of order) if (fableAt.has(p.name)) { const [sx, sy] = S(q); out.push({ l: sx - 15, r: sx + 15, t: sy - 15, b: sy + 15 }); }
-    const meets = (b) => b.l < x0 || b.r > x1 || b.t < y0 || b.b > y1 || out.some((o) => b.l < o.r + 3 && b.r > o.l - 3 && b.t < o.b + 1 && b.b > o.t - 1);
+    const meets = (b, own) => b.l < x0 || b.r > x1 || b.t < y0 || b.b > y1 || (!own && words ? [words, ...out] : out).some((o) => b.l < o.r + 3 && b.r > o.l - 3 && b.t < o.b + 1 && b.b > o.t - 1);
     const small = box.width < 600;
     x.textBaseline = 'middle';
     for (const { p, at: q } of order) {
-      if (p.min_mpp && m > p.min_mpp) continue;
-      if (whole && (fableAt.has(p.name) || p.kind === 'pass')) continue; // the door: its stories are the rings' words, and no passes
       const own = fableAt.has(p.name), kind = own ? 'written' : p.kind;
+      if (p.min_mpp && m > p.min_mpp && !own) continue;
+      if (whole && (own || p.kind === 'pass')) continue; // the door: its stories are the rings' words, and no passes
       const [sx, sy] = S(q);
       if (sx < x0 || sx > x1 || sy < y0 || sy > y1) continue;
       const size = { city: 17, massif: 13, lake: 13, written: 16 }[kind] || 15;
@@ -225,17 +223,18 @@ async function start() {
       const sym = kind === 'peak' || kind === 'city' || kind === 'town' ? 16 : 0, lead = own ? 20 : -5;
       const w = sym + x.measureText(label).width + (ele ? x.measureText(ele).width * 0.8 : 0), h = px * 1.25;
       const tries = kind === 'massif' ? [[-w / 2, 0]] : [[lead, 0], [lead, -h * 0.85], [lead, h * 0.85]];
-      const spot = tries.map(([dx, dy]) => ({ l: sx + dx, r: sx + dx + w, t: sy + dy - h / 2, b: sy + dy + h / 2 })).find((b) => !meets(b));
+      const spot = tries.map(([dx, dy]) => ({ l: sx + dx, r: sx + dx + w, t: sy + dy - h / 2, b: sy + dy + h / 2 })).find((b) => !meets(b, own));
       if (!spot) continue;
       out.push(spot);
       const cy = (spot.t + spot.b) / 2;
       x.fillStyle = x.strokeStyle = kind === 'lake' ? '#3d5a73' : own ? oxblood : ink;
-      x.globalAlpha = kind === 'massif' ? 0.62 : 0.8; // a step under the layer's whole: the stories' words lead
+      x.globalAlpha = (kind === 'massif' ? 0.62 : 0.8) * (own ? 1 : ground); // a step under the layer's whole: the stories' words lead
       x.setLineDash([]); x.lineWidth = 1.6;
+      if (own && !whole) { x.beginPath(); x.arc(sx, sy, 7, 0, 7); x.stroke(); } // a fable's place ringed, as the door rings it
       if (kind === 'peak') { x.beginPath(); x.moveTo(spot.l + 5, cy - 5); x.lineTo(spot.l + 10, cy + 4); x.lineTo(spot.l, cy + 4); x.closePath(); x.fill(); }
       if (kind === 'city' || kind === 'town') { x.beginPath(); x.arc(spot.l + 5, cy, kind === 'city' ? 4 : 3.5, 0, 7); x.stroke(); if (kind === 'city') { x.beginPath(); x.arc(spot.l + 5, cy, 1.4, 0, 7); x.fill(); } }
       x.fillText(label, spot.l + sym, cy);
-      if (ele) { const lw = x.measureText(label).width; x.font = `${Math.round(px * 0.78)}px "Playfair Display", serif`; x.globalAlpha = 0.56; x.fillText(ele, spot.l + sym + lw, cy + 1); }
+      if (ele) { const lw = x.measureText(label).width; x.font = `${Math.round(px * 0.78)}px "Playfair Display", serif`; x.globalAlpha = 0.56 * ground; x.fillText(ele, spot.l + sym + lw, cy + 1); }
     }
     x.globalAlpha = 1; x.letterSpacing = '0px';
   }
@@ -309,7 +308,7 @@ async function start() {
     vb = V;
     if (lit) { rings(); ring(document.querySelector('.bestiary-row.is-lit')?.dataset.mapAt); }
     el.querySelectorAll('canvas').forEach((c) => { if (c !== still) { c.width = 0; c.remove(); } });
-    if (!still) { still = picture(V, box, true); el.prepend(still); }
+    if (!still) { still = picture(V, box); el.prepend(still); }
     still.style.transform = ''; still.style.opacity = '';
     requestAnimationFrame(() => el.classList.add('is-landed'));
     // The 100 m lines, where the window is close enough: fetched once, then the still drawn again with
@@ -318,7 +317,7 @@ async function start() {
       const develop = () => {
         if (vb !== V) return;
         const old = still;
-        still = picture(V, box, true); still.classList.add('map-window__develop');
+        still = picture(V, box); still.classList.add('map-window__develop');
         old.after(still);
         requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('is-on')));
         setTimeout(() => { old.width = 0; old.remove(); }, 700);

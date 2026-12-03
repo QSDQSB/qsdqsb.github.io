@@ -433,6 +433,7 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   color: var(--fable-ink);
   mix-blend-mode: multiply;
   opacity: 0.5; // its ground and lines drawn at half again (map-window.js, LINES): a quarter, the words standing on it bare; its names at half, to be read at a glance
+  // Under a fable the ground is drawn at a fifth of that again, a tenth in all, its story's paths, place and name as before (map-window.js, GROUND)
 
   // The window's pictures (map-window.js): a still at rest; on the travel, a few moved by their transform.
   canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
@@ -444,10 +445,6 @@ body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule abo
   @include responsive-reduced-motion { .map-window__develop { transition: none; } }
   html.motion-off & { .map-window__develop { transition: none; } }
 }
-
-// Under a fable the map is barely there, a tenth of its strength, so the story reads on the paper alone
-// and the ground round its place is felt more than seen (the owner, 2026-12-03). The door keeps its half.
-body.fable-page:not(.bestiary-door) .map-window { opacity: 0.1; }
 
 
 .fable {
