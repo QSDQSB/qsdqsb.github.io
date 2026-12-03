@@ -21,7 +21,7 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   margin-top: 1.4rem;
   padding-top: 1.6rem;
-  border-top: 1px dotted var(--photobook-line);
+  border-top: 1px dotted var(--line);
 
   > div { min-width: 0; }
 }
@@ -65,7 +65,7 @@
   width: 5px;
   height: 5px;
   border-radius: $radius-round;
-  background: var(--photobook-ink-3);
+  background: var(--ink-3);
 
   .photobook-hours & { position: absolute; margin-left: -2.5px; }
 }
@@ -79,7 +79,7 @@
   margin: -0.55rem 0 0.9rem;
   font: 400 $type-label $barlow-font-family;
   letter-spacing: 0.08em;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 
@@ -89,14 +89,14 @@
   align-items: center;
   gap: 0.55rem 0.8rem;
   font: 400 $type-small $barlow-font-family;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 
   > i:not(.photobook-hours__dot) { width: 0.7rem; height: 2px; background: var(--film); }
   > .photobook-hours__dot { justify-self: center; }
 }
 
-.photobook-legend__n { color: var(--photobook-ink); }
+.photobook-legend__n { color: var(--ink); }
 
 // The voyage's colours, the whole width beneath the three bars: the barcode (a sliver per frame in the
 // book's order, shaded top to bottom as its frame is), then the five colours of the whole voyage.
@@ -147,7 +147,7 @@
   // One size for all, from the number of frames (--n): as large as one row allows, never past
   // 3.6rem, nor under 1.8rem, where a longer book wraps, every row alike.
   > * { flex: 0 0 clamp(1.8rem, calc((100% - (var(--n, 20) - 1) * 0.45rem) / var(--n, 20)), 3.6rem); aspect-ratio: 1; border-radius: 50%; }
-  > span { background: var(--photobook-line); }
+  > span { background: var(--line); }
 
   button {
     position: relative;

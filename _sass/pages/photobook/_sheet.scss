@@ -45,7 +45,7 @@
     font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
     cursor: pointer;
     @include link-line($self: false); // the order not chosen draws its line from the left under the pointer
 
@@ -56,14 +56,14 @@
       right: 0.22em; // the tracking after the last letter
       bottom: 0;
       height: 1px;
-      background: var(--ramp, var(--photobook-ink-3));
+      background: var(--ramp, var(--ink-3));
       opacity: 0;
       transition: opacity $duration-base $cubic-bezier-smooth;
     }
 
-    &:hover { color: var(--photobook-ink); }
+    &:hover { color: var(--ink); }
     &:not([aria-pressed="true"]):is(:hover, :focus-visible) { @include link-line-drawn; }
-    &[aria-pressed="true"] { color: var(--photobook-ink); }
+    &[aria-pressed="true"] { color: var(--ink); }
     &[aria-pressed="true"]::after { opacity: 1; }
   }
 }
@@ -71,7 +71,7 @@
 .photobook-sheet__frame-no {
   font: 500 $type-label $barlow-font-family;
   letter-spacing: $tracking-caption;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 }
 
 .photobook-empty {
@@ -79,7 +79,7 @@
   margin: 0 auto;
   padding: 4rem var(--photobook-gutter);
   font: italic 400 $type-prose $didot-family;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
   text-align: center;
 }
 

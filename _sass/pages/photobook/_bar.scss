@@ -48,11 +48,11 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
     cursor: pointer;
     transition: color $duration-base $cubic-bezier-smooth;
 
-    &:hover { color: var(--photobook-ink); }
+    &:hover { color: var(--ink); }
     &[aria-pressed="true"] { color: #fff; }
 
     // A finger's target, larger than what is drawn: out to either side, and past the slide's ends.
@@ -64,7 +64,7 @@
   svg { @include line-icon(13px); }
 
   // Screening is an act, not a view: set off from the two views by a hairline; the thumb never rests there.
-  [data-act="screen"] { border-top: 1px solid var(--photobook-glass-edge); }
+  [data-act="screen"] { border-top: 1px solid var(--glass-edge); }
   [data-act="screen"] svg { @include line-icon(12px); }
 }
 
@@ -148,7 +148,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--film, var(--photobook-ink));
+    color: var(--film, var(--ink));
     font: 600 list.slash($type-label, 14px) $barlow-font-family;
     letter-spacing: 0.06em;
     opacity: 0.55;
@@ -202,7 +202,7 @@
   font: 500 $type-label $barlow-font-family;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--photobook-ink);
+  color: var(--ink);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); // over a photograph once it follows the reader
   white-space: nowrap;
   opacity: 0;
@@ -210,8 +210,8 @@
 
   > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: flex-end; gap: 0.5em; visibility: hidden; }
   > span.is-on { visibility: visible; }
-  i { width: 0.7rem; height: 2px; background: var(--film, var(--photobook-ink)); }
-  b { font-weight: 400; letter-spacing: 0.08em; color: var(--photobook-ink-2); font-variant-numeric: tabular-nums; }
+  i { width: 0.7rem; height: 2px; background: var(--film, var(--ink)); }
+  b { font-weight: 400; letter-spacing: 0.08em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 }
 

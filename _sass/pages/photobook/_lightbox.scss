@@ -209,7 +209,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   white-space: nowrap;
   font: 500 $type-small $barlow-font-family;
   letter-spacing: 0.2em;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 
   > span { flex: none; }
@@ -217,7 +217,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
 
   // The film chosen on the dial, when the lightbox holds only its frames.
   i { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; color: var(--film); text-transform: uppercase; }
-  i::before { content: "·"; margin: 0 0.6em; color: var(--photobook-ink-3); }
+  i::before { content: "·"; margin: 0 0.6em; color: var(--ink-3); }
 }
 
 .photobook-lightbox__tools {
@@ -256,7 +256,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 }
 
 .photobook-lightbox__caption h3 { flex: 0 1 auto; min-width: 8em; }
@@ -270,7 +270,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
   font: 400 $type-small $barlow-font-family;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 
   b { font-weight: 500; color: $lighter-gray; }
@@ -310,7 +310,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
       width: 4px;
       height: 14px;
       border-radius: 1px;
-      background: var(--tick, var(--photobook-ink-3));
+      background: var(--tick, var(--ink-3));
       transition: height $duration-base $cubic-bezier-smooth;
     }
 
@@ -365,7 +365,7 @@ html:has(.photobook-lightbox[open]) { overflow: hidden; overscroll-behavior: non
     transition: outline-color $duration-base $cubic-bezier-smooth;
   }
 
-  button:is(.is-on, :hover, .is-scrub) canvas { outline-color: var(--photobook-ink); }
+  button:is(.is-on, :hover, .is-scrub) canvas { outline-color: var(--ink); }
 }
 
 .photobook-lightbox__peek {

@@ -157,13 +157,3 @@
   letter-spacing: 0.015em;
 }
 
-// The inks, the hairline and the sun's gold: the book's, and a colour figure's in a post's column (pages/colour/),
-// where the book's pieces stand outside a book. The inks are the site's (_tokens.scss); these names
-// are their aliases until every use has moved to the plain ones.
-@mixin photobook-inks {
-  --photobook-ink: var(--ink);
-  --photobook-ink-2: var(--ink-2);
-  --photobook-ink-3: var(--ink-3);
-  --photobook-line: var(--line);
-  --photobook-gold: rgba(229, 207, 169, 0.85);
-}

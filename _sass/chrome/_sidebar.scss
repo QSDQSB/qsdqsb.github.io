@@ -129,6 +129,7 @@
   z-index: 10;
   .page__date {
     @include eyebrow;
+    color: var(--ink);
     margin-bottom: 0.7rem;
     font-variant-numeric: tabular-nums;
   }

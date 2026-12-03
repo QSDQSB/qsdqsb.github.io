@@ -131,7 +131,6 @@
 // A voyage in parts states the facts a voyage's cover carries (.photobook-facts, pages/photobook/),
 // at the hero's right beside its title; on a phone, beneath it.
 .page__hero-facts {
-  @include photobook-inks;
   flex: none;
   margin-left: auto;
   padding-left: 1.5rem;

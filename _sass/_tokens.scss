@@ -3,10 +3,6 @@
 /* ==========================================================================
    TOKENS — the site's inks, glass and curves, as custom properties on :root
    (decisions/0002, "The inks"; 0003, the layers).
-
-   Named for what they are, not for the page that first had them: they were the Photobook's and
-   lived only on .photobook. The Photobook's names (--photobook-ink and the rest, pages/photobook/)
-   are kept as aliases of these until their last use has moved over, then they go.
    ========================================================================== */
 
 :root {

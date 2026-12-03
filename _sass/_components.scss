@@ -23,7 +23,7 @@
   font: 500 list.slash($type-label, 1) $barlow-font-family;
   letter-spacing: $tracking-caps;
   text-transform: uppercase;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 // A page's title, as every hero page and every book sets it (_page.scss, the cover's).
@@ -164,15 +164,15 @@ html.motion-off .chevrons path { opacity: 0.7; animation: none; }
     padding-bottom: 0.3rem;
     // The Photobook's inks, or their values where a page has not set them (About): the hairline at
     // rest, lit from the left under the pointer.
-    @include link-line(var(--photobook-line, #{$darker-gray}));
+    @include link-line(var(--line));
     font: 500 $type-label $barlow-font-family;
     letter-spacing: $tracking-caps;
     text-transform: uppercase;
-    color: var(--photobook-ink-2, #{$light-gray});
+    color: var(--ink-2);
   }
 
   a:hover,
-  a:focus-visible { color: var(--photobook-ink, #{$lighter-gray}); }
+  a:focus-visible { color: var(--ink); }
 }
 
 // What the orange cat says (<qsd-cat say="…">, assets/js/qsd-cat.js): a comic bubble from above its
@@ -221,9 +221,9 @@ qsd-cat::part(say) {
   gap: 0.5rem;
   min-height: 40px; // the round tools' height, beside which it stands in the lightbox (and a finger's size)
   padding: 0.36rem 0.8rem 0.36rem 0.6rem;
-  border: 1px solid var(--photobook-glass-edge);
+  border: 1px solid var(--glass-edge);
   border-radius: $border-radius;
-  background: var(--photobook-glass);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   color: $primary-color;
@@ -408,10 +408,10 @@ qsd-cat::part(say) {
 
 // The glass both controls sit in, darkened behind so their marks keep contrast over a white sky.
 @mixin glass-bar {
-  background: var(--photobook-glass);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(140%) brightness(0.62);
   backdrop-filter: blur(18px) saturate(140%) brightness(0.62);
-  border: 1px solid var(--photobook-glass-edge);
+  border: 1px solid var(--glass-edge);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16), 0 5px 16px rgba(0, 0, 0, 0.12);
 }
 
@@ -517,7 +517,7 @@ qsd-cat::part(say) {
   .photobook-specs__settings {
     grid-row: 1 / span 2;
     padding-left: 1.6rem;
-    border-left: 1px dotted var(--photobook-line);
+    border-left: 1px dotted var(--line);
   }
 
   .photobook-specs__highlights { grid-column: 2; grid-template-columns: repeat(auto-fit, minmax(5.8rem, 1fr)); gap: 0.9rem 0.6rem; }

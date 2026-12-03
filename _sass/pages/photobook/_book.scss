@@ -117,7 +117,7 @@ html.is-reordering::view-transition-group(*) {
   min-height: 2.2rem;
   padding-top: 0.7rem;
   font: 400 $type-small $barlow-font-family;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 }
 
 .photobook-frame__place {
@@ -127,7 +127,7 @@ html.is-reordering::view-transition-group(*) {
   white-space: nowrap;
   font: 400 $type-text $barlow-font-family; // places in the UI face, like the city beneath them
   letter-spacing: 0.01em;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 .photobook-frame__specs {
@@ -140,7 +140,7 @@ html.is-reordering::view-transition-group(*) {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 
-  b { font-weight: 500; color: var(--photobook-ink-2); }
+  b { font-weight: 500; color: var(--ink-2); }
 }
 
 // The sun sits after the specs, in their type.
@@ -204,7 +204,7 @@ html.is-reordering::view-transition-group(*) {
   letter-spacing: $tracking-caption;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 
   i { width: 0.65rem; height: 2px; background: var(--film); }
 }

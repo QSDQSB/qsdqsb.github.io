@@ -141,7 +141,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   h2 {
     @include eyebrow;
     margin: 1.2rem 0 0.35rem 0.45rem;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
   }
 
   ol { margin: 0; padding: 0; list-style: none; }
@@ -165,7 +165,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   section:has(h2) {
     margin-bottom: 0.9rem;
 
-    ol { margin-left: 0.6rem; padding-left: 0.35rem; border-left: 1px solid var(--photobook-line); }
+    ol { margin-left: 0.6rem; padding-left: 0.35rem; border-left: 1px solid var(--line); }
   }
 
   i {
@@ -196,7 +196,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   padding: 0.32rem 0.45rem;
   border-radius: $border-radius;
   font: 400 list.slash($type-text, 1.25) $global-font-family;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
   text-decoration: none;
   background: none; // the name draws the line, not the row
   transition: color $duration-base $cubic-bezier-smooth;
@@ -205,12 +205,12 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 }
 
 .palette-voyages a:hover,
-.palette-voyages a:focus-visible { color: var(--photobook-ink); text-decoration: none; }
+.palette-voyages a:focus-visible { color: var(--ink); text-decoration: none; }
 .palette-voyages a:not([aria-current]):is(:hover, :focus-visible) span { @include link-line-drawn; }
 .palette-voyages a:focus-visible { @include brass-focus; outline-offset: -2px; } // inside: the list's scroll would clip it
 
 .palette-voyages a[aria-current] {
-  color: var(--photobook-ink);
+  color: var(--ink);
 
   span { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: rgba($intriguing-word-color, 0.7); text-underline-offset: 0.35em; }
 }
@@ -250,7 +250,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 .colour-kicker .palette-page__home:visited { position: relative; color: inherit; text-decoration: none; transition: color $duration-base $cubic-bezier-smooth; }
 
 .colour-kicker .palette-page__home:hover,
-.colour-kicker .palette-page__home:focus-visible { color: var(--photobook-ink); text-decoration: none; }
+.colour-kicker .palette-page__home:focus-visible { color: var(--ink); text-decoration: none; }
 
 .colour-kicker .palette-page__home:focus-visible { @include brass-focus; }
 .colour-kicker .palette-page__home::after { content: ""; position: absolute; inset: -0.9rem -0.4rem; }
@@ -268,7 +268,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   h2 {
     @include eyebrow;
     margin: 0 0.7rem 0.6rem;
-    color: var(--photobook-ink-3);
+    color: var(--ink-3);
   }
 
   ol {
@@ -295,13 +295,13 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
     align-items: center;
     padding: 0.6rem 0.7rem;
     border-radius: $border-radius;
-    color: var(--photobook-ink-2);
+    color: var(--ink-2);
     text-decoration: none;
     transition: background-color $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
   }
 
   a:hover,
-  a:focus-visible { color: var(--photobook-ink); background: rgba(255, 255, 255, 0.05); text-decoration: none; }
+  a:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.05); text-decoration: none; }
 
   a:focus-visible { @include brass-focus; }
 
@@ -318,7 +318,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   outline-offset: 3px;
   transition: outline-color $duration-base $cubic-bezier-smooth;
 
-  a:hover > & { outline-color: var(--photobook-ink-3); }
+  a:hover > & { outline-color: var(--ink-3); }
 
   canvas { display: block; width: 100%; height: auto; }
 }
@@ -369,8 +369,8 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   }
 
   // Under the pointer an ink ring; on the page, a brighter one; the keyboard's, the brass (parted from both).
-  a:hover { outline-color: var(--photobook-ink-3); }
-  a[aria-current] { outline-color: var(--photobook-ink); }
+  a:hover { outline-color: var(--ink-3); }
+  a[aria-current] { outline-color: var(--ink); }
   a:focus-visible { @include brass-focus; }
 
   // The other voyages step back, so the title and this voyage's own colours lead; each comes forward
@@ -398,7 +398,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   column-gap: 2rem;
   align-items: start;
   padding-bottom: clamp(1.6rem, 3.5vw, 2.2rem);
-  border-bottom: 1px dotted var(--photobook-line);
+  border-bottom: 1px dotted var(--line);
 
   .palette-blocks i { height: 2.5rem; }
 
@@ -455,7 +455,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   a:focus-visible { @include brass-focus; } // the white line alone is lost on a pale block
 
   .is-picked i { box-shadow: inset 0 0 0 2px #fff; }
-  .is-picked b { color: var(--photobook-ink); }
+  .is-picked b { color: var(--ink); }
 
   i {
     display: grid;
@@ -472,11 +472,11 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
     display: block;
     margin-top: 0.3rem;
     font: 400 $type-small $barlow-font-family;
-    color: var(--photobook-ink-2);
+    color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
 
-  .is-accent b::after { content: " · accent"; color: var(--photobook-ink-3); }
+  .is-accent b::after { content: " · accent"; color: var(--ink-3); }
 }
 
 // Every frame as a card, a print with its colour strip: the print, its colours as a strip tight under
@@ -557,10 +557,10 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   h3 {
     margin: 0.8rem 0 0;
     font: 500 $type-text $barlow-font-family;
-    color: var(--photobook-ink); // the site colours its h3
+    color: var(--ink); // the site colours its h3
   }
 
-  h3 small { @include eyebrow; margin-left: 0.5rem; color: var(--photobook-ink-3); white-space: nowrap; }
+  h3 small { @include eyebrow; margin-left: 0.5rem; color: var(--ink-3); white-space: nowrap; }
 }
 
 .palette-card__bar {
@@ -589,7 +589,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 .palette-card__place {
   @include eyebrow;
   margin: 0.8rem 0 0;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 
   + h3 { margin-top: 0.45rem; }
 
@@ -597,7 +597,7 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   a,
   a:visited { position: relative; color: inherit; text-decoration: none; transition: color $duration-base $cubic-bezier-smooth; }
   a:hover,
-  a:focus-visible { color: var(--photobook-ink); }
+  a:focus-visible { color: var(--ink); }
   a:focus-visible { @include brass-focus; }
   a::after { content: ""; position: absolute; inset: -0.8rem -0.3rem; }
 }

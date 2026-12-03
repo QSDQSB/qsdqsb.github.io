@@ -10,7 +10,7 @@
   margin: 0.9rem 0 0;
   max-width: 40rem;
   @include lede;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 // On a phone Ridgway's line is the size of a hero's line there (_page.scss, .page__lead).
@@ -27,18 +27,18 @@
 .colour-empty {
   margin: 3rem 0;
   font: italic 400 $type-prose $didot-family;
-  color: var(--photobook-ink-2);
+  color: var(--ink-2);
 }
 
 // A source, credited small beneath what it gave (Ridgway's colours, on their own page).
 .colour-source {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   font: 400 list.slash($type-small, 1.5) $barlow-font-family;
-  color: var(--photobook-ink-3);
+  color: var(--ink-3);
 
   a,
-  a:visited { color: inherit; @include link-line(var(--photobook-line, #{$darker-gray})); }
-  a:hover { color: var(--photobook-ink); }
+  a:visited { color: inherit; @include link-line(var(--line)); }
+  a:hover { color: var(--ink); }
 }
 
 /* ── the way on ─────────────────────────────────────────────────────── */
