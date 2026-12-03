@@ -215,11 +215,11 @@ body.has-overlay-hero {
    the measure naturally get the full width.
    ========================================================================== */
 
-$post-measure: 50rem; // about 44 CJK glyphs a line at the post's body size
+$-post-measure: 50rem; // about 44 CJK glyphs a line at the post's body size
 
 body.collection--posts .page__inner-wrap .page__content {
   float: none;
-  max-width: $post-measure;
+  max-width: $-post-measure;
   margin-left: auto;
   margin-right: auto;
 }
@@ -308,18 +308,18 @@ body.collection--posts .page__content h2 {
     // when the window is (the shell shrinks it, and the text takes what there is, as before).
     #main > .page,
     #main > .page-no-right-sidebar {
-      flex: 0 1 calc(#{$post-measure} + 4rem + var(--post-rail));
+      flex: 0 1 calc(#{$-post-measure} + 4rem + var(--post-rail));
       padding-right: var(--post-rail);
     }
 
     #main.no-left-sidebar > .page,
     #main.no-left-sidebar > .page-no-right-sidebar {
-      flex-basis: calc(#{$post-measure} + 4rem + 2 * var(--post-rail));
+      flex-basis: calc(#{$-post-measure} + 4rem + 2 * var(--post-rail));
       padding-left: var(--post-rail);
     }
 
     // The hero's words on the text's own left edge.
-    .page__hero--overlay .wrapper { max-width: calc(#{$post-measure} + 4.8rem); }
+    .page__hero--overlay .wrapper { max-width: calc(#{$-post-measure} + 4.8rem); }
   }
 }
 
@@ -907,7 +907,7 @@ html.is-resizing {
   width: 100%;
   border-radius: 1em;
   padding: 1em 1.5em;
-  background-color: $center-wrapper-background-color;
+  background-color: #24242424;
   overflow: hidden;
   p, li {
     text-indent: 2em;
@@ -975,7 +975,7 @@ body.collection--posts .page__ending {
   @include responsive-up(desktop) { padding: 0 2em; }
 
   > * {
-    max-width: $post-measure;
+    max-width: $-post-measure;
     margin-left: auto;
     margin-right: auto;
   }

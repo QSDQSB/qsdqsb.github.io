@@ -1,5 +1,22 @@
 @use "design" as *;
 
+// Motion tokens list their animatable properties explicitly — never `all`.
+// `all` makes font-size/box geometry animatable, and Safari re-resolves styles
+// after first paint (page zoom / text proportion, root font-size step, vw
+// settling), so armed geometry transitions play out as visible size ramps on
+// load.
+// The seven properties below are the union every consumer's interactive states
+// actually change; intended geometry animations (card aspect-ratio, navicon
+// morph, underline sweep) are declared per-selector instead.
+$-global-transition:
+  color 0.3s ease-in-out,
+  background-color 0.3s ease-in-out,
+  border-color 0.3s ease-in-out,
+  box-shadow 0.3s ease-in-out,
+  opacity 0.3s ease-in-out,
+  transform 0.3s ease-in-out,
+  scale 0.3s ease-in-out;
+
 /* ==========================================================================
    BASE ELEMENTS
    ========================================================================== */
@@ -268,8 +285,8 @@ figure {
   img {
     width: 100%;
     border-radius: $radius-picture;
-    -webkit-transition: $global-transition;
-    transition: $global-transition;
+    -webkit-transition: $-global-transition;
+    transition: $-global-transition;
   }
   
   > a {
@@ -316,8 +333,8 @@ figcaption {
     color: inherit;
     text-decoration: none;
     border-bottom: 1px solid $light-gray;
-    -webkit-transition: $global-transition;
-    transition: $global-transition;
+    -webkit-transition: $-global-transition;
+    transition: $-global-transition;
 
     &:hover {
       color: var(--ink);
@@ -379,7 +396,7 @@ nav {
    ========================================================================== */
 
 b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+  -webkit-transition: $-global-transition;
+  transition: $-global-transition;
 }
 

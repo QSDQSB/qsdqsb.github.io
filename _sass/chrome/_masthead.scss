@@ -1,5 +1,10 @@
 @use "design" as *;
 
+$-nav-brand-gap-expanded: 0.78rem;
+$-nav-brand-text-max-width: 26rem;
+$-nav-content-delay: 0.24s;
+$-nav-auto-fade-duration: 0.25s;
+
 /* ==========================================================================
    MASTHEAD
    ========================================================================== */
@@ -60,8 +65,8 @@
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition:
-      opacity $nav-auto-fade-duration $nav-shell-ease,
-      transform $nav-auto-fade-duration $nav-shell-ease;
+      opacity $-nav-auto-fade-duration $nav-shell-ease,
+      transform $-nav-auto-fade-duration $nav-shell-ease;
 
     .site-nav {
       margin-left: 0;
@@ -123,19 +128,19 @@
     .greedy-nav > .greedy-nav__toggle {
       opacity: 1;
       pointer-events: auto;
-      transition-delay: $nav-content-delay;
+      transition-delay: $-nav-content-delay;
     }
 
     .masthead__brand-group {
-      gap: $nav-brand-gap-expanded;
-      transition-delay: $nav-content-delay;
+      gap: $-nav-brand-gap-expanded;
+      transition-delay: $-nav-content-delay;
     }
 
     .masthead__brand-name {
-      max-width: $nav-brand-text-max-width;
+      max-width: $-nav-brand-text-max-width;
       opacity: 1;
       pointer-events: auto;
-      transition-delay: $nav-content-delay;
+      transition-delay: $-nav-content-delay;
     }
   }
 
@@ -242,7 +247,7 @@ html.is-resizing {
 .masthead__brand-group {
   display: inline-flex;
   align-items: center;
-  gap: $nav-brand-gap-expanded;
+  gap: $-nav-brand-gap-expanded;
   min-width: 0;
   // Sass arithmetic, not CSS calc(): Ruby Sass emits calc($var…) literally,
   // the browser drops the invalid declaration, and transition-property falls
@@ -308,7 +313,7 @@ html.is-resizing {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  max-width: $nav-brand-text-max-width;
+  max-width: $-nav-brand-text-max-width;
   overflow: hidden;
   color: $primary-color;
   line-height: 1;

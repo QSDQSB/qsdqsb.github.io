@@ -1,6 +1,9 @@
 @use "sass:color";
 @use "design" as *;
 
+$-nav-overflow-icon-width: 18px;
+$-nav-overflow-icon-height: 1.5px;
+
 /* ==========================================================================
    NAVIGATION
    ========================================================================== */
@@ -233,13 +236,13 @@
 
     // Three hairlines, as every icon is.
     .navicon {
-      width: $nav-overflow-icon-width;
-      height: $nav-overflow-icon-height;
+      width: $-nav-overflow-icon-width;
+      height: $-nav-overflow-icon-height;
 
       &:before,
       &:after {
-        width: $nav-overflow-icon-width;
-        height: $nav-overflow-icon-height;
+        width: $-nav-overflow-icon-width;
+        height: $-nav-overflow-icon-height;
       }
 
       &:before { top: -6px; }
@@ -251,7 +254,7 @@
       &:after {
         top: 0;
         bottom: auto;
-        width: $nav-overflow-icon-width;
+        width: $-nav-overflow-icon-width;
       }
     }
 

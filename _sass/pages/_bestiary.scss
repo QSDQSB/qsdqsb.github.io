@@ -405,20 +405,20 @@ body.fable-page .page__hero--overlay .page__hero-media { mix-blend-mode: multipl
 // The plate's ink thins out toward the hero's foot along a smoothstep: a long, even fade with nothing to read
 // as a line. On the door from a third of its height, so its name and list sit on the map; on a fable from
 // past half, so the creature low in its plate still reads.
-$plate-fade: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 35.0%, rgba(0, 0, 0, 0.972) 41.5%, rgba(0, 0, 0, 0.896) 48.0%, rgba(0, 0, 0, 0.784) 54.5%, rgba(0, 0, 0, 0.648) 61.0%, rgba(0, 0, 0, 0.5) 67.5%, rgba(0, 0, 0, 0.352) 74.0%, rgba(0, 0, 0, 0.216) 80.5%, rgba(0, 0, 0, 0.104) 87.0%, rgba(0, 0, 0, 0.028) 93.5%, rgba(0, 0, 0, 0.0) 100.0%);
-$plate-fade-fable: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 55.0%, rgba(0, 0, 0, 0.972) 59.5%, rgba(0, 0, 0, 0.896) 64.0%, rgba(0, 0, 0, 0.784) 68.5%, rgba(0, 0, 0, 0.648) 73.0%, rgba(0, 0, 0, 0.5) 77.5%, rgba(0, 0, 0, 0.352) 82.0%, rgba(0, 0, 0, 0.216) 86.5%, rgba(0, 0, 0, 0.104) 91.0%, rgba(0, 0, 0, 0.028) 95.5%, rgba(0, 0, 0, 0.0) 100.0%);
+$-plate-fade: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 35.0%, rgba(0, 0, 0, 0.972) 41.5%, rgba(0, 0, 0, 0.896) 48.0%, rgba(0, 0, 0, 0.784) 54.5%, rgba(0, 0, 0, 0.648) 61.0%, rgba(0, 0, 0, 0.5) 67.5%, rgba(0, 0, 0, 0.352) 74.0%, rgba(0, 0, 0, 0.216) 80.5%, rgba(0, 0, 0, 0.104) 87.0%, rgba(0, 0, 0, 0.028) 93.5%, rgba(0, 0, 0, 0.0) 100.0%);
+$-plate-fade-fable: linear-gradient(180deg, rgba(0, 0, 0, 1.0) 55.0%, rgba(0, 0, 0, 0.972) 59.5%, rgba(0, 0, 0, 0.896) 64.0%, rgba(0, 0, 0, 0.784) 68.5%, rgba(0, 0, 0, 0.648) 73.0%, rgba(0, 0, 0, 0.5) 77.5%, rgba(0, 0, 0, 0.352) 82.0%, rgba(0, 0, 0, 0.216) 86.5%, rgba(0, 0, 0, 0.104) 91.0%, rgba(0, 0, 0, 0.028) 95.5%, rgba(0, 0, 0, 0.0) 100.0%);
 
 body.fable-page .page__hero--overlay .page__hero-media {
-  -webkit-mask-image: $plate-fade-fable;
-          mask-image: $plate-fade-fable;
+  -webkit-mask-image: $-plate-fade-fable;
+          mask-image: $-plate-fade-fable;
 }
 
 // On the door the plate also lets its ink down softly round the name and line, a broad falloff with no
 // edge, so the line holds 4.5:1 over the plate's darkest tones.
 body.bestiary-door .page__hero--overlay .page__hero-media { // over the rule above, at its own weight
   $under-words: radial-gradient(ellipse 52% 48% at 22% 78%, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.83) 30%, rgba(0, 0, 0, 0.9) 60%, rgba(0, 0, 0, 0.97) 85%, #000);
-  -webkit-mask-image: $plate-fade, $under-words;
-          mask-image: $plate-fade, $under-words;
+  -webkit-mask-image: $-plate-fade, $under-words;
+          mask-image: $-plate-fade, $under-words;
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }

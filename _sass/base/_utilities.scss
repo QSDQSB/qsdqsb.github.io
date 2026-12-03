@@ -1,6 +1,9 @@
 @use "sass:color";
 @use "design" as *;
 
+$-navicon-width: 1.5rem;
+$-navicon-height: 0.25rem;
+
 /* ==========================================================================
    UTILITY CLASSES
    ========================================================================== */
@@ -192,8 +195,8 @@ body:hover .visually-hidden button {
 
 .navicon {
   position: relative;
-  width: $navicon-width;
-  height: $navicon-height;
+  width: $-navicon-width;
+  height: $-navicon-height;
   background: currentColor;
   margin: auto;
   // hamburger→X morph: transform + bar positions; unqualified shorthand meant `all`
@@ -207,8 +210,8 @@ body:hover .visually-hidden button {
     content: "";
     position: absolute;
     left: 0;
-    width: $navicon-width;
-    height: $navicon-height;
+    width: $-navicon-width;
+    height: $-navicon-height;
     background: currentColor;
     -webkit-transition: transform 0.28s $cubic-bezier-smooth, background-color 0.28s $cubic-bezier-smooth,
                 top 0.28s $cubic-bezier-smooth, bottom 0.28s $cubic-bezier-smooth;
@@ -217,11 +220,11 @@ body:hover .visually-hidden button {
   }
 
   &:before {
-    top: (-2 * $navicon-height);
+    top: (-2 * $-navicon-height);
   }
 
   &:after {
-    bottom: (-2 * $navicon-height);
+    bottom: (-2 * $-navicon-height);
   }
 }
 
@@ -235,7 +238,7 @@ body:hover .visually-hidden button {
         -ms-transform-origin: 50% 50%;
             transform-origin: 50% 50%;
     top: 0;
-    width: $navicon-width;
+    width: $-navicon-width;
   }
 
   /* rotate the lines to form the x shape*/

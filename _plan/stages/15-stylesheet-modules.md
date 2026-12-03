@@ -118,7 +118,10 @@ should change no byte is never mixed with one that changes the text.
       Guards table (the main session's edit). Waits on M03 and M06, so it reports nothing on its first day.
       **Done when** the self-test passes, the tree passes, and the fast gate runs it. Tooling: held for a
       session the owner opens.
-- [ ] M08 · Private members. `check-single-use-variables.py` lists five today: the two used nowhere
+- [x] M08 · Done 2026-12-03: two unused variables deleted, two used once inlined, nine of `_variables.scss`'s
+      that one file alone uses moved to its head as `$-name` (`$sans-serif` stays: its shortcut note gives it to
+      Home's batch), and the eight values partials kept for themselves made `$-name`; the single-use check is
+      clean (82 checked) and the hash is the same. As first written: Private members. `check-single-use-variables.py` lists five today: the two used nowhere
       (`$info-color`, `$link-color-hover`) deleted, the three used once inlined at their use (pure
       inlining, traced across all of `_sass/**` first). Then each top-level variable a partial defines and
       only that partial uses becomes `$-name`, and each entry of `_variables.scss` that one file alone uses,

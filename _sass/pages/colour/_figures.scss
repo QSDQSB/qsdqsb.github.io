@@ -71,7 +71,7 @@
 
 .ridgway-swatch.is-unnamed b { color: var(--photobook-ink-3); }
 
-$plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page's ground
+$-plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page's ground
 
 // A plate: a piece of a colour page set in a post, as a card on a card's short shadow and as wide as
 // the column, so its edge says where the page's own design begins and ends. Its head names the page
@@ -84,7 +84,7 @@ $plate-ground: color.mix(#fff, $background-color, 3%); // a hair above the page'
   overflow: hidden;
   padding: 1.3rem var(--photobook-gutter) 1.4rem;
   border-radius: $radius-large;
-  background: $plate-ground;
+  background: $-plate-ground;
   box-shadow: $shadow-rest;
 }
 
@@ -175,7 +175,7 @@ html.motion-off .colour-plate__hint--hover { display: none; }
   .reverie__dye { min-height: 14rem; padding-top: 2rem; padding-bottom: 2.4rem; }
   // On its page the dye's foot dissolves into the room (head-dissolve); in a card it melts into the
   // card's ground instead, and the words stand clear above it.
-  .reverie__dye::before { box-shadow: inset 0 -3.6rem 2.4rem -1.4rem $plate-ground; }
+  .reverie__dye::before { box-shadow: inset 0 -3.6rem 2.4rem -1.4rem $-plate-ground; }
   .reverie__dye .reverie__hex { font-size: clamp(2.4rem, 5.2vw, 4rem); }
   .reverie__count { margin: 1.5rem 0 1.1rem; }
 

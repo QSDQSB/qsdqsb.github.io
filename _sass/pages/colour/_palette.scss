@@ -2,9 +2,9 @@
 
 /* ── QSD's Palette ──────────────────────────────────────────────────── */
 // The list of voyages beside the page, and the gap after it: the page's row and its head's share them.
-$palette-rail: 13.5rem;
-$palette-rail-folded: 2.5rem;
-$palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
+$-palette-rail: 13.5rem;
+$-palette-rail-folded: 2.5rem;
+$-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
 
 // The head: a hero made of the dye (_components.scss .page__hero-media--dye), laid out as every
 // overlay hero is (_page.scss), its kicker over the title. Above the page's own layer, so the room's
@@ -22,13 +22,13 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
       max-width: 96rem;
       margin-inline: auto;
       padding-inline: var(--photobook-gutter);
-      @include room-head-column($palette-rail, $palette-rail-gap);
+      @include room-head-column($-palette-rail, $-palette-rail-gap);
     }
   }
 }
 
 .palette-hero:has(~ .palette-page.is-folded) .wrapper {
-  @include responsive-up($responsive-left-rail-breakpoint) { grid-template-columns: $palette-rail-folded minmax(0, 1fr); }
+  @include responsive-up($responsive-left-rail-breakpoint) { grid-template-columns: $-palette-rail-folded minmax(0, 1fr); }
 }
 
 // The title takes the focus by script when a voyage replaces what the reader was in: no ring.
@@ -44,12 +44,12 @@ $palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
   // Where the site's other pages take a left rail, this one takes its list of voyages beside it.
   @include responsive-up($responsive-left-rail-breakpoint) {
     display: grid;
-    grid-template-columns: $palette-rail minmax(0, 1fr);
-    column-gap: $palette-rail-gap;
+    grid-template-columns: $-palette-rail minmax(0, 1fr);
+    column-gap: $-palette-rail-gap;
     max-width: 96rem;
 
     // Folded away: the column is a slim strip, only its button left to bring it back.
-    &.is-folded { grid-template-columns: $palette-rail-folded minmax(0, 1fr); }
+    &.is-folded { grid-template-columns: $-palette-rail-folded minmax(0, 1fr); }
   }
 }
 
