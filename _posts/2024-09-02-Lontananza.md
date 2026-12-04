@@ -19,13 +19,9 @@ header:
 <br>
 ## `1.` fiskevær
 然而只是美。只是一味的美。在大海里，可遇不可求的飞鱼守在那儿，像古老而亲切的注视。
-<div style="padding: 5px;justify-content: center; display: flex;">
-  <div class="card" style="width: 30%; aspect-ratio: 0.7; align-items:center; background-image: url('/images/prague_morning_paint.jpg');">
-    <div>
-    <p style="padding: 1em; font-family: 'Noto Serif SC', serif; letter-spacing: 2px; pointer-events: none;">临海的渔村<br>鱼和回忆分开售卖<br>鱼十元一条<br>回忆五分钱一篓</p>
-    </div>
-
-  </div>
+<div class="picture-words" style="--img-max: 30%">
+  <img src="/images/prague_morning_paint.jpg" alt="" loading="lazy">
+  <p>临海的渔村<br>鱼和回忆分开售卖<br>鱼十元一条<br>回忆五分钱一篓</p>
 </div>
 <br>
 
@@ -70,13 +66,9 @@ Abriele D'Annunzio, an Italian poet and writer, often used <code>Lontananza</cod
 <br>
 </div>
 
-<div style="padding: 5px;justify-content: center; display: flex;">
-  <div class="card" style="width: 70%; aspect-ratio:auto; align-items:center; background-image: url('/images/jfk_afterglow_4v1.jpg');">
-    <div>
-    <p style="padding: 1em; font-family: 'Noto Serif SC', serif; font-size: 1em; letter-spacing: 2px;">我们只是散落在命运周围。</p>
-    </div>
-
-  </div>
+<div class="picture-words" style="--img-max: 70%">
+  <img src="/images/jfk_afterglow_4v1.jpg" alt="" loading="lazy">
+  <p>我们只是散落在命运周围。</p>
 </div>
 
 <br>

@@ -1,6 +1,8 @@
 @use "sass:string";
 @use "design" as *;
 
+$-picture-shadow: 0 4px 4px rgba(0, 0, 0, .35), 0 1px 6px rgba(0, 0, 0, .20); // a picture in the text, and words over one
+
 /* ==========================================================================
    SINGLE PAGE/POST
    ========================================================================== */
@@ -79,9 +81,32 @@
     align-self: center;
     // A picture in the text keeps still under the pointer: only a card lifts.
     border-radius: $radius-picture;
-    box-shadow: 0 4px 4px rgba(0, 0, 0, .35),
-        0 1px 6px rgba(0, 0, 0, .20);
+    box-shadow: $-picture-shadow;
   }
+}
+
+// Words over a picture in the text: a verse on a painting, an epigraph on a photograph. A picture
+// first, as .article-image's (its corner, its shadow, still under the pointer); its width the
+// author's --img-max (80% by default), never narrower than four short lines of verse need, so a
+// phone does not stack them a character a line (the owner, 2026-12-04). The words stand over it on
+// a light shade, and where they need more room than the picture has, the box grows and the picture
+// fills it, cut to cover.
+.picture-words {
+  display: grid;
+  width: string.unquote("min(max(var(--img-max, 80%), 15rem), 100%)");
+  margin: 1.5em auto;
+  border-radius: $radius-picture;
+  box-shadow: $-picture-shadow;
+  overflow: hidden;
+  > img, > p { grid-area: 1 / 1; }
+  // Stretched both ways, so it fills the box however tall the words make it.
+  > img { place-self: stretch; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+}
+.page__content .picture-words > p { // one class over a post's paragraph (.page__content p), whose layer loads later
+  margin: 0;
+  padding: 1.25em 10%; // the picture's share, not the screen's: a percentage here is of the box's width
+  background: rgba(12, 12, 12, 0.32);
+  color: $primary-color;
 }
 
 body {
