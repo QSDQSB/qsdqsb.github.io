@@ -190,21 +190,24 @@ class Draw {
       }
     }
     const join = (ts) => ts.reduce((a, [t, sp], i) => `${a}${i && sp ? ' ' : ''}${t}`, '');
-    const wrap = (lim) => toks.reduce((ls, tk) => {
+    const wrap = (lim, ts = toks) => ts.reduce((ls, tk) => {
       const cur = ls[ls.length - 1];
       if (cur && this.w(join([...cur, tk])) <= lim) cur.push(tk); else ls.push([tk]);
       return ls;
     }, []);
+    // The narrowest width that keeps the lines of ts to their number at w.
+    const balance = (ts) => {
+      const n = wrap(w, ts).length; let lo = w / n, hi = w;
+      for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid, ts).length > n) lo = mid; else hi = mid; }
+      return wrap(hi, ts).map(join);
+    };
     let out = wrap(w);
     if (out.length > most) {
-      // The rest of the text on the last line, its broken words whole again, cut to fit.
+      // The lines before the last balanced among themselves; the rest of the text on the last line,
+      // its broken words whole again, cut to fit.
       const tail = out.slice(most - 1).flat().map(([t, sp, soft], i, a) => [soft && i < a.length - 1 ? t.slice(0, -1) : t, i && sp]);
-      out = [...out.slice(0, most - 1).map(join), this.fitWords(join(tail), w)];
-    } else {
-      const n = out.length; let lo = w / n, hi = w;
-      for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; }
-      out = wrap(hi).map(join);
-    }
+      out = [...(most > 1 ? balance(out.slice(0, most - 1).flat()) : []), this.fitWords(join(tail), w)];
+    } else out = balance(toks);
     out = out.map((l) => this.fit(l, w)); out.broke = broke;
     return out;
   }
@@ -275,8 +278,9 @@ function capCols(colW, room) {
   const cap = left / n;
   return colW.map((v) => Math.min(v, cap));
 }
-function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18, spread = true } = {}, dry) {
+function figs(d, p, glyphs, x, y, w, { cols = 3, num: big = 40, gap = 0, rowGap = 18, spread = true } = {}, dry) {
   const C = d.C, cs = cells(p), LBL = `500 14px ${BAR}`, LH = 18;
+  let num = big;
   for (const c of cs) c.ls = [c.l.toUpperCase()];
   const valW = (c) => {
     let vw = (c.f ? d.f(`italic 400 ${num}px ${DIDOT}`).w('ƒ') + num * 0.05 : 0) + d.f(`400 ${num}px ${DIDOT}`).w(c.v);
@@ -291,10 +295,14 @@ function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18,
     colW = [...Array(cols)].map((_, k) => Math.max(0, ...cs.filter((_, i) => i % cols === k).map(cellW)));
     free = w - colW.reduce((a, b) => a + b, 0);
   };
+  // The numerals set smaller, never under three quarters of their size, while they alone ask more
+  // than the width (an ISO of six figures beside a long shutter); a label gives way before them.
+  const least = (spread ? 24 : gap) * (cols - 1);
+  const valCols = () => [...Array(cols)].reduce((a, _, k) => a + Math.max(0, ...cs.filter((_, i) => i % cols === k).map(valW)), 0);
+  while (num > big * 0.75 && valCols() + least > w) num -= 1;
   measure();
   // Labels that leave the columns touching (PARTLY CLOUDY beside AFTERNOON LIGHT) take two lines,
   // the widest first, as the site's specs panel lets them.
-  const least = (spread ? 24 : gap) * (cols - 1);
   while (free < least) {
     const c = cs.filter((q) => q.ls.length === 1 && /\s/.test(q.ls[0]) && lblW(q) >= valW(q)).sort((q, r) => lblW(r) - lblW(q))[0];
     if (!c) break;
