@@ -4,7 +4,7 @@ import { must } from './_lib.mjs';
 // scrolls inside a panel): on a short laptop, with the longest word the board can draw, nothing scrolls
 // inside the panel and the way on stands below the board's last card, never over it. And a reader who
 // asked for reduced motion sees the monogram alone on the hero, with no square of grain behind it.
-export default { id: 'home-board', name: 'On a short laptop Recent updates grows to hold its board, the way on below it, card 4’s words at its foot, the colophon’s mark back at the top; the still monogram stands on no square', async run({ page, go }) {
+export default { id: 'home-board', name: 'On a short laptop Recent updates grows to hold its board, the way on below it, card 4 as tall as the word beside it, its words at its foot, the colophon’s mark back at the top; the still monogram stands on no square', async run({ page, go }) {
   const size = page.viewportSize();
   for (const [width, height] of [[1280, 720], [1366, 768], [1024, 768], [390, 844]]) {
     await page.setViewportSize({ width, height });
@@ -26,11 +26,15 @@ export default { id: 'home-board', name: 'On a short laptop Recent updates grows
       const foot = Math.round(box.bottom - words.bottom - parseFloat(fs.paddingBottom));
       // …and whole: on a short laptop they do not rise past its top inset, out of the card.
       const head = Math.round(words.top - box.top - parseFloat(fs.paddingTop));
-      return { inner: body.scrollHeight - body.clientHeight, scrolls: getComputedStyle(body).overflowY, gap: Math.round(hint.top - lowest), foot, head };
+      // …and as tall as the word beside it, which the long word has made the row's tallest (the owner, 2026-12-04).
+      const word = panel.querySelector('.wn-card--word').getBoundingClientRect();
+      const side = getComputedStyle(panel.querySelector('.wn-grid')).gridTemplateColumns.split(' ').length > 1;
+      return { inner: body.scrollHeight - body.clientHeight, scrolls: getComputedStyle(body).overflowY, gap: Math.round(hint.top - lowest), foot, head, short: side ? Math.round(word.height - box.height) : 0 };
     });
     must(m.scrolls === 'visible' || m.inner <= 1, `at ${width}×${height} the board scrolls ${m.inner} px inside its panel`);
     must(m.gap >= 0, `at ${width}×${height} the way on stands ${-m.gap} px over the board's last card`);
     must(Math.abs(m.foot) <= 2, `at ${width}×${height} card 4's words end ${m.foot} px off its foot, not at it`);
+    must(Math.abs(m.short) <= 1, `at ${width}×${height} card 4 stands ${m.short} px shorter than the word beside it`);
     must(m.head >= -1, `at ${width}×${height} card 4's words rise ${-m.head} px past its top inset, out of the card`);
   }
   // Where it fits, card 4 keeps the line under its title: an ordinary laptop's board, and a wide one.

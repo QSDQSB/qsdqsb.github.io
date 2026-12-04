@@ -69,6 +69,10 @@
   grid-column: 1 / 8;
   grid-row: 3;
   aspect-ratio: 5 / 2;
+  // As tall as its row: a long word makes the word card taller, and this card grows with it rather
+  // than stand short beside it (the owner, 2026-12-04). A shape's tile sits at the top of its row
+  // unless told to stretch, and stretched one way only it would widen past its columns: so both.
+  place-self: stretch;
   padding: clamp(wn(1.4rem), 3vw, wn(2rem)) clamp(wn(1.6rem), 3.4vw, wn(2.4rem));
   container-type: inline-size;
   .wn-body { max-width: 70%; }
