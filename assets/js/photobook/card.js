@@ -79,7 +79,7 @@ export async function frameCard(p, { crumbs = [] } = {}) {
     column(d, p, crumbs, glyphs, seal, PW);
   }
   const blob = await new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('card'))), 'image/jpeg', 0.92));
-  const name = `QSD-${(crumbs[crumbs.length - 1] || 'frame').replace(/[^\w-]+/g, '-')}-${p.frame || p.slug}.jpg`;
+  const name = `QSD-${(crumbs[crumbs.length - 1] || 'frame').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\w-]+/g, '-')}-${p.frame || p.slug}.jpg`;
   return new File([blob], name, { type: 'image/jpeg' });
 }
 
@@ -274,17 +274,24 @@ const paletteMin = (p, min = 84) => (p.signature?.length || 0) * (min + 3) - 3;
 
 // The path, led by the address: QSDQSB.COM / VOYAGE / RIGI / DSCF5789. Split: the address on its own
 // line over the rest (a portrait's column is too narrow for one line).
-function path(d, p, crumbs, x, y, { split = false, dry = false } = {}) {
+function path(d, p, crumbs, x, y, { split = false, dry = false, max = Infinity } = {}) {
   const C = d.C, segs = [...crumbs.map((c) => [c, C.ink3]), [p.frame || '', C.ink2]];
-  const sep = (cx, base) => { d.f(`500 15px ${BAR}`, 0, C.gt); const s = d.size * 0.55; if (!dry) d.t('/', cx + s, base); return s * 2 + d.w('/'); };
-  d.f(`500 15px ${BAR}`, 0.18, C.brassLit); let cx = x, base = y + 12;
+  const sepW = () => { d.f(`500 15px ${BAR}`, 0, C.gt); return d.size * 1.1 + d.w('/'); };
+  const sep = (cx, base) => { const w = sepW(); if (!dry) d.t('/', cx + d.size * 0.55, base); return w; };
+  const segW = (s) => d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18).w(s.toUpperCase());
+  d.f(`500 15px ${BAR}`, 0.18, C.brassLit); let cx = x, base = y + 12, w = 0;
   cx += dry ? d.w(HOME.toUpperCase()) : d.t(HOME.toUpperCase(), cx, base);
-  if (split) { cx = x; base += 26; } else cx += sep(cx, base) - 0;
+  if (split) { w = cx - x; cx = x; base += 26; } else cx += sep(cx, base);
+  let lines = split ? 2 : 1;
   segs.forEach(([s, col], i) => {
-    if (i) cx += sep(cx, base);
-    d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18, col); cx += (dry ? d.w(s.toUpperCase()) : d.t(s.toUpperCase(), cx, base)) + (split ? 0 : 0);
+    if (i) {
+      // Too long for the column: the trail breaks after a separator, never inside a name.
+      if (cx + sepW() + segW(s) > x + max) { if (!dry) sep(cx, base); w = Math.max(w, cx - x); cx = x; base += 22; lines++; }
+      else cx += sep(cx, base);
+    }
+    d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18, col); cx += dry ? d.w(s.toUpperCase()) : d.t(s.toUpperCase(), cx, base);
   });
-  return { h: split ? 15 + 26 : 15, w: cx - x };
+  return { h: 15 + (split ? 26 : 0) + (lines - (split ? 2 : 1)) * 22, w: Math.max(w, cx - x) };
 }
 
 // The signature: the hexagon mark in brass and SHOT BY QSD, as the site's ending sets them.
@@ -352,7 +359,7 @@ function column(d, p, crumbs, glyphs, mark, PW) {
     head(d, p, X, 0, IW, { place, lh: 1.08 }, true),
     figs(d, p, glyphs, X, 0, IW, { cols: 2, num: 46, gap: 56, rowGap: 22, spread: false }, true),
     film(d, p, X, 0, IW, { cols: 3 }, true),
-    (p.signature?.length ? 6 + 8 + 14 + 24 + 22 : 0) + 34 + 22 + 15 + 26,
+    (p.signature?.length ? 6 + 8 + 14 + 24 + 22 : 0) + 34 + 22 + path(d, p, crumbs, X, 0, { split: true, dry: true, max: IW }).h,
   ];
   // A long place name sets itself smaller before the column runs out of room.
   for (; place >= 28; place -= 2) { hs = measure(); if (hs.reduce((a, b) => a + b, 0) + 2 * RULE <= BOT - TOP) break; }
@@ -365,7 +372,7 @@ function column(d, p, crumbs, glyphs, mark, PW) {
   film(d, p, X, y, IW, { cols: 3 }); y += hs[2] + gap;
   if (p.signature?.length) { palette(d, p, X, y, IW, { min: 62, code: 14, track: 0.06 }); y += 28 + 24; d.dots(X, y, X + IW, y); y += 22; }
   sign(d, mark, X, y); y += 34 + 22;
-  path(d, p, crumbs, X, y, { split: true });
+  path(d, p, crumbs, X, y, { split: true, max: IW });
 }
 
 // The mark in one ink, as the colophon masks it: its shape, filled with the colour.

@@ -195,7 +195,8 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     }, instant ? 0 : HOLD);
     // The card is drawn once the frame has been looked at for a moment, never while frames pass.
     clearTimeout(cardT);
-    if (crumbs && !p.paint) cardT = setTimeout(() => { if (mine === turn && !timer) cardOf(p); }, CARD_AFTER);
+    // Drawn ahead only where a share sheet needs the tap still fresh; a download can wait for the tap.
+    if (crumbs && !p.paint && navigator.share && !cardless.has(p.slug)) cardT = setTimeout(() => { if (mine === turn && !timer) cardOf(p); }, CARD_AFTER);
     im.style.setProperty('--d', String(dir));
     mat.style.setProperty('--xf', still() ? '0s' : slow ? '1.6s' : '.55s');
     mat.appendChild(im);
@@ -421,33 +422,41 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
   function stop() { lb.classList.remove('is-playing'); pressed('play', false); playGlyph.setAttribute('d', 'M8 5.5v13l10.5-6.5z'); clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; progress.style.width = '0'; }
 
   // A frame's card, drawn once and kept for the last few frames looked at; `ready` holds those done,
-  // so a tap on one shares at once, inside the tap.
-  let cardT = 0;
-  const cards = new Map(), ready = new Map();
+  // so a tap on one shares at once, inside the tap. A frame whose card could not be drawn (the
+  // photograph would not lend its pixels) is remembered, and shares its address alone, at once.
+  let cardT = 0, sharing = false;
+  const cards = new Map(), ready = new Map(), cardless = new Set();
   function cardOf(p) {
-    if (!cards.has(p.slug)) {
-      const job = import('./card.js').then((m) => m.frameCard(p, { crumbs }));
-      job.then((f) => ready.set(p.slug, f), () => cards.delete(p.slug));
-      cards.set(p.slug, job);
-      for (const k of [...cards.keys()].slice(0, -4)) { cards.delete(k); ready.delete(k); }
-    }
-    return cards.get(p.slug);
+    let job = cards.get(p.slug);
+    if (job) { cards.delete(p.slug); cards.set(p.slug, job); return job; }   // looked at again: kept longest
+    job = import('./card.js').then((m) => m.frameCard(p, { crumbs }));
+    job.then((f) => { if (cards.get(p.slug) === job) ready.set(p.slug, f); }, () => { cards.delete(p.slug); cardless.add(p.slug); });
+    cards.set(p.slug, job);
+    for (const k of [...cards.keys()].slice(0, -4)) { cards.delete(k); ready.delete(k); }
+    return job;
   }
-  const SAID = { saved: 'The card is saved, and the link copied.', copied: 'The link is copied.', retry: 'The card is ready. Share again to send it.', failed: 'The card could not be shared.' };
+  const SAID = {
+    saved: 'The card is saved, and the link copied.', 'saved-only': 'The card is saved.', copied: 'The link is copied.',
+    failed: 'The photograph could not be shared.',
+  };
   async function shareFrame() {
-    const p = cur(); if (!crumbs || !p || p.paint) return;
-    stop();
+    const p = cur(); if (!crumbs || !p || p.paint || sharing) return;
+    sharing = true; stop();
     const where = crumbs[crumbs.length - 1];   // the voyage, named once ("Rigi, Arth", not "Rigi, Arth, Rigi")
     const title = `${p.place && !p.place.includes(where) ? `${p.place}, ${where}` : p.place || where} · Shot by QSD`;
     const url = `${location.origin}${location.pathname}#${encodeURIComponent(p.slug)}`;
-    let file = ready.get(p.slug) || null;
-    if (!file) {
-      const b = $('[data-act="share"]'); b?.setAttribute('aria-busy', 'true');
-      try { file = await cardOf(p); } catch { file = null; }   // no card (the photograph would not lend its pixels): the link alone
-      b?.removeAttribute('aria-busy');
-    }
-    const how = await share({ title, url, file });
-    if (SAID[how]) $('.photobook-lightbox__live').textContent = SAID[how];
+    const b = $('[data-act="share"]');
+    try {
+      let file = ready.get(p.slug) || null;
+      if (!file && !cardless.has(p.slug)) {
+        b?.setAttribute('aria-busy', 'true');
+        try { file = await cardOf(p); } catch { file = null; }
+        b?.removeAttribute('aria-busy');
+      }
+      const how = await share({ title, url, file });
+      const said = how === 'retry' ? `The ${file ? 'card' : 'link'} is ready. Share again to send it.` : SAID[how];
+      if (said) $('.photobook-lightbox__live').textContent = said;
+    } finally { sharing = false; }
   }
 
   const next = () => { stop(); show(pos + 1, { dir: 1 }); };

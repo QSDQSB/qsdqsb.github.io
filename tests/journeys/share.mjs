@@ -1,13 +1,22 @@
 import { must } from './_lib.mjs';
 
-// The system's share sheet is stood in for: what the page hands it is what a reader would send.
-export default { id: 'share', name: "A frame's Share hands over its card and its address", async run({ page, go, base }) {
-  // The photographs allow the live site and its previews; a walk on a local port is let in here.
+// The photographs' host lends its pixels to the site, its previews and localhost:4000
+// (workers/photos-trigger/cors.json). A walk from any other origin (the harness's own port) is let
+// in here; from those origins nothing is touched, so a host that stopped allowing the site fails.
+const ALLOWED = /^(https:\/\/qsdqsb\.com|https:\/\/([\w-]+\.)?qsdqsb-house-of-wonders\.pages\.dev|http:\/\/localhost:4000)$/;
+export async function letIn(page, base) {
+  const origin = new URL(base).origin;
+  if (ALLOWED.test(origin)) return;
   await page.route('https://img.qsdqsb.com/**', async (route) => {
     const res = await route.fetch().catch(() => null);
     if (!res) return route.abort();
-    await route.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': new URL(base).origin } });
+    await route.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': origin } });
   });
+}
+
+// The system's share sheet is stood in for: what the page hands it is what a reader would send.
+export default { id: 'share', name: "A frame's Share hands over its card and its address", async run({ page, go, base }) {
+  await letIn(page, base);
   await page.addInitScript(() => {
     window.__shared = [];
     navigator.canShare = (d) => !!d;
