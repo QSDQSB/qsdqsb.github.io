@@ -1,6 +1,6 @@
 ---
 permalink: /about/
-layout: about
+layout: single
 title: "Hi! Meet QSD😵‍💫!"
 author_profile: true
 body_class: no-opening-scene page--about
