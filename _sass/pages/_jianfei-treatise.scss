@@ -378,7 +378,7 @@ body.jianfei-treatise {
   .jf-day-date { font-family: $cmu-serif-family; font-size: 0.98rem; color: $primary-color; white-space: nowrap; }
   .jf-day-dow {
     font-family: $barlow-font-family;
-    font-size: 0.56rem;
+    font-size: max(0.56rem, 11px); // the floor, 11 px (DESIGN-LANGUAGE §2): a phone's root lifts it
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba($text-color, 0.55);
@@ -389,7 +389,7 @@ body.jianfei-treatise {
     top: 0.42rem;
     right: 0.55rem;
     font-family: $barlow-font-family;
-    font-size: 0.52rem;
+    font-size: max(0.52rem, 11px);
     color: rgba($text-color, 0.32);
   }
   .jf-day-meals {
@@ -402,7 +402,7 @@ body.jianfei-treatise {
   .jf-day-meal { display: flex; align-items: center; gap: 0.45rem; line-height: 1.1; }
   .jf-day-mt {
     font-family: $barlow-font-family;
-    font-size: 0.54rem;
+    font-size: max(0.54rem, 11px);
     letter-spacing: 0.08em;
     color: rgba($text-color, 0.55);
     width: 0.7rem;

@@ -100,7 +100,7 @@ layout: default
             {% if page.next %}
               {% assign random_posts = random_posts | where_exp: "post", "post.path != page.next.path" %}
             {% endif %}
-            {% assign random_posts = random_posts | sample: 4 %}
+            {% if site.visual_baseline %}{% assign random_posts = random_posts | slice: 0, 4 %}{% else %}{% assign random_posts = random_posts | sample: 4 %}{% endif %}
           {% for post in random_posts %}
             {% include archive-single.html type="grid" defer_cover=true %}
           {% endfor %}

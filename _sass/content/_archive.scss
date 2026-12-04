@@ -129,12 +129,17 @@
 }
 
 // A voyage in parts states the facts a voyage's cover carries (.photobook-facts, pages/photobook/),
-// at the hero's right beside its title; on a phone, beneath it. Named through the hero to outrank
-// .photobook-facts, whose layer loads after this one.
+// at the hero's right beside its title, in the cover's phone corner form; on a phone, beneath it.
+// Named through the hero to outrank .photobook-facts, whose layer loads after this one: from a
+// tablet up a book hangs its figures below the cover, which the hero would clip, so here they stay
+// in the flow, at the foot of the title.
 .page__hero--overlay .page__hero-facts {
+  position: static;
   flex: none;
+  align-self: flex-end;
   margin-left: auto;
   padding-left: 1.5rem;
+  text-align: right;
   color: $lighter-gray;
   text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
 

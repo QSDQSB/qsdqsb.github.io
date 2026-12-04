@@ -170,7 +170,7 @@ html.map-unfolded { overflow: hidden; }
 .map-container.leaflet-container .leaflet-control-attribution {
   background-color: rgba($background-color, 0.92);
   color: $darker-gray;
-  font-size: 9px;
+  font-size: 11px; // the type floor (DESIGN-LANGUAGE §2)
   border: none;
   box-shadow: none;
   padding: 2px 4px;
@@ -452,7 +452,7 @@ html.map-unfolded { overflow: hidden; }
       flex-shrink: 0;
       margin-left: 8px;
       color: $gray;
-      font-size: 10px;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
   }
