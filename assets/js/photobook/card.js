@@ -79,7 +79,7 @@ export async function frameCard(p, { crumbs = [] } = {}) {
     column(d, p, crumbs, glyphs, seal, PW);
   }
   const blob = await new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('card'))), 'image/jpeg', 0.92));
-  const name = `QSD-${(crumbs[crumbs.length - 1] || 'frame').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\w-]+/g, '-')}-${p.frame || p.slug}.jpg`;
+  const name = `QSD-${(crumbs[crumbs.length - 1] || 'frame').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\w-]+/g, '-').slice(0, 40)}-${p.frame || p.slug}.jpg`;
   return new File([blob], name, { type: 'image/jpeg' });
 }
 
@@ -142,33 +142,65 @@ class Draw {
     let at = x0; for (const ch of s) { this.c.fillText(ch, at, y); at += this.c.measureText(ch).width + this.track * this.size; }
     return w;
   }
-  // Lines of s set in width w, balanced (as text-wrap: balance): the fewest lines greedy wrapping
-  // needs, then the narrowest width that still keeps that many.
-  // Balanced lines no wider than w. A word wider than w on its own (a Swiss street, "Mülibachersträssli")
-  // is broken, at its own hyphens first and then between letters, each piece ending in a hyphen;
-  // `broke` says whether one was.
-  lines(s, w) {
-    const toks = []; this.broke = false;
-    for (const word of s.split(/\s+/)) {
-      if (this.w(word) <= w) { toks.push([word, true]); continue; }
-      this.broke = true; let lead = true;
-      for (const part of word.split(/(?<=-)/)) {
+  // s cut to width w, ended with an ellipsis where it had to be cut: the guard on every line the card
+  // sets, so no text, however long, crosses into its neighbour.
+  fit(s, w) {
+    s = String(s); if (this.w(s) <= w) return s;
+    const ch = [...s]; let lo = 0, hi = ch.length;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.w(`${ch.slice(0, m).join('').trimEnd()}…`) <= w) lo = m; else hi = m - 1; }
+    return `${ch.slice(0, lo).join('').trimEnd()}…`;
+  }
+  // The same, cut after a whole word where one ends past half the width (a name reads better ending
+  // "Gherdëina…" than "Gherdëina - St. C…"), the stops and dashes before the cut let go.
+  fitWords(s, w) {
+    s = String(s); if (this.w(s) <= w) return s;
+    const ws = s.split(' ');
+    for (let k = ws.length - 1; k > 0; k--) {
+      const t = `${ws.slice(0, k).join(' ').replace(/[\s,;:.\-–—]+$/, '')}…`;
+      if (this.w(t) <= w) { if (this.w(t) >= w / 2) return t; break; }
+    }
+    return this.fit(s, w);
+  }
+  // Lines of s no wider than w, balanced (as text-wrap: balance), at most `most` of them, the last
+  // ended with an ellipsis if the text runs on. A word wider than w on its own (a Swiss street,
+  // "Mülibachersträssli") is broken, at its own hyphens first and then between letters, three or
+  // more each side, the piece ending in a hyphen; the lines' `broke` says whether one was.
+  lines(s, w, most = Infinity) {
+    const toks = []; let broke = false;
+    const words = [];
+    // A dash standing alone between words stays at the end of its line, never opens the next.
+    for (const word of String(s).trim().split(/\s+/)) { if (/^[-–—]$/.test(word) && words.length) words[words.length - 1] += ` ${word}`; else words.push(word); }
+    for (const word of words) {
+      if (this.w(word) <= w) { toks.push([word, true, false]); continue; }
+      broke = true; let lead = true;
+      const parts = word.split('-').map((x, i, a) => (i < a.length - 1 ? `${x}-` : x)).filter(Boolean);
+      for (const part of parts) {
         let rest = part;
-        while (rest.length > 2 && this.w(rest) > w) {
-          let k = rest.length - 1; while (k > 2 && this.w(`${rest.slice(0, k)}-`) > w) k--;
-          toks.push([`${rest.slice(0, k)}-`, lead]); lead = false; rest = rest.slice(k);
+        while (rest.length >= 6 && this.w(rest) > w) {
+          let k = rest.length - 3; while (k > 3 && this.w(`${rest.slice(0, k)}-`) > w) k--;
+          toks.push([`${rest.slice(0, k)}-`, lead, true]); lead = false; rest = rest.slice(k);
         }
-        toks.push([rest, lead]); lead = false;
+        toks.push([rest, lead, false]); lead = false;
       }
     }
-    const wrap = (lim) => toks.reduce((ls, [t, sp]) => {
-      const cand = ls.length ? `${ls[ls.length - 1]}${sp ? ' ' : ''}${t}` : t;
-      if (ls.length && this.w(cand) <= lim) ls[ls.length - 1] = cand; else ls.push(t);
+    const join = (ts) => ts.reduce((a, [t, sp], i) => `${a}${i && sp ? ' ' : ''}${t}`, '');
+    const wrap = (lim) => toks.reduce((ls, tk) => {
+      const cur = ls[ls.length - 1];
+      if (cur && this.w(join([...cur, tk])) <= lim) cur.push(tk); else ls.push([tk]);
       return ls;
     }, []);
-    const n = wrap(w).length; let lo = w / n, hi = w;
-    for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; }
-    return wrap(hi);
+    let out = wrap(w);
+    if (out.length > most) {
+      // The rest of the text on the last line, its broken words whole again, cut to fit.
+      const tail = out.slice(most - 1).flat().map(([t, sp, soft], i, a) => [soft && i < a.length - 1 ? t.slice(0, -1) : t, i && sp]);
+      out = [...out.slice(0, most - 1).map(join), this.fitWords(join(tail), w)];
+    } else {
+      const n = out.length; let lo = w / n, hi = w;
+      for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; }
+      out = wrap(hi).map(join);
+    }
+    out = out.map((l) => this.fit(l, w)); out.broke = broke;
+    return out;
   }
   dots(x0, y0, x1, y1) {   // a dotted hairline, `1px dotted var(--line)`
     const c = this.c; c.save(); c.strokeStyle = this.C.line; c.lineWidth = 1; c.setLineDash([1, 2]);
@@ -179,21 +211,37 @@ const neg = (v) => String(v).replace('-', '−');
 
 /* ── The pieces, each drawn at (x, y) within width w; each returns its height. dry: measure only. ── */
 
-function head(d, p, x, y, w, { place = 36, lh = 1.05 } = {}, dry) {
+// The place name's setting, the one rule for any name: the largest size from `big` down to `small` at
+// which it takes at most `most` lines and `room` px with no word broken; failing that, `small`, words
+// broken where they must be, at most `most` lines, the last ended with an ellipsis. The full name
+// still travels with the share's title.
+const PLACE_LINES = 3;
+function setName(d, s, w, { big, small, step = 1, lh, room = Infinity, most = PLACE_LINES }) {
+  if (!s) return { px: big, ls: [] };
+  for (let px = big; px >= small; px -= step) {
+    d.f(`700 ${px}px ${SERIF}`); const ls = d.lines(s, w);
+    if (!ls.broke && ls.length <= most && ls.length * px * lh <= room + 0.5) return { px, ls };
+  }
+  d.f(`700 ${small}px ${SERIF}`);
+  return { px: small, ls: d.lines(s, w, most) };
+}
+// A set name's height in the head.
+const nameH = ({ px, ls }, lh) => (ls.length ? 9 + ls.length * px * lh + 6 : 0);
+
+function head(d, p, x, y, w, { name = { px: 36, ls: [] }, lh = 1.05 } = {}, dry) {
   const C = d.C; let at = y;
-  d.f(`500 16px ${BAR}`, 0.18, C.brassLit); if (!dry) d.t(p.frame || '', x, at + 13); at += 16;
-  if (p.place || p.city) {
-    d.f(`700 ${place}px ${SERIF}`, 0, C.ink);
-    const ls = d.lines(p.place || p.city, w);
+  d.f(`500 16px ${BAR}`, 0.18, C.brassLit); if (!dry) d.t(d.fit(p.frame || '', w), x, at + 13); at += 16;
+  if (name.ls.length) {
+    d.f(`700 ${name.px}px ${SERIF}`, 0, C.ink);
     at += 9;
-    for (const l of ls) { if (!dry) d.t(l, x, at + place * 0.82); at += place * lh; }
+    for (const l of name.ls) { if (!dry) d.t(l, x, at + name.px * 0.82); at += name.px * lh; }
     at += 6;
   }
-  if (p.city) { d.f(`500 15px ${BAR}`, 0.18, C.ink3); if (!dry) d.t(p.city.toUpperCase(), x, at + 12); at += 15; }
+  if (p.city) { d.f(`500 15px ${BAR}`, 0.18, C.ink3); if (!dry) d.t(d.fit(p.city.toUpperCase(), w), x, at + 12); at += 15; }
   if (p.camera || p.lens) {
     at += 16;
-    if (p.camera) { d.f(`500 18px ${BAR}`, 0, C.ink); if (!dry) d.t(p.camera, x, at + 18); at += 24.3; }
-    if (p.lens) { d.f(`400 18px ${BAR}`, 0, C.ink2); if (!dry) d.t(p.lens, x, at + 18); at += 24.3; }
+    if (p.camera) { d.f(`500 18px ${BAR}`, 0, C.ink); if (!dry) d.t(d.fit(p.camera, w), x, at + 18); at += 24.3; }
+    if (p.lens) { d.f(`400 18px ${BAR}`, 0, C.ink2); if (!dry) d.t(d.fit(p.lens, w), x, at + 18); at += 24.3; }
   }
   return at - y;
 }
@@ -208,6 +256,15 @@ function cells(p) {
     p.weather && { v: `${neg(p.weather.t)}°C`, l: p.weather.text, lg: 'weather' },
     p.light && { v: `${neg(p.light.alt)}°`, l: p.light.text, vg: 'sun' },
   ].filter(Boolean);
+}
+// Columns as wide as their contents ask; where together they ask more than `room`, the widest give
+// way first, down to one shared width, and the narrow keep theirs.
+function capCols(colW, room) {
+  if (colW.reduce((a, b) => a + b, 0) <= room) return colW;
+  let left = room, n = colW.length;
+  for (const v of [...colW].sort((a, b) => a - b)) { if (v * n <= left) { left -= v; n--; } else break; }
+  const cap = left / n;
+  return colW.map((v) => Math.min(v, cap));
 }
 function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18, spread = true } = {}, dry) {
   const C = d.C, cs = cells(p), LBL = `500 14px ${BAR}`, LH = 18;
@@ -233,7 +290,19 @@ function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18,
     const c = cs.filter((q) => q.ls.length === 1 && /\s/.test(q.ls[0]) && lblW(q) >= valW(q)).sort((q, r) => lblW(r) - lblW(q))[0];
     if (!c) break;
     d.f(LBL, 0.18); const t = c.ls[0], word = Math.max(...t.split(/\s+/).map((wd) => d.w(wd)));
-    c.ls = d.lines(t, Math.max(word, d.w(t) * 0.6)); if (c.ls.length > 2) c.ls = [c.ls[0], c.ls.slice(1).join(' ')];
+    c.ls = d.lines(t, Math.max(word, d.w(t) * 0.6), 2);
+    measure();
+  }
+  // Still too wide (a label of one long word): the widest columns give way, each label cut to its
+  // column with an ellipsis.
+  if (free < least) {
+    const cap = capCols(colW, w - least);
+    cs.forEach((c, i) => {
+      const lw = cap[i % cols] - (c.lg && glyphs[c.lg] ? glyphs[c.lg].w + 7 : 0);
+      // Set again in the narrower width, two lines at most; a word that would have to break is cut instead.
+      d.f(LBL, 0.18); const ls = d.lines(c.l.toUpperCase(), lw, 2);
+      c.ls = ls.broke ? c.ls.map((l) => d.fit(l, lw)) : ls;
+    });
     measure();
   }
   const between = spread ? Math.max(0, free / (cols - 1)) : gap;
@@ -263,8 +332,9 @@ function film(d, p, x, y, w, { cols = 3, gap = 0, spread = true } = {}, dry) {
   if (p.film) {
     if (!dry) {
       d.c.fillStyle = 'rgba(233,229,219,.09)'; d.c.fillRect(x, at, w, 1); d.c.fillRect(x, at + 32, w, 1);
-      d.f(`500 15px ${BAR}`, 0.24, p.hue || C.ink2); const fw = d.t(p.film.toUpperCase(), x + 12, at + 21.5);
-      if (p.code) { d.f(`300 15px ${BAR}`, 0.14, 'rgba(233,229,219,.7)'); d.t(p.code.toUpperCase(), x + 12 + fw + 12, at + 21.5); }
+      d.f(`500 15px ${BAR}`, 0.24, p.hue || C.ink2); const fw = d.t(d.fit(p.film.toUpperCase(), w - 24), x + 12, at + 21.5);
+      const cw = w - 24 - fw - 12;   // the code where the name leaves it room, else not at all
+      if (p.code && cw > 30) { d.f(`300 15px ${BAR}`, 0.14, 'rgba(233,229,219,.7)'); d.t(d.fit(p.code.toUpperCase(), cw), x + 12 + fw + 12, at + 21.5); }
     }
     at += 33;
   }
@@ -272,13 +342,13 @@ function film(d, p, x, y, w, { cols = 3, gap = 0, spread = true } = {}, dry) {
   if (look.length) {
     at += 16;
     const cw = (s) => Math.max(d.f(`500 13px ${BAR}`, 0.18).w(s[0].toUpperCase()), d.f(`400 19px ${BAR}`).w(String(s[1])));
-    const ws = look.map(cw), colW = [...Array(cols)].map((_, k) => Math.max(0, ...ws.filter((_, i) => i % cols === k)));
+    const ws = look.map(cw), colW = capCols([...Array(cols)].map((_, k) => Math.max(0, ...ws.filter((_, i) => i % cols === k))), w - 24 * (cols - 1));
     const between = spread ? Math.max(0, (w - colW.reduce((a, b) => a + b, 0)) / (cols - 1)) : gap;
     const rows = Math.ceil(look.length / cols), rowH = 13 + 6 + 19;
     if (!dry) look.forEach(([k, v], i) => {
       const col = i % cols, row = Math.floor(i / cols), cx = x + colW.slice(0, col).reduce((a, b) => a + b, 0) + col * between, ry = at + row * (rowH + 14);
-      d.f(`500 13px ${BAR}`, 0.18, C.ink3); d.t(k.toUpperCase(), cx, ry + 10);
-      d.f(`400 19px ${BAR}`, 0, C.ink); d.t(String(v), cx, ry + 13 + 6 + 15);
+      d.f(`500 13px ${BAR}`, 0.18, C.ink3); d.t(d.fit(k.toUpperCase(), colW[col]), cx, ry + 10);
+      d.f(`400 19px ${BAR}`, 0, C.ink); d.t(d.fit(v, colW[col]), cx, ry + 13 + 6 + 15);
     });
     at += rows * rowH + (rows - 1) * 14;
   }
@@ -288,8 +358,8 @@ function film(d, p, x, y, w, { cols = 3, gap = 0, spread = true } = {}, dry) {
 // The palette: each colour as wide as its tempered share (the square root, as the site's bar), never
 // narrower than its code; the code beneath it.
 function palette(d, p, x, y, w, { min = 84, code = 15, track = 0.1 } = {}, dry) {
-  const sig = p.signature || []; if (!sig.length) return 0;
-  const gap = 3, room = w - gap * (sig.length - 1), wt = sig.map(([, pc]) => Math.sqrt(pc));
+  const gap = 3, sig = (p.signature || []).slice(0, Math.max(1, Math.floor((w + gap) / (min + gap)))); if (!p.signature?.length) return 0;
+  const room = w - gap * (sig.length - 1), wt = sig.map(([, pc]) => Math.sqrt(pc));
   const ws = wt.map(() => 0), fixed = new Set();
   for (let pass = 0; pass < sig.length; pass++) {
     const left = room - [...fixed].reduce((a, i) => a + min, 0), tw = wt.reduce((a, v, i) => a + (fixed.has(i) ? 0 : v), 0);
@@ -316,7 +386,9 @@ function path(d, p, crumbs, x, y, { split = false, dry = false, max = Infinity }
   const C = d.C, segs = [...crumbs.map((c) => [c, C.ink3]), [p.frame || '', C.ink2]];
   const sepW = () => { d.f(`500 15px ${BAR}`, 0, C.gt); return d.size * 1.1 + d.w('/'); };
   const sep = (cx, base) => { const w = sepW(); if (!dry) d.t('/', cx + d.size * 0.55, base); return w; };
-  const segW = (s) => d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18).w(s.toUpperCase());
+  // A name longer than a whole line is cut to it (the line keeps room for the separator after it).
+  const cut = (s) => { const room = max - sepW(); d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18); return d.fit(s.toUpperCase(), room); };
+  const segW = (s) => d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18).w(cut(s));
   d.f(`500 15px ${BAR}`, 0.18, C.brassLit); let cx = x, base = y + 12, w = 0;
   cx += dry ? d.w(HOME.toUpperCase()) : d.t(HOME.toUpperCase(), cx, base);
   if (split) { w = cx - x; cx = x; base += 26; } else cx += sep(cx, base);
@@ -327,7 +399,7 @@ function path(d, p, crumbs, x, y, { split = false, dry = false, max = Infinity }
       if (cx + sepW() + segW(s) > x + max) { if (!dry) sep(cx, base); w = Math.max(w, cx - x); cx = x; base += 22; lines++; }
       else cx += sep(cx, base);
     }
-    d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18, col); cx += dry ? d.w(s.toUpperCase()) : d.t(s.toUpperCase(), cx, base);
+    const t = cut(s); d.f(`500 15px ${BAR}`, split ? 0.14 : 0.18, col); cx += dry ? d.w(t) : d.t(t, cx, base);
   });
   return { h: 15 + (split ? 26 : 0) + (lines - (split ? 2 : 1)) * 22, w: Math.max(w, cx - x) };
 }
@@ -354,15 +426,14 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
   const top = y0 + 1 + 24;
   // The band is as tall as the figures and the film need (or a one-line name at full size), never
   // taller for a long name: the name takes the largest size, 36 px down to 22, that fits that height
-  // and the column's width.
+  // and the column's width unbroken; past that it breaks and stops at three lines (setName).
   const figH = figs(d, p, glyphs, x2 + G, top, c2, {}, true), filmH = film(d, p, x3 + G, top, c3, {}, true);
-  const H = Math.max(figH, filmH, head(d, { ...p, place: 'X' }, X, top, c1, { place: 36 }, true));
-  let place = 36;
-  // A word too long for the column is set smaller before it is broken; only at 22 px does it break.
-  while (place > 22 && (head(d, p, X, top, c1, { place }, true) > H + 0.5 || d.broke)) place -= 1;
-  const h = Math.max(head(d, p, X, top, c1, { place }, true), figH, filmH);
+  const bare = head(d, p, X, top, c1, {}, true);
+  const H = Math.max(figH, filmH, bare + nameH({ px: 36, ls: ['X'] }, 1.05));
+  const name = setName(d, p.place || p.city, c1, { big: 36, small: 22, lh: 1.05, room: H - bare - 15 });
+  const h = Math.max(bare + nameH(name, 1.05), figH, filmH);
   if (!dry) {
-    head(d, p, X, top, c1, { place }); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
+    head(d, p, X, top, c1, { name }); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
     d.dots(x2, top, x2, top + h); d.dots(x3, top, x3, top + h);
   }
   // The foot: path | palette | sign, or, where the path leaves the palette too little room, the
@@ -384,12 +455,14 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
       sign(d, mark, X + IW, mid - 17, 'right');
     }
   } else {
-    fh = 29 + 18 + 34;
+    // The path beneath the palette keeps clear of the sign, wrapping after a separator if it must.
+    const pmax = IW - sw - 36, ph = path(d, p, crumbs, 0, 0, { dry: true, max: pmax }).h;
+    fh = 29 + 18 + Math.max(34, ph);
     if (!dry) {
       d.dots(X, fy, X + IW, fy);
       palette(d, p, X, fy + 18, IW);
       const mid = fy + 18 + 29 + 18 + 17;
-      path(d, p, crumbs, X, mid - 8);
+      path(d, p, crumbs, X, mid - 8, { max: pmax });
       sign(d, mark, X + IW, mid - 17, 'right');
     }
   }
@@ -400,21 +473,22 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
 // to bottom (the room left over shared equally between them), the foot flush left.
 function column(d, p, crumbs, glyphs, mark, PW) {
   const X = PW + 40, IW = COL - 80, TOP = 44, BOT = LONG - 38, RULE = 26;
-  let place = 38, hs;
-  const measure = () => [
-    head(d, p, X, 0, IW, { place, lh: 1.08 }, true),
-    figs(d, p, glyphs, X, 0, IW, { cols: 2, num: 46, gap: 56, rowGap: 22, spread: false }, true),
+  const FIGS = { cols: 2, num: 46, gap: 56, rowGap: 22, spread: false };
+  const rest = [
+    figs(d, p, glyphs, X, 0, IW, FIGS, true),
     film(d, p, X, 0, IW, { cols: 3 }, true),
     (p.signature?.length ? 6 + 8 + 14 + 24 + 22 : 0) + 34 + 22 + path(d, p, crumbs, X, 0, { split: true, dry: true, max: IW }).h,
   ];
-  // A long place name sets itself smaller before the column runs out of room.
-  for (; place >= 28; place -= 2) { hs = measure(); if (hs.reduce((a, b) => a + b, 0) + 2 * RULE <= BOT - TOP && !d.broke) break; }
-  if (place < 28) { place = 28; hs = measure(); }
+  // The name sets itself smaller, 38 px down to 28, before the column runs out of room (setName).
+  const bare = head(d, p, X, 0, IW, { lh: 1.08 }, true);
+  const room = BOT - TOP - 2 * RULE - rest.reduce((a, b) => a + b, 0) - bare - 15;
+  const name = setName(d, p.place || p.city, IW, { big: 38, small: 28, step: 2, lh: 1.08, room });
+  const hs = [bare + nameH(name, 1.08), ...rest];
   const free = Math.max(0, BOT - TOP - hs.reduce((a, b) => a + b, 0) - 2 * RULE), gap = free / 3;
   let y = TOP;
-  head(d, p, X, y, IW, { place, lh: 1.08 }); y += hs[0] + gap;
+  head(d, p, X, y, IW, { name, lh: 1.08 }); y += hs[0] + gap;
   d.dots(X, y, X + IW, y); y += RULE;
-  figs(d, p, glyphs, X, y, IW, { cols: 2, num: 46, gap: 56, rowGap: 22, spread: false }); y += hs[1] + gap;
+  figs(d, p, glyphs, X, y, IW, FIGS); y += hs[1] + gap;
   d.dots(X, y, X + IW, y); y += RULE;
   film(d, p, X, y, IW, { cols: 3 }); y += hs[2] + gap;
   if (p.signature?.length) { palette(d, p, X, y, IW, { min: 62, code: 14, track: 0.06 }); y += 28 + 24; d.dots(X, y, X + IW, y); y += 22; }
