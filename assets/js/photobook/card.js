@@ -314,9 +314,13 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
   const c1 = fr, c2 = 2.3 * fr - G, c3 = 1.9 * fr - G;
   const x2 = X + fr + G, x3 = x2 + 2.3 * fr + G;
   const top = y0 + 1 + 24;
-  const h = Math.max(head(d, p, X, top, c1, {}, true), figs(d, p, glyphs, x2 + G, top, c2, {}, true), film(d, p, x3 + G, top, c3, {}, true));
+  // A long place name steps down (36 to 28 px) to hold to two lines in its narrow column, as the
+  // portrait's column steps down; past 28 px it takes the lines it needs.
+  let place = 36;
+  for (const name = p.place || p.city || ''; place > 28; place -= 2) if (d.f(`700 ${place}px ${SERIF}`).lines(name, c1).length <= 2) break;
+  const h = Math.max(head(d, p, X, top, c1, { place }, true), figs(d, p, glyphs, x2 + G, top, c2, {}, true), film(d, p, x3 + G, top, c3, {}, true));
   if (!dry) {
-    head(d, p, X, top, c1); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
+    head(d, p, X, top, c1, { place }); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
     d.dots(x2, top, x2, top + h); d.dots(x3, top, x3, top + h);
   }
   // The foot: path | palette | sign, or, where the path leaves the palette too little room, the
