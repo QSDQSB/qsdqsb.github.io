@@ -151,12 +151,15 @@ class Draw {
     return `${ch.slice(0, lo).join('').trimEnd()}…`;
   }
   // The same, cut after a whole word where one ends past half the width (a name reads better ending
-  // "Gherdëina…" than "Gherdëina - St. C…"), the stops and dashes before the cut let go.
+  // "Gherdëina…" than "Gherdëina - St. C…"), never after a word of one or two letters, the stops and
+  // dashes before the cut let go.
   fitWords(s, w) {
     s = String(s); if (this.w(s) <= w) return s;
     const ws = s.split(' ');
     for (let k = ws.length - 1; k > 0; k--) {
-      const t = `${ws.slice(0, k).join(' ').replace(/[\s,;:.\-–—]+$/, '')}…`;
+      const kept = ws.slice(0, k).join(' ').replace(/[\s,;:.\-–—]+$/, '');
+      if (/(^|\s)\S{1,2}$/.test(kept)) continue;   // never end on a stub ("St…")
+      const t = `${kept}…`;
       if (this.w(t) <= w) { if (this.w(t) >= w / 2) return t; break; }
     }
     return this.fit(s, w);
@@ -164,15 +167,18 @@ class Draw {
   // Lines of s no wider than w, balanced (as text-wrap: balance), at most `most` of them, the last
   // ended with an ellipsis if the text runs on. A word wider than w on its own (a Swiss street,
   // "Mülibachersträssli") is broken, at its own hyphens first and then between letters, three or
-  // more each side, the piece ending in a hyphen; the lines' `broke` says whether one was.
-  lines(s, w, most = Infinity) {
+  // more each side, the piece ending in a hyphen; the lines' `broke` says whether one was. cut: such
+  // a word is cut with an ellipsis instead and the text ends there (a label, where a hyphen would read
+  // as part of the word).
+  lines(s, w, most = Infinity, cut = false) {
     const toks = []; let broke = false;
     const words = [];
     // A dash standing alone between words stays at the end of its line, never opens the next.
     for (const word of String(s).trim().split(/\s+/)) { if (/^[-–—]$/.test(word) && words.length) words[words.length - 1] += ` ${word}`; else words.push(word); }
     for (const word of words) {
       if (this.w(word) <= w) { toks.push([word, true, false]); continue; }
-      broke = true; let lead = true;
+      broke = true; if (cut) { toks.push([this.fit(word, w), true, false]); break; }   // the text ends at its cut
+      let lead = true;
       const parts = word.split('-').map((x, i, a) => (i < a.length - 1 ? `${x}-` : x)).filter(Boolean);
       for (const part of parts) {
         let rest = part;
@@ -216,25 +222,28 @@ const neg = (v) => String(v).replace('-', '−');
 // broken where they must be, at most `most` lines, the last ended with an ellipsis. The full name
 // still travels with the share's title.
 const PLACE_LINES = 3;
+// Display type sits tight at its full size; as it gets smaller its leading opens, to 1.16 at the
+// smallest, so a descender never meets the capital beneath it.
 function setName(d, s, w, { big, small, step = 1, lh, room = Infinity, most = PLACE_LINES }) {
-  if (!s) return { px: big, ls: [] };
+  const at = (px) => lh + (1.16 - lh) * (big - px) / (big - small);
+  if (!s) return { px: big, ls: [], lh };
   for (let px = big; px >= small; px -= step) {
     d.f(`700 ${px}px ${SERIF}`); const ls = d.lines(s, w);
-    if (!ls.broke && ls.length <= most && ls.length * px * lh <= room + 0.5) return { px, ls };
+    if (!ls.broke && ls.length <= most && ls.length * px * at(px) <= room + 0.5) return { px, ls, lh: at(px) };
   }
   d.f(`700 ${small}px ${SERIF}`);
-  return { px: small, ls: d.lines(s, w, most) };
+  return { px: small, ls: d.lines(s, w, most), lh: at(small) };
 }
 // A set name's height in the head.
-const nameH = ({ px, ls }, lh) => (ls.length ? 9 + ls.length * px * lh + 6 : 0);
+const nameH = ({ px, ls, lh }) => (ls.length ? 9 + ls.length * px * lh + 6 : 0);
 
-function head(d, p, x, y, w, { name = { px: 36, ls: [] }, lh = 1.05 } = {}, dry) {
+function head(d, p, x, y, w, { name = { px: 36, ls: [], lh: 1.05 } } = {}, dry) {
   const C = d.C; let at = y;
   d.f(`500 16px ${BAR}`, 0.18, C.brassLit); if (!dry) d.t(d.fit(p.frame || '', w), x, at + 13); at += 16;
   if (name.ls.length) {
     d.f(`700 ${name.px}px ${SERIF}`, 0, C.ink);
     at += 9;
-    for (const l of name.ls) { if (!dry) d.t(l, x, at + name.px * 0.82); at += name.px * lh; }
+    for (const l of name.ls) { if (!dry) d.t(l, x, at + name.px * 0.82); at += name.px * name.lh; }
     at += 6;
   }
   if (p.city) { d.f(`500 15px ${BAR}`, 0.18, C.ink3); if (!dry) d.t(d.fit(p.city.toUpperCase(), w), x, at + 12); at += 15; }
@@ -290,7 +299,7 @@ function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18,
     const c = cs.filter((q) => q.ls.length === 1 && /\s/.test(q.ls[0]) && lblW(q) >= valW(q)).sort((q, r) => lblW(r) - lblW(q))[0];
     if (!c) break;
     d.f(LBL, 0.18); const t = c.ls[0], word = Math.max(...t.split(/\s+/).map((wd) => d.w(wd)));
-    c.ls = d.lines(t, Math.max(word, d.w(t) * 0.6), 2);
+    c.ls = d.lines(t, Math.max(word, d.w(t) * 0.6), 2, true);
     measure();
   }
   // Still too wide (a label of one long word): the widest columns give way, each label cut to its
@@ -299,9 +308,9 @@ function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18,
     const cap = capCols(colW, w - least);
     cs.forEach((c, i) => {
       const lw = cap[i % cols] - (c.lg && glyphs[c.lg] ? glyphs[c.lg].w + 7 : 0);
-      // Set again in the narrower width, two lines at most; a word that would have to break is cut instead.
-      d.f(LBL, 0.18); const ls = d.lines(c.l.toUpperCase(), lw, 2);
-      c.ls = ls.broke ? c.ls.map((l) => d.fit(l, lw)) : ls;
+      // Set again in the narrower width, two lines at most, the ellipsis only ever on the last; a word
+      // too long for the column is cut rather than broken.
+      d.f(LBL, 0.18); c.ls = d.lines(c.l.toUpperCase(), lw, 2, true);
     });
     measure();
   }
@@ -429,9 +438,9 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
   // and the column's width unbroken; past that it breaks and stops at three lines (setName).
   const figH = figs(d, p, glyphs, x2 + G, top, c2, {}, true), filmH = film(d, p, x3 + G, top, c3, {}, true);
   const bare = head(d, p, X, top, c1, {}, true);
-  const H = Math.max(figH, filmH, bare + nameH({ px: 36, ls: ['X'] }, 1.05));
+  const H = Math.max(figH, filmH, bare + nameH({ px: 36, ls: ['X'], lh: 1.05 }));
   const name = setName(d, p.place || p.city, c1, { big: 36, small: 22, lh: 1.05, room: H - bare - 15 });
-  const h = Math.max(bare + nameH(name, 1.05), figH, filmH);
+  const h = Math.max(bare + nameH(name), figH, filmH);
   if (!dry) {
     head(d, p, X, top, c1, { name }); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
     d.dots(x2, top, x2, top + h); d.dots(x3, top, x3, top + h);
@@ -480,13 +489,13 @@ function column(d, p, crumbs, glyphs, mark, PW) {
     (p.signature?.length ? 6 + 8 + 14 + 24 + 22 : 0) + 34 + 22 + path(d, p, crumbs, X, 0, { split: true, dry: true, max: IW }).h,
   ];
   // The name sets itself smaller, 38 px down to 28, before the column runs out of room (setName).
-  const bare = head(d, p, X, 0, IW, { lh: 1.08 }, true);
+  const bare = head(d, p, X, 0, IW, {}, true);
   const room = BOT - TOP - 2 * RULE - rest.reduce((a, b) => a + b, 0) - bare - 15;
   const name = setName(d, p.place || p.city, IW, { big: 38, small: 28, step: 2, lh: 1.08, room });
-  const hs = [bare + nameH(name, 1.08), ...rest];
+  const hs = [bare + nameH(name), ...rest];
   const free = Math.max(0, BOT - TOP - hs.reduce((a, b) => a + b, 0) - 2 * RULE), gap = free / 3;
   let y = TOP;
-  head(d, p, X, y, IW, { name, lh: 1.08 }); y += hs[0] + gap;
+  head(d, p, X, y, IW, { name }); y += hs[0] + gap;
   d.dots(X, y, X + IW, y); y += RULE;
   figs(d, p, glyphs, X, y, IW, FIGS); y += hs[1] + gap;
   d.dots(X, y, X + IW, y); y += RULE;
