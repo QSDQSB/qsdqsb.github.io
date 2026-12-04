@@ -3,7 +3,8 @@
 
 /* ==========================================================================
    THE ARTICLE — every page of words is on _layouts/single.html (a post, About, Terms, the CV, the
-   404), and this is its one style (body.layout--single, set in _layouts/default.html).
+   404), and this is its one style (body.layout--single, set in _layouts/default.html). A page on the
+   template that is not words (Subscribe) keeps its frame and opts out with `article: false`.
 
    Long-form prose discipline, applied to the article body
    (`section.page__content`) ONLY — the shell, page footer, pagination,
@@ -130,7 +131,7 @@ body.layout--single.list-post .page__content h2 { margin-top: 0.5em; margin-bott
 // And the spread grows with the window: on one wider than a laptop's a post steps up a size, as the
 // site already does between a phone and a desktop. The type is in rem, so the one number moves the
 // text, the measure, the rails and the pictures together, and a line still holds its 44 glyphs.
-// Posts only, for now: on these windows the masthead grows with a post and not yet with other pages.
+// Every page of words, a post or About, Terms, the CV and the 404 alike.
 @include responsive-up(120rem) { html:has(body.layout--single) { font-size: 19px; } } // from 1920px
 @include responsive-up(150rem) { html:has(body.layout--single) { font-size: 21px; } } // from 2400px
 @include responsive-up(180rem) { html:has(body.layout--single) { font-size: 23px; } } // from 2880px
