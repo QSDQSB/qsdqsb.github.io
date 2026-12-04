@@ -378,7 +378,7 @@ body.jianfei-treatise {
   .jf-day-date { font-family: $cmu-serif-family; font-size: 0.98rem; color: $primary-color; white-space: nowrap; }
   .jf-day-dow {
     font-family: $barlow-font-family;
-    font-size: max(0.56rem, 11px); // the floor, 11 px (DESIGN-LANGUAGE §2): a phone's root lifts it
+    font-size: max(0.56rem, 11px); // the floor, 11 px (DESIGN-LANGUAGE §2)
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba($text-color, 0.55);

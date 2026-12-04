@@ -78,10 +78,12 @@ Audit ids are sections of `design/audits/stylesheets.md` (S), findings of
       the audit found no page that draws it (M, table 3). Delete it if none does; else the `card` piece. Tier 0 or 1.
 
 **A voyage in parts**
-- [ ] Q25, parts-intro · A voyage in parts states the facts a single voyage carries: when (its span),
+- [x] Q25, parts-intro · A voyage in parts states the facts a single voyage carries: when (its span),
       how many parts, how many frames, at the right of its opening picture, set as on a voyage's
       cover. Figured at build from its parts, never typed. It is a count at a door, and the owner's
       ([0013](../decisions/0013-what-the-sheets-settled.md)); nothing else at a door gains one.
+      Built 2026-12-04 on `claude/nifty-bell-krh012`: the facts stood below the picture from a
+      tablet up and the hero cut them off; they now stay at its right (journey `parts-facts`).
 - [ ] Parent pages (Prague, Rome, Japan, Dolomites, Venice) keep their covers as they stand (Q25).
       Venice: four parts "still on their way"; the owner chose to leave it. Ask before touching.
 
