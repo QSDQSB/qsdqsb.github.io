@@ -596,8 +596,32 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       if (!target) return;
 
       e.preventDefault();
+      // A page that snaps (Home's panels) lets go of its snapping for the glide and takes it back once
+      // the page is still: a snap can stop a long glide at the first panel it passes (Safari), and the
+      // way back to the top from the colophon then stops short of the top (the owner, 2026-12-04).
+      const root = document.documentElement;
+      const glide = !window.QSD.motionOff();
+      // It is taken back when the glide arrives, when it ends (or the reader takes over), or after three
+      // seconds; not at a pause, for a long glide pauses midway while the page draws.
+      if (glide && getComputedStyle(root).scrollSnapType.indexOf('mandatory') !== -1) {
+          const dest = Math.min(Math.max(0, target.getBoundingClientRect().top + window.scrollY), root.scrollHeight - window.innerHeight);
+          let late, moved = false;
+          const arrived = () => { moved = true; if (Math.abs(window.scrollY - dest) < 2) done(); };
+          // An end counts once the glide has moved: one left over from an earlier scroll does not.
+          const ended = () => { if (moved) done(); };
+          const done = () => {
+              clearTimeout(late);
+              window.removeEventListener('scroll', arrived);
+              window.removeEventListener('scrollend', ended);
+              root.style.scrollSnapType = '';
+          };
+          root.style.scrollSnapType = 'none';
+          window.addEventListener('scroll', arrived, { passive: true });
+          window.addEventListener('scrollend', ended);
+          late = setTimeout(done, 3000);
+      }
       target.scrollIntoView({
-          behavior: window.QSD.motionOff() ? 'auto' : 'smooth',
+          behavior: glide ? 'smooth' : 'auto',
           block: 'start',
           inline: 'nearest'
       });

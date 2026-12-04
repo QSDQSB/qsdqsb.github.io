@@ -74,9 +74,10 @@
   .wn-body { max-width: 70%; }
   h3 { font-size: clamp(wn(1.4rem), 2.6vw, wn(2rem)); }
   .wn-ex { display: block; }
-  // Narrower than a phone (a short laptop's board: 407 px at 1280 × 720), its title and its line do not
-  // fit at its foot: the line goes, as it does in the phone's column, and the title stands whole.
-  @include responsive-container-down(phone) { .wn-ex { display: none; } }
+  // On a short laptop's board (1024 × 768, 1280 × 720 or 800, 1366 × 768, 1440 × 810: under 26rem inside its inset) its title
+  // and its line do not fit at its foot, or barely: the line goes, as it does in the phone's column, and the title
+  // stands whole. From 1440 × 900 and 1536 × 864 up the line fits, and stays.
+  @include responsive-container-down(26rem) { .wn-ex { display: none; } }
 }
 // Beside the word, its shade runs from the left, under words held to the left 70%; in the column its
 // words run the card's width, so it keeps the shared shade from below, as the cards above it do.

@@ -4,7 +4,7 @@ import { must } from './_lib.mjs';
 // scrolls inside a panel): on a short laptop, with the longest word the board can draw, nothing scrolls
 // inside the panel and the way on stands below the board's last card, never over it. And a reader who
 // asked for reduced motion sees the monogram alone on the hero, with no square of grain behind it.
-export default { id: 'home-board', name: 'On a short laptop Recent updates grows to hold its board, the way on below it, card 4’s words at its foot; the still monogram stands on no square', async run({ page, go }) {
+export default { id: 'home-board', name: 'On a short laptop Recent updates grows to hold its board, the way on below it, card 4’s words at its foot, the colophon’s mark back at the top; the still monogram stands on no square', async run({ page, go }) {
   const size = page.viewportSize();
   for (const [width, height] of [[1280, 720], [1366, 768], [1024, 768], [390, 844]]) {
     await page.setViewportSize({ width, height });
@@ -33,6 +33,31 @@ export default { id: 'home-board', name: 'On a short laptop Recent updates grows
     must(Math.abs(m.foot) <= 2, `at ${width}×${height} card 4's words end ${m.foot} px off its foot, not at it`);
     must(m.head >= -1, `at ${width}×${height} card 4's words rise ${-m.head} px past its top inset, out of the card`);
   }
+  // Where it fits, card 4 keeps the line under its title: an ordinary laptop's board, and a wide one.
+  for (const [width, height] of [[1440, 900], [1536, 864], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await go('/');
+    const line = await page.evaluate(() => {
+      const four = document.querySelector('#home-new .wn-card--4'), ex = four.querySelector('.wn-ex');
+      const room = Math.round(four.querySelector('.wn-body').getBoundingClientRect().top - four.getBoundingClientRect().top - parseFloat(getComputedStyle(four).paddingTop));
+      return { shown: !!ex && getComputedStyle(ex).display !== 'none', room };
+    });
+    must(line.shown, `at ${width}×${height} card 4 has dropped the line under its title, which fits there`);
+    must(line.room >= -1, `at ${width}×${height} card 4's words with their line rise ${-line.room} px past its top inset`);
+  }
+  // From the colophon, the mark goes all the way back to the top, gliding as a reader's browser glides
+  // (motion on), and the panels snap again once it is there (the owner, 2026-12-04: "It stuck").
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go('/?motion=on');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(1200);
+  await page.locator('.site-colophon__mark').click();
+  const gliding = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
+  must(gliding === 'none', `the glide back to the top runs with the panels still snapping (${gliding}), which can stop it at a panel`);
+  await page.waitForFunction(() => window.scrollY < 1 && !document.documentElement.style.scrollSnapType, null, { timeout: 4000 }).catch(() => {});
+  const top = await page.evaluate(() => ({ y: Math.round(window.scrollY), held: document.documentElement.style.scrollSnapType, snap: getComputedStyle(document.documentElement).scrollSnapType }));
+  must(top.y === 0, `the colophon's way back to the top stopped ${top.y} px down the page`);
+  must(!top.held && top.snap.includes('mandatory'), `back at the top, Home's panels do not snap again (${top.held || top.snap})`);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await go('/?mark=qsd-mark');
