@@ -603,6 +603,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       const glide = !window.QSD.motionOff();
       // It is taken back when the glide arrives, when it ends (or the reader takes over), or after three
       // seconds; not at a pause, for a long glide pauses midway while the page draws.
+      // A second press during a glide finds snapping already let go: the first press's watch brings it back.
       if (glide && getComputedStyle(root).scrollSnapType.indexOf('mandatory') !== -1) {
           const dest = Math.min(Math.max(0, target.getBoundingClientRect().top + window.scrollY), root.scrollHeight - window.innerHeight);
           let late, moved = false;
