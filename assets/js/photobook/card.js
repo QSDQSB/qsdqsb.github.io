@@ -144,8 +144,28 @@ class Draw {
   }
   // Lines of s set in width w, balanced (as text-wrap: balance): the fewest lines greedy wrapping
   // needs, then the narrowest width that still keeps that many.
+  // Balanced lines no wider than w. A word wider than w on its own (a Swiss street, "Mülibachersträssli")
+  // is broken, at its own hyphens first and then between letters, each piece ending in a hyphen;
+  // `broke` says whether one was.
   lines(s, w) {
-    const words = s.split(/\s+/), wrap = (lim) => words.reduce((ls, wd) => { const cand = ls.length ? `${ls[ls.length - 1]} ${wd}` : wd; if (ls.length && this.w(cand) <= lim) ls[ls.length - 1] = cand; else ls.push(wd); return ls; }, []);
+    const toks = []; this.broke = false;
+    for (const word of s.split(/\s+/)) {
+      if (this.w(word) <= w) { toks.push([word, true]); continue; }
+      this.broke = true; let lead = true;
+      for (const part of word.split(/(?<=-)/)) {
+        let rest = part;
+        while (rest.length > 2 && this.w(rest) > w) {
+          let k = rest.length - 1; while (k > 2 && this.w(`${rest.slice(0, k)}-`) > w) k--;
+          toks.push([`${rest.slice(0, k)}-`, lead]); lead = false; rest = rest.slice(k);
+        }
+        toks.push([rest, lead]); lead = false;
+      }
+    }
+    const wrap = (lim) => toks.reduce((ls, [t, sp]) => {
+      const cand = ls.length ? `${ls[ls.length - 1]}${sp ? ' ' : ''}${t}` : t;
+      if (ls.length && this.w(cand) <= lim) ls[ls.length - 1] = cand; else ls.push(t);
+      return ls;
+    }, []);
     const n = wrap(w).length; let lo = w / n, hi = w;
     for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; }
     return wrap(hi);
@@ -190,33 +210,51 @@ function cells(p) {
   ].filter(Boolean);
 }
 function figs(d, p, glyphs, x, y, w, { cols = 3, num = 40, gap = 0, rowGap = 18, spread = true } = {}, dry) {
-  const C = d.C, cs = cells(p);
-  const cellW = (c) => {
-    d.f(`400 ${num}px ${DIDOT}`); let vw = (c.f ? d.f(`italic 400 ${num}px ${DIDOT}`).w('ƒ') + num * 0.05 : 0) + d.f(`400 ${num}px ${DIDOT}`).w(c.v);
+  const C = d.C, cs = cells(p), LBL = `500 14px ${BAR}`, LH = 18;
+  for (const c of cs) c.ls = [c.l.toUpperCase()];
+  const valW = (c) => {
+    let vw = (c.f ? d.f(`italic 400 ${num}px ${DIDOT}`).w('ƒ') + num * 0.05 : 0) + d.f(`400 ${num}px ${DIDOT}`).w(c.v);
     if (c.u) vw += 3 + num * 0.14 + d.f(`400 17px ${BAR}`).w(c.u);
     if (c.vg && glyphs[c.vg]) vw += num * 0.14 + num * 0.62 * glyphs[c.vg].w / glyphs[c.vg].h;
-    let lw = d.f(`500 14px ${BAR}`, 0.18).w(c.l.toUpperCase()); if (c.lg && glyphs[c.lg]) lw += glyphs[c.lg].w + 7;
-    return Math.max(vw, lw);
+    return vw;
   };
-  const widths = cs.map(cellW), colW = [...Array(cols)].map((_, k) => Math.max(0, ...widths.filter((_, i) => i % cols === k)));
-  const free = w - colW.reduce((a, b) => a + b, 0);
+  const lblW = (c) => Math.max(...c.ls.map((l) => d.f(LBL, 0.18).w(l))) + (c.lg && glyphs[c.lg] ? glyphs[c.lg].w + 7 : 0);
+  const cellW = (c) => Math.max(valW(c), lblW(c));
+  let colW, free;
+  const measure = () => {
+    colW = [...Array(cols)].map((_, k) => Math.max(0, ...cs.filter((_, i) => i % cols === k).map(cellW)));
+    free = w - colW.reduce((a, b) => a + b, 0);
+  };
+  measure();
+  // Labels that leave the columns touching (PARTLY CLOUDY beside AFTERNOON LIGHT) take two lines,
+  // the widest first, as the site's specs panel lets them.
+  const least = (spread ? 24 : gap) * (cols - 1);
+  while (free < least) {
+    const c = cs.filter((q) => q.ls.length === 1 && /\s/.test(q.ls[0]) && lblW(q) >= valW(q)).sort((q, r) => lblW(r) - lblW(q))[0];
+    if (!c) break;
+    d.f(LBL, 0.18); const t = c.ls[0], word = Math.max(...t.split(/\s+/).map((wd) => d.w(wd)));
+    c.ls = d.lines(t, Math.max(word, d.w(t) * 0.6)); if (c.ls.length > 2) c.ls = [c.ls[0], c.ls.slice(1).join(' ')];
+    measure();
+  }
   const between = spread ? Math.max(0, free / (cols - 1)) : gap;
-  const rows = Math.ceil(cs.length / cols), rowH = num + 7 + 14;
+  const rows = Math.ceil(cs.length / cols);
+  const rowH = [...Array(rows)].map((_, r) => num + 7 + 14 + (Math.max(...cs.slice(r * cols, r * cols + cols).map((c) => c.ls.length)) - 1) * LH);
+  const rowY = rowH.map((_, r) => rowH.slice(0, r).reduce((a, b) => a + b + rowGap, 0));
   if (!dry) cs.forEach((c, i) => {
     const col = i % cols, row = Math.floor(i / cols);
     let cx = x + colW.slice(0, col).reduce((a, b) => a + b, 0) + col * between;
-    const base = y + row * (rowH + rowGap) + num * 0.8;
+    const base = y + rowY[row] + num * 0.8;
     if (c.f) { d.f(`italic 400 ${num}px ${DIDOT}`, 0, C.ink); cx += d.t('ƒ', cx, base) + num * 0.05; }
     d.f(`400 ${num}px ${DIDOT}`, 0, C.ink); cx += d.t(c.v, cx, base);
     if (c.u) { d.f(`400 17px ${BAR}`, 0, C.ink3); d.t(c.u, cx + 3 + num * 0.14, base - 1); }
     // The sun's mark stands as tall as the numeral's x-height and a half, as the approved card set it.
     if (c.vg && glyphs[c.vg]) { const g = glyphs[c.vg], gh = num * 0.62; d.c.drawImage(g.im, cx + num * 0.14, base - gh, gh * g.w / g.h, gh); }
     let lx = x + colW.slice(0, col).reduce((a, b) => a + b, 0) + col * between;
-    const lb = y + row * (rowH + rowGap) + num + 7 + 11;
+    const lb = y + rowY[row] + num + 7 + 11;
     if (c.lg && glyphs[c.lg]) { const g = glyphs[c.lg]; d.c.drawImage(g.im, lx, lb - 15, g.w, g.h); lx += g.w + 7; }
-    d.f(`500 14px ${BAR}`, 0.18, C.ink3); d.t(c.l.toUpperCase(), lx, lb);
+    d.f(LBL, 0.18, C.ink3); c.ls.forEach((l, k) => d.t(l, lx, lb + k * LH));
   });
-  return rows * rowH + (rows - 1) * rowGap;
+  return rowH.reduce((a, b) => a + b, 0) + (rows - 1) * rowGap;
 }
 
 // The film's edge print (its name in the film's own colour, its code) and its look beneath.
@@ -315,11 +353,13 @@ function band(d, p, crumbs, glyphs, mark, y0, W, dry) {
   const x2 = X + fr + G, x3 = x2 + 2.3 * fr + G;
   const top = y0 + 1 + 24;
   // The band is as tall as the figures and the film need (or a one-line name at full size), never
-  // taller for a long name: the name takes the largest size, 36 px down to 22, that fits that height.
+  // taller for a long name: the name takes the largest size, 36 px down to 22, that fits that height
+  // and the column's width.
   const figH = figs(d, p, glyphs, x2 + G, top, c2, {}, true), filmH = film(d, p, x3 + G, top, c3, {}, true);
   const H = Math.max(figH, filmH, head(d, { ...p, place: 'X' }, X, top, c1, { place: 36 }, true));
   let place = 36;
-  while (place > 22 && head(d, p, X, top, c1, { place }, true) > H + 0.5) place -= 1;
+  // A word too long for the column is set smaller before it is broken; only at 22 px does it break.
+  while (place > 22 && (head(d, p, X, top, c1, { place }, true) > H + 0.5 || d.broke)) place -= 1;
   const h = Math.max(head(d, p, X, top, c1, { place }, true), figH, filmH);
   if (!dry) {
     head(d, p, X, top, c1, { place }); figs(d, p, glyphs, x2 + G, top, c2); film(d, p, x3 + G, top, c3);
@@ -368,7 +408,8 @@ function column(d, p, crumbs, glyphs, mark, PW) {
     (p.signature?.length ? 6 + 8 + 14 + 24 + 22 : 0) + 34 + 22 + path(d, p, crumbs, X, 0, { split: true, dry: true, max: IW }).h,
   ];
   // A long place name sets itself smaller before the column runs out of room.
-  for (; place >= 28; place -= 2) { hs = measure(); if (hs.reduce((a, b) => a + b, 0) + 2 * RULE <= BOT - TOP) break; }
+  for (; place >= 28; place -= 2) { hs = measure(); if (hs.reduce((a, b) => a + b, 0) + 2 * RULE <= BOT - TOP && !d.broke) break; }
+  if (place < 28) { place = 28; hs = measure(); }
   const free = Math.max(0, BOT - TOP - hs.reduce((a, b) => a + b, 0) - 2 * RULE), gap = free / 3;
   let y = TOP;
   head(d, p, X, y, IW, { place, lh: 1.08 }); y += hs[0] + gap;
