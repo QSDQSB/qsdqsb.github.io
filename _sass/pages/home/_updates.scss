@@ -63,17 +63,25 @@
 .wn-card--3 { grid-column: 10 / 13; grid-row: 1; aspect-ratio: 3 / 2; }
 
 /* 4 — along the bottom, the wider share, 5:2: it sets the bottom row's height (taller
-   only if the word needs it). */
+   only if the word needs it). Its words stand at its foot, as every card's on the board do (the
+   owner, 2026-12-04, asking why this one alone sat in the middle). */
 .wn-card--4 {
   grid-column: 1 / 8;
   grid-row: 3;
   aspect-ratio: 5 / 2;
   padding: clamp(wn(1.4rem), 3vw, wn(2rem)) clamp(wn(1.6rem), 3.4vw, wn(2.4rem));
-  justify-content: center;
-  .wn-scrim { background: linear-gradient(90deg, rgba(9, 9, 12, 0.9) 0%, rgba(9, 9, 12, 0.62) 42%, rgba(9, 9, 12, 0.12) 100%); }
+  container-type: inline-size;
   .wn-body { max-width: 70%; }
   h3 { font-size: clamp(wn(1.4rem), 2.6vw, wn(2rem)); }
   .wn-ex { display: block; }
+  // Narrower than a phone (a short laptop's board: 407 px at 1280 × 720), its title and its line do not
+  // fit at its foot: the line goes, as it does in the phone's column, and the title stands whole.
+  @include responsive-container-down(phone) { .wn-ex { display: none; } }
+}
+// Beside the word, its shade runs from the left, under words held to the left 70%; in the column its
+// words run the card's width, so it keeps the shared shade from below, as the cards above it do.
+@include responsive-up(tablet-wide) {
+  .wn-card--4 .wn-scrim { background: linear-gradient(90deg, rgba(9, 9, 12, 0.9) 0%, rgba(9, 9, 12, 0.62) 42%, rgba(9, 9, 12, 0.12) 100%); }
 }
 
 /* The word — the site's word card (_archive.scss .word-card), the smaller share of the
