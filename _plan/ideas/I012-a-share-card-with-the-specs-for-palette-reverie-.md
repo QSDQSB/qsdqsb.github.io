@@ -32,4 +32,6 @@ Asked in the conversation of 2026-12-04, with sample cards (scratchpad renders, 
 
 Round 2 drew the narrow band three ways for the owner to pick: matted with two tiers (the six figures and the place; then camera, film and its look), full bleed with the same, and matted with one tier (the place and the six figures only). Each prints the frame at 1200 × 675, stage 8's ceiling.
 
+Round 3, the owner's notes on it: "emphasis the shot by QSD with the logo followed by the qsdqsb.com; right now the layout of text has too ample spacing", then "It should use Barlow (similar to site's footnote by QSD). I prefer A but the extra spacing could be narrower." So: **A** (matted, two tiers), its gaps narrowed, and a signature at its foot as the site's ending sets one: the hexagon mark in brass, "Shot by QSD." in Barlow capitals (the `eyebrow`), a hairline, `qsdqsb.com` in brass; the breadcrumb quieter at the left. Still open: portrait frames; the small capitals' tracking on the card sits under the site's steps and must map to one when built.
+
 ## Next
