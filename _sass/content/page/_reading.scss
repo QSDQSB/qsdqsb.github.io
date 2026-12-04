@@ -1,9 +1,9 @@
-@use "sass:math";
 @use "design" as *;
 @use "shared" as *;
 
 /* ==========================================================================
-   POST READING MODE — posts collection only (body.collection--posts)
+   THE ARTICLE — every page of words is on _layouts/single.html (a post, About, Terms, the CV, the
+   404), and this is its one style (body.layout--single, set in _layouts/default.html).
 
    Long-form prose discipline, applied to the article body
    (`section.page__content`) ONLY — the shell, page footer, pagination,
@@ -14,31 +14,16 @@
    ========================================================================== */
 
 
-body.collection--posts .page__inner-wrap .page__content {
+body.layout--single .page__inner-wrap .page__content {
   float: none;
   max-width: $post-measure;
   margin-left: auto;
   margin-right: auto;
 }
 
-// A line of Latin prose about 68 characters long, set from the column's left edge; Chinese keeps the
-// 44-glyph measure; a list (its indent already narrows it), a picture, a figure and a table keep the
-// column's width. The measure is taken once, on the column in the prose's regular face (60 of its zeros,
-// at the prose's size, hold about 68 letters), and inherited as a length, so a quote in another face, a
-// paragraph in Barlow and a centred title all end where the prose ends.
-@property --prose-measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) {
-  --prose-measure: calc(60ch * #{math.div($type-prose, $type-body)});
-}
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > .barlow > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)),
-:is(body.collection--posts:not(.jianfei-treatise) .page__content, .about__body) > [data-bilingual] > [data-bilingual-lang] > :is(p, blockquote):not(:lang(zh), :has(img, picture, iframe, video, canvas)) {
-  max-width: var(--prose-measure);
-}
-
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
 // never opens wide gaps, the lines as open as The Unreachable Bridge's.
-body.collection--posts .page__content {
+body.layout--single .page__content {
   line-height: 2.15;
   text-align: justify;
   -webkit-hyphens: auto;
@@ -48,7 +33,7 @@ body.collection--posts .page__content {
 
 // Prose only: a list, a table, a caption and code keep a loose edge, at no weight, so anything a post
 // aligns itself keeps its own.
-:where(body.collection--posts .page__content :is(ul, ol, dl, table, figcaption, pre)) {
+:where(body.layout--single .page__content :is(ul, ol, dl, table, figcaption, pre)) {
   text-align: left;
   -webkit-hyphens: manual;
   hyphens: manual;
@@ -57,7 +42,7 @@ body.collection--posts .page__content {
 // One look for a heading in every post: a name, in the serif and the text's ivory, with nothing drawn
 // (no rule, no hue, no other face). Its size and weight tell the order. A designed post's own headings
 // (a proclamation's chapter, a treatise's) name themselves more precisely and keep their dress.
-body.collection--posts .page__content :is(h1, h2, h3, h4, h5, h6) {
+body.layout--single .page__content :is(h1, h2, h3, h4, h5, h6) {
   padding-bottom: 0;
   border-bottom: 0;
   font-family: $global-font-family;
@@ -81,27 +66,24 @@ body.collection--posts .page__content :is(h1, h2, h3, h4, h5, h6) {
 }
 
 // Room above a chapter, and a ragged edge; at no weight, so a post's own spacing or centring stays.
-:where(body.collection--posts .page__content) :is(h1, h2, h3, h4, h5, h6) { text-align: left; }
-:where(body.collection--posts .page__content) h1 { margin-top: 2.6rem; }
-:where(body.collection--posts .page__content) h2 { margin-top: 4.5rem; }
+:where(body.layout--single .page__content) :is(h1, h2, h3, h4, h5, h6) { text-align: left; }
+:where(body.layout--single .page__content) h1 { margin-top: 2.6rem; }
+:where(body.layout--single .page__content) h2 { margin-top: 4.5rem; }
 // A post's own title line (a written h1 above its chapters, often its Chinese title): a step above the
 // chapters (as they stand above the prose, by 4:3), with a chapter's air below it.
-body.collection--posts:not(.jianfei-treatise) .page__content > h1[id] { text-wrap: balance; font-size: 2rem; margin-bottom: 2.5rem; }
-// Centred where the post asks for it (`title_align: center`); over Latin prose, on the prose's measure.
-body.collection--posts .page__content--title-center {
-  > h1[id] { text-align: center; }
-  > h1[id]:not(:lang(zh)) { max-width: var(--prose-measure); }
-}
+body.layout--single:not(.jianfei-treatise) .page__content > h1[id] { text-wrap: balance; font-size: 2rem; margin-bottom: 2.5rem; }
+// Centred where the post asks for it (`title_align: center`).
+body.layout--single .page__content--title-center > h1[id] { text-align: center; }
 
 // A chapter's title stands clear of its words, as in The Unreachable Bridge; one with a gloss stays
 // close to it.
-body.collection--posts .page__content h2 {
+body.layout--single .page__content h2 {
   margin-bottom: 2.5rem;
 
   &:has(+ blockquote.gloss) { margin-bottom: 0.2em; }
 }
 // A post that is a list (`body_class: list-post`): its entries keep a chapter's size, close to their words.
-body.collection--posts.list-post .page__content h2 { margin-top: 0.5em; margin-bottom: 0.5em; }
+body.layout--single.list-post .page__content h2 { margin-top: 0.5em; margin-bottom: 0.5em; }
 
 // On a wide window (from `ultra`) a post is one spread on the window's centre line: the profile, the
 // text and the contents list side by side, a margin apart, where before the two rails were pinned to
@@ -111,7 +93,7 @@ body.collection--posts.list-post .page__content h2 { margin-top: 0.5em; margin-b
 // (Q12, 2026-10-02: "the spread that grows"). At `ultra` itself the gap is the shell's own, so
 // nothing jumps at the breakpoint.
 @include responsive-up(ultra) {
-  body.collection--posts {
+  body.layout--single {
     --post-gap: clamp(#{$responsive-single-shell-gap}, calc((100vw - 1536px) * 0.2 + #{$responsive-single-shell-gap}), 3rem);
     // What stands either side of the article: the contents list's 14rem (the profile's 13rem and a
     // rem beside it), and the gap.
@@ -149,9 +131,9 @@ body.collection--posts.list-post .page__content h2 { margin-top: 0.5em; margin-b
 // site already does between a phone and a desktop. The type is in rem, so the one number moves the
 // text, the measure, the rails and the pictures together, and a line still holds its 44 glyphs.
 // Posts only, for now: on these windows the masthead grows with a post and not yet with other pages.
-@include responsive-up(120rem) { html:has(body.collection--posts) { font-size: 19px; } } // from 1920px
-@include responsive-up(150rem) { html:has(body.collection--posts) { font-size: 21px; } } // from 2400px
-@include responsive-up(180rem) { html:has(body.collection--posts) { font-size: 23px; } } // from 2880px
+@include responsive-up(120rem) { html:has(body.layout--single) { font-size: 19px; } } // from 1920px
+@include responsive-up(150rem) { html:has(body.layout--single) { font-size: 21px; } } // from 2400px
+@include responsive-up(180rem) { html:has(body.layout--single) { font-size: 23px; } } // from 2880px
 
 /* ==========================================================================
    A LINK IN A PAGE'S TEXT (Q9, the owner's pick of 2026-10-01, option B)
