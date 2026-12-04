@@ -11,12 +11,18 @@
  * naming its own (`g`, `voyage`), and three things from the page: `printOf(i)`, where a frame's print
  * stands on it (to close back into); `mark(p)`, a mark for each frame on the rail in place of the tick;
  * and frames that are painted rather than photographed (`paint()`, a colour), which have no specs.
+ *
+ * In a voyage's book (the dialog's data-crumbs) the Share tool (or C) hands out the frame's card
+ * (./card.js) through ../share.js. Safari opens its sheet only inside the tap, so the card is drawn
+ * ahead, once a frame has been looked at for a moment; a tap that comes before it is ready waits
+ * for it, and if the browser then refuses, the next tap shares.
  */
 
 import { crossfade } from './wash.js';
 import { esc, sunGlyph, specsHTML } from './specs.js';
+import { share } from '../share.js';
 
-const DWELL = 7000, MAX_CROP = 0.15, HOLD = 200, SLOW = 160;
+const DWELL = 7000, MAX_CROP = 0.15, HOLD = 200, SLOW = 160, CARD_AFTER = 1000;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
@@ -35,6 +41,7 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
   // Where a frame's print stands on the page, to close back into: in the book, its frame.
   const printFor = printOf || ((i) => [...document.querySelectorAll(`.photobook-frame[data-i="${i}"] .photobook-frame__print`)].find((b) => b.offsetParent));
   const pressed = (act, on) => $(`[data-act="${act}"]`)?.setAttribute('aria-pressed', String(on));
+  const crumbs = lb.dataset.crumbs?.split('|');
 
   // The smallest rendition at least as wide as the print will be drawn on this screen, in device
   // pixels. Framed, never past 2880 px (the 4096 file is several times the weight for little more);
@@ -130,7 +137,7 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     // after a screening, the place the reader started it from.
     const here = !screening && pos >= 0 && printFor(order[pos]);
     const was = screening ? screenFrom : null;
-    stop(); screening = false; lb.classList.remove('is-screening');
+    stop(); clearTimeout(cardT); screening = false; lb.classList.remove('is-screening');
     lb.classList.remove('has-specs', 'is-pinned', 'is-bare', 'is-idle', 'is-painted'); pressed('bare', false); setZoom(1); placeSpecs();
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
     mat.replaceChildren(); wash.replaceChildren(); pos = -1;
@@ -186,6 +193,9 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
       if (full && !seen.has(full) && full !== quick) fetchImg(full).decode().then(() => { if (im.isConnected) im.src = full; }, () => {});
       for (const f of beside) if (!seen.has(f)) fetchImg(f);
     }, instant ? 0 : HOLD);
+    // The card is drawn once the frame has been looked at for a moment, never while frames pass.
+    clearTimeout(cardT);
+    if (crumbs && !p.paint) cardT = setTimeout(() => { if (mine === turn && !timer) cardOf(p); }, CARD_AFTER);
     im.style.setProperty('--d', String(dir));
     mat.style.setProperty('--xf', still() ? '0s' : slow ? '1.6s' : '.55s');
     mat.appendChild(im);
@@ -410,9 +420,39 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
   function play() { if (order.length < 2) return; lb.classList.add('is-playing'); lb.style.setProperty('--dwell', `${DWELL + 1600}ms`); pressed('play', true); playGlyph.setAttribute('d', 'M9 6v12M15 6v12'); timer = 1; restart(); }
   function stop() { lb.classList.remove('is-playing'); pressed('play', false); playGlyph.setAttribute('d', 'M8 5.5v13l10.5-6.5z'); clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; progress.style.width = '0'; }
 
+  // A frame's card, drawn once and kept for the last few frames looked at; `ready` holds those done,
+  // so a tap on one shares at once, inside the tap.
+  let cardT = 0;
+  const cards = new Map(), ready = new Map();
+  function cardOf(p) {
+    if (!cards.has(p.slug)) {
+      const job = import('./card.js').then((m) => m.frameCard(p, { crumbs }));
+      job.then((f) => ready.set(p.slug, f), () => cards.delete(p.slug));
+      cards.set(p.slug, job);
+      for (const k of [...cards.keys()].slice(0, -4)) { cards.delete(k); ready.delete(k); }
+    }
+    return cards.get(p.slug);
+  }
+  const SAID = { saved: 'The card is saved, and the link copied.', copied: 'The link is copied.', retry: 'The card is ready. Share again to send it.', failed: 'The card could not be shared.' };
+  async function shareFrame() {
+    const p = cur(); if (!crumbs || !p || p.paint) return;
+    stop();
+    const where = crumbs[crumbs.length - 1];   // the voyage, named once ("Rigi, Arth", not "Rigi, Arth, Rigi")
+    const title = `${p.place && !p.place.includes(where) ? `${p.place}, ${where}` : p.place || where} · Shot by QSD`;
+    const url = `${location.origin}${location.pathname}#${encodeURIComponent(p.slug)}`;
+    let file = ready.get(p.slug) || null;
+    if (!file) {
+      const b = $('[data-act="share"]'); b?.setAttribute('aria-busy', 'true');
+      try { file = await cardOf(p); } catch { file = null; }   // no card (the photograph would not lend its pixels): the link alone
+      b?.removeAttribute('aria-busy');
+    }
+    const how = await share({ title, url, file });
+    if (SAID[how]) $('.photobook-lightbox__live').textContent = SAID[how];
+  }
+
   const next = () => { stop(); show(pos + 1, { dir: 1 }); };
   const prev = () => { stop(); show(pos - 1, { dir: -1 }); };
-  const ACTS = { next, prev, close: () => shut(), specs: toggleSpecs, bare: () => bare(), play: () => (timer ? stop() : play()) };
+  const ACTS = { next, prev, close: () => shut(), specs: toggleSpecs, bare: () => bare(), play: () => (timer ? stop() : play()), share: shareFrame };
   lb.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b || !ACTS[b.dataset.act]) return;
@@ -458,7 +498,8 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     if ((k === ' ' || k === 'enter') && e.target.closest?.('button')) return;
     if (k === 'arrowright') next(); else if (k === 'arrowleft') prev();
     else if (k === ' ' || k === 's') ACTS.play(); else if (k === 'i') { if (!cur()?.paint) toggleSpecs(); } else if (k === 'f') bare();
-    else if (k === 'z') setZoom(zoom > 1.02 ? 1 : 2.2); else return;
+    else if (k === 'z') setZoom(zoom > 1.02 ? 1 : 2.2);
+    else if (k === 'c' && crumbs) shareFrame(); else return;
     e.preventDefault(); wake();
   });
   window.addEventListener('resize', () => { if (lb.open && pos >= 0) { fitFor(cur()); placeSpecs(); upgrade(); keepMat(); } });
