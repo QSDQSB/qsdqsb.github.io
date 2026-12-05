@@ -5,9 +5,10 @@
  *
  *   share({ title, url, file }) → 'shared' | 'cancelled' | 'retry' | 'busy' | 'saved' | 'saved-only' | 'copied' | 'failed'
  *
- * Where the browser can hand the picture to the system's sheet, it does, with the address. Where it
- * can share only an address, the address goes alone. Where it can share nothing, the picture is saved
- * as a download and the address copied ('saved'; 'saved-only' when the clipboard refused). 'retry'
+ * Where the browser can hand the picture to the system's sheet, the picture goes alone: the sheet
+ * offers only the apps that take every item, and most take an image but not an image with a link
+ * (the card prints the address on itself). Where it can share only an address, the address goes
+ * alone. Where it can share nothing, the picture is saved as a download and the address copied ('saved'; 'saved-only' when the clipboard refused). 'retry'
  * means the browser refused because the tap had gone stale: the next tap will work. 'busy': a sheet
  * is already open, and nothing more is done.
  *
@@ -17,7 +18,7 @@
 
 export async function share({ title = document.title, url = location.href, file = null } = {}) {
   if (navigator.share) {
-    const data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], title, url } : { title, url };
+    const data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], title } : { title, url };
     try { await navigator.share(data); return 'shared'; }
     catch (e) {
       if (e.name === 'AbortError') return 'cancelled';
