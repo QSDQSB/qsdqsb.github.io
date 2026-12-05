@@ -1,6 +1,6 @@
 import { must } from './_lib.mjs';
 
-export default { id: 'search', name: 'Search opens, finds a voyage, marks each result with its type and its tags as a post shows them, and Escape closes it', async run({ page, go }) {
+export default { id: 'search', name: 'Search opens, finds a voyage and a page of its own, marks each result with its type and its tags as a post shows them, and Escape closes it', async run({ page, go }) {
   await go('/posts/');
   // Search's scripts and its store are fetched when it is first opened, not with every page.
   must(await page.evaluate(() => typeof window.lunr === 'undefined' && typeof window.store === 'undefined'), 'search came with the page: lunr or its store is loaded before the panel is opened');
@@ -38,6 +38,12 @@ export default { id: 'search', name: 'Search opens, finds a voyage, marks each r
   must(await resultTag.count() === 1, 'searching "venice" showed no result with a tag');
   must(await resultTag.locator('.page__taxonomy-emoji[aria-hidden="true"]').count() === 1, "a result's tag does not keep its emoji apart from its name");
   must(/\/(tags|voyage-by-tags)\/#./.test(await resultTag.getAttribute('href') || ''), `a result's tag does not lead to its list: ${await resultTag.getAttribute('href')}`);
+  // A page of its own (Palette, the Bestiary, a script-drawn Reverie) is found by its title, as a post is.
+  for (const [q, url] of [['palette', '/palette/'], ['bestiary', '/bestiary/'], ['reverie', '/reverie/']]) {
+    await page.locator('#search').fill(q);
+    await page.waitForSelector(`#results a[href="${url}"]`, { timeout: 20000 }).catch(() => {});
+    must(await page.locator(`#results a[href="${url}"]`).count() >= 1, `searching "${q}" did not find ${url}`);
+  }
   // A tag picked from the suggestions finds the pages that carry it, its emoji ("🐮Ox") and all.
   await page.locator('#search').fill('ox');
   await page.waitForSelector('.search-suggestion.is-tag', { timeout: 5000 }).catch(() => {});
