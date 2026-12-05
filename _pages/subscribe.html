@@ -1,6 +1,6 @@
 ---
 title: "Subscribe"
-layout: single
+layout: archive # not a page of words (a form and letters): the list pages' frame, the profile and the hero, not the article
 author_profile: true
 permalink: /subscribe/
 body_class: photobook
@@ -11,14 +11,15 @@ excerpt: "A letter comes only when something new does."
 seo_description: "Subscribe to QSD's House of Wonders: one email when a new post or voyage is published, and nothing else. Some of the letters already sent."
 ---
 {%- comment -%}
-  The subscribe page, a page as every other (single, with the author's profile beside it): the
-  subscribe slip, open and still, grown into the page (_includes/subscribe.html
-  page=true), holding past letters, the owner's choice (_data/letters.yml), each as it arrived
+  The subscribe page, with the author's profile beside it (archive.html: it is not a page of words): the
+  subscribe slip, open and still, grown into the page (_includes/subscribe.html page=true), and under
+  it, a section of its own, past letters, the owner's choice (_data/letters.yml), each as it arrived
   in the mail (scripts/letter-template.mjs, scripts/letter-card.mjs): the letterhead, the kicker,
   the piece's card (cover, title, line; a voyage's vat and bar), the date, the lines the letter
   carried and their English, the way Onward. Styles: _sass/chrome/_subscribe.scss, "the subscribe page".
 {%- endcomment -%}
-{%- capture letters -%}
+<div class="subscribe-page">
+  {% include subscribe.html page=true %}
 <section class="subscribe-letters" aria-labelledby="subscribe-letters-title">
   <h2 class="subscribe-letters__title" id="subscribe-letters-title">Past letters</h2>
   <div class="subscribe-letters__row">
@@ -100,9 +101,6 @@ seo_description: "Subscribe to QSD's House of Wonders: one email when a new post
   </div>
   </div>
 </section>
-{%- endcapture -%}
-<div class="subscribe-page">
-  {% include subscribe.html page=true letters=letters %}
 </div>
 <script type="module">
   // A voyage's dye vat, as its letter carries it and QSD's Palette pours it (assets/js/colour/vat.js).

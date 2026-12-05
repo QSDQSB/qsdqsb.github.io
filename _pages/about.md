@@ -1,6 +1,6 @@
 ---
 permalink: /about/
-layout: about
+layout: single
 title: "Hi! Meet QSD😵‍💫!"
 author_profile: true
 body_class: no-opening-scene page--about
@@ -8,7 +8,6 @@ excerpt: "A procrastinator, a nihilist, a deconstructionist, an idiot. "
 seo_description: "QSD's personal literary blog and travel-photography journal — bilingual English/Chinese essays on memory and impermanence, plus photo galleries from across Europe."
 toc: true
 toc_sticky: true
-ticker-tape: true
 has_math: true
 redirect_from:
   - /about.html

@@ -10,7 +10,7 @@
     {%- assign siblings = site.subvoyage | where_exp: "post", "post.url != page.url" | where_exp: "post", "post.gallery_name contains parent_name" -%}
     {%- assign related_posts = "" | split: "" -%}
     {%- for s in siblings %}{% include photobook-ready.html doc=s %}{% if photobook_ready %}{% assign related_posts = related_posts | push: s %}{% endif %}{% endfor -%}
-    {%- if related_posts.size > 3 %}{% assign related_posts = related_posts | sample: 3 %}{% endif -%}
+    {%- if related_posts.size > 3 %}{% if site.visual_baseline %}{% assign related_posts = related_posts | slice: 0, 3 %}{% else %}{% assign related_posts = related_posts | sample: 3 %}{% endif %}{% endif -%}
     {%- if related_posts.size > 0 %}
     <section class="archive photobook-end__more">
       <h2 class="photobook-end__title">Other {{ parent_name | capitalize }}</h2>
@@ -23,14 +23,14 @@
     {%- assign others = site.voyage | where_exp: "post", "post.path != page.path" -%}
     {%- assign ready_voyages = "" | split: "" -%}
     {%- for v in others %}{% include photobook-ready.html doc=v %}{% if photobook_ready %}{% assign ready_voyages = ready_voyages | push: v %}{% endif %}{% endfor -%}
-    {%- assign random_posts = ready_voyages | sample: 2 -%}
+    {%- if site.visual_baseline %}{% assign random_posts = ready_voyages | slice: 0, 2 %}{% else %}{% assign random_posts = ready_voyages | sample: 2 %}{% endif -%}
     {%- for post in random_posts -%}
       {%- if post.subgalleries -%}
         {%- assign voyage_name = post.path | split: "/" | last | split: "." | first | append: "/" -%}
         {%- assign all_subs = site.subvoyage | where_exp: "item", "item.gallery_name contains voyage_name" | where_exp: "item", "item.path != page.path" -%}
         {%- assign subs = "" | split: "" -%}
         {%- for s in all_subs %}{% include photobook-ready.html doc=s %}{% if photobook_ready %}{% assign subs = subs | push: s %}{% endif %}{% endfor -%}
-        {%- if subs.size > 0 %}{% assign post = subs | sample %}{% include archive-single.html defer_cover=true %}{% endif -%}
+        {%- if subs.size > 0 %}{% if site.visual_baseline %}{% assign post = subs | first %}{% else %}{% assign post = subs | sample %}{% endif %}{% include archive-single.html defer_cover=true %}{% endif -%}
       {%- else -%}
         {% include archive-single.html defer_cover=true %}
       {%- endif -%}

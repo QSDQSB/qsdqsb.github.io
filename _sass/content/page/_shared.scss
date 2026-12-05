@@ -1,1 +1,14 @@
-$post-measure: 50rem; // about 44 CJK glyphs a line at the post's body size
+@use "design" as *;
+
+// The text's inset from its article's edges: a phone's one margin (24 px from the screen's edge) and
+// a desktop's 2em. The card that holds the text (_single.scss), the date and contents row above it on
+// a narrower window (_reading.scss) and what follows the last sentence (_meta.scss) all stand on it,
+// so their words share two edges. The article's one width is _reading.scss's own ($-post-measure).
+@mixin article-inset {
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  @include responsive-up(desktop) {
+    padding-left: 2em;
+    padding-right: 2em;
+  }
+}

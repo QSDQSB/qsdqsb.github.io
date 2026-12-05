@@ -20,7 +20,7 @@ layout: default
   {% assign has_right_toc = true %}
 {% endif %}
 
-<div id="main" role="main" class="{% if has_left_sidebar %}has-left-sidebar{% else %}no-left-sidebar{% endif %} {% if has_right_toc %}has-right-toc{% else %}no-right-toc{% endif %}{% unless page.header.overlay_color or page.header.overlay_image %} no-hero{% endunless %}">
+<div id="main" role="main" class="{% if has_left_sidebar %}has-left-sidebar{% else %}no-left-sidebar{% endif %} {% if has_right_toc %}has-right-toc{% else %}no-right-toc{% endif %}">
   {% if has_left_sidebar %}
     {% include sidebar.html %}
   {% endif %}
@@ -35,6 +35,9 @@ layout: default
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
     {% if page.updated %}<meta itemprop="dateModified" content="{{ page.updated | date: "%B %d, %Y" }}">{% endif %}
 
+
+    {%- comment -%} The article: its date and contents list (beside it on a wide window, above its text on a narrower one), its text and what follows the last sentence, on one width (content/page/_reading.scss). {%- endcomment -%}
+    <div class="page__article">
     {% if has_right_toc %}
       <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
         {% if page.date %}
@@ -50,16 +53,12 @@ layout: default
         {%- endif -%}
       </aside>
     {% endif %}
-
     <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta">{% include read-time.html %}</p>
-          {% endif %}
-        </header>
-      {% endunless %}
+      {%- comment -%} The page's title and its line, on every page of words the same: on the text's edge, standing on the band above. {%- endcomment -%}
+      <header class="page__hero-copy page__head">
+        <h1 class="page__title"><span class="page__title-text">{{ page.title | default: site.title | markdownify | remove: "<p>" | remove: "</p>" }}</span></h1>
+        {% if page.excerpt %}<p class="page__lead"><span class="page__lead-inner">{{ page.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}</span></p>{% endif %}
+      </header>
       <section class="page__content e-content{% if page.title_align == "center" %} page__content--title-center{% endif %}" itemprop="text"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
         {% if page.ticker-tape %}
           {% include ticker-tape.html %}
@@ -68,7 +67,6 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>      
     </div>
-    {%- comment -%} What follows the last sentence; on a post it stands on the text's own width (content/page/_meta.scss). {%- endcomment -%}
     <div class="page__ending">
       <footer class="page__meta">
         {% include page__taxonomy.html %}
@@ -86,6 +84,7 @@ layout: default
     {% endif %}
       {% include post_pagination.html %}
     </div>
+    </div>
     {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
     {% if page.id and page.related and site.related_posts.size > 0 %}
       <div class="page__related">
@@ -100,7 +99,7 @@ layout: default
             {% if page.next %}
               {% assign random_posts = random_posts | where_exp: "post", "post.path != page.next.path" %}
             {% endif %}
-            {% assign random_posts = random_posts | sample: 4 %}
+            {% if site.visual_baseline %}{% assign random_posts = random_posts | slice: 0, 4 %}{% else %}{% assign random_posts = random_posts | sample: 4 %}{% endif %}
           {% for post in random_posts %}
             {% include archive-single.html type="grid" defer_cover=true %}
           {% endfor %}

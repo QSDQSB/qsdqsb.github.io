@@ -40,8 +40,8 @@
   }
 }
 
-// The author rail, beside an archive (.has-sidebar) or a page (.has-left-sidebar).
-#main:is(.has-sidebar, .has-left-sidebar) > .sidebar {
+// The author rail, beside a list or a page of words: one rule, one width (responsive-shell-left-rail).
+#main.has-left-sidebar > .sidebar {
   @include responsive-up($responsive-left-rail-breakpoint) {
     display: block;
     visibility: visible;
@@ -67,24 +67,8 @@
   }
 }
 
-#main.has-sidebar > .sidebar {
-  @include responsive-shell-left-rail;
-}
-
 #main.has-left-sidebar > .sidebar {
-  @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
-    width: $responsive-single-left-rail-width-compact;
-    min-width: $responsive-single-left-rail-width-compact;
-    max-width: $responsive-single-left-rail-width-compact;
-    flex: 0 0 $responsive-single-left-rail-width-compact;
-  }
-
-  @include responsive-up($responsive-single-left-rail-full-breakpoint) {
-    width: $responsive-single-left-rail-width-full;
-    min-width: $responsive-single-left-rail-width-full;
-    max-width: $responsive-single-left-rail-width-full;
-    flex-basis: $responsive-single-left-rail-width-full;
-  }
+  @include responsive-shell-left-rail;
 }
 
 // TOC has priority on single pages: under dual-rail pressure, hide the left author rail first.

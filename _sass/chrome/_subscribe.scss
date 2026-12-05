@@ -1,3 +1,4 @@
+@use "sass:list";
 
 @use "design" as *;
 
@@ -372,9 +373,8 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
     .subscribe-slip__privacy,
     .subscribe-slip__cat { grid-column: 2; }
     .subscribe-slip__form { grid-row: 1 / span 2; }
-    .subscribe-letters { grid-column: 1 / -1; }
   }
-  .subscribe-slip__card > :not(.subscribe-letters) { max-width: 36rem; }
+  .subscribe-slip__card > * { max-width: 36rem; }
   // Its words keep the slip's own sizes inside the page's text (.page__content sets prose's).
   .subscribe-slip__heading { padding: 0; border: 0; font-size: $type-section; }
   .subscribe-slip__invite { margin: 0; }
@@ -406,16 +406,14 @@ html.subscribe-dismissed .subscribe-slip:not(.is-in):not([data-subscribe-page]) 
   letter-spacing: normal;
 }
 
-.subscribe-letters {
-  margin-top: clamp(2.2rem, 5vw, 3.5rem);
-  padding-top: clamp(2.2rem, 5vw, 3.5rem);
-  border-top: 1px solid rgba($brass-lit, 0.18);
-}
+// Past letters: a section of their own under the slip, titled as a post titles a chapter (the serif,
+// the text's ivory, nothing drawn), where they were the slip's footnote (the owner, 2026-12-05).
 .subscribe-letters .subscribe-letters__title {
-  @include eyebrow;
-  margin-bottom: 1.6rem;
+  margin: 0 0 clamp(1.25rem, 2.2vw, 2rem);
   padding: 0;
   border: 0;
+  font: 700 list.slash($type-section, 1.2) $global-font-family;
+  color: var(--ink);
 }
 // Two columns of one width where there is room, each letter under the last, whatever their heights.
 .subscribe-letters__row,

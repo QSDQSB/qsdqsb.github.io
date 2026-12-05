@@ -112,6 +112,16 @@ writing (least well), and the person (Home strongly, About weakly).
   might even shrink 1-2px for the baseline text." Confirmed with the taste skill: the desktop root
   goes from 18 to 17 px (the phone's 16 stays), h2 does not grow, and a post's and About's text is held
   to about 68 characters a line, since smaller words in the same column only make the lines longer.
+  **Revised 2026-12-04:** the 68-character line is withdrawn. "Let's remove the charater limit", after
+  asking why a post's first paragraph did not cover the article's width and why the limit was kept (it
+  was the session's addition, never asked for). A post's prose runs the column's full width again
+  (`$post-measure`, about 44 Chinese glyphs); the rest of option A stands.
+  **And the column, the same day:** "Why would content be capped and centred ???" first read as
+  removing it; then "we should have a cap, but it should act on the overall container of the article
+  wrapper, instead of different blocks use different weird cap", "per block cap is REALLY STUPID", and
+  "A consistent logic should be SIMPLIFYING the site". The cap stays, in rem, on one box: the article
+  (`.page__article`, its text and its ending, 54rem), with no width of its own on anything inside it.
+  The wide-window spread (Q12) stays, the title on the text's edge (and every page of words sets it one way, 2026-12-05).
 - 2026-12-03 · **Units by job** (adopted on the session's proposal): rem for type and spacing;
   `clamp(rem, vw, rem)` for display sizes only, never a bare `vw`; em for what scales with its own text
   (an icon, letter-spacing, a pill's padding, a correction for Han beside Latin); unitless line-height;

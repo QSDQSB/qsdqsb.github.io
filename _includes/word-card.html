@@ -11,7 +11,8 @@
 {% endif %}
 
 {% unless sample_word %}
-    {% assign sample_word = word_lists | sample %}
+    {%- comment -%} The UI check's build reads one word, not a draw (_config_visual.yml). {%- endcomment -%}
+    {% if site.visual_baseline %}{% assign sample_word = word_lists | first %}{% else %}{% assign sample_word = word_lists | sample %}{% endif %}
 {% endunless %}
 
 <div class="word-card-mount">

@@ -103,19 +103,12 @@
   text-transform: uppercase;
 }
 
-// What follows a post's last sentence stands on one width, the text's own: the same measure inside the
-// same inset as the card that holds the text, every piece edge to edge on it. What to read next stays
-// outside it, at the content's full width.
-body.collection--posts .page__ending {
+// What follows a post's last sentence is inside the article, under the text, in the same inset as
+// the card that holds it: every piece on the text's two edges. What to read next stays outside the
+// article, at the content's full width.
+body.layout--single .page__ending {
+  @include article-inset;
   clear: both;
-  padding: 0 0.5em;
-  @include responsive-up(desktop) { padding: 0 2em; }
 
-  > * {
-    max-width: $post-measure;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  :is(.subscribe-slip, .pagination) { width: 100%; }
+  .subscribe-slip { max-width: none; } // its own 40rem is a voyage's, where it stands alone under the book
 }

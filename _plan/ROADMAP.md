@@ -38,7 +38,7 @@ morning run: their stages are `planned`, not `building`.
 | 2 · Inside a voyage | [12](stages/12-inside-a-voyage.md) | Batch 1 for the afterword's text styles; the owner's word on a phone's cover facts (one task only) |
 | 3 · Voyage and the map | [4](stages/04-voyage-and-cards.md) | Nothing. Read `work/r025` first |
 | 4 · Home | [13](stages/13-home.md) | The hint to scroll is a choice, with prototypes; the rest waits on nothing |
-| 5 · The colour pages | [11](stages/11-colour-pages.md) | Nothing. It writes the dye hero, which batch 6 uses |
+| 5 · The colour pages | [11](stages/11-colour-pages.md) | Nothing. Its dye hero is the Palette's own: batch 6's default hero is the night photograph (2026-12-05) |
 | 6 · The shell and the small pages | [14](stages/14-shell-and-small-pages.md) | Batches 1 and 5. Its ending is wanted by 2 and 4: cut it out first if this batch is late |
 
 A good order: 1, 5, 6, then 3, 2, 4. What the owner kept as it stands is listed in 0013 and is not

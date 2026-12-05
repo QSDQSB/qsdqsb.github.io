@@ -6,22 +6,12 @@
 
 .archive {
   margin-bottom: 2em;
-  @include responsive-shell-content-base;
 }
-
-#main.has-sidebar .archive {
-  @include responsive-shell-content-with-left-rail;
-}
-
-// A tag page's list shrinks as Posts' does, so its column is the one the hero's words are laid on
-// (below): its line of tags, wider than the page, would otherwise hold it open past the profile's
-// column and set the list some way left of the title.
-#main.has-sidebar > .archive:has(> .tag-page) { min-width: 0; }
 
 // The hero's words on the list's own left edge, as a post's stand on its text: the hero's row is
-// laid out as the shell's below it (padding, gap, the clearfix box at the end), with an empty box
-// holding the profile's column open, so the two rows break at the same x at every width.
-.page__hero--overlay:has(~ #main.has-sidebar > .archive) .wrapper {
+// laid out as the shell's below it (padding, gap), with an empty box the rail's width holding the
+// profile's column open, so the two rows break at the same x at every width.
+.page__hero--overlay:has(~ #main.has-left-sidebar > .archive) .wrapper {
   // #main's own inset at every width, so where the profile is not beside the list (a tablet, a
   // phone) the words still stand on the list's edge rather than on the hero's wider gutter.
   padding-left: 1rem;
@@ -36,16 +26,7 @@
       @include responsive-shell-left-rail;
     }
 
-    .page__hero-copy { @include responsive-shell-content-with-left-rail; }
-  }
-}
-
-#main.no-sidebar .archive {
-  @include responsive-up($responsive-left-rail-breakpoint) {
-    width: 100%;
-    float: left;
-    margin-left: 0;
-    margin-right: 0;
+    .page__hero-copy { flex: 1 1 0; min-width: 0; }
   }
 }
 
@@ -129,12 +110,17 @@
 }
 
 // A voyage in parts states the facts a voyage's cover carries (.photobook-facts, pages/photobook/),
-// at the hero's right beside its title; on a phone, beneath it. Named through the hero to outrank
-// .photobook-facts, whose layer loads after this one.
+// at the hero's right beside its title, in the cover's phone corner form; on a phone, beneath it.
+// Named through the hero to outrank .photobook-facts, whose layer loads after this one: from a
+// tablet up a book hangs its figures below the cover, which the hero would clip, so here they stay
+// in the flow, at the foot of the title.
 .page__hero--overlay .page__hero-facts {
+  position: static;
   flex: none;
+  align-self: flex-end;
   margin-left: auto;
   padding-left: 1.5rem;
+  text-align: right;
   color: $lighter-gray;
   text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
 

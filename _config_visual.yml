@@ -1,9 +1,10 @@
 # The UI check's build — layered on by `npm run visual:build` only
 # (`--config _config.yml,_config_visual.yml`); the live build never reads it.
 # Pins what would otherwise be drawn at random and is too small to paint over
-# reliably, so the check reads it instead of skipping it. Ruby's random is not seeded: the
-# Liquid `sample` picks (related posts, the word card) differ build to build, and the UI check
-# reads none of what they choose.
+# reliably, so the check reads it instead of skipping it. Ruby's random is not seeded, so every
+# Liquid `sample` (the logo, the word card, Home's word and Reverie pick, a post's related posts, a
+# book's other parts and Elsewhere) takes the first of its list when this is set: a word with its
+# emphasis and a plain word are read as different shapes, and one build in ten failed on the draw.
 visual_baseline: true
 # The specimen page (_specimen/: every shared piece in every state) is built here and nowhere else.
 # `include` replaces the live list, so the live list is repeated before it.

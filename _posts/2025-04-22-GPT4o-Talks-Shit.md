@@ -34,13 +34,9 @@ begin quote of rainbow fart --->
 {: .barlow}
 
 全文以莎士比亚《暴风雨》中的名句开篇：
-<div style="padding: 5px;justify-content: center; display: flex;">
-  <div class="card" style="width: 70%; aspect-ratio:auto; align-items:center; background-image: url('/images/cover/Prague-charles-bridge-dawn-2-3v1.jpg');">
-    <div>
-    <p style="padding: 1em; font-family: 'Noto Serif SC', serif; font-size: 1em; letter-spacing: 2px; text-align: center">“Whereof what is past is prologue.”<br>一切既往，皆为序章。</p>
-    </div>
-
-  </div>
+<div class="picture-words" style="--img-max: 70%">
+  <img src="/images/cover/Prague-charles-bridge-dawn-2-3v1.jpg" alt="" loading="lazy">
+  <p class="text-center">“Whereof what is past is prologue.”<br>一切既往，皆为序章。</p>
 </div>
 
 

@@ -15,8 +15,13 @@
 {% for d in combined %}{% if d.recent == false %}{% continue %}{% endif %}{% if d.collection == "voyage" or d.collection == "subvoyage" %}{% include photobook-ready.html doc=d %}{% unless photobook_ready %}{% continue %}{% endunless %}{% endif %}{% assign k = d.updated | default: d.date | date: "%Y%m%d%H%M%S" %}{% assign raw_idx = forloop.index0 | prepend: "000" %}{% assign pad_idx = raw_idx | slice: -3, 3 %}{% assign keyed = keyed | append: k | append: "#" | append: pad_idx | append: "|" %}{% endfor %}
 {% assign ordered = keyed | split: "|" | sort | reverse %}
 {% assign words = site.data.words %}
+{% if site.visual_baseline %}
+{% assign word = words | first %}
+{% assign pick = site.data.photo_manifests["reverie-picks"].picks | first %}
+{% else %}
 {% assign word = words | sample %}
 {% assign pick = site.data.photo_manifests["reverie-picks"].picks | sample %}
+{% endif %}
 
 <section class="home__whatsnew reveal">
   <div class="home__section-head">

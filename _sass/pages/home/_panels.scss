@@ -12,9 +12,8 @@
 /* ============ Magnetic full-screen panels (native CSS scroll-snap) ============ */
 /* The snap container is <html.home-snap> (set in default.html), so window scroll —
    and masthead-intent.js — keeps driving the page. The hero is one screen. Recent
-   Updates is one screen on a wide window, its body scrolling inside when the board
-   is taller; on a narrow one it grows. The index, the last, grows at every width to
-   hold its doors and the colophon. A snap area taller than the screen scrolls freely,
+   Updates and the index are at least one screen and grow, at every width, to hold
+   their board and their doors. A snap area taller than the screen scrolls freely,
    so the page reads down a grown panel and the magnet takes over at its edges. */
 html.home-snap { scroll-snap-type: y mandatory; }
 
@@ -36,18 +35,14 @@ body.layout--home { padding-bottom: 0; }
   position: relative;                  /* anchors each panel's absolute scroll cue */
 }
 
-/* What's New is one screen: its body scrolls inside when the board is taller, so the panel's
-   corner marks and scroll cue stay put on the screen (a narrow screen lets it grow, below).
-   The index grows to hold its doors and the colophon beneath them, and the page scrolls on to
-   them: no box of its own scrolls inside it, at any width (the owner, 2026-12-02). */
-.home__panel--new {
-  height: 100vh;
-  height: 100svh;
-}
-.home__panel--index .home__panel-body { overflow: visible; }
-// A snap point at the index's foot: in a snap area taller than the screen, PageDown, Space and End
-// otherwise find nowhere to land when the panel's height rounds down (1440x900), and do nothing.
-.home__panel--index::after {
+/* The index grows to hold its doors and the colophon beneath them, and the page scrolls on to
+   them: no box of its own scrolls inside it, at any width (the owner, 2026-12-02). Recent Updates
+   does the same: its board is drawn smaller to a short window (below), and a long word, which
+   makes the bottom row taller than its shape, grows the panel rather than scrolling the board. */
+// A snap point at a grown panel's foot: in a snap area taller than the screen, PageDown, Space and
+// End otherwise find nowhere to land when the panel's height rounds down (1440x900), and do nothing.
+.home__panel--index::after,
+.home__panel--new::after {
   content: "";
   position: absolute;
   left: 0;
@@ -76,18 +71,11 @@ body.layout--home { padding-bottom: 0; }
 }
 .home__panel-body {
   flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  scrollbar-width: thin;
-  scrollbar-color: rgba($primary-color, 0.22) transparent;
 }
 /* Centred while it fits; once it doesn't, the auto margins fall to zero and the
    content starts at the top rather than being clipped above it. */
-// The board's tiles lift and grow under the pointer: room for that inside the body's scroll box
-// (which clips), taken back from its margin so nothing moves at rest.
-.home__panel--new .home__panel-body { padding: 1rem; margin: -1rem; }
 .home__panel-body > :first-child { margin-top: auto; }
 .home__panel-body > :last-child { margin-bottom: auto; }
 .home__panel-body > * {

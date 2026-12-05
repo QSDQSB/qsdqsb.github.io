@@ -378,7 +378,7 @@ body.jianfei-treatise {
   .jf-day-date { font-family: $cmu-serif-family; font-size: 0.98rem; color: $primary-color; white-space: nowrap; }
   .jf-day-dow {
     font-family: $barlow-font-family;
-    font-size: 0.56rem;
+    font-size: max(0.56rem, 11px); // the floor, 11 px (DESIGN-LANGUAGE §2)
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba($text-color, 0.55);
@@ -389,7 +389,7 @@ body.jianfei-treatise {
     top: 0.42rem;
     right: 0.55rem;
     font-family: $barlow-font-family;
-    font-size: 0.52rem;
+    font-size: max(0.52rem, 11px);
     color: rgba($text-color, 0.32);
   }
   .jf-day-meals {
@@ -402,7 +402,7 @@ body.jianfei-treatise {
   .jf-day-meal { display: flex; align-items: center; gap: 0.45rem; line-height: 1.1; }
   .jf-day-mt {
     font-family: $barlow-font-family;
-    font-size: 0.54rem;
+    font-size: max(0.54rem, 11px);
     letter-spacing: 0.08em;
     color: rgba($text-color, 0.55);
     width: 0.7rem;
@@ -468,13 +468,9 @@ html.motion-off.js body.jianfei-treatise {
 }
 @keyframes jf-day-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* Treatise reading measure — override the site's 50rem post cap with a tighter
-   monograph measure. At the 20px desktop root the 50rem cap computes to ~1000px
-   (~90-100 justified chars/line), which loosens the justification the whole
-   Computer-Modern conceit relies on; ~38rem (~760px, ~72 chars/line) sits in the
-   justified-serif sweet spot. Matches the site rule's specificity (0,3,1) and wins
-   by later import order. */
-body.jianfei-treatise .page__inner-wrap .page__content { max-width: 38rem; }
+// No measure of its own: its text fills the room as every page of words does (the owner, 2026-12-04:
+// nothing capped, nothing centred).
+
 
 /* Mobile: ragged-right prose; legible figure labels + line. The day-card grid is
    already responsive (auto-fill), so it needs no width switch here. */
