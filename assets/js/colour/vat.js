@@ -16,7 +16,8 @@
  * spread along its length and weighed over all of it, so each still covers its share (Reverie's
  * opening); drawn small and shown large (it is a mood, and softens as it spreads), it costs no more
  * than a round vat. Still by default: painted on one shared WebGL canvas and copied out, so a page of frames
- * costs one context. `stir: true` gives the vat its own and keeps the currents moving (the lab);
+ * costs one context. `stir: true` gives the vat its own and keeps the currents moving at `speed`
+ * while it is on screen (the palette page's vat and hero);
  * `stir: 'hover'` stirs only while a pointer rests on it (or while `canvas.stir(true)`, for a link
  * that leads to it), `speed` steps a second, and on leaving lets the dye settle back to where it was
  * poured, so at rest it is always true to its shares; `stir: 'hold'` stirs only while `canvas.stir(true)`
@@ -291,9 +292,15 @@ export function vat(palette, { size = 176, width = size, height = size, shape = 
         out.addEventListener('pointerleave', () => out.stir(false));
       }
     } else if (moving) {
-      const t0 = performance.now();
-      const loop = (now) => { if (!out.isConnected && now - t0 > 1000) { out.release(); return; } frame((now - t0) / 1000); requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
+      // Drawn only while on screen; a hidden tab or window already stops requestAnimationFrame.
+      let t = 0, raf = 0, last = 0;
+      const tick = (now) => { t += Math.min(0.05, (now - last) / 1000) * speed; last = now; frame(t); raf = requestAnimationFrame(tick); };
+      const seen = new IntersectionObserver(([e]) => {
+        // Taken off the page counts as out of sight: paused, never released, as Palette puts its vat back.
+        if (e.isIntersecting && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+      });
+      seen.observe(out);
     } else {
       out.getContext('2d').drawImage(canvas, 0, 0, W, H, 0, 0, W, H);
     }

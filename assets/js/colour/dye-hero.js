@@ -7,8 +7,8 @@
  *
  *   dyeHero(media, palette, { seed, stir })   palette: [{hex, pc, accent}] or [[hex, pc, accent]]
  *
- * `stir` is vat.js's: with it, the canvas returned takes `.stir(true)` and `.stir(false)` from whatever
- * should stir it (Palette's round vat). It never answers the pointer itself (_components.scss).
+ * `stir` is vat.js's: `true` keeps the dye moving while it is on screen (Palette). It never answers
+ * the pointer itself (_components.scss).
  *
  * A page with no script of its own sets `data-dye='[["#hex", pc], …]'` (and `data-dye-seed`, any text)
  * on the media, and loads this module: poured once, still. QSD's Palette (./palette.js) calls it.

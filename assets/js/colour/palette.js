@@ -209,14 +209,12 @@ async function main() {
   // of every palette the colours of its door's frame (the page's dye_from).
   const doorKey = heroMedia?.dataset.from || '', cut = doorKey.lastIndexOf('/');
   const door = voyages.find((x) => x.g === doorKey.slice(0, cut))?.photos.find((p) => p.slug === doorKey.slice(cut + 1));
-  let heroDye = null;
   function light(v) {
     const g = v?.g ?? '';
     if (ambience.dataset.g === g) return;
     ambience.dataset.g = g;
     crossfade(ambience, v ? glow(v.palette, { seed: seedOf(v.g) }) : document.createElement('i'));
-    // A voyage's cover stirs with its round vat (fillVat); the page of every voyage has no vat, so its stays still.
-    if (heroMedia) heroDye = dyeHero(heroMedia, v ? v.palette : door?.sig || railed[0].palette, { seed: seedOf(v ? v.g : doorKey), stir: v && matchMedia('(hover: hover)').matches ? 'hover' : false }); // where nothing can hover, a still picture: no context to hold or lose
+    if (heroMedia) dyeHero(heroMedia, v ? v.palette : door?.sig || railed[0].palette, { seed: seedOf(v ? v.g : doorKey), stir: true });
   }
   // A change of voyage is one gesture, one tempo: the palette's blocks take the new dye in a wave
   // from the left, and the vat beside them changes its dye whole in the same time and on the same
@@ -229,13 +227,11 @@ async function main() {
     if (vatBox.dataset.g === v.g) return;
     vatBox.dataset.g = v.g;
     const label = `The colours of ${nameOf(v)}, run together as in a dye vat`;
-    // One live vat for the page's life (stirred while the pointer rests on it, settled back when it
-    // leaves), repainted from voyage to voyage in the same context, so a change makes no new one.
+    // One live vat for the page's life, always stirring, repainted from voyage to voyage in the
+    // same context, so a change makes no new one.
     let live = vatBox.querySelector('canvas.colour-vat:not(.is-was)');
     if (!live) {
-      live = vat(v.palette, { size: 176, seed: seedOf(v.g), stir: 'hover', label });
-      live.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') heroDye?.stir(true); });
-      live.addEventListener('pointerleave', () => heroDye?.stir(false));
+      live = vat(v.palette, { size: 176, seed: seedOf(v.g), stir: true, label });
       vatBox.append(live);
       return;
     }
