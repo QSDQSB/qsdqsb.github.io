@@ -93,7 +93,7 @@ writing (least well), and the person (Home strongly, About weakly).
   on Q20 and Q22): a name is set in the serif (the site, a room in the menu, a title, an author and a
   work) and every other word on a control is Barlow; a number meant to be seen is Didot; under the
   pointer a control answers in place and nothing moves or grows; what is current or on is a one-pixel
-  brass hairline; everything pressable has 10 px corners, an icon is a hairline in ink, and keyboard
+  brass hairline; everything pressable has 10 px corners (save a control that carries its word in spaced capitals beside a mark: a pill, the owner, 2026-12-05: "curved edge, because we include the text in the button", and of the switch, "this should be our panel for switches"), an icon is a hairline in ink, and keyboard
   focus is the brass ring. On the menu: "it's to be consistent with the site's name. Barlow is to thin
   and we have a hovering menu bar, not good contrast for readability". On the 中 / EN switch:
   "Connecting the two elements indicate they are switchable."

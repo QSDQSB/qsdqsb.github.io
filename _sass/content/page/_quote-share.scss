@@ -1,0 +1,99 @@
+@use "design" as *;
+
+/*
+   Words shared as a picture (assets/js/quote-share.js)
+   ==========================================================================
+   The margin's tool is the viewer's round tool; the panel is a pane of dark glass; its controls are
+   the site's worded pills (a switch, the brass action) and the quiet cross.
+*/
+
+.quote-share__tool {
+  @include round-tool;
+  position: absolute;
+  z-index: $z-sticky; // beside the words, under the masthead
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity $duration-fast $cubic-bezier-standard, visibility 0s $duration-fast, background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth;
+
+  &.is-on { visibility: visible; opacity: 1; transition-delay: 0s; }
+  html.motion-off & { transition: none; }
+  @include responsive-reduced-motion { transition: none; }
+}
+
+.quote-share {
+  @include dark-glass-fill;
+  width: min(560px, 90vw);
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: $radius-soft;
+  color: var(--ink);
+  box-shadow: $shadow-floating;
+
+  &::backdrop { background: rgba(6, 6, 8, 0.62); }
+}
+
+.quote-share__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.7rem 0 1.3rem;
+
+  h2 { @include eyebrow; }
+}
+
+.quote-share__close { @include icon-button-quiet; }
+
+.quote-share__card {
+  display: grid;
+  place-items: center;
+  padding: 0.7rem 1.3rem 0;
+
+  img {
+    max-width: 100%;
+    max-height: 64vh;
+    border-radius: $radius-picture;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.quote-share__note {
+  margin: 2.4rem 0 1.2rem;
+  color: var(--ink-3);
+  font: 400 $type-text $barlow-font-family;
+}
+
+.quote-share__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.3rem 1.2rem;
+}
+
+.quote-share__cover {
+  @include switch;
+
+  &[hidden] { display: none; } // a post with no cover
+}
+
+.quote-share__said {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-3);
+  font: 400 $type-text $barlow-font-family;
+  text-align: right;
+}
+
+// The panel's one action, in brass.
+.quote-share__share {
+  @include worded-pill;
+  margin-left: auto;
+  background: var(--control);
+  color: $brass-lit;
+
+  svg { @include line-icon(16px); }
+  @include responsive-hover {
+    &:hover { background: var(--control-hover); }
+  }
+  &[aria-disabled="true"],
+  &[aria-busy="true"] { @include text-button-unavailable; }
+}

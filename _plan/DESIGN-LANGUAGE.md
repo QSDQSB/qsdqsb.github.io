@@ -165,7 +165,7 @@ The corners are the owner's ([0009](decisions/0009-how-much.md)).
 | A card | **10 px; 18 px where the scenario wants it** (r2: 1: "B or C depend on the scenario"). The lead's reading of the scenario: 18 px where the card is itself the scene, as wide as its column or the largest thing on its screen |
 | A cover on a card | Takes the card's corners. Built |
 | A small rectangle | **6 px** (the owner, 2026-12-02: "the tag border radius is too round compare to the length"; 6 over 3 and 4): a tag, a type mark, the site's small buttons under about 32 px tall |
-| A control | **A rounded rectangle of 10 px** (r2: 2, chosen over "A pill, and a round tool"). The lead's reading: the built pill and round tool are inherited as they are, and nothing new is drawn as a pill |
+| A control | **A rounded rectangle of 10 px** (r2: 2, chosen over "A pill, and a round tool"). The lead's reading: the built pill and round tool are inherited as they are, and nothing new is drawn as a pill. **One exception, the owner's (2026-12-05): a control that carries its word in spaced capitals beside a mark is a pill** ("curved edge, because we include the text in the button"; "that's the consistency"): the `worded-pill`, and the `switch` built on it, "our panel for switches". First used by the quote panel |
 | A panel of glass | 10 px (0002; not asked) |
 | A line | One pixel, in the line ink. It organises |
 | An ornament | **A lozenge on a brass rule** (15: 5; r2: 8), **only between passages of prose** (r2: 9): not under a title, not between groups in the interface. A piece since 2026-10-03, used by no post yet. The emblem rule is a signature and stays |
