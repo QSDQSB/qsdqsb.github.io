@@ -179,8 +179,7 @@ screenshot workflow.
 
 - `default.html` — base wrapper (masthead, search, scripts).
 - `single.html` — post/page view with sidebar + TOC.
-  A page of words (`body.layout--single`: a post, and About, Terms, the CV and the 404 on `single.html`) keeps a reading measure of 50rem, about 44 CJK glyphs a line.
-  A page on `single.html` that is not words (Subscribe: a form and letters) keeps the template's frame, the profile and the hero, and opts out of the article style with `article: false` in its front matter.
+  A page of words (`body.layout--single`: a post, and About, Terms, the CV and the 404 on `single.html`) has one article style and one width: the article (`.page__article`, its text and what follows it) is at most 54rem, and nothing inside it has a width of its own. A page that is not words is on another layout (Subscribe on `archive.html`, as the list pages).
   From 1536 px it is one spread on the window's centre line: profile, text and contents list side
   by side, either side of the article the same width, the hero's words over the text's left edge;
   from 1920 px the post's root size steps up with the window (19, 21, 23 px), so the whole spread

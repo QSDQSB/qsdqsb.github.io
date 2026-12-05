@@ -1,23 +1,24 @@
 @use "design" as *;
-@use "shared" as *;
+
+$-post-measure: 54rem; // the article's one width: the text's 50rem (about 44 CJK glyphs a line) and its card's 2rem either side
 
 /* ==========================================================================
    THE ARTICLE — every page of words is on _layouts/single.html (a post, About, Terms, the CV, the
-   404), and this is its one style (body.layout--single, set in _layouts/default.html). A page on the
-   template that is not words (Subscribe) keeps its frame and opts out with `article: false`.
+   404), and this is its one style (body.layout--single, set in _layouts/default.html). A page that
+   is not words is on another layout.
 
-   Long-form prose discipline, applied to the article body
-   (`section.page__content`) ONLY — the shell, page footer, pagination,
-   and related grid keep their stock geometry. Didot for the reading
-   face, and a fixed typographic measure of ~44 CJK glyphs per line at
-   the post body size, centred within the card. Screens narrower than
-   the measure naturally get the full width.
+   One width, on one box: the article (.page__article: the card that holds the text, and what follows
+   the last sentence) is at most $-post-measure, in the middle of its room. Nothing inside it has a
+   width of its own, so every paragraph, heading, list and the ending run to the same two edges
+   (the owner, 2026-12-04: "per block cap is REALLY STUPID"). In rem: it grows with the type's
+   step-up below, so a wide window holds the same line, larger. A narrower screen gets the room it has.
    ========================================================================== */
 
 
-body.layout--single .page__inner-wrap .page__content {
-  float: none;
-  max-width: $post-measure;
+body.layout--single .page__inner-wrap .page__content { float: none; }
+
+body.layout--single .page__article {
+  max-width: $-post-measure;
   margin-left: auto;
   margin-right: auto;
 }
@@ -109,28 +110,29 @@ body.layout--single.list-post .page__content h2 { margin-top: 0.5em; margin-bott
 
     #main > .sidebar { margin: 0 var(--post-gap) 0 1rem; }
 
-    // As wide as the text and its card's padding, with the contents list's side beside it; narrower
-    // when the window is (the shell shrinks it, and the text takes what there is, as before).
+    // As wide as the article, with the contents list's side beside it; narrower when the window is
+    // (the shell shrinks it, and the text takes what there is, as before).
     #main > .page,
     #main > .page-no-right-sidebar {
-      flex: 0 1 calc(#{$post-measure} + 4rem + var(--post-rail));
+      flex: 0 1 calc(#{$-post-measure} + var(--post-rail));
       padding-right: var(--post-rail);
     }
 
     #main.no-left-sidebar > .page,
     #main.no-left-sidebar > .page-no-right-sidebar {
-      flex-basis: calc(#{$post-measure} + 4rem + 2 * var(--post-rail));
+      flex-basis: calc(#{$-post-measure} + 2 * var(--post-rail));
       padding-left: var(--post-rail);
     }
 
-    // The hero's words on the text's own left edge.
-    .page__hero--overlay .wrapper { max-width: calc(#{$post-measure} + 4.8rem); }
+    // The hero's words on the text's own left edge: its box is the article's, and its inset (2.4rem)
+    // is the card's (2rem) and that much more.
+    .page__hero--overlay .wrapper { max-width: calc(#{$-post-measure} + 0.8rem); }
   }
 }
 
 // And the spread grows with the window: on one wider than a laptop's a post steps up a size, as the
 // site already does between a phone and a desktop. The type is in rem, so the one number moves the
-// text, the measure, the rails and the pictures together, and a line still holds its 44 glyphs.
+// text, the article's width, the rails and the pictures together, and a line holds the same glyphs.
 // Every page of words, a post or About, Terms, the CV and the 404 alike.
 @include responsive-up(120rem) { html:has(body.layout--single) { font-size: 19px; } } // from 1920px
 @include responsive-up(150rem) { html:has(body.layout--single) { font-size: 21px; } } // from 2400px

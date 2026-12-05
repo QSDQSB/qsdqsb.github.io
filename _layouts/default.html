@@ -15,7 +15,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body id="top" class="{% if page.url == "/" %}layout--home {% endif %}{% if has_overlay_hero %}has-overlay-hero {% endif %}{% if page.collection == "posts" %}collection--posts {% endif %}{% if page.layout == "single" and page.article != false %}layout--single {% endif %}{% if page.body_class %}{{ page.body_class }} {% endif %}">
+  <body id="top" class="{% if page.url == "/" %}layout--home {% endif %}{% if has_overlay_hero %}has-overlay-hero {% endif %}{% if page.collection == "posts" %}collection--posts {% endif %}{% if page.layout == "single" %}layout--single {% endif %}{% if page.body_class %}{{ page.body_class }} {% endif %}">
     {% include_cached skip-link.html %}
     {% include_cached masthead.html back_url=page.masthead_back_url back_label=page.masthead_back_label back_hidden=page.masthead_back_hidden %}
     {{ content }}

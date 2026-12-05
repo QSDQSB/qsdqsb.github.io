@@ -174,13 +174,11 @@ body.has-overlay-hero {
     float: left;
     position: inherit;
     margin: 0.5em 0em 0em 0em;
-    padding: 0.5em;
     border-radius: 0.5em;
     -webkit-overflow-scrolling: touch;
     width: 100%;
     clear: both;
     @include responsive-up(desktop) {
-      padding: 1.5em 2em 2em 2em;
       border-radius: 1.5em;
       margin: 0.5em 0em 0.2em;
     }
@@ -196,6 +194,14 @@ body.has-overlay-hero {
   }
 }
 
+// The card that holds the text has one inset, with a contents list beside the page or without (the
+// 404): a phone's one margin, a post's, 24 px from the screen's edge, and on a desktop the inset
+// that what follows the text (.page__ending) shares, so the two stand on one edge.
+.page__inner-wrap {
+  padding: 0.5em;
+  @include responsive-up(desktop) { padding: 1.5em 2em 2em; }
+}
+
 .page-no-right-sidebar {
   width: 100%;
   @include responsive-up(desktop) {
@@ -208,8 +214,6 @@ body.has-overlay-hero {
     width: 100%;
     clear: both;
     flex: none;
-    // A phone's one margin, a post's: 24 px from the screen's edge.
-    @include responsive-down(tablet) { padding-left: 0.5em; padding-right: 0.5em; }
     .page__content,
     .page__meta {
       position: relative;

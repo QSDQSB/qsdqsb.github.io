@@ -51,6 +51,8 @@ layout: default
       </aside>
     {% endif %}
 
+    {%- comment -%} The article: its text and what follows the last sentence, on one width (content/page/_reading.scss). {%- endcomment -%}
+    <div class="page__article">
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
@@ -68,7 +70,6 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>      
     </div>
-    {%- comment -%} What follows the last sentence; on a post it stands on the text's own width (content/page/_meta.scss). {%- endcomment -%}
     <div class="page__ending">
       <footer class="page__meta">
         {% include page__taxonomy.html %}
@@ -85,6 +86,7 @@ layout: default
       {% include subscribe.html %}
     {% endif %}
       {% include post_pagination.html %}
+    </div>
     </div>
     {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
     {% if page.id and page.related and site.related_posts.size > 0 %}

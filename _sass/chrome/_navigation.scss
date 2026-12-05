@@ -21,10 +21,7 @@ $-nav-edge: 2px;
   align-items: stretch;
   gap: 1rem;
   flex-wrap: wrap;
-  /* Post-colophon measure — the two doors sit inside the same 40rem column
-     as the word card and subscribe slip, not at the viewport's far edges. */
-  max-width: 40rem;
-  margin: 3rem auto 0;
+  margin: 3rem 0 0; // only a post shows the two doors: on its article's width, as everything after its text
   a { text-decoration: none; }
 
   /* previous and next: a label over the post's title, on the ground. The shared row keeps the two
