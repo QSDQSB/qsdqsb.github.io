@@ -1,7 +1,7 @@
 import { must } from './_lib.mjs';
 
 export default { id: 'cover-focus', name: 'On Posts a cover reached by keyboard shows its words, as it does under the pointer', async run({ page, go }) {
-  await go('/year-archive/');
+  await go('/posts/');
   const card = page.locator('a.card').first();
   const date = card.locator('.date');
   await card.focus();

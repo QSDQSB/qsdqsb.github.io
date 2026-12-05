@@ -211,7 +211,7 @@ $-nav-edge: 2px;
 
     // The section this page belongs to (marked by masthead-intent.js): a brass hairline under its
     // name, in the bar and in the rooms that did not fit.
-    &[aria-current="page"]::after {
+    &[aria-current]::after {
       content: "";
       position: absolute;
       left: var(--room-inset);

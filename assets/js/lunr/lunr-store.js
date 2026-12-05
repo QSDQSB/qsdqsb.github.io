@@ -23,10 +23,7 @@ var store = [
       {%- endcapture -%}
       {%- capture display_excerpt -%}{{ doc.description | default: doc.excerpt | markdownify | strip_html }}{%- endcapture -%}
       {%- capture content_excerpt -%}
-        {%- if doc.layout == "archive" -%}
-          {%- comment -%} An index (/voyage/) is found by its title and line, as the pages' archives below
-          are: its text is the list of what it holds, which matched every voyage's name. {%- endcomment -%}
-        {%- elsif site.search_full_content == true -%}
+        {%- if site.search_full_content == true -%}
           {{ searchable_content | markdownify | strip_html }}
         {%- else -%}
           {{ searchable_content | markdownify | strip_html | truncatewords: 50 }}
@@ -47,7 +44,7 @@ var store = [
       {%- endif -%}
       {%- if search_entry_started -%},{%- endif -%}
       {
-        "title": {{ doc.title | jsonify }},
+        "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
         "collection": {{ search_collection | jsonify }},
         "excerpt": {{ display_excerpt | jsonify }},
         "content_excerpt": {{ content_excerpt | strip | jsonify }},
@@ -71,10 +68,18 @@ var store = [
       {%- assign search_entry_started = true -%}
     {%- endfor -%}
   {%- endfor -%}
+  {%- comment -%} Every page a reader can open at a folder's address, unless it says `search: false` (the
+  sitemap's own `sitemap: false` does not keep a page out of search). Only a page written in Markdown is
+  searched by its words too. An index (layout archive: /posts/, /voyage/, /tags/) holds the list of its
+  entries, which would match every entry's name; an HTML page (Palette, Reverie, the Utilities) is drawn
+  by its script and its source is notes for whoever works on it. Both are found by their title, and by
+  their line where they have one. {%- endcomment -%}
   {%- for doc in site.pages -%}
-    {%- unless doc.search == false or doc.url != "/" and doc.url != "/publications/" and doc.url != "/portfolio/" and doc.url != "/talks/" and doc.url != "/cv/" -%}
+    {%- assign last = doc.url | slice: -1 -%}
+    {%- assign ext = doc.path | split: "." | last -%}
+    {%- unless doc.search == false or last != "/" -%}
     {%- capture display_excerpt -%}{{ doc.description | default: doc.excerpt | markdownify | strip_html }}{%- endcapture -%}
-    {%- if doc.layout == "archive" -%}
+    {%- if doc.layout == "archive" or ext != "md" -%}
       {%- assign content_excerpt = "" -%}
     {%- else -%}
       {%- capture searchable_content -%}
@@ -105,7 +110,7 @@ var store = [
     {%- assign tag_base_path = site.tag_voyage.path | relative_url -%}
     {%- if search_entry_started -%},{%- endif -%}
     {
-      "title": {{ doc.title | jsonify }},
+      "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
       "collection": {{ search_collection | jsonify }},
       "excerpt": {{ display_excerpt | jsonify }},
       "content_excerpt": {{ content_excerpt | strip | jsonify }},
@@ -232,6 +237,9 @@ for (var searchStoreIndex = 0; searchStoreIndex < store.length; searchStoreIndex
   var searchEntry = store[searchStoreIndex];
   if (!searchEntry) continue;
 
+  if (searchEntry.title) {
+    searchEntry.title = searchNormalizeStoreText(searchEntry.title);
+  }
   if (searchEntry.excerpt) {
     searchEntry.excerpt = searchNormalizeStoreText(searchEntry.excerpt);
   }

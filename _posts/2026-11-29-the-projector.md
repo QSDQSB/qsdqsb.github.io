@@ -1,7 +1,6 @@
 ---
 title: "The Projector"
 date: 2026-11-29
-permalink: /posts/the-projector/
 excerpt: "There were films we never knew to look for."
 seo_description: "An elegy to The Projector, Singapore's independent cinema in Golden Mile Tower: a Wes Anderson night, its closure in August 2025, QSD's reflection on this cinema, and Singapore."
 

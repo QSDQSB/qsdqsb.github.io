@@ -6,11 +6,6 @@ layout: default
 
 {% include page__hero.html %}
 
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
 {% assign has_left_sidebar = false %}
 {% if page.author_profile or layout.author_profile or page.sidebar %}
   {% assign has_left_sidebar = true %}

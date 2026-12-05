@@ -159,3 +159,14 @@ test('a voyage needs a cover: its photo YAML\'s cover:, else header.overlay_imag
     assert.ok(!hasError(checkFile(abs, null), /no cover|missing required key/));
   });
 });
+
+test("a post's address is its filename: no permalink, no redirect_from, a lowercase slug", () => {
+  const bad = withFixture('_posts/2026-01-01-Bad_Name.md', '---\ntitle: T\npermalink: /posts/x/\nredirect_from:\n  - /y/\n---\n', (abs) => checkFile(abs, {}));
+  assert.ok(hasError(bad, /^permalink:/) && hasError(bad, /^redirect_from:/) && hasError(bad, /is not its address/));
+  const good = withFixture('_posts/2026-01-01-good-name-2.md', '---\ntitle: T\n---\n', (abs) => checkFile(abs, {}));
+  assert.deepStrictEqual(levels(good, 'error'), []);
+  const slugged = withFixture('_posts/2026-01-01-Odd.md', '---\ntitle: T\nslug: odd\n---\n', (abs) => checkFile(abs, {}));
+  assert.ok(!hasError(slugged, /is not its address/), 'a slug: names the address itself');
+  const badSlug = withFixture('_posts/2026-01-01-odd.md', '---\ntitle: T\nslug: Odd Name\n---\n', (abs) => checkFile(abs, {}));
+  assert.ok(hasError(badSlug, /^slug:/), 'a slug: is held to the same plain form');
+});

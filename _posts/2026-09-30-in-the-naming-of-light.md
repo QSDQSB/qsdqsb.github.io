@@ -1,7 +1,6 @@
 ---
 title: "In the Naming of Light"
 date: 2026-09-30
-permalink: /posts/in-the-naming-of-light/
 excerpt: "A sundial counts only the bright hours. We tried to name them."
 seo_description: "How QSD's Palette and Reverie were made: a sun angle for every photograph, five colours for every voyage, and names for them from Robert Ridgway's 1912 colour book."
 

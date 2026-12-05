@@ -63,7 +63,7 @@ const PAGES = [
   { id: 'post-bilingual', url: '/posts/defined-by-archive/' },
   { id: 'post-essay', url: '/posts/jianfei-diary/' },
   { id: 'post-letter', url: '/posts/war-declaration-to-boredom/' },
-  { id: 'posts', url: '/year-archive/' },
+  { id: 'posts', url: '/posts/' },
   { id: 'voyage', url: '/voyage/' },
   { id: 'voyage-parts', url: '/voyage/prague/' },
   { id: 'photobook', url: '/voyage/london/' },

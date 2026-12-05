@@ -9,9 +9,9 @@ export default { id: 'masthead-overflow', name: 'On a narrow screen the room you
   const bar = page.locator('.greedy-nav .visible-links');
   const panelList = page.locator('.greedy-nav .hidden-links');
   // The owner, 2026-12-02: a phone's bar always shows the room the page belongs to.
-  await bar.locator('a[aria-current="page"]').waitFor({ timeout: 5000 }).catch(() => {}); // the bar is fitted by its script, after load
-  must(await bar.locator('a[aria-current="page"]').count() === 1, 'About, the room you are in, is not in the bar on a narrow screen');
-  must(await panelList.locator('a[aria-current="page"]').count() === 0, 'About, the room you are in, was put away in the overflow panel');
+  await bar.locator('a[aria-current]').waitFor({ timeout: 5000 }).catch(() => {}); // the bar is fitted by its script, after load
+  must(await bar.locator('a[aria-current]').count() === 1, 'About, the room you are in, is not in the bar on a narrow screen');
+  must(await panelList.locator('a[aria-current]').count() === 0, 'About, the room you are in, was put away in the overflow panel');
   const all = [...await order(bar), ...await order(panelList)];
   const toggle = page.locator('.greedy-nav__toggle');
   must(await toggle.isVisible(), 'a narrow screen shows no overflow button on About');
@@ -36,5 +36,12 @@ export default { id: 'masthead-overflow', name: 'On a narrow screen the room you
   await go('/palette/#paris');
   await page.locator('.masthead__back:not([hidden])').waitFor({ timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(300);
-  must(await bar.locator('a[aria-current="page"]').count() === 1, "Palette, the room you are in, is not in the bar on a voyage's palette at 320 px");
+  must(await bar.locator('a[aria-current]').count() === 1, "Palette, the room you are in, is not in the bar on a voyage's palette at 320 px");
+
+  // A page inside a room (a post under Posts, its way back beside the mark) keeps that room in the bar too.
+  await go('/posts/shihuqiao/');
+  await page.locator('.masthead__back').waitFor({ timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(300);
+  must(await bar.locator('a[aria-current="true"][href="/posts/"]').count() === 1, 'Posts, the room a post is in, is not in the bar on a post at 320 px');
+  must(await panelList.locator('a[aria-current]').count() === 0, 'Posts, the room a post is in, was put away in the overflow panel');
 } };

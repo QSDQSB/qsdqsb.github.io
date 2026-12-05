@@ -11,7 +11,7 @@ Jekyll won't refuse to render a page with a missing `header` or a `gallery_name`
 
 | Collection | Required | Strongly expected / conditional |
 |---|---|---|
-| `_posts` | `title`, `date` | `permalink`, `tags`, `header` |
+| `_posts` | `title`, `date` | `tags`, `header`; no `permalink` (the address is the filename after its date, `/posts/:slug/`) |
 | `_pages` | `title` | `layout` (non-default), `permalink` (routable) |
 | `_voyage` | `title`, `date`, a cover (`cover:` in `_data/photos/<basename or gallery>.yml`, else `header.overlay_image`) | exactly one of: `gallery_name` OR `subgalleries: true`; optional `map:` viewport (only with `subgalleries:true`) |
 | `_subvoyage` | `title`, `date`, a cover (`cover:` in `_data/photos/<gallery_name>.yml`, else `header.overlay_image`) | `gallery_name` (typically required for gallery routing); optional `map:` block to pin / refine the parent's auto-derived map marker |
@@ -72,7 +72,7 @@ siblings must live under `_subvoyage/parent/` and use
   - Default when nothing is set: geocode by `"<sub-voyage title>, <parent voyage title>"`. Atmospheric titles (Portraits, Twilight, Flow, Streetscape…) typically fail to geocode and are gracefully skipped with a build warning. Suggest adding `map:` if the file is silently absent from the map.
 - **`tags`** should resolve to entries in `_data/tag_colours.yml`. Missing entries don't break rendering, but the tag will display without its accent colour. Warn and offer to add the mapping.
 
-The old hand-curated `_data/maps/*.yml` pipeline is retired (the directory doesn't exist) — don't validate `map_dataset` against it. Within these four collections `map_dataset` is a no-op today (no `_posts`/`_pages`/`_voyage`/`_subvoyage` file sets it, and `_layouts/gallery.html` no longer honours an override even on a `subgalleries:true` voyage) — flag it if you see it here. It does still work outside this skill's scope: `_portfolio/voyage.html` uses `map_dataset: voyage-atlas` directly to load the global atlas.
+The old hand-curated `_data/maps/*.yml` pipeline is retired (the directory doesn't exist) — don't validate `map_dataset` against it. `map_dataset` is a no-op in `_posts`, `_voyage` and `_subvoyage` (`_layouts/gallery.html` no longer honours an override even on a `subgalleries:true` voyage) — flag it if you see it there. Its one live user is the voyage index, `_pages/voyage.html`, which sets `map_dataset: voyage-atlas` to load the global atlas.
 
 ## `seo_description` — search metadata, never displayed (all collections)
 

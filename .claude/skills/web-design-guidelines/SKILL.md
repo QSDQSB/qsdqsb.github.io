@@ -98,7 +98,7 @@ page.
 ## Before reporting anything
 
 - **Is it rendered?** Check the include is reached and its branch taken.
-  Dead code in the Minimal Mistakes fork (`breadcrumbs`, `comments`,
+  Dead code in the Minimal Mistakes fork (`comments`,
   `ticker-tape`, `_layouts/search.html`) is
   not a finding.
 - **Is it handled elsewhere?** Search the SCSS for the same selector's other

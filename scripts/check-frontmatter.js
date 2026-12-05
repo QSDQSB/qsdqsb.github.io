@@ -345,6 +345,18 @@ function checkFile(absPath, tagColours) {
     add('error', `missing required key: ${key}`);
   }
 
+  // An old address is a line of _redirects (a 301 from Cloudflare); nothing reads this key any more.
+  if (fm.redirect_from !== undefined) add('error', 'redirect_from: no plugin reads it — put each old address in _redirects');
+  // A post's address is its filename after the date (_config.yml: /posts/:slug/), so the two never drift.
+  if (collection === '_posts') {
+    if (fm.permalink !== undefined) add('error', `permalink: ${fm.permalink} — a post's address is its filename; rename the file (or set slug:) instead`);
+    const slug = path.basename(rel, path.extname(rel)).replace(/^\d{4}-\d{2}-\d{2}-/, '');
+    const plain = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    if (fm.slug !== undefined) {
+      if (!plain.test(String(fm.slug))) add('error', `slug: ${fm.slug} — lowercase letters, digits and hyphens, so the build and the letters agree on the address`);
+    } else if (!plain.test(slug)) add('error', `filename "${slug}" is not its address: lowercase letters, digits and hyphens, as in /posts/${slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`);
+  }
+
   checkGalleryName(fm, add);
   checkTags(fm, tagColours, collection, add);
   checkMap(fm, collection, add);

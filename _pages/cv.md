@@ -6,8 +6,6 @@ permalink: /cv/
 toc: true
 toc_sticky: true
 author_profile: true
-redirect_from:
-  - /resume
 header:
   overlay_image: "cover/cv-mont-st-michel-chemin-des-dits.jpg"
 ---

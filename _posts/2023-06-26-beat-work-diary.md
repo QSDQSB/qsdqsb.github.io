@@ -1,7 +1,6 @@
 ---
 title: 打工日记
 excerpt: 灵活摸鱼，灵活就业。
-permalink: /posts/beat-work-diary/
 tags:
   - 📘Diary
   - 🍜Life
