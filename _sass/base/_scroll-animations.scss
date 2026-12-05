@@ -34,6 +34,12 @@
   .reveal-on-scroll.arrives:not(.is-visible) {
     transform: translateY(28px);
   }
+
+  // A revealed block keeps a transform, so Safari paints the margins between selected blocks in the
+  // selection colour of the box that holds them: that box has none.
+  :has(> .reveal-on-scroll)::selection {
+    background-color: transparent;
+  }
 }
 
 /* The hold (_includes/head/custom.html, before the first frame): a page's blocks wait unseen until the

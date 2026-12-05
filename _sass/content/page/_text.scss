@@ -23,10 +23,6 @@
 .page__content {
   line-height: 1.9;
   letter-spacing: 0.02em;
-
-  // Safari fills the margins between selected blocks with their container's selection colour.
-  &::selection { background-color: transparent; }
-
   // Responsive embeds (replaces FitVids jQuery plugin)
   iframe,
   embed,

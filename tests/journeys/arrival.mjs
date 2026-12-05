@@ -17,6 +17,14 @@ export default { id: 'arrival', name: 'On a long post a jump to the foot leaves 
   const first = await page.evaluate(() => window.__arrivals);
   must(first >= 1, 'the first screen was drawn shown, not arrived');
   must(await page.locator('.page__content .reveal-on-scroll.arrives').count() > 10, 'the post\'s blocks do not arrive');
+  // A revealed block keeps a transform, and Safari then fills the margins between selected blocks with
+  // their holder's selection colour: the holder has none, the block keeps its own.
+  const [holder, block] = await page.evaluate(() => {
+    const b = document.querySelector('.page__content .reveal-on-scroll');
+    return [b.parentElement, b].map((el) => getComputedStyle(el, '::selection').backgroundColor);
+  });
+  must(holder === 'rgba(0, 0, 0, 0)', `the box holding revealed blocks selects in ${holder}, so Safari paints the gaps between them`);
+  must(block !== 'rgba(0, 0, 0, 0)', 'a revealed block lost its selection colour');
   // To the end of the post's words (below them the footer fills the screen).
   const toEnd = () => page.evaluate(() => {
     const last = [...document.querySelectorAll('.page__content > *')].filter((el) => el.getBoundingClientRect().height > 0).pop();
