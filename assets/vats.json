@@ -1,0 +1,18 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  The dry vats of QSD's photographs, alone: each frame's own palette as QSD's Palette pours it (its card's
+  vat, assets/js/colour/palette.js), from _data/photo_manifests/palettes.json (`npm run photos:fetch`,
+  scripts/photos/lib/atlas.mjs palettesOf), without the rest of that file (pictures, sizes, names), so a
+  band with no picture of its own (assets/js/colour/quiet-band.js) loads a tenth of it. One row a frame:
+  "gallery/slug", then each colour as hex without its # and its share, in the vat's own order.
+  With no palettes, an empty list: the band keeps its plain ground.
+{%- endcomment -%}
+{%- assign palettes = site.data.photo_manifests["palettes"] -%}
+{%- assign first = true -%}
+{"vats":[ {%- if palettes -%}{%- for v in palettes.voyages -%}{%- for p in v.photos -%}{%- if p.sig -%}
+{%- unless first %},{% endunless -%}{%- assign first = false -%}
+[{{ v.g | append: "/" | append: p.slug | jsonify }}{% for c in p.sig %},{{ c[0] | remove: "#" | jsonify }},{{ c[1] }}{% endfor %}]
+{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endif -%} ]}

@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const hasOverlayHero = body.classList.contains("has-overlay-hero");
   const overlayHero = document.querySelector(".page__hero--overlay");
   if (!hasOverlayHero || !overlayHero) return;
-  // A band with no picture (Terms) has nothing to arrive: the masthead stays.
+  // A band with nothing in it has nothing to arrive (none today: Terms' band pours a vat).
   if (!overlayHero.querySelector(".page__hero-media")) return;
 
   // Reduced-motion readers and automated renderers (the kill-switch) share this
