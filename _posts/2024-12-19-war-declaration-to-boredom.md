@@ -2,9 +2,6 @@
 title: "War Declaration Upon the Tyranny of Boredom"
 date: 2024-12-19
 updated: 2026-11-26
-permalink: /posts/war-declaration-to-boredom/
-redirect_from:
-  - /posts/2024/war-declaration-to-boredom/
 excerpt: "I adore simple pleasures. They are the last refuge of the complex."
 seo_description: "A cat in Berchtesgaden tells QSD the fable of an old Bavarian king and his Ministry of Novelty; then QSD declares war on boredom, and says what the war is against. By QSD."
 tags:

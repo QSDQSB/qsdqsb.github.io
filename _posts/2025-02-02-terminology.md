@@ -1,9 +1,6 @@
 ---
 title: "Terminology, by QSD."
 date: 2025-02-02
-permalink: /posts/terminology/
-redirect_from:
-  - /posts/2025/terminology/
 excerpt: "Intepretation and misintepretation of this world."
 toc: true
 toc_sticky: true

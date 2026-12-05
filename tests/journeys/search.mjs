@@ -1,7 +1,7 @@
 import { must } from './_lib.mjs';
 
 export default { id: 'search', name: 'Search opens, finds a voyage, marks each result with its type and its tags as a post shows them, and Escape closes it', async run({ page, go }) {
-  await go('/year-archive/');
+  await go('/posts/');
   // Search's scripts and its store are fetched when it is first opened, not with every page.
   must(await page.evaluate(() => typeof window.lunr === 'undefined' && typeof window.store === 'undefined'), 'search came with the page: lunr or its store is loaded before the panel is opened');
   await page.locator('.search__toggle').click();

@@ -6,7 +6,7 @@ export default { id: 'search-phone', name: 'In Safari\'s engine on a phone the r
   must(phone, 'no WebKit to drive: npx playwright install webkit');
   try {
     const p = await (await phone.newContext({ ...devices['iPhone 13'] })).newPage();
-    await p.goto(base + '/year-archive/', { waitUntil: 'load', timeout: 45000 });
+    await p.goto(base + '/posts/', { waitUntil: 'load', timeout: 45000 });
     await p.locator('.search__toggle').click();
     await p.locator('#search').fill('light');
     await p.waitForSelector('#results a[href]', { timeout: 20000 }).catch(() => {});

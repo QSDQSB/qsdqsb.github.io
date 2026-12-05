@@ -25,7 +25,7 @@ permalink: /llms.txt
 
 ## Indexes
 
-- [All posts by year]({{ site.url }}/year-archive/)
+- [All posts by year]({{ site.url }}/posts/)
 - [Posts by tag]({{ site.url }}/tags/)
 - [Voyages by tag]({{ site.url }}/voyage-by-tags/)
 - [CV]({{ site.url }}/cv/)

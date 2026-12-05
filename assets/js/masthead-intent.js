@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
     if (best) {
-      best.setAttribute("aria-current", "page");
+      // "page" only on the room's own index; within it (a post under Posts) the link is the location, not this page.
+      best.setAttribute("aria-current", best.pathname === here ? "page" : "true");
       // The bar keeps the current room in sight on a narrow screen (jquery.greedy-navigation.js).
       window.dispatchEvent(new CustomEvent("qsd:nav-current"));
     }

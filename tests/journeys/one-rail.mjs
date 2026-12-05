@@ -9,7 +9,7 @@ export default { id: 'one-rail', name: 'The profile stands at the same place, at
   for (const width of [1152, 1440, 1512]) {
     await page.setViewportSize({ width, height: 900 });
     const at = {};
-    for (const url of ['/year-archive/', '/subscribe/', '/tags/', '/portfolio/', '/terms/']) {
+    for (const url of ['/posts/', '/subscribe/', '/tags/', '/portfolio/', '/terms/']) {
       await go(url);
       at[url] = await page.evaluate(() => {
         const rail = document.querySelector('#main > .sidebar'), img = rail && rail.querySelector('img');

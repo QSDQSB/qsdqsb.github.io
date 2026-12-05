@@ -3,7 +3,7 @@ import { must } from './_lib.mjs';
 export default { id: 'lost', name: 'A wrong address gets the 404 page with ways back', async run({ page, go }) {
   const status = await go('/no-such-page-here/', { expect: 404 });
   must(status === 404, `a missing page answered ${status}`);
-  must(await page.locator('a[href="/"], a[href^="/voyage"], a[href^="/year-archive"]').count() >= 1, 'the 404 page offers no way back');
+  must(await page.locator('a[href="/"], a[href^="/voyage"], a[href^="/posts"]').count() >= 1, 'the 404 page offers no way back');
   // On a laptop the page is the article's: nothing runs past the window, and the song's title stands
   // centred over its lyrics (2026-12-04, when the 404 took the article template).
   const size = page.viewportSize();

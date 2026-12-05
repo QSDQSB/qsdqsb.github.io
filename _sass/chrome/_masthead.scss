@@ -396,7 +396,7 @@ body.fable-page .masthead {
 
   :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
 
-  .greedy-nav a[aria-current="page"]::after,
+  .greedy-nav a[aria-current]::after,
   .search__toggle.is-active::after { background: var(--fable-brass); }
 
   // The mark drawn in ink: its own drawing as a mask, filled with the page's first ink.
