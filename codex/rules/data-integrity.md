@@ -11,7 +11,7 @@ Two concurrent sources, both funnelled into the same renderer:
 | Global atlas | Always | `assets/maps/voyage-atlas.geojson` |
 | Per-parent atlas (auto-derived from sub-voyages) | `_voyage/<slug>.md` has `subgalleries: true` | `assets/maps/voyage-<slug>.geojson` |
 
-The old hand-curated `_data/maps/*.yml` → arbitrary-named-dataset pipeline is retired (directory doesn't exist; `geocode-maps.js` no longer generates from it). `page.map_dataset` frontmatter still works as a direct pointer to one of the two generated ids above — the only live user is `_pages/voyage.html` (`map_dataset: voyage-atlas`), included outside the voyage/gallery flow entirely. Flag any `map_dataset` value that isn't `voyage-atlas` or an existing `voyage-<slug>` — nothing generates other names.
+The old hand-curated `_data/maps/*.yml` → arbitrary-named-dataset pipeline is retired (directory doesn't exist; `geocode-maps.js` no longer generates from it). `page.map_dataset` frontmatter still works as a direct pointer to one of the two generated ids above — the only live user is `_portfolio/voyage.html` (`map_dataset: voyage-atlas`), included outside the voyage/gallery flow entirely. Flag any `map_dataset` value that isn't `voyage-atlas` or an existing `voyage-<slug>` — nothing generates other names.
 
 Include/runtime contract: `_includes/map.html` (accepts `include.dataset`, preferred, or falls back to `page.map_dataset`) + `assets/js/map.js`. Leaflet/map.js gating lives in `_includes/head/custom.html` and must match `page.subgalleries OR page.map_dataset`.
 

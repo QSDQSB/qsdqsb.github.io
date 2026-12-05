@@ -26,11 +26,11 @@ permalink: /sitemap.xml
     </url>
   {%- endunless %}{% endfor %}
   {%- comment -%} The fables carry no date of their own: Jekyll would stamp each build's. {%- endcomment -%}
-  {%- for fable in site.bestiary %}
+  {%- for fable in site.bestiary %}{% unless fable.sitemap == false %}
   <url>
     <loc>{{ site.url }}{{ fable.url }}</loc>
   </url>
-  {%- endfor %}
+  {%- endunless %}{% endfor %}
   {% assign gallery_pages = site.voyage | concat: site.subvoyage %}
   {% for post in gallery_pages %}
     <url>

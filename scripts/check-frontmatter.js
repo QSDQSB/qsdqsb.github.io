@@ -350,8 +350,11 @@ function checkFile(absPath, tagColours) {
   // A post's address is its filename after the date (_config.yml: /posts/:slug/), so the two never drift.
   if (collection === '_posts') {
     if (fm.permalink !== undefined) add('error', `permalink: ${fm.permalink} — a post's address is its filename; rename the file (or set slug:) instead`);
-    const slug = path.basename(rel).replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-    if (fm.slug === undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) add('error', `filename "${slug}" is not its address: lowercase letters, digits and hyphens, as in /posts/${slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`);
+    const slug = path.basename(rel, path.extname(rel)).replace(/^\d{4}-\d{2}-\d{2}-/, '');
+    const plain = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+    if (fm.slug !== undefined) {
+      if (!plain.test(String(fm.slug))) add('error', `slug: ${fm.slug} — lowercase letters, digits and hyphens, so the build and the letters agree on the address`);
+    } else if (!plain.test(slug)) add('error', `filename "${slug}" is not its address: lowercase letters, digits and hyphens, as in /posts/${slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`);
   }
 
   checkGalleryName(fm, add);

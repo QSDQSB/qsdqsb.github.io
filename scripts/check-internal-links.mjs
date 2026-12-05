@@ -3,6 +3,7 @@
  * Does every link inside the built site land on a page, in one step? A link to nothing is a 404; a
  * link to an address in _redirects, or to a folder without its closing slash, makes the reader's
  * browser ask twice. Only `href`s to this site's own paths are read; other hosts are not fetched.
+ * Each line of _redirects must be a 301 to a page that is there.
  *
  *   node scripts/check-internal-links.mjs               # the built site in _site/
  *   node scripts/check-internal-links.mjs --site DIR
@@ -18,8 +19,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Paths a Pages Function or Cloudflare answers, not a file in the build.
 const NOT_FILES = /^\/(api|cdn-cgi)\//;
 
+export function redirectLines(text) {
+  return text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
+}
+
 export function redirectSources(text) {
-  return new Set(text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/)[0]));
+  return new Set(redirectLines(text).map(([src]) => src));
 }
 
 /** What is wrong with one href found in the built site, or null when it lands. */
@@ -55,6 +60,17 @@ export function check(site, redirects) {
   return found;
 }
 
+/** A line of _redirects that leads nowhere, or not for good: a renamed post leaves its 301s pointing at a 404. */
+export function checkRedirects(text, site) {
+  const sources = redirectSources(text);
+  const found = [];
+  for (const [src, dst, status] of redirectLines(text)) {
+    const why = status !== '301' ? `answers ${status || 'with no status'}, not 301` : judge(dst || '', site, sources);
+    if (why) found.push({ page: '_redirects', href: `${src} → ${dst}`, why });
+  }
+  return found;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const at = process.argv.indexOf('--site');
   const site = path.resolve(ROOT, at >= 0 ? process.argv[at + 1] : '_site');
@@ -63,7 +79,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(2);
   }
   const file = path.join(ROOT, '_redirects');
-  const found = check(site, redirectSources(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''));
+  const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const found = [...check(site, redirectSources(text)), ...checkRedirects(text, site)];
   if (found.length) {
     const seen = new Set();
     for (const f of found) {

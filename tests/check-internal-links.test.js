@@ -21,5 +21,10 @@ test('a link inside the site lands in one step, or is named', async () => {
     ['/old/', 'an old address in _redirects: link to where it goes'],
     ['/nope.css', 'nothing there'],
   ]);
+  const { checkRedirects } = await import('../scripts/check-internal-links.mjs');
+  assert.deepStrictEqual(checkRedirects('/x /posts/a/ 301\n/y /posts/gone/ 301\n/z /posts/a/ 302\n', site).map((f) => [f.href, f.why]), [
+    ['/y → /posts/gone/', 'no page there'],
+    ['/z → /posts/a/', 'answers 302, not 301'],
+  ]);
   fs.rmSync(site, { recursive: true });
 });

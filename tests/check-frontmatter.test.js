@@ -167,4 +167,6 @@ test("a post's address is its filename: no permalink, no redirect_from, a lowerc
   assert.deepStrictEqual(levels(good, 'error'), []);
   const slugged = withFixture('_posts/2026-01-01-Odd.md', '---\ntitle: T\nslug: odd\n---\n', (abs) => checkFile(abs, {}));
   assert.ok(!hasError(slugged, /is not its address/), 'a slug: names the address itself');
+  const badSlug = withFixture('_posts/2026-01-01-odd.md', '---\ntitle: T\nslug: Odd Name\n---\n', (abs) => checkFile(abs, {}));
+  assert.ok(hasError(badSlug, /^slug:/), 'a slug: is held to the same plain form');
 });

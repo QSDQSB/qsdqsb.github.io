@@ -17,7 +17,7 @@ description: Validate map dataset integrity across both sources (global voyage a
 | Global voyage atlas | Always | `assets/maps/voyage-atlas.geojson` (one feature per `_voyage/*.md`) |
 | Per-parent atlas (auto-derived) | `_voyage/<slug>.md` has `subgalleries: true` | `assets/maps/voyage-<slug>.geojson` (one feature per `_subvoyage/<slug>/*.md`) |
 
-The old hand-curated `_data/maps/*.yml` pipeline (arbitrary named datasets, generated independently of voyage content) is retired — `_data/maps/` doesn't exist and `geocode-maps.js` no longer produces named datasets from it. `page.map_dataset` frontmatter itself still works as a direct pointer to one of the two generated ids above; the only live user is `_pages/voyage.html` (`map_dataset: voyage-atlas`), which includes `map.html` directly (not via gallery.html) to show the global atlas. Don't scaffold new `map_dataset` usage pointing at anything other than `voyage-atlas` or an existing `voyage-<slug>` — nothing generates other names anymore.
+The old hand-curated `_data/maps/*.yml` pipeline (arbitrary named datasets, generated independently of voyage content) is retired — `_data/maps/` doesn't exist and `geocode-maps.js` no longer produces named datasets from it. `page.map_dataset` frontmatter itself still works as a direct pointer to one of the two generated ids above; the only live user is `_portfolio/voyage.html` (`map_dataset: voyage-atlas`), which includes `map.html` directly (not via gallery.html) to show the global atlas. Don't scaffold new `map_dataset` usage pointing at anything other than `voyage-atlas` or an existing `voyage-<slug>` — nothing generates other names anymore.
 
 Both sources end up rendered by the same Leaflet engine in `assets/js/map.js`.
 
@@ -30,7 +30,7 @@ Both sources end up rendered by the same Leaflet engine in `assets/js/map.js`.
    - Confirm optional `map:` viewport on the parent is shaped correctly (`center: [lat, lng]`, numeric `zoom`/`minZoom`/`maxZoom`).
 3. **Generated artifacts**: verify `assets/maps/voyage-atlas.geojson` plus one `voyage-<slug>.geojson` per `subgalleries: true` voyage exist after running `npm run geocode`. Stale `<slug>.geojson` files with no matching `subgalleries: true` voyage are orphans — flag them.
 4. **Runtime wiring**:
-   - `_includes/map.html` — accepts `include.dataset` (preferred, used by gallery.html) or falls back to `page.map_dataset` (used directly by `_pages/voyage.html`).
+   - `_includes/map.html` — accepts `include.dataset` (preferred, used by gallery.html) or falls back to `page.map_dataset` (used directly by `_portfolio/voyage.html`).
    - `_layouts/gallery.html` — in the `subgalleries:true` branch, passes `dataset="voyage-<basename>"` to the include.
    - `_includes/head/custom.html` — Leaflet + map.js gate must match `page.subgalleries OR page.map_dataset`.
 5. Emit `DATA-001` and related `CT-*` findings with remediation.
