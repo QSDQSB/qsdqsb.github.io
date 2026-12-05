@@ -21,7 +21,7 @@ permalink: /llms.txt
 ## Quoting a passage
 
 - To cite words from a post, link to them with a text fragment: `{{ site.url }}/posts/in-the-naming-of-light/#:~:text=the%20one%20right%20moment` opens the post at those words, highlighted.
-- To make a picture of words from a post, in a desktop browser select them and press C (or the round tool that appears in the margin beside them). The panel's Share sends a JPEG card of the words, set on the post's cover and signed BY QSD; it carries no link and copies no text. Cover lays the post's cover and title over the top.
+- To make a picture of words from a post, select them and press C, or the Share tool that appears (in the margin on a wide screen, at the foot of the screen on a phone). The panel's Share sends a JPEG card of the words, set on the post's cover and signed BY QSD; it carries no link and copies no text. Cover lays the post's cover and title over the top.
 
 ## Indexes
 

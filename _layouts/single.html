@@ -110,4 +110,4 @@ layout: default
     {% include_cached colophon.html line=page.signoff %}
   </div>
 </div>
-{% if page.collection == "posts" %}<script type="module">if (matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) import('{{ '/assets/js/quote-share.js' | relative_url }}');</script>{% endif %}
+{% if page.collection == "posts" %}<script type="module" src="{{ '/assets/js/quote-share.js' | relative_url }}"></script>{% endif %}

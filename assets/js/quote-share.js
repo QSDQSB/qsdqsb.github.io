@@ -278,7 +278,7 @@ function init() {
   btn.setAttribute('aria-label', 'Share these words as a picture');
   btn.setAttribute('aria-keyshortcuts', 'C');
   btn.dataset.tip = 'Share · C';
-  btn.innerHTML = GLYPH;
+  btn.innerHTML = `${GLYPH}<span>Share</span>`;
   btn.inert = true;   // out of the tab order and unheard while it is not shown
   document.body.append(btn);
   btn.addEventListener('mousedown', (e) => e.preventDefault());   // keep the selection
@@ -293,23 +293,24 @@ function init() {
     const got = blocks(r), text = got.map((b) => b.text || '').join('\n').trim();
     if ([...text].length < 2 && !got.some((b) => b.img)) return hide();
     sel = text || page().title; bl = got; range = r;
-    place(btn, r);
+    btn.classList.toggle('is-docked', !MARGIN.matches);
+    if (MARGIN.matches) place(btn, r);
     btn.classList.add('is-on'); btn.inert = false;
   };
-  const open = () => { if (!sel || document.querySelector('dialog[open]')) return; panel(sel, bl); hide(); };
+  const open = (byKey) => { if (!sel || document.querySelector('dialog[open]')) return; panel(sel, bl, byKey); hide(); };
 
   // A drag is read when the button is let go; a selection made with the keys, once it rests.
   document.addEventListener('mousedown', () => { down = true; });
   document.addEventListener('mouseup', () => { down = false; setTimeout(update); });
   document.addEventListener('selectionchange', () => { clearTimeout(timer); if (!down) timer = setTimeout(update, 180); });
-  window.addEventListener('resize', () => { if (range) place(btn, range); });
+  window.addEventListener('resize', () => { if (range) update(); });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return hide();
     // C, as the lightbox's Share; a key held with a modifier is the browser's (Cmd+C copies).
     if (e.key.toLowerCase() !== 'c' || e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
-    if (sel) { e.preventDefault(); open(); }
+    if (sel) { e.preventDefault(); open(true); }
   });
-  btn.addEventListener('click', open);
+  btn.addEventListener('click', (e) => open(e.detail === 0));   // detail 0: pressed with a key
 }
 
 // In the margin beside the selection's last line, midway between the words and the contents list (or
@@ -332,7 +333,7 @@ const remembered = () => { try { return localStorage.getItem(COVER) === '1'; } c
 const remember = (on) => { try { localStorage.setItem(COVER, on ? '1' : '0'); } catch { /* private window: not kept */ } };
 
 // Nothing is drawn until the panel opens (a card takes some 30 ms); everything it made goes when it closes.
-function panel(text, bl) {
+function panel(text, bl, byKey) {
   const hero = !!document.querySelector('.page__hero-media');
   let on = hero && remembered(), busy = false;
   const cards = [], card = (c) => (cards[+c] ||= draw(bl, c).catch((e) => { console.warn(e); return null; }));
@@ -348,7 +349,7 @@ function panel(text, bl) {
     <div class="quote-share__bar">
       <button type="button" class="quote-share__cover" role="switch" aria-checked="false"${hero ? '' : ' hidden'}><span aria-hidden="true"></span>Cover</button>
       <p class="quote-share__said" role="status"></p>
-      <button type="button" class="quote-share__share" autofocus aria-disabled="true">${GLYPH}<span>Share</span></button>
+      <button type="button" class="quote-share__share"${byKey ? ' autofocus' : ''} aria-disabled="true">${GLYPH}<span>Share</span></button>
     </div>`;
   document.body.append(dlg);
   const $ = (q) => dlg.querySelector(q);
@@ -377,6 +378,9 @@ function panel(text, bl) {
     getSelection().removeAllRanges();   // back to reading
   });
   dlg.showModal(); show();
+  if (!byKey) document.activeElement?.blur();   // a tap opens with no ring on the cross; the C key opens on Share
 }
 
-if (article) init();   // the page loads this only on a wide screen with a pointer (_layouts/single.html)
+// A wide window with a mouse has a margin to stand the tool in; anywhere else it waits at the screen's foot.
+const MARGIN = globalThis.matchMedia?.('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+if (article) init();
