@@ -20,11 +20,11 @@ import { sunGlyph, weatherGlyph } from './specs.js';
 const LONG = 1200;                       // the photograph's long edge on the card
 const COL = 440;                         // a portrait card's column
 const HOME = 'qsdqsb.com';
-const MARK = new URL('../../../images/QSDLogos/QSD_logo_stroke_hexagon.svg', import.meta.url).href;
+export const MARK = new URL('../../../images/QSDLogos/QSD_logo_stroke_hexagon.svg', import.meta.url).href;
 const SKIP = new Set(['Shutter type', 'Focus']);   // the camera's mechanics stay on the page; the card keeps the film's look
 
 /* The site's inks, read from its tokens (_sass/_tokens.scss) so the card never drifts from them. */
-function inks() {
+export function inks() {
   const css = getComputedStyle(document.documentElement), v = (k, d) => css.getPropertyValue(k).trim() || d;
   return {
     ink: v('--ink', '#e4e5e6'), ink2: v('--ink-2', '#bcc0c3'), ink3: v('--ink-3', '#8b9296'), line: v('--line', '#313436'),
@@ -34,23 +34,26 @@ function inks() {
     gt: '#5c6266',                    // the path's separators, a step under ink-3
   };
 }
-const BAR = 'Barlow, "Helvetica Neue", Arial, sans-serif';
+export const BAR = 'Barlow, "Helvetica Neue", Arial, sans-serif';
 const SERIF = '"Playfair Display", Georgia, serif';
 const DIDOT = 'Didot, "CMU Serif", "Playfair Display", serif';
 
-const load = (src, cors) => new Promise((ok, no) => {
+const fetchImage = (src, cors) => new Promise((ok, no) => {
   const im = new Image(); if (cors) im.crossOrigin = 'anonymous';
   im.onload = () => ok(im); im.onerror = no; im.src = src;
 });
+// A picture for a canvas. The page's own copy (a hero, a print in the lightbox) was fetched without
+// CORS, and a browser that hands that copy back (Chrome and Safari both can) refuses it to the canvas,
+// so a second try asks for a fresh one.
+export const load = (src, cors) => fetchImage(src, cors)
+  .catch((e) => (cors && !src.startsWith('data:') ? fetchImage(`${src}${src.includes('?') ? '&' : '?'}card`, true) : Promise.reject(e)));
 
 /** The card for frame `p`. crumbs: the path after the address (['Voyage', 'Rigi']). */
 export async function frameCard(p, { crumbs = [] } = {}) {
   const C = inks();
   const size = p.sizes?.find((s) => s >= LONG) || p.sizes?.[p.sizes.length - 1] || 1280;
   const [photo, mark] = await Promise.all([
-    // The lightbox's own copy of the print was fetched without CORS; a browser that hands that copy
-    // back (Safari's cache can) would refuse it to the canvas, so a second try asks for a fresh one.
-    load(`${p.url}/${size}.webp`, true).catch(() => load(`${p.url}/${size}.webp?card`, true)),
+    load(`${p.url}/${size}.webp`, true),
     load(MARK).catch(() => null),
     document.fonts?.ready,
     ...['500 16px', '400 18px', '300 15px'].map((f) => document.fonts?.load(`${f} ${BAR}`)),
@@ -86,10 +89,29 @@ export async function frameCard(p, { crumbs = [] } = {}) {
 /* ── The room and the glass ─────────────────────────────────────────────────────────────────── */
 
 // The lightbox's room (@mixin wash): the frame's own picture, spread 12% past the edges, blurred,
-// saturated 1.5 and dimmed to .42, under its vignette. Drawn small and scaled up, which blurs it in
+// saturated 1.5 and dimmed to .42, under its vignette. Blurred by hand on a small copy, which works in
 // every engine (Safari's canvas has no filter), with the colour worked on the few pixels left.
-function room(ctx, photo, W, H) {
-  const s = document.createElement('canvas'), sw = 24, sh = Math.max(1, Math.round(24 * H / W));
+// One pass of a box blur of radius r along each of `lines` lines of `len` pixels (RGB; edges held):
+// step is the distance between a line's pixels, stride between lines, in pixels.
+export function boxBlur(a, len, lines, r, step, stride) {
+  const row = new Float32Array(len * 3), k = 2 * r + 1;
+  for (let j = 0; j < lines; j++) {
+    for (let i = 0; i < len; i++) for (let c = 0; c < 3; c++) row[i * 3 + c] = a[(j * stride + i * step) * 4 + c];
+    for (let c = 0; c < 3; c++) {
+      let sum = 0;
+      for (let i = -r; i <= r; i++) sum += row[Math.min(len - 1, Math.max(0, i)) * 3 + c];
+      for (let i = 0; i < len; i++) {
+        a[(j * stride + i * step) * 4 + c] = sum / k;
+        sum += row[Math.min(len - 1, i + r + 1) * 3 + c] - row[Math.max(0, i - r) * 3 + c];
+      }
+    }
+  }
+}
+export function room(ctx, photo, W, H) {
+  // An eighth of the card, blurred there, then scaled up: σ ≈ 3.5 px there, some 27 px on the card, the
+  // wash's blur(36px) on a 1440 window. A picture only a few pixels across, scaled up, shows its grid as
+  // a honeycomb of soft diamonds.
+  const s = document.createElement('canvas'), sw = Math.round(W / 8), sh = Math.max(1, Math.round(H / 8));
   s.width = sw; s.height = sh;
   const x = s.getContext('2d', { willReadFrequently: true });
   // cover: the picture's middle, as `background: center / cover`
@@ -101,12 +123,11 @@ function room(ctx, photo, W, H) {
     const l = 0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2];
     for (let k = 0; k < 3; k++) a[i + k] = Math.max(0, Math.min(255, (l + (a[i + k] - l) * 1.5) * 0.42));
   }
+  for (let n = 0; n < 3; n++) { boxBlur(a, sw, sh, 3, 1, sw); boxBlur(a, sh, sw, 3, sw, 1); }   // three boxes ≈ a Gaussian
   x.putImageData(px, 0, 0);
-  // Up in two steps, so the scale is smooth rather than blocky.
-  const m = document.createElement('canvas'); m.width = sw * 8; m.height = sh * 8;
-  const mx = m.getContext('2d'); mx.imageSmoothingQuality = 'high'; mx.drawImage(s, 0, 0, m.width, m.height);
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(m, -0.12 * W, -0.12 * H, W * 1.24, H * 1.24);
+  ctx.drawImage(s, -0.12 * W, -0.12 * H, W * 1.24, H * 1.24);
+  s.width = 0;
   let g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, 'rgba(255,255,255,.03)'); g.addColorStop(0.25, 'rgba(255,255,255,0)'); g.addColorStop(0.6, 'rgba(6,6,8,0)'); g.addColorStop(1, 'rgba(6,6,8,.55)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -130,7 +151,7 @@ function glass(ctx, x, y, w, h, C, side) {
 
 /* ── Type ───────────────────────────────────────────────────────────────────────────────────── */
 
-class Draw {
+export class Draw {
   constructor(ctx, C) { this.c = ctx; this.C = C; ctx.textBaseline = 'alphabetic'; }
   // Sets a face; returns this for chaining. track: letter-spacing in em, as the stylesheet writes it.
   f(spec, track = 0, color = this.C.ink) { this.c.font = spec; this.track = track; this.size = parseFloat(spec.match(/(\d+(?:\.\d+)?)px/)[1]); this.c.fillStyle = color; return this; }
@@ -514,7 +535,7 @@ function column(d, p, crumbs, glyphs, mark, PW) {
 }
 
 // The mark in one ink, as the colophon masks it: its shape, filled with the colour.
-function tint(im, color) {
+export function tint(im, color) {
   const c = document.createElement('canvas'); c.width = c.height = 136;
   const x = c.getContext('2d'); x.drawImage(im, 0, 0, 136, 136);
   x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, 136, 136);

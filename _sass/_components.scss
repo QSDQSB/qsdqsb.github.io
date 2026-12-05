@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "sass:list";
 
 @use "mixins" as *;
@@ -360,6 +361,76 @@ qsd-cat::part(say) {
   &:active { @include text-button-pressed; }
   &:disabled,
   &[aria-disabled="true"] { @include text-button-unavailable; background: if(sass($quiet): transparent; else: var(--control)); }
+}
+
+// A control that carries its word in spaced capitals, a mark before it: a pill, its edges curved round
+// the word. The switch and the share panel's action (content/page/_quote-share.scss).
+@mixin worded-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem; // a text button's height
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: $radius-pill;
+  font: 500 list.slash($type-label, 1) $barlow-font-family;
+  letter-spacing: $tracking-caps;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color $duration-fast $cubic-bezier-standard, background-color $duration-fast $cubic-bezier-standard;
+
+  html.motion-off & { transition: none; }
+  @include responsive-reduced-motion { transition: none; }
+}
+
+// A switch: a worded pill whose mark is a small track; on, the knob crosses to the right and the track
+// fills with brass. The first is the share panel's Cover.
+// Markup: <button type="button" role="switch" aria-checked="false"><span aria-hidden="true"></span>Word</button>
+@mixin switch {
+  @include worded-pill;
+  background: none;
+  color: var(--ink-3);
+
+  > span {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 12px;
+    border-radius: $radius-small;
+    background: var(--control);
+    transition: background-color $duration-fast $cubic-bezier-standard;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: $radius-round;
+      background: var(--ink-3);
+      transition: transform $duration-fast $cubic-bezier-standard, background-color $duration-fast $cubic-bezier-standard;
+    }
+  }
+
+  @include responsive-hover {
+    &:hover { color: var(--ink); background: var(--control-soft); }
+  }
+
+  &[aria-checked="true"] {
+    color: var(--ink);
+
+    > span { background: color.adjust($brass-lit, $saturation: -20%, $lightness: -28%); } // the brass, deepened to carry an ink knob
+    > span::after { transform: translateX(10px); background: var(--ink); }
+  }
+
+  html.motion-off & > span,
+  html.motion-off & > span::after { transition: none; }
+
+  @include responsive-reduced-motion {
+    > span,
+    > span::after { transition: none; }
+  }
 }
 
 /* ── surfaces ────────────────────────────────────────────────────────── */

@@ -1,0 +1,136 @@
+@use "design" as *;
+
+/*
+   Words shared as a picture (assets/js/quote-share.js)
+   ==========================================================================
+   The margin's tool is the viewer's round tool; the panel is a pane of dark glass; its controls are
+   the site's worded pills (a switch, the brass action) and the quiet cross.
+*/
+
+// Beside the words in a wide window's margin; where there is no margin, or a finger selects, the panel's
+// own Share held at the foot of the screen, clear of the system's menu over the selection.
+.quote-share__tool {
+  position: absolute;
+  z-index: $z-sticky; // under the masthead
+  visibility: hidden;
+  opacity: 0;
+
+  &.is-on { visibility: visible; opacity: 1; }
+
+  &:not(.is-docked) {
+    @include round-tool;
+    > span { display: none; }
+  }
+
+  // Over the page's words, on the panel's glass, so it reads as the Share it opens.
+  &.is-docked {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1.2rem + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    @include dark-glass-fill; // beneath the pill's own layer
+    box-shadow: $shadow-floating;
+  }
+}
+
+.quote-share {
+  @include dark-glass-fill;
+  width: min(560px, 90vw);
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: $radius-soft;
+  color: var(--ink);
+  box-shadow: $shadow-floating;
+
+  &::backdrop { background: rgba(6, 6, 8, 0.62); }
+}
+
+.quote-share__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.7rem 0 1.3rem;
+
+  h2 { @include eyebrow; }
+}
+
+.quote-share__close { @include icon-button-quiet; }
+
+.quote-share__card {
+  display: grid;
+  place-items: center;
+  padding: 0.7rem 1.3rem 0;
+
+  img {
+    max-width: 100%;
+    max-height: 64vh;
+    border-radius: $radius-picture;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.quote-share__note {
+  margin: 2.4rem 0 1.2rem;
+  color: var(--ink-3);
+  font: 400 $type-text $barlow-font-family;
+}
+
+.quote-share__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.3rem 1.2rem;
+
+  @include responsive-down(phone) { flex-wrap: wrap; row-gap: 0; } // the line beneath the two pills
+}
+
+.quote-share__cover {
+  @include switch;
+
+  &[hidden] { display: none; } // a post with no cover
+}
+
+.quote-share__said {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-3);
+  font: 400 $type-text $barlow-font-family;
+  text-align: right;
+
+  @include responsive-down(phone) {
+    order: 1;
+    flex-basis: 100%;
+    &:not(:empty) { margin-top: 0.6rem; }
+  }
+}
+
+// The one action, in brass: the panel's Share, and the same pill at a phone's foot that opens it. Its fill
+// is a layer, so the docked one can lay it on glass.
+.quote-share__share,
+.quote-share__tool.is-docked {
+  @include worded-pill;
+  background-image: linear-gradient(var(--control), var(--control));
+  color: $brass-lit;
+
+  svg { @include line-icon(16px); }
+  @include responsive-hover {
+    &:hover { background-image: linear-gradient(var(--control-hover), var(--control-hover)); }
+  }
+}
+
+.quote-share__share {
+  margin-left: auto;
+
+  &[aria-disabled="true"],
+  &[aria-busy="true"] { @include text-button-unavailable; }
+}
+
+// Either form comes and goes by a fade; written after both, so neither form's own transition drops it.
+.quote-share__tool:not(.is-docked) { transition: opacity $duration-fast $cubic-bezier-standard, visibility 0s $duration-fast, background $duration-base $cubic-bezier-smooth, color $duration-base $cubic-bezier-smooth; }
+.quote-share__tool.is-docked { transition: opacity $duration-fast $cubic-bezier-standard, visibility 0s $duration-fast, background-color $duration-fast $cubic-bezier-standard, color $duration-fast $cubic-bezier-standard; }
+.quote-share__tool.is-on { transition-delay: 0s; }
+html.motion-off .quote-share__tool { transition: none; }
+@include responsive-reduced-motion {
+  .quote-share__tool:not(.is-docked),
+  .quote-share__tool.is-docked { transition: none; }
+}

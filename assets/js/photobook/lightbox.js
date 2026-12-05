@@ -20,7 +20,7 @@
 
 import { crossfade } from './wash.js';
 import { esc, sunGlyph, specsHTML } from './specs.js';
-import { share } from '../share.js';
+import { share, said } from '../share.js';
 
 const DWELL = 7000, MAX_CROP = 0.15, HOLD = 200, SLOW = 160, CARD_AFTER = 1000;
 const store = {
@@ -435,10 +435,6 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     for (const k of [...cards.keys()].slice(0, -4)) { cards.delete(k); ready.delete(k); }
     return job;
   }
-  const SAID = {
-    saved: 'The card is saved, and the link copied.', 'saved-only': 'The card is saved.', copied: 'The link is copied.',
-    failed: 'The photograph could not be shared.',
-  };
   async function shareFrame() {
     const p = cur(); if (!crumbs || !p || p.paint || sharing) return;
     sharing = true; stop();
@@ -454,8 +450,8 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
         b?.removeAttribute('aria-busy');
       }
       const how = await share({ title, url, file });
-      const said = how === 'retry' ? `The ${file ? 'card' : 'link'} is ready. Share again to send it.` : SAID[how];
-      if (said) $('.photobook-lightbox__live').textContent = said;
+      const words = said(how, file);
+      if (words) $('.photobook-lightbox__live').textContent = words;
     } finally { sharing = false; }
   }
 

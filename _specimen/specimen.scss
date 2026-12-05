@@ -99,4 +99,6 @@
 .spec-ornament { @include ornament; }
 .spec-pill { @include pill; }
 .spec-round { @include round-tool; }
+.spec-switch { @include switch; }
+.spec-worded { @include worded-pill; background: var(--control); color: $brass-lit; svg { @include line-icon(16px); } }
 .spec-quiet { @include icon-button-quiet; color: var(--ink-2); svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 1.4; fill: none; } }

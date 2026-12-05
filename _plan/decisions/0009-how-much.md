@@ -34,7 +34,7 @@ re-shape the Photobook's built pieces (see "Not settled").
 | `picture` | 8 px | A picture inside an article | Pick 7 (B, of square, 8 and 16 px). New step |
 | `soft` | 10 px | A control. A card. A panel of glass (0002) | Pick 2 (B, "A rounded rectangle, soft: 10 px", over one of 4 px and over "A pill, and a round tool"). Pick 1 (B, of 4, 10 and 18 px) |
 | `large` | 18 px | A card, where the scenario wants it | Pick 1, the note: "B or C depend on the scenario". C is 18 px. New step |
-| `pill`, `round` | 999 px, 50% | Dots and circles (a tag's dot, a vat, an avatar) | Not a control's shape: the Photobook's pill and round tool took `soft` on 2026-10-03 (Q17, B). Nothing new is drawn as a pill: the lead's reading of pick 2 |
+| `pill`, `round` | 999 px, 50% | Dots and circles (a tag's dot, a vat, an avatar) | Not a control's shape: the Photobook's pill and round tool took `soft` on 2026-10-03 (Q17, B). Nothing new is drawn as a pill: the lead's reading of pick 2. The owner's exception (2026-12-05): a control that carries its word in spaced capitals beside a mark is a pill, the `worded-pill` and the `switch` on it ("curved edge, because we include the text in the button") |
 
 0002's `card` step (16 px) goes: a card takes `soft`, or `large`.
 
