@@ -22,7 +22,7 @@ export function dyeHero(media, palette, { seed = 1, stir = false } = {}) {
   // A quarter of its size, not Reverie's eighth: spread over a hero's width, an eighth shows its steps.
   const field = vat(palette, { shape: 'rect', width: Math.max(16, Math.round(box.width / 4)), height: Math.max(9, Math.round(box.height / 4)), seed, stir, speed: 8 }); // slower than a round vat's 15: it is the whole width
   // A stirring dye holds a graphics context of its own: let go once the crossfade has removed it.
-  for (const old of media.children) if (old.release) { old.stir(false); setTimeout(old.release, 1500); }
+  for (const old of media.children) if (old.release) setTimeout(old.release, 1500);
   crossfade(media, field);
   return field;
 }

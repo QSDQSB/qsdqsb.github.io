@@ -301,6 +301,7 @@ export function vat(palette, { size = 176, width = size, height = size, shape = 
         else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
       });
       seen.observe(out);
+      out.release = () => { cancelAnimationFrame(raf); raf = 0; seen.disconnect(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
     } else {
       out.getContext('2d').drawImage(canvas, 0, 0, W, H, 0, 0, W, H);
     }
