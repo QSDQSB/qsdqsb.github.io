@@ -256,6 +256,16 @@
   &::before { background-position: inherit; }
 }
 
+// A page of words with no picture (_includes/page__hero.html): its band is a colour field, as Reverie's
+// opening is (colour-field: the vat across it, the shade its colour needs at the foot), and the wall's relief
+// once the dye is poured (assets/js/colour/quiet-band.js), in place of a photograph's blurred seam and scrim.
+.page__hero--overlay .page__hero-media--quiet {
+  @include colour-field;
+
+  &::after { content: none; }
+  &.is-poured::after { @include surface-relief; }
+}
+
 body.overlay-opening-enabled .page__hero-copy .page__lead-inner {
   display: block;
   max-width: 100%;

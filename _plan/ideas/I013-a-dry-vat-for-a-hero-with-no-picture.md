@@ -1,4 +1,4 @@
-# I012 · A dry vat for a hero with no picture
+# I013 · A dry vat for a hero with no picture
 
 **Status:** raw · **Raised:** 2026-12-05 by the owner · **Stage:** none yet
 

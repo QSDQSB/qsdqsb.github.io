@@ -1,13 +1,4 @@
 @use "design" as *;
 
-// A colour field (Reverie's opening, Drift's colour stop, the lightbox's painted frame): the colour's
-// dye across it, ivory words upon it, the foot shaded as a light colour needs. The wall's relief is
-// each field's own (Reverie's waits for its colour).
-@mixin colour-field {
-  color: $lighter-gray;
-  text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
-
-  &::before { @include colour-shade; }
-
-  > .colour-vat { position: absolute; inset: 0; width: 100%; height: 100%; }
-}
+// The colour pages share no mixin of their own today: a colour field (colour-field) is the grammar's,
+// _components.scss, since a page of words' band became one too (2026-12-05).
