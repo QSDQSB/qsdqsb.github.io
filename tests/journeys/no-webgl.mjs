@@ -21,11 +21,6 @@ export default { id: 'no-webgl', nogl: true, name: 'Where there is no WebGL the 
   must(await page.locator('.palette-card__print').count() >= 1, 'Reverie showed no photographs without WebGL');
   const chip = page.locator('.reverie__chip').first();
   if (await chip.count()) await chip.hover().catch(() => {});   // a stir asked of a still vat does nothing, and throws nothing
-  // Terms' band, poured from a photograph's vat: the still version, opaque (quiet-band).
-  await go('/terms/');
-  await page.waitForSelector('.page__hero-media--quiet.is-poured', { timeout: 15000 }).catch(() => {});
-  const terms = await page.evaluate(() => { const c = document.querySelector('.page__hero-media--quiet canvas.colour-vat'); const d = c?.getContext('2d')?.getImageData(c.width >> 1, c.height >> 1, 1, 1).data; return c ? { still: c.dataset.still, opaque: !!d && d[3] > 200 } : null; });
-  must(terms && terms.still === '2d' && terms.opaque, 'without WebGL Terms\' band was not painted in its still version');
   await go('/');
   const tile = page.locator('.wn-dye').first();
   if (await tile.count()) { await tile.scrollIntoViewIfNeeded().catch(() => {}); await tile.hover().catch(() => {}); }   // Home's Reverie tile stirs its vat on hover

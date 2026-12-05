@@ -86,6 +86,10 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       pages it is a still, so a page of text fetches no script for its head. The CV's body stays
       Barlow: it was not asked.
       *Built in part (picks-shell): Terms loses the newspaper; both stay posts. The default hero waits on stage 11's dye hero, so Terms has none yet.*
+      *2026-12-05, PR #177: the owner's later call replaces the dye: "Let's retire the idea of dry-vat on
+      no-hero pages. No-hero pages should use the default images/QSD_Night_5v2.jpg." A page of words with no
+      picture of its own (Terms) opens under that photograph, with its depth map (`_includes/page__hero.html`).
+      The generated and real-vat dyes built that day (I013) are gone.*
 - [x] F117 · In Chrome the menu bar's glass never blurs the page: `view-transition-name` on
       `.masthead` cuts its backdrop off (`_sass/base/_view-transitions.scss:18`), so the rooms sit on
       sharp text. Tier 1: the right look is not in doubt.
