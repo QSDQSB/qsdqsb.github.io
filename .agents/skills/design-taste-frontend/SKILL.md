@@ -7,6 +7,8 @@ description: Anti-slop frontend skill for landing pages, portfolios, and redesig
 
 > Landing pages, portfolios, and redesigns. Not dashboards, not data tables, not multi-step product UI.
 > Every rule below is **contextual**. None of it fires automatically. First read the brief, then pull only what fits.
+>
+> **On QSD's House of Wonders:** this skill advises; it never sets a site rule. Its stack and defaults (Tailwind, React, `max-w-[65ch]` body text and the like) do not apply; `_plan/DESIGN-LANGUAGE.md` and `_plan/PRINCIPLES.md` decide, and a value they lack is the owner's call.
 
 ---
 
