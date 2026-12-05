@@ -11,11 +11,13 @@
  * should stir it (Palette's round vat). It never answers the pointer itself (_components.scss).
  *
  * A page with no script of its own sets `data-dye='[["#hex", pc], …]'` (and `data-dye-seed`, any text)
- * on the media, and loads this module: poured once, still. QSD's Palette (./palette.js) calls it.
+ * on the media, and loads this module: poured once, still. `data-dye="quiet"` pours the quiet dye of its
+ * seed instead (./quiet-dye.js: a page of words with no picture). QSD's Palette (./palette.js) calls it.
  */
 
 import { vat, seedOf } from './vat.js';
 import { crossfade } from '../photobook/wash.js';
+import { quietDye } from './quiet-dye.js';
 
 export function dyeHero(media, palette, { seed = 1, stir = false } = {}) {
   const box = media.getBoundingClientRect();
@@ -28,5 +30,6 @@ export function dyeHero(media, palette, { seed = 1, stir = false } = {}) {
 }
 
 for (const el of document.querySelectorAll('.page__hero-media--dye[data-dye]')) {
-  try { dyeHero(el, JSON.parse(el.dataset.dye), { seed: seedOf(el.dataset.dyeSeed || el.dataset.dye) }); } catch { /* a dye that cannot be read: the page's ground */ }
+  const seed = el.dataset.dyeSeed || el.dataset.dye;
+  try { dyeHero(el, el.dataset.dye === 'quiet' ? quietDye(seed) : JSON.parse(el.dataset.dye), { seed: seedOf(seed) }); } catch { /* a dye that cannot be read: the page's ground */ }
 }
