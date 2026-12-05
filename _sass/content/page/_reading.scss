@@ -47,6 +47,10 @@ body.layout--single .page__head {
   padding-bottom: calc(24px + clamp(1.4rem, 4vw, 2.4rem));
   @include responsive-down(tablet) { padding-bottom: calc(8px + clamp(0.85rem, 3vw, 1.1rem)); }
 }
+// On a phone a picture's credit takes the band's foot (_hero.scss): the words stand clear above it.
+@include responsive-down(tablet) {
+  body.layout--single:has(.page__hero-caption) .page__head { padding-bottom: calc(8px + 2.5rem); }
+}
 
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
 // never opens wide gaps, the lines as open as The Unreachable Bridge's.
