@@ -44,7 +44,7 @@ var store = [
       {%- endif -%}
       {%- if search_entry_started -%},{%- endif -%}
       {
-        "title": {{ doc.title | jsonify }},
+        "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
         "collection": {{ search_collection | jsonify }},
         "excerpt": {{ display_excerpt | jsonify }},
         "content_excerpt": {{ content_excerpt | strip | jsonify }},
@@ -68,11 +68,12 @@ var store = [
       {%- assign search_entry_started = true -%}
     {%- endfor -%}
   {%- endfor -%}
-  {%- comment -%} Every page a reader can open at a folder's address (as sitemap.xml lists them), unless it
-  says `search: false`. Only a page written in Markdown is searched by its words too. An index (layout
-  archive: /posts/, /voyage/, /tags/) holds the list of its entries, which would match every entry's
-  name; an HTML page (Palette, Reverie, the Utilities) is drawn by its script and its source is notes
-  for whoever works on it. Both are found by their title and line. {%- endcomment -%}
+  {%- comment -%} Every page a reader can open at a folder's address, unless it says `search: false` (the
+  sitemap's own `sitemap: false` does not keep a page out of search). Only a page written in Markdown is
+  searched by its words too. An index (layout archive: /posts/, /voyage/, /tags/) holds the list of its
+  entries, which would match every entry's name; an HTML page (Palette, Reverie, the Utilities) is drawn
+  by its script and its source is notes for whoever works on it. Both are found by their title, and by
+  their line where they have one. {%- endcomment -%}
   {%- for doc in site.pages -%}
     {%- assign last = doc.url | slice: -1 -%}
     {%- assign ext = doc.path | split: "." | last -%}
@@ -109,7 +110,7 @@ var store = [
     {%- assign tag_base_path = site.tag_voyage.path | relative_url -%}
     {%- if search_entry_started -%},{%- endif -%}
     {
-      "title": {{ doc.title | jsonify }},
+      "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
       "collection": {{ search_collection | jsonify }},
       "excerpt": {{ display_excerpt | jsonify }},
       "content_excerpt": {{ content_excerpt | strip | jsonify }},
@@ -236,6 +237,9 @@ for (var searchStoreIndex = 0; searchStoreIndex < store.length; searchStoreIndex
   var searchEntry = store[searchStoreIndex];
   if (!searchEntry) continue;
 
+  if (searchEntry.title) {
+    searchEntry.title = searchNormalizeStoreText(searchEntry.title);
+  }
   if (searchEntry.excerpt) {
     searchEntry.excerpt = searchNormalizeStoreText(searchEntry.excerpt);
   }
