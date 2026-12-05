@@ -19,7 +19,7 @@
   /* The menu bar takes no name of its own: a named element is a backdrop root, and its glass would
      blur nothing of the page beneath (Chrome). It goes with the root's crossfade. */
 
-  .page__inner-wrap header h1 {
+  .page__head .page__title {
     view-transition-name: page-title;
   }
 

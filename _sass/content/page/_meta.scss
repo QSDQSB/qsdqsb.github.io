@@ -1,4 +1,5 @@
 @use "design" as *;
+@use "shared" as *;
 
 /*
    Page meta
@@ -106,9 +107,8 @@
 // the card that holds it: every piece on the text's two edges. What to read next stays outside the
 // article, at the content's full width.
 body.layout--single .page__ending {
+  @include article-inset;
   clear: both;
-  padding: 0 0.5em;
-  @include responsive-up(desktop) { padding: 0 2em; }
 
   .subscribe-slip { max-width: none; } // its own 40rem is a voyage's, where it stands alone under the book
 }

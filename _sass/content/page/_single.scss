@@ -1,5 +1,6 @@
 @use "sass:string";
 @use "design" as *;
+@use "shared" as *;
 
 $-picture-shadow: 0 4px 4px rgba(0, 0, 0, .35), 0 1px 6px rgba(0, 0, 0, .20); // a picture in the text, and words over one
 
@@ -122,13 +123,6 @@ body {
   flex: 1 0 auto;
 }
 
-// A page with no hero starts under the masthead, which floats and takes no room of its own: its
-// content (the title, the profile beside it) begins clear of the bar, as a hero page's begins below
-// its hero. The bar ends 68 px down on a laptop, 56 on a phone.
-#main.no-hero {
-  padding-top: calc(3.8rem + clamp(1.25rem, 3vw, 2.5rem));
-}
-
 // The page begins in the picture's fade, as a fable does: 24 px under it, 8 on a phone. Nothing
 // above the first thing adds to it.
 body.has-overlay-hero {
@@ -194,12 +188,16 @@ body.has-overlay-hero {
   }
 }
 
-// The card that holds the text has one inset, with a contents list beside the page or without (the
-// 404): a phone's one margin, a post's, 24 px from the screen's edge, and on a desktop the inset
-// that what follows the text (.page__ending) shares, so the two stand on one edge.
+// The card that holds the text, with a contents list beside the page or without (the 404): the
+// article's inset at its sides (_shared.scss), and air above and below.
 .page__inner-wrap {
-  padding: 0.5em;
-  @include responsive-up(desktop) { padding: 1.5em 2em 2em; }
+  @include article-inset;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  @include responsive-up(desktop) {
+    padding-top: 1.5em;
+    padding-bottom: 2em;
+  }
 }
 
 .page-no-right-sidebar {

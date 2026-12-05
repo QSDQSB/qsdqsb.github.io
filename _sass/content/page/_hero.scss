@@ -145,41 +145,49 @@
       }
     }
 
-    .page__title,
-    .page__meta,
-    .page__lead,
     .btn {
       color: $text-color;
       text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
     }
+  }
+}
 
-    .page__title,
-    .page__meta {
-      width: min(100%, 33rem);
-      margin-left: 0;
-      text-align: left;
-    }
+// A head's title and its line: in a hero (a voyage, a fable, a list page), or the first thing in a
+// page of words' article, standing on the band above it (_layouts/single.html). One look for both.
+.page__hero-copy {
+  .page__title,
+  .page__meta,
+  .page__lead {
+    color: $text-color;
+    text-shadow: 1px 1px 4px rgba($darker-gray, 0.5);
+  }
 
-    .page__lead {
-      width: min(100%, #{$overlay-hero-excerpt-max-width});
-      max-width: $overlay-hero-excerpt-max-width;
-      margin-top: clamp(0.72rem, 1.5vw, 1.08rem);
-      font-size: $type-lede;
-      line-height: 1.26;
-      letter-spacing: 0.015em;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      opacity: 0.9;
-    }
+  .page__title,
+  .page__meta {
+    width: min(100%, 33rem);
+    margin-left: 0;
+    text-align: left;
+  }
 
-    .page__title {
-      max-width: none;
-      margin-bottom: 0;
-      font-size: $type-title;
-      line-height: 1;
-      letter-spacing: 0.015em;
-      white-space: nowrap;
-    }
+  .page__lead {
+    width: min(100%, #{$overlay-hero-excerpt-max-width});
+    max-width: $overlay-hero-excerpt-max-width;
+    margin-top: clamp(0.72rem, 1.5vw, 1.08rem);
+    font-size: $type-lede;
+    line-height: 1.26;
+    letter-spacing: 0.015em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    opacity: 0.9;
+  }
+
+  .page__title {
+    max-width: none;
+    margin-bottom: 0;
+    font-size: $type-title;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
   }
 }
 
@@ -197,15 +205,15 @@
     align-items: flex-end;
   }
 
-  .page__hero--overlay .page__title,
-  .page__hero--overlay .page__lead,
-  .page__hero--overlay .page__meta {
+  .page__hero-copy .page__title,
+  .page__hero-copy .page__lead,
+  .page__hero-copy .page__meta {
     width: min(100%, 18rem);
   }
 
   // A title longer than the screen wraps, its lines balanced, rather than run off the edge
   // mid-word: as wide as the hero lets it be, so one that fits on a line today still does.
-  .page__hero--overlay .page__title {
+  .page__hero-copy .page__title {
     width: 100%;
     max-width: none;
     font-size: $type-title;
@@ -219,7 +227,7 @@
   .page__hero--overlay:has(.page__hero-caption) { padding-bottom: 2.5rem; }
 
 
-  .page__hero--overlay .page__lead {
+  .page__hero-copy .page__lead {
     margin-top: clamp(0.5rem, 2.8vw, 0.82rem);
     font-size: $type-lede-phone;
     line-height: 1.22;
@@ -248,7 +256,7 @@
   &::before { background-position: inherit; }
 }
 
-body.overlay-opening-enabled .page__hero--overlay .page__lead-inner {
+body.overlay-opening-enabled .page__hero-copy .page__lead-inner {
   display: block;
   max-width: 100%;
   white-space: inherit;
@@ -261,20 +269,20 @@ body.overlay-opening-enabled .page__hero--overlay .page__lead-inner {
   html.motion-off & { transition: none; }
 }
 
-body.overlay-opening-enabled:not(.overlay-opening-excerpt-visible) .page__hero--overlay .page__lead-inner {
+body.overlay-opening-enabled:not(.overlay-opening-excerpt-visible) .page__hero-copy .page__lead-inner {
   opacity: 0;
   clip-path: inset(0 100% 0 0);
   transform: translate3d(-0.9rem, 0, 0);
 }
 
-body.overlay-opening-enabled.overlay-opening-excerpt-visible .page__hero--overlay .page__lead-inner {
+body.overlay-opening-enabled.overlay-opening-excerpt-visible .page__hero-copy .page__lead-inner {
   opacity: 0.88;
   clip-path: inset(0 0 0 0);
   transform: translate3d(0, 0, 0);
 }
 
 @include responsive-reduced-motion {
-  body.overlay-opening-enabled .page__hero--overlay .page__lead-inner {
+  body.overlay-opening-enabled .page__hero-copy .page__lead-inner {
     transition: none;
     opacity: 0.88;
     clip-path: none;
@@ -293,9 +301,9 @@ html.is-resizing {
   .page__hero,
   .page__hero--overlay,
   .page__hero .wrapper,
-  .page__hero .page__title,
-  .page__hero .page__lead,
-  .page__hero .page__meta {
+  .page__hero-copy .page__title,
+  .page__hero-copy .page__lead,
+  .page__hero-copy .page__meta {
     // (0,2,2)+ against durations declared at (0,2,0) or less — the shorthands
     // on .masthead__menu, .greedy-nav and .page__hero; the state rules above
     // only set delays, which these clamp too.

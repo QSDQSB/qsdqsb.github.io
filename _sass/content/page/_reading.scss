@@ -1,4 +1,5 @@
 @use "design" as *;
+@use "shared" as *;
 
 $-post-measure: 54rem; // the article's one width: the text's 50rem (about 44 CJK glyphs a line) and its card's 2rem either side
 
@@ -21,6 +22,30 @@ body.layout--single .page__article {
   max-width: $-post-measure;
   margin-left: auto;
   margin-right: auto;
+}
+
+// The page's title and its line (.page__head): on the text's edge at every width, standing on the
+// band above the article (the page's picture, or the ground where it has none) where a hero's words
+// stand: its foot the hero's own inset (room-head) and #main's gap above the article. It keeps no room
+// in the article. It stands on the article's top: on a narrower window the date and the contents list
+// are the article's first row; on a wide one they stand beside it (absolute in .page), and the
+// card is the top.
+body.layout--single .page__article { position: relative; }
+body.layout--single .page__inner-wrap { position: static; }
+@include responsive-down(wide) { body.layout--single .page__article > .sidebar__right { @include article-inset; } }
+@include responsive-up(wide) {
+  body.layout--single .page__article { position: static; }
+  body.layout--single .page__inner-wrap { position: relative; }
+}
+
+body.layout--single .page__head {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  padding-inline: inherit;
+  padding-bottom: calc(24px + clamp(1.4rem, 4vw, 2.4rem));
+  @include responsive-down(tablet) { padding-bottom: calc(8px + clamp(0.85rem, 3vw, 1.1rem)); }
 }
 
 // Every post set as a printed page: both edges straight, a long word broken at a hyphen so a line
@@ -91,7 +116,7 @@ body.layout--single.list-post .page__content h2 { margin-top: 0.5em; margin-bott
 // text and the contents list side by side, a margin apart, where before the two rails were pinned to
 // the window's edges and the text stood alone between them. Either side of the article is the same
 // width (a rail and its margin, or that much room where a post has no rail), so the text is centred
-// whatever the post shows, and the hero's words stand above it on the same edge. The owner's pick
+// whatever the post shows, and its title stands above it on the same edge. The owner's pick
 // (Q12, 2026-10-02: "the spread that grows"). At `ultra` itself the gap is the shell's own, so
 // nothing jumps at the breakpoint.
 @include responsive-up(ultra) {
@@ -124,9 +149,6 @@ body.layout--single.list-post .page__content h2 { margin-top: 0.5em; margin-bott
       padding-left: var(--post-rail);
     }
 
-    // The hero's words on the text's own left edge: its box is the article's, and its inset (2.4rem)
-    // is the card's (2rem) and that much more.
-    .page__hero--overlay .wrapper { max-width: calc(#{$-post-measure} + 0.8rem); }
   }
 }
 

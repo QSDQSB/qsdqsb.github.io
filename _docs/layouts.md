@@ -181,7 +181,7 @@ screenshot workflow.
 - `single.html` — post/page view with sidebar + TOC.
   A page of words (`body.layout--single`: a post, and About, Terms, the CV and the 404 on `single.html`) has one article style and one width: the article (`.page__article`, its text and what follows it) is at most 54rem, and nothing inside it has a width of its own. A page that is not words is on another layout (Subscribe on `archive.html`, as the list pages).
   From 1536 px it is one spread on the window's centre line: profile, text and contents list side
-  by side, either side of the article the same width, the hero's words over the text's left edge;
+  by side, either side of the article the same width, the title (the article's `.page__head`, standing on the band above) on the text's left edge at every width;
   from 1920 px the post's root size steps up with the window (19, 21, 23 px), so the whole spread
   grows and the line still holds its measure (`_sass/content/page/_reading.scss`, "POST READING MODE"; the owner's
   pick, Q12, 2026-10-02). Other pages keep the 17 px root on those windows.

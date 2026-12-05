@@ -121,7 +121,7 @@ writing (least well), and the person (Home strongly, About weakly).
   wrapper, instead of different blocks use different weird cap", "per block cap is REALLY STUPID", and
   "A consistent logic should be SIMPLIFYING the site". The cap stays, in rem, on one box: the article
   (`.page__article`, its text and its ending, 54rem), with no width of its own on anything inside it.
-  The wide-window spread (Q12) stays, the hero's words on the text's edge.
+  The wide-window spread (Q12) stays, the title on the text's edge (and every page of words sets it one way, 2026-12-05).
 - 2026-12-03 · **Units by job** (adopted on the session's proposal): rem for type and spacing;
   `clamp(rem, vw, rem)` for display sizes only, never a bare `vw`; em for what scales with its own text
   (an icon, letter-spacing, a pill's padding, a correction for Han beside Latin); unitless line-height;
