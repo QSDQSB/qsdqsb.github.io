@@ -1,8 +1,13 @@
 {%- comment -%}
   The lightbox, a matted print: the photograph over a wash of its own colours, a caption band
   beneath, a scrubber, and the specs panel. Filled by assets/js/photobook/lightbox.js.
+  In a voyage's book it also hands out a frame's card (Share, assets/js/photobook/card.js): data-crumbs
+  is the card's path after the address, a part's voyage before the part.
 {%- endcomment -%}
-<dialog class="photobook-lightbox" id="photobook-lightbox" aria-label="{{ page.title | strip_html | escape }}, photographs" data-palette="{{ '/palette/' | relative_url }}" data-gallery="{{ page.gallery_name | escape }}" data-palette-title="QSD's Palette for {{ page.title | strip_html | escape }}">
+{%- if page.gallery_name -%}
+  {%- capture share_crumbs -%}Voyage{% if page.collection == "subvoyage" and parent %}|{{ parent.title | strip_html }}{% endif %}|{{ page.title | strip_html }}{%- endcapture -%}
+{%- endif -%}
+<dialog class="photobook-lightbox" id="photobook-lightbox" aria-label="{{ page.title | strip_html | escape }}, photographs" data-palette="{{ '/palette/' | relative_url }}" data-gallery="{{ page.gallery_name | escape }}" data-palette-title="QSD's Palette for {{ page.title | strip_html | escape }}"{% if share_crumbs %} data-crumbs="{{ share_crumbs | escape }}"{% endif %}>
   <div class="photobook-lightbox__wash" aria-hidden="true"></div>
   <div class="photobook-lightbox__mat" tabindex="-1" autofocus></div>
   <button class="photobook-lightbox__zone photobook-lightbox__zone--prev" type="button" data-act="prev" tabindex="-1" aria-label="Previous photograph"></button>
@@ -15,6 +20,9 @@
       <button class="photobook-lightbox__tool" type="button" data-act="specs" data-tip="Specs · I" aria-label="Specs" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></svg></button>
       <button class="photobook-lightbox__tool" type="button" data-act="play" data-tip="Slideshow · Space" aria-label="Slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="photobook-lightbox__play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <button class="photobook-lightbox__tool" type="button" data-act="bare" data-tip="Picture only · F" aria-label="Picture only" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      {%- if share_crumbs %}
+      <button class="photobook-lightbox__tool" type="button" data-act="share" data-tip="Share · C" aria-label="Share this photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8.5 7L12 3.5 15.5 7M8.5 10.5H6v9h12v-9h-2.5"/></svg></button>
+      {%- endif %}
     </div>
   </header>
   <footer class="photobook-lightbox__caption photobook-lightbox__chrome" aria-hidden="true"></footer>
