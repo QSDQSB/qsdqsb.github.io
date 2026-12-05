@@ -15,7 +15,7 @@ export async function letIn(page, base) {
 }
 
 // The system's share sheet is stood in for: what the page hands it is what a reader would send.
-export default { id: 'share', name: "A frame's Share hands over its card and its address", async run({ page, go, base }) {
+export default { id: 'share', name: "A frame's Share hands over its card alone", async run({ page, go, base }) {
   await letIn(page, base);
   await page.addInitScript(() => {
     window.__shared = [];
@@ -38,7 +38,7 @@ export default { id: 'share', name: "A frame's Share hands over its card and its
   must(s, 'C did not open the share sheet');
   must(s.type === 'image/jpeg' && /^QSD-London-DSCF\d+\.jpg$/i.test(s.name || ''), `the card is not a picture of the frame (${s.type}, ${s.name})`);
   must(Math.max(s.w || 0, s.h || 0) >= 1200 && Math.min(s.w || 0, s.h || 0) > 0, `the card did not draw (${s.w} × ${s.h})`);
-  const hash = new URL(page.url()).hash;
-  must(s.url?.endsWith(`/voyage/london/${hash}`), `the address shared is not the frame's own (${s.url})`);
+  // A link beside the picture hides every app that takes only an image; the card prints its address.
+  must(s.url === undefined, `the card went with a link, which narrows the sheet (${s.url})`);
   must(/· Shot by QSD$/.test(s.title || ''), `the title does not sign the card (${s.title})`);
 } };
