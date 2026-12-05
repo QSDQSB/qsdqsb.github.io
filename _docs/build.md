@@ -41,19 +41,32 @@ npm test
 
 ## Checks
 
-```bash
-npm run check:responsive-policy   # raw @media / breakpoint usage outside _responsive-policy.scss
-npm run check:seo                 # meta-description coverage per page
-npm run check:house-style         # generic-AI register in prose + code
-npm run check:js-sync             # main.min.js rebuilt from its sources?
-npm run check:important           # !important count vs HEAD (ratchet, the stylesheet uses none); `--list`
-npm run check:frontmatter         # collection contracts; gallery_name must be known to the photo pipeline
-npm run check:gallery             # every gallery_name has a processed manifest; orphans under photos/
-python3 scripts/check-single-use-variables.py --all
-npm run check:journeys            # the reader routes walked in Chromium against _site/ (or --base <url>)
-npm run check:served              # nothing at the repository's root is in _site/ that readers are not meant to open
-npm run check:plan                # _plan/ still true: roadmap, links, features, changelog
-```
+Each is scoped to changes vs `HEAD` unless its row says otherwise.
+
+| Script | npm | Guards against |
+|---|---|---|
+| `check-frontmatter.js` | `check:frontmatter` | Broken collection contracts — missing keys, `gallery_name` unknown to the photo pipeline, bad `map:` shapes, misplaced sub-voyages |
+| `check-gallery-integrity.js` | `check:gallery` | `gallery_name` with no processed manifest (empty Photobook), orphan galleries under `photos/` |
+| `check-single-use-variables.py` | — | Single-use entries in `_variables.scss` |
+| `check-house-style.py` | `check:house-style` | Generic-AI register in prose and code |
+| `check-js-sync.py` | `check:js-sync` | `main.min.js` shipping stale |
+| `check-important-ratchet.py` | `check:important` | Any `!important` growth — the stylesheet uses none |
+| `check-vocabulary-ratchet.py` | `check:vocabulary` | A new literal radius, curve, blur, hand-made focus ring, z-index or spaced-capital letter-spacing, or a curve that overshoots: counts against HEAD that may only fall (0002's guard) |
+| `components-scales.mjs --check` | `check:scales` | `_docs/components.md`'s Scales table parting from the scales: it is written from each step's comment in `_variables.scss` / `_tokens.scss` (`node scripts/components-scales.mjs`) |
+| `check-responsive-policy.sh` | `check:responsive-policy` | Raw breakpoints outside `_responsive-policy.scss` |
+| `check-sass-layers.mjs` | `check:layers` | A partial loading another page, or a layer above its own: a page loads the design layer (`_design.scss`), its own folder and lower layers (base → chrome/content → pages), never another page (0015 §3). `--self-test` plants each breach |
+| `check-stylelint.sh` | `check:stylelint` | Faults the house's own checks do not see (the gate lints the whole tree, whose backlog is nil; bare, the SCSS changed against HEAD): a duplicated property that is no fallback, a shorthand that undoes the longhand before it, an unknown property, unit, pseudo-class or at-rule, an invalid hex, a font stack with no generic family, a mixin defined twice, a Sass global function Dart Sass 3 drops. The rules sit in `package.json`'s `stylelint` key; each was kept because what it found was a fault |
+| `check-seo-descriptions.py` | `check:seo` | Pages with no real meta description |
+| `check-image-privacy.mjs` | `check:image-privacy` | A committed picture whose EXIF says where it was taken (every tracked picture, not only changes: the backlog is nil): `images/` is served as committed, and a GPS position can name a home (fifteen did until 2026-10-10) |
+| `check-mobile-overflow.mjs` | `check:mobile-overflow` | A page wider than an iPhone in Safari's engine (WebKit at 390 and 320 px) — Chromium, and so the UI check, forgives what Safari does not. Needs a served site and `npx playwright install webkit` |
+| `check-new-components.sh` | — | A new component family styled in a page's partial instead of reusing `_components.scss` (a nudge, never a failure) |
+| `check-journeys.mjs` | `check:journeys` | A reader's route that no longer works: a print that does not open, a search that finds nothing, a Back that leaves the page. Walks the built site in Chromium; each journey is a file in `tests/journeys/` |
+| `check-served-files.mjs` | `check:served` | A file at the repository's root that the build serves and no reader is meant to open (`CLAUDE.md` was live until 2026-10-02): every root entry is named in `exclude:` or meant for readers. Reads the built site |
+| `check-plan.mjs` | `check:plan` | A plan that has stopped being true: a stage off the roadmap, a dead link, a feature naming a file that is gone, a change readers get with no changelog line |
+| `essay-font.py --check` | `check:essay-font` | A Chinese character in an essay (`body_class: essay`) that the shipped subset of Noto Serif SC lacks: it would show in the device's sans among the Song. `npm run fonts:essay` cuts the subset again |
+| `gate.sh` | `gate`, `gate:full` | Everything above in one pass with one verdict. Every check runs at once. `--full` adds the build, the UI check (layout, pieces, motion-off), journeys, the served-files check and iPhone overflow. CI runs the fast gate on every push (`.github/workflows/gate.yml`) |
+
+Flags worth knowing: `npm run check:important -- --list`, `npm run check:journeys -- --base <url>`, `python3 scripts/check-single-use-variables.py --all`, `python3 scripts/check-house-style.py --all` (the whole tree; bare, the changes).
 
 ## The gate
 

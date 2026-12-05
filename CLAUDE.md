@@ -32,7 +32,7 @@ images/              Site images: covers, hero depth maps (images/depth/), logos
 scripts/             Build scripts (geocode-maps.js, photos/*) + check-*.py|sh guards + hooks/
 workers/             Cloudflare Workers (photos-trigger: R2 upload → processing workflow)
 tests/               Node-test files (`node --test tests/*.test.js` via `npm test`); the hub's tooling suite in tests/hub/ (`npm run test:hub`), outside the gate
-_docs/               Reference docs — layouts.md, build.md
+_docs/               Reference docs — build, layouts, components, photos-recipes, photos-pipeline, new-machine
 _plan/               The command centre: roadmap, queue, principles, decisions, stages, findings, features, changelog
 for_agents/          Prior implementation notes + execution plans (gitignored — local only)
 ```
@@ -120,8 +120,6 @@ Example: `✨ Add bilingual toggle to masthead`
 ```bash
 npm run build        # photos:fetch → covers → geocode → jekyll build
 npm run serve        # same, with serve
-npm run build:fast   # today the same as build (kept as an alias)
-npm run serve:fast
 npm run build:js     # _main.js → main.min.js
 npm test
 ```
@@ -205,30 +203,9 @@ When a layout or include changes visible structure, validate desktop *and* mobil
 
 ## Guards
 
-Mechanical checks, all scoped to **changes vs `HEAD`** — never the existing backlog, since a check that reports old debt every turn gets ignored within a day.
+Mechanical checks, scoped to **changes vs `HEAD`** unless a check says otherwise: a check that reports old debt every turn gets ignored within a day. **`npm run gate`** runs them all at once with one verdict; **`npm run gate:full`** adds the build, the UI check, journeys, the served-files check and iPhone overflow. CI runs the fast gate on every push (`.github/workflows/gate.yml`).
 
-| Script | npm | Guards against |
-|---|---|---|
-| `check-frontmatter.js` | `check:frontmatter` | Broken collection contracts — missing keys, `gallery_name` unknown to the photo pipeline, bad `map:` shapes, misplaced sub-voyages |
-| `check-gallery-integrity.js` | `check:gallery` | `gallery_name` with no processed manifest (empty Photobook), orphan galleries under `photos/` |
-| `check-single-use-variables.py` | — | Single-use entries in `_variables.scss` |
-| `check-house-style.py` | `check:house-style` | Generic-AI register in prose and code |
-| `check-js-sync.py` | `check:js-sync` | `main.min.js` shipping stale |
-| `check-important-ratchet.py` | `check:important` | Any `!important` growth — the stylesheet uses none |
-| `check-vocabulary-ratchet.py` | `check:vocabulary` | A new literal radius, curve, blur, hand-made focus ring, z-index or spaced-capital letter-spacing, or a curve that overshoots: counts against HEAD that may only fall (0002's guard) |
-| `components-scales.mjs --check` | `check:scales` | `_docs/components.md`'s Scales table parting from the scales: it is written from each step's comment in `_variables.scss` / `_tokens.scss` (`node scripts/components-scales.mjs`) |
-| `check-responsive-policy.sh` | `check:responsive-policy` | Raw breakpoints outside `_responsive-policy.scss` |
-| `check-sass-layers.mjs` | `check:layers` | A partial loading another page, or a layer above its own: a page loads the design layer (`_design.scss`), its own folder and lower layers (base → chrome/content → pages), never another page (0015 §3). `--self-test` plants each breach |
-| `check-stylelint.sh` | `check:stylelint` | Faults the house's own checks do not see (the gate lints the whole tree, whose backlog is nil; bare, the SCSS changed against HEAD): a duplicated property that is no fallback, a shorthand that undoes the longhand before it, an unknown property, unit, pseudo-class or at-rule, an invalid hex, a font stack with no generic family, a mixin defined twice, a Sass global function Dart Sass 3 drops. The rules sit in `package.json`'s `stylelint` key; each was kept because what it found was a fault |
-| `check-seo-descriptions.py` | `check:seo` | Pages with no real meta description |
-| `check-image-privacy.mjs` | `check:image-privacy` | A committed picture whose EXIF says where it was taken (every tracked picture, not only changes: the backlog is nil): `images/` is served as committed, and a GPS position can name a home (fifteen did until 2026-10-10) |
-| `check-mobile-overflow.mjs` | `check:mobile-overflow` | A page wider than an iPhone in Safari's engine (WebKit at 390 and 320 px) — Chromium, and so the UI check, forgives what Safari does not. Needs a served site and `npx playwright install webkit` |
-| `check-new-components.sh` | — | A new component family styled in a page's partial instead of reusing `_components.scss` (a nudge, never a failure) |
-| `check-journeys.mjs` | `check:journeys` | A reader's route that no longer works: a print that does not open, a search that finds nothing, a Back that leaves the page. Walks the built site in Chromium; each journey is a file in `tests/journeys/` |
-| `check-served-files.mjs` | `check:served` | A file at the repository's root that the build serves and no reader is meant to open (`CLAUDE.md` was live until 2026-10-02): every root entry is named in `exclude:` or meant for readers. Reads the built site |
-| `check-plan.mjs` | `check:plan` | A plan that has stopped being true: a stage off the roadmap, a dead link, a feature naming a file that is gone, a change readers get with no changelog line |
-| `essay-font.py --check` | `check:essay-font` | A Chinese character in an essay (`body_class: essay`) that the shipped subset of Noto Serif SC lacks: it would show in the device's sans among the Song. `npm run fonts:essay` cuts the subset again |
-| `gate.sh` | `gate`, `gate:full` | Everything above in one pass with one verdict. Every check runs at once. `--full` adds the build, the UI check (layout, pieces, motion-off), journeys, the served-files check and iPhone overflow. CI runs the fast gate on every push (`.github/workflows/gate.yml`) |
+→ `_docs/build.md` (Checks) for every check, what it guards against and its flags.
 
 **Hooks.** SessionStart (`session-start-plan.sh`) prints the plan's state. PreToolUse (`pre-tool-photos-scope.sh`) keeps Apple Photos to the album: it refuses `osascript`, enrich, ingest, the library's files and computer use on Photos, so `photos:harvest` is the only way in. PostToolUse (`post-tool-edit-nudges.sh`) runs whichever checks match the edited file and prints findings inline, non-blocking. Stop (`stop-variables-check.sh`, `stop-house-guards.sh`) exits 2 on violations introduced this session, once: a turn it has already sent back may end, so another session's unfinished work in the same checkout, or an unattended run told to fix nothing, is never held for ever.
 
@@ -236,11 +213,9 @@ Mechanical checks, all scoped to **changes vs `HEAD`** — never the existing ba
 
 Where a rule is deterministic, it belongs in a script the skill *invokes* — not in prose the reader has to apply by hand. Markdown carries judgement (what a finding means, how to remediate, when the rule itself is wrong); the script decides what is true.
 
-Every skill here follows that split. When writing a new one, ask what part of it a program could decide, and write that part as a program. Building `check-frontmatter.js` immediately surfaced a broken voyage and **two incorrect claims in this file's own documentation** — prose had been asserting that a voyage-level `map:` without `subgalleries` is never honoured, when `geocode-maps.js` reads `map.query`/`lat`/`lng` for the global atlas on any voyage.
+When writing a skill, ask what part of it a program could decide, and write that part as a program. A check that cries wolf gets muted: the false-positive rule under House Style applies to every check.
 
-The same false-positive discipline applies to every check, not just the house-style lexicon: that first run reported 6 errors and 143 warnings, of which **1 error and 6 warnings were real**. A validator that cries wolf gets muted, and then it protects nothing.
-
-**Honest limit.** Hooks only fire during Claude Code sessions — nothing catches a violation authored by hand or in another tool. Every checker is a plain CLI with correct exit codes, so wiring `.git/hooks/pre-commit` or CI is additive whenever that's wanted. This is a known, accepted tradeoff.
+**Limit.** Hooks fire only in Claude Code sessions; CI runs the fast gate on every push, so a hand edit is caught at the push.
 
 ---
 
