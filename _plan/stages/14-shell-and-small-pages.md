@@ -79,7 +79,7 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
 - [x] Q25, hero-gap · The page begins in the picture's fade: 24 px under it on every page, where
       there are five spaces today (M27). On a phone, a fable's own. The hero's knobs used in one
       selector are set where they are used (S, H1).
-- [ ] Q25, cv-terms · CV and Terms are both built as a post: Terms gains a hero and loses the filled
+- [x] Q25, cv-terms · CV and Terms are both built as a post: Terms gains a hero and loses the filled
       newspaper beside its title (R10, R15). A page with no picture of its own takes the default
       hero: the dye poured from the colours of About's hero picture. It is the dye-hero piece of
       [stage 11](11-colour-pages.md), which is built first. The lead's, tier 1, shown: on these
@@ -88,8 +88,9 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       *Built in part (picks-shell): Terms loses the newspaper; both stay posts. The default hero waits on stage 11's dye hero, so Terms has none yet.*
       *2026-12-05, PR #177: the owner's later call replaces the dye: "Let's retire the idea of dry-vat on
       no-hero pages. No-hero pages should use the default images/QSD_Night_5v2.jpg." A page of words with no
-      picture of its own (Terms) opens under that photograph, with its depth map (`_includes/page__hero.html`).
-      The generated and real-vat dyes built that day (I013) are gone.*
+      picture of its own (Terms) opens under that photograph, at the 1920 px rendition Home loads, with its depth
+      map (`_includes/page__hero.html`). The generated and real-vat dyes built that day (I013) are gone, and the
+      task no longer waits on stage 11: done.*
 - [x] F117 · In Chrome the menu bar's glass never blurs the page: `view-transition-name` on
       `.masthead` cuts its backdrop off (`_sass/base/_view-transitions.scss:18`), so the rooms sit on
       sharp text. Tier 1: the right look is not in doubt.
@@ -184,12 +185,14 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
 ## Shared pieces
 
 Uses: `brass-focus`, `eyebrow`, `text-button`, `tag`, `icon-button-quiet`, the quiet panel (stage 6),
-the dye hero (stage 11), the ornament's hairline. New, each said in `_docs/components.md` first: the
+the ornament's hairline. (The dye hero of stage 11 was to be the default hero; the owner's call of
+2026-12-05 gave a page with no picture the night photograph instead, built.) New, each said in `_docs/components.md` first: the
 ending (it replaces three includes); the illuminated initial is a signature of the Bestiary.
 
 ## Order
 
-After stage 6's batch (the quiet panel, the font's slices) and stage 11's (the dye hero). The ending
+After stage 6's batch (the quiet panel, the font's slices). It no longer waits on stage 11: the default
+hero is the night photograph (2026-12-05). The ending
 is wanted by stages 12 and 13: if this batch is late, the ending is cut out and built first.
 
 ## Journeys

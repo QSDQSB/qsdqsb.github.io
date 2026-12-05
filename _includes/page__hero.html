@@ -5,10 +5,16 @@
 {%- comment -%} A page of words (_layouts/single.html) always has the band and sets its title in its article, on the
   text's edge (content/page/_reading.scss). One with no picture of its own takes the site's own, the night
   photograph Home opens on (the owner, 2026-12-05: "No-hero pages should use the default images/QSD_Night_5v2.jpg"),
-  with its depth map. {%- endcomment -%}
+  at the 1920 px rendition Home already loads (home/hero-src.html reads the same cut, so it comes from the cache), with the original's
+  depth map named outright, since the depth path is read from the picture's. {%- endcomment -%}
 {% assign words = false %}{% if page.layout == "single" %}{% assign words = true %}{% endif %}
 {% assign overlay_image = page.header.overlay_image %}
-{% if words and overlay_image == nil and page.header.overlay_color == nil and vc == nil %}{% assign overlay_image = "QSD_Night_5v2.jpg" %}{% endif %}
+{% assign default_depth = nil %}
+{% if words and overlay_image == nil and page.header.overlay_color == nil and vc == nil %}
+  {% assign night_cut = site.data.cover_sizes["QSD_Night_5v2.jpg"] | where: "w", 1920 | first %}
+  {% assign overlay_image = night_cut.src | default: "/images/QSD_Night_5v2.jpg" %}
+  {% assign default_depth = "/images/depth/QSD_Night_5v2.jpg.depth.jpg" %}
+{% endif %}
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image or vc or words %}
 {% include base_path %}
 
@@ -71,6 +77,7 @@
         {% assign depth_rel = overlay_img_path | remove_first: base_path %}
         {% assign depth_key = depth_rel | replace_first: "/images/", "/" %}
         {% capture depth_path %}/images/depth{{ depth_key }}.depth.jpg{% endcapture %}
+        {% if default_depth %}{% assign depth_path = default_depth %}{% endif %}
         {% assign depth_file = site.static_files | where: "path", depth_path | first %}
       {% endunless %}
       <div class="page__hero-media" style="background-image: {% if overlay_filter %}linear-gradient({{ overlay_filter }}, {{ overlay_filter }}), {% endif %}url('{{ overlay_img_path }}');{% if page.header.overlay_position %} --hero-pos: {{ page.header.overlay_position }};{% endif %}"{% if depth_file %} data-depth-map="{{ depth_path | prepend: base_path }}" data-depth-photo="{{ overlay_img_path }}"{% if overlay_filter %} data-depth-filter="{{ overlay_filter }}"{% endif %}{% if page.header.depth_amp %} data-depth-amp="{{ page.header.depth_amp }}"{% endif %}{% if page.header.depth_focus %} data-depth-focus="{{ page.header.depth_focus }}"{% endif %}{% endif %}></div>

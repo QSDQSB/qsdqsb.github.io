@@ -12,5 +12,7 @@ export default { id: 'about', name: 'About leads to the CV, and the CV opens und
   must(/Terms/.test(await page.locator('h1').first().innerText()), 'Terms opens without its title');
   // A page of words with no picture of its own opens under the site's own, the night photograph (the owner, 2026-12-05).
   const band = await page.evaluate(() => getComputedStyle(document.querySelector('.page__hero--overlay .page__hero-media') || document.body).backgroundImage);
-  must(/QSD_Night_5v2\.jpg/.test(band), `Terms' band is not the night photograph (${band.slice(0, 80)})`);
+  must(/QSD_Night_5v2[-.]/.test(band), `Terms' band is not the night photograph (${band.slice(0, 80)})`);
+  const depth = await page.locator('.page__hero--overlay .page__hero-media').first().getAttribute('data-depth-map');
+  must(/QSD_Night_5v2\.jpg\.depth\.jpg$/.test(depth || ''), `Terms' band has not the night photograph's depth map (${depth})`);
 } };
