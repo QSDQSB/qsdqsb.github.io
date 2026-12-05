@@ -61,6 +61,16 @@ Tier 2, answered, unless a line says otherwise. Pictures at both widths. Audit i
       pages that scroll", tier 1). The old footer's stylesheet, which no template draws, is deleted
       (S, G). The links are tall enough to tap on a phone (M22: 27 by 19 px on 28 pages; X20).
 
+**The frame**
+- [x] R-2026-12-05, one-rail · One rail for the profile on every page that shows it (the owner,
+      2026-12-05: "why are we still using the old layouts ?"). The list pages (`archive.html`) kept
+      the inherited theme's 12-column float grid, a rail 2/12 of the window; a page of words had a
+      fixed rail (11rem, 13rem from `ultra`), so the portrait stood 11 to 17 px apart going from Posts
+      to a post on a laptop. Both now take `responsive-shell-left-rail`, fixed, in `#main`'s one flex row, and
+      the float grid's mixins are gone. Journey `one-rail`. Left as it is: from `ultra` a page of
+      words is centred as a spread (Q12) and its profile moves in with it; a list stays the window's
+      width.
+
 **The hero**
 - [x] Q25, hero-phone · On a phone the picture at the top of a post, a fable and a small page is half
       the screen, as a voyage's cover is (35 per cent today). About, at 76 per cent, comes to the

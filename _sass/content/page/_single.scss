@@ -30,15 +30,17 @@ $-picture-shadow: 0 4px 4px rgba(0, 0, 0, .35), 0 1px 6px rgba(0, 0, 0, .20); //
   html.motion-off & { animation: none; }
   // animation-delay: 0.15s;
 
-  @include responsive-up($responsive-single-left-rail-compact-breakpoint) {
+  @include responsive-up($responsive-left-rail-breakpoint) {
     display: flex;
     align-items: flex-start;
     gap: $responsive-single-shell-gap;
   }
 }
 
+// The page beside the rail: a page of words, or a list (archive.html).
 #main > .page,
-#main > .page-no-right-sidebar {
+#main > .page-no-right-sidebar,
+#main > .archive {
   float: none;
   flex: 1 1 auto;
   width: auto;
@@ -46,16 +48,18 @@ $-picture-shadow: 0 4px 4px rgba(0, 0, 0, .35), 0 1px 6px rgba(0, 0, 0, .20); //
   min-width: 0;
 }
 
-@include responsive-up($responsive-single-left-rail-compact-breakpoint) {
+@include responsive-up($responsive-left-rail-breakpoint) {
   #main.has-left-sidebar > .page,
-  #main.has-left-sidebar > .page-no-right-sidebar {
+  #main.has-left-sidebar > .page-no-right-sidebar,
+  #main.has-left-sidebar > .archive {
     flex-basis: calc(100% - #{$responsive-single-left-rail-width-compact} - #{$responsive-single-shell-gap});
   }
 }
 
 @include responsive-up($responsive-single-left-rail-full-breakpoint) {
   #main.has-left-sidebar > .page,
-  #main.has-left-sidebar > .page-no-right-sidebar {
+  #main.has-left-sidebar > .page-no-right-sidebar,
+  #main.has-left-sidebar > .archive {
     flex-basis: calc(100% - #{$responsive-single-left-rail-width-full} - #{$responsive-single-shell-gap});
   }
 }
