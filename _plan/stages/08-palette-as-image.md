@@ -20,6 +20,13 @@ was advised. Pursue means the study and nothing more
 ([`ideas/README.md`](../ideas/README.md)): a control for readers is a later call, made on the study's
 pictures.
 
+**2026-12-06, the lead:** [I012](../ideas/I012-a-share-card-with-the-specs-for-palette-reverie-.md)
+widens this stage to Reverie, and its frame card (built 2026-12-04, feature `share`) has since
+settled much of what the study below was to find: codes on the card, the path led by the address,
+the mark, the room's glass, a card drawn in the reader's browser and sent by `share.js`. Whether the
+study is retired for a palette's and a colour's card drawn from those pieces is I012's question 5.
+Until the owner answers it, the study below stands as written.
+
 ## What the study must show
 
 Made by one script on this Mac, for three voyages, at 1080 by 1350; nothing on the site changes
