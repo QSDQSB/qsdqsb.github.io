@@ -232,67 +232,26 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   };
 
+  // The tags a reader may narrow to, as they type the start of one: a page's title is not offered, as
+  // the results already hold it, and ↓ and Enter open it.
   var buildSearchSuggestionCache = function() {
-    var titles = [];
     var tags = [];
-    var seenTitles = {};
     var seenTags = {};
-    var palette = window.searchTagPalette || {};
-
+    var add = function(tag) {
+      var tagLabel = String(tag || "").trim();
+      var bare = tagLabel.replace(/^[^\p{L}\p{N}]+/u, "");
+      var normalizedTag = normalizeSearchSuggestionValue(bare);
+      if (!normalizedTag || seenTags[normalizedTag]) return;
+      seenTags[normalizedTag] = true;
+      tags.push({ label: tagLabel, normalized: normalizedTag });
+    };
     if (Array.isArray(window.store)) {
       window.store.forEach(function(entry) {
         if (!entry) return;
-
-        var title = (entry.title || "").trim();
-        var normalizedTitle = normalizeSearchSuggestionValue(title);
-        if (normalizedTitle && !seenTitles[normalizedTitle]) {
-          seenTitles[normalizedTitle] = true;
-          titles.push({
-            type: "title",
-            // What it is (Voyage, Post…), said beside it: "Title" said nothing.
-            kind: (entry.result_type && entry.result_type.label) || "Page",
-            label: title,
-            value: title,
-            normalized: normalizedTitle
-          });
-        }
-
-        var entryTags = Array.isArray(entry.tags) ? entry.tags : (entry.tags ? [entry.tags] : []);
-        entryTags.forEach(function(tag) {
-          var tagLabel = (tag || "").trim();
-          var normalizedTag = normalizeSearchSuggestionValue(tagLabel);
-          if (!normalizedTag || seenTags[normalizedTag]) return;
-
-          seenTags[normalizedTag] = true;
-          tags.push({
-            type: "tag",
-            label: tagLabel,
-            value: tagLabel,
-            normalized: normalizedTag,
-            color: palette[tagLabel] || ""
-          });
-        });
+        (Array.isArray(entry.tags) ? entry.tags : (entry.tags ? [entry.tags] : [])).forEach(add);
       });
     }
-
-    Object.keys(palette).forEach(function(tag) {
-      var normalizedTag = normalizeSearchSuggestionValue(tag);
-      if (!normalizedTag || seenTags[normalizedTag]) return;
-
-      seenTags[normalizedTag] = true;
-      tags.push({
-        type: "tag",
-        label: tag,
-        value: tag,
-        normalized: normalizedTag,
-        color: palette[tag] || ""
-      });
-    });
-
-    return {
-      titles: titles,
-      tags: tags
-    };
+    return tags;
   };
 
   var getSearchSuggestionCache = function() {
@@ -304,44 +263,15 @@ document.addEventListener("DOMContentLoaded", function(){
 
   var filterSearchSuggestions = function(query) {
     var normalizedQuery = normalizeSearchSuggestionValue(query);
-    var matches = [];
-    var seenMatches = {};
-    var cache = getSearchSuggestionCache();
-
-    if (!normalizedQuery) return matches;
-
-    var collectMatches = function(items) {
-      items.forEach(function(item) {
-        var matchIndex = item.normalized.indexOf(normalizedQuery);
-        var matchKey = item.type + ":" + item.normalized;
-
-        if (matchIndex === -1 || seenMatches[matchKey]) return;
-
-        seenMatches[matchKey] = true;
-        matches.push({
-          type: item.type,
-          label: item.label,
-          value: item.value,
-          color: item.color || "",
-          kind: item.kind || "",
-          priority: matchIndex === 0 ? 0 : 1,
-          matchIndex: matchIndex
-        });
-      });
-    };
-
-    collectMatches(cache.titles);
-    collectMatches(cache.tags);
-
-    matches.sort(function(left, right) {
-      if (left.priority !== right.priority) return left.priority - right.priority;
-      if (left.matchIndex !== right.matchIndex) return left.matchIndex - right.matchIndex;
-      if (left.type !== right.type) return left.type === "title" ? -1 : 1;
-      if (left.label.length !== right.label.length) return left.label.length - right.label.length;
-      return left.label.localeCompare(right.label);
-    });
-
-    return matches.slice(0, 5);
+    if (!normalizedQuery) return [];
+    return getSearchSuggestionCache().filter(function(item) {
+      return item.normalized.indexOf(normalizedQuery) >= 0 && !(window.searchHasTag && window.searchHasTag(item.label));
+    }).sort(function(left, right) {
+      var l = left.normalized.indexOf(normalizedQuery);
+      var r = right.normalized.indexOf(normalizedQuery);
+      if ((l === 0) !== (r === 0)) return l === 0 ? -1 : 1;
+      return l - r || left.label.length - right.label.length || left.label.localeCompare(right.label);
+    }).slice(0, 4);
   };
 
   var hideSearchSuggestions = function() {
@@ -360,23 +290,28 @@ document.addEventListener("DOMContentLoaded", function(){
       return;
     }
 
-    var markup = matches.map(function(item) {
-      var styleAttribute = item.color
-        ? ' style="--search-suggestion-accent: ' + escapeSearchHtml(item.color) + ';"'
-        : "";
-
+    searchSuggestions.innerHTML = matches.map(function(item) {
       return (
-        '<button type="button" class="search-suggestion' + (item.type === "tag" ? ' is-tag' : '') + '"' + styleAttribute +
-        ' data-search-suggestion="' + escapeSearchHtml(item.value) + '">' +
-          '<span class="search-suggestion__label">' + escapeSearchHtml(item.label) + '</span>' +
-          '<span class="search-suggestion__meta">' + (item.type === "tag" ? "Tag" : escapeSearchHtml(item.kind || "Page")) + '</span>' +
+        '<button type="button" class="search-suggestion is-tag" data-search-suggestion="' + escapeSearchHtml(item.label) + '">' +
+          // As every tag is drawn: the emoji for the eye, apart from the name.
+          '<span aria-hidden="true">' + escapeSearchHtml(Array.from(item.label)[0] || "") + '\uFE0F</span>' +
+          escapeSearchHtml(Array.from(item.label).slice(1).join("").replace(/\uFE0F/g, "").trim()) +
         '</button>'
       );
     }).join("");
-
-    searchSuggestions.innerHTML = markup;
     searchSuggestions.hidden = false;
     searchSuggestions.classList.add("is--visible");
+  };
+
+  // What the reader was searching, kept for the length of their visit: Back from a page opened from the
+  // results brings the panel again as they left it (lunr-en.js narrows by what it holds).
+  var SEARCH_MEMO = "qsd-search";
+  window.searchRemember = function(patch) {
+    try {
+      var memo = JSON.parse(sessionStorage.getItem(SEARCH_MEMO) || "{}");
+      Object.keys(patch).forEach(function(key) { memo[key] = patch[key]; });
+      sessionStorage.setItem(SEARCH_MEMO, JSON.stringify(memo));
+    } catch (error) { /* storage refused (a private window): nothing is kept */ }
   };
 
   var updateSearchPanelPosition = function() {
@@ -438,7 +373,9 @@ document.addEventListener("DOMContentLoaded", function(){
     return searchScripts;
   };
 
-  var openSearchPanel = function() {
+  // Brought back by Back (restoring), the panel opens with its results and leaves focus where it is:
+  // a phone's keyboard does not rise over what the reader came back to.
+  var openSearchPanel = function(restoring) {
     if (!searchPanel || !searchInput) return;
 
     loadSearchScripts();
@@ -449,10 +386,14 @@ document.addEventListener("DOMContentLoaded", function(){
     searchToggle.setAttribute("aria-expanded", "true");
     searchToggle.classList.add("is-active");
     searchInput.setAttribute("tabindex", "0");
+    // Where it was open: Back brings it again on that page only.
+    window.searchRemember({ open: true, at: location.pathname + location.search });
 
     window.requestAnimationFrame(function() {
-      searchInput.focus();
-      renderSearchSuggestions(searchInput.value);
+      if (restoring !== true) {
+        searchInput.focus();
+        renderSearchSuggestions(searchInput.value);
+      }
       searchInput.dispatchEvent(new Event("input"));
     });
   };
@@ -467,6 +408,7 @@ document.addEventListener("DOMContentLoaded", function(){
     searchToggle.setAttribute("aria-expanded", "false");
     searchToggle.classList.remove("is-active");
     searchInput.setAttribute("tabindex", "-1");
+    window.searchRemember({ open: false });
   };
 
   if (searchPanel && searchToggle && searchInput) {
@@ -512,17 +454,41 @@ document.addEventListener("DOMContentLoaded", function(){
     };
     searchInput.addEventListener("blur", foldSuggestionsOnLeave);
 
-    // Enter (a phone keyboard's Go) goes to the results: onto the first one, or,
-    // with none yet, off the input so the keyboard folds away and the list shows.
+    // Enter (a phone keyboard's Go) goes to the results: onto the first one, or, with none yet, onto the
+    // list itself, which folds a phone's keyboard as leaving the field did, without dropping focus.
     searchInput.addEventListener("keydown", function(event) {
       if (event.key !== "Enter") return;
       event.preventDefault();
-      var firstResult = document.querySelector("#results a");
+      var firstResult = document.querySelector("#results .search-result__link");
+      var results = document.getElementById("results");
       if (firstResult) {
         firstResult.focus();
-      } else {
-        searchInput.blur();
+      } else if (results) {
+        results.focus({ preventScroll: true });
       }
+    });
+
+    // Shift+Tab from the panel's first control goes back to the button that opened it: the panel stands
+    // after the footer, which would otherwise be next.
+    searchPanel.addEventListener("keydown", function(event) {
+      if (event.key !== "Tab" || !event.shiftKey) return;
+      var first = searchPanel.querySelector(".search-filter, #search");
+      if (document.activeElement !== first) return;
+      event.preventDefault();
+      searchToggle.focus();
+    });
+
+    // ↓ and ↑ walk from the field through the tags offered and on through the results; ↑ from the
+    // first comes back to the field.
+    searchPanel.addEventListener("keydown", function(event) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      var stops = Array.prototype.slice.call(searchPanel.querySelectorAll(".search-suggestion, #results .search-result__link"));
+      var at = document.activeElement === searchInput ? -1 : stops.indexOf(document.activeElement);
+      if (at === -1 && document.activeElement !== searchInput) return;
+      var next = at + (event.key === "ArrowDown" ? 1 : -1);
+      if (next >= stops.length) return;
+      event.preventDefault();
+      (next < 0 ? searchInput : stops[next]).focus();
     });
 
     if (searchSuggestions) {
@@ -534,15 +500,49 @@ document.addEventListener("DOMContentLoaded", function(){
         }
       });
 
+      // A tag picked narrows the results to it (lunr-en.js); the reader goes on typing in the field.
       searchSuggestions.addEventListener("click", function(event) {
         var btn = event.target.closest(".search-suggestion");
-        if (!btn) return;
-        var suggestionValue = btn.dataset.searchSuggestion;
-        searchInput.value = suggestionValue;
-        searchInput.dispatchEvent(new Event("input"));
+        if (!btn || !window.searchNarrowToTag) return;
         hideSearchSuggestions();
+        window.searchNarrowToTag(btn.dataset.searchSuggestion);
+        searchInput.focus({ preventScroll: true });
       });
     }
+
+    // Focus that leaves for the page behind (Tab past the last result, Shift+Tab before the field) closes
+    // the panel: nothing hidden under it is ever the one focused. A click on the panel's own ground
+    // takes focus nowhere and keeps it open.
+    var closeWhenFocusLeaves = function(event) {
+      var next = event.relatedTarget;
+      if (!next || searchPanel.contains(next) || searchToggle.contains(next)) return;
+      if (searchPanel.classList.contains("is--visible")) closeSearchPanel();
+    };
+    searchPanel.addEventListener("focusout", closeWhenFocusLeaves);
+    searchToggle.addEventListener("focusout", closeWhenFocusLeaves);
+
+    // "/" opens search from anywhere a reader is not already typing.
+    document.addEventListener("keydown", function(event) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      var target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (searchPanel.classList.contains("is--visible")) return;
+      event.preventDefault();
+      openSearchPanel();
+    });
+
+    // Back to a page the reader left from the results: the panel as they left it.
+    var restoreSearch = function() {
+      var memo = null;
+      try { memo = JSON.parse(sessionStorage.getItem(SEARCH_MEMO) || "null"); } catch (error) { memo = null; }
+      if (!memo || !memo.open || memo.at !== location.pathname + location.search || searchPanel.classList.contains("is--visible")) return;
+      searchInput.value = memo.q || "";
+      window.searchRestore = memo;
+      openSearchPanel(true);
+    };
+    var navigation = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (navigation && navigation.type === "back_forward") restoreSearch();
+    window.addEventListener("pageshow", function(event) { if (event.persisted) restoreSearch(); });
 
     var gatedUpdateSearchPanelPosition = window.QSD.rafGate(updateSearchPanelPosition);
     var syncSearchPanelAfterViewportChange = function(event) {

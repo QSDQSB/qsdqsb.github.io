@@ -164,8 +164,8 @@ test("a voyage's card is drawn from its page's own words, cover and palette", as
   assert.equal(part.palette.length, 1);
   // A post: its hero's cover, placed by its own overlay_position, and no palette.
   mkdirSync(join(root, '_posts'), { recursive: true });
-  put('_posts/x.md', '---\ntitle: X\nexcerpt: "A cage."\npermalink: /posts/x/\nheader:\n  overlay_image: cover/posts/x-3v1.jpg\n  overlay_position: "62% 50%"\n  overlay_filter: 0.35\n---\n');
-  const p = voyageCardData('_posts/x.md', { root });
+  put('_posts/2026-01-02-x.md', '---\ntitle: X\nexcerpt: "A cage."\nheader:\n  overlay_image: cover/posts/x-3v1.jpg\n  overlay_position: "62% 50%"\n  overlay_filter: 0.35\n---\n');
+  const p = voyageCardData('_posts/2026-01-02-x.md', { root });
   assert.deepEqual([p.cover, p.path, p.excerpt, p.palette.length], ['/images/cover/posts/x-3v1.jpg', '/posts/x/', 'A cage.', 0]);
   const ph = voyageCardHtml(p, null);
   assert.ok(ph.includes('62% 50%/cover') && !ph.includes('class="lv-foot"'), "placed as the post's hero, no palette row");

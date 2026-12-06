@@ -2,7 +2,6 @@
 title: "Shadow"
 excerpt: "The demarcation between light and darkness."
 collection: portfolio
-permalink: /portfolio/shadow
 date: 2021-04-27
 sitemap: false  # a stub, not yet written: kept out of sitemap.xml
 header:

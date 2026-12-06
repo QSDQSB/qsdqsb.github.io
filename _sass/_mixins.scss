@@ -42,7 +42,7 @@
 /*
    Page container
    ==========================================================================
-   The centred, max-width shell for .wrapper and .breadcrumbs. This is what
+   The centred, max-width shell for .wrapper. This is what
    Susy's `container()` emitted under the old 12-column config (container:
    80rem, output: float) — kept verbatim so the layout does not move now that
    the grid library is gone. The width is the widest breakpoint: content never

@@ -24,7 +24,7 @@
   {%- assign tag_other = "Posts by tag" -%}{%- assign tag_other_href = "/tags/" -%}
 {%- else -%}
   {%- assign tag_docs = site.posts -%}
-  {%- assign tag_all = "All posts" -%}{%- assign tag_all_href = "/year-archive/" -%}
+  {%- assign tag_all = "All posts" -%}{%- assign tag_all_href = "/posts/" -%}
   {%- assign tag_other = "Voyages by tag" -%}{%- assign tag_other_href = "/voyage-by-tags/" -%}
 {%- endif -%}
 {% include group-by-array collection=tag_docs field="tags" %}

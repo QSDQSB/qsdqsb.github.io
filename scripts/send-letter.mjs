@@ -65,7 +65,7 @@ import {
   LOGO_CID,
   WELCOME_SUBJECT,
 } from "./letter-template.mjs";
-import { reverieCard, voyageCard, plainLine, sendKey } from "./letter-card.mjs";
+import { reverieCard, voyageCard, plainLine, sendKey, postAddress } from "./letter-card.mjs";
 
 // Repo-level secrets: load KEY=VALUE lines from a gitignored .env at the repo
 // root (next to package.json), without overriding anything already exported.
@@ -191,7 +191,8 @@ if (optWelcome) {
   if (!url) {
     if (fm.permalink) url = SITE_URL + fm.permalink;
     else if (voyage) url = `${SITE_URL}/voyage/${voyage[1]}/`;
-    else fail("post has no permalink: — pass --url");
+    else if (/(?:^|\/)_posts\/[^/]+\.md$/.test(postPath || "")) url = SITE_URL + postAddress(postPath, fm);
+    else fail("no address for this piece — pass --url");
   }
   // A part's subject names its voyage too: "In Passing · Dolomites".
   const parentPath = voyage && voyage[1].includes("/") ? join(repoRoot, "_voyage", `${voyage[1].split("/")[0]}.md`) : null;

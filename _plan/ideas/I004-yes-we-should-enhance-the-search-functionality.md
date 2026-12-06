@@ -20,6 +20,17 @@ subject, which no version of this can answer.
 
 **The owner:** pursue · 2026-10-19 · Pursue, turned · 2026-10-19 · in chat: precision and places into stage 3, walks 1 and 6 as journeys first; prints parked. Answers: 1 pages and photographs; 2 precise, forgiving as fallback; 3 Chinese as now; 4 no authored subjects; 5 sunset finds nothing; 6 keep the full text; hex only.
 
+## Built (2026-12-06)
+
+Shapes 1 and 2, in the search rework the owner asked for on 2026-12-05/06 ("a lot of the actions i want to do
+intuitively doesnt work"): every word must match, forgiving in steps, the pages holding some when none hold
+all; a hex is a row to Reverie at that colour; a voyage's 334 photographed places are indexed, and a place
+found is a link under its voyage that opens the photograph. The store grew about 15 KB raw for the places
+and lost about 95 KB of per-tag addresses. The "before" is the audit walk of 2026-12-05 (scratchpad),
+not stage 3's walks: the owner asked for the rework directly. Prints stay parked.
+Chinese, which this idea left "as now" (bigrams on `cjk_terms`), was reworked the same day at the owner's
+request: it is looked for as written in the store's text; the bigram index is gone.
+
 ## Since it was raised (2026-10-19)
 
 The owner's answers in chat, 2026-10-18/19, to the questions a shaped idea would have asked. Each was

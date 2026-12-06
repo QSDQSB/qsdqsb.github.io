@@ -15,11 +15,12 @@ Required keys:
 - `date`
 
 Strongly expected keys:
-- `permalink`
 - `tags`
 - `header`
 
 Defaults are provided by `_config.yml` (`layout: single`, `toc`, `related`, etc.).
+
+No `permalink` and no `redirect_from`: a post's address is its filename after the date (`/posts/:slug/`), and an old address is a line of `_redirects`.
 
 ### `_pages`
 Required keys:
@@ -29,7 +30,7 @@ Conditional keys:
 - `layout` for non-default pages
 - `permalink` for routable pages
 
-`map_dataset` has no effect in `_pages` or `_voyage` — `_layouts/gallery.html` no longer reads it, and there's no other layout wired to `_includes/map.html`'s `page.map_dataset` fallback. The one live user, `_portfolio/voyage.html`, is a one-off page under its own `_portfolio` collection, not `_pages` or `_voyage`.
+`map_dataset` has no effect in `_voyage` — `_layouts/gallery.html` no longer reads it. Its one live user is the voyage index, `_pages/voyage.html` (`map_dataset: voyage-atlas`), through `_includes/map.html`'s `page.map_dataset` fallback.
 
 ### `_voyage`
 Required keys:

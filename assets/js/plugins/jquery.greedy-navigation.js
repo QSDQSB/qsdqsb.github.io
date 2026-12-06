@@ -73,7 +73,7 @@
   }
 
   function isCurrent(li) {
-    return !!li.querySelector('a[aria-current="page"]');
+    return !!li.querySelector('a[aria-current]');
   }
 
   function moveLastVisibleToHidden() {

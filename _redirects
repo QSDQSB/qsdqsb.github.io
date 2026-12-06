@@ -1,0 +1,46 @@
+# Old addresses, answered with a 301 by Cloudflare Pages. A path is matched exactly, so each is
+# written with and without its closing slash.
+
+/posts/2022-03-01-Day-One-of-This-Site /posts/day-one/ 301
+/posts/2022-03-01-Day-One-of-This-Site/ /posts/day-one/ 301
+/day-one /posts/day-one/ 301
+/day-one/ /posts/day-one/ 301
+/day-one-of-this-site /posts/day-one/ 301
+/day-one-of-this-site/ /posts/day-one/ 301
+/posts/2022/03/jianfei-diary /posts/jianfei-diary/ 301
+/posts/2022/03/jianfei-diary/ /posts/jianfei-diary/ 301
+/posts/2022/03/bad-egg /posts/bad-egg/ 301
+/posts/2022/03/bad-egg/ /posts/bad-egg/ 301
+/posts/2022/03/coffee-counter /posts/coffee-counter/ 301
+/posts/2022/03/coffee-counter/ /posts/coffee-counter/ 301
+/posts/2022/03/nine-reasons-to-be-a-loser /posts/nine-reasons-to-be-a-loser/ 301
+/posts/2022/03/nine-reasons-to-be-a-loser/ /posts/nine-reasons-to-be-a-loser/ 301
+/posts/2022/03/argue-with-idiots /posts/argue-with-idiots/ 301
+/posts/2022/03/argue-with-idiots/ /posts/argue-with-idiots/ 301
+/posts/stats/fosi /posts/fosi/ 301
+/posts/stats/fosi/ /posts/fosi/ 301
+/Leetcode-July-Challenge /posts/leetcode-july-challenge/ 301
+/Leetcode-July-Challenge/ /posts/leetcode-july-challenge/ 301
+/What-Cannot-Be-Said /posts/what-cannot-be-said/ 301
+/What-Cannot-Be-Said/ /posts/what-cannot-be-said/ 301
+/posts/2024/lontananza /posts/lontananza/ 301
+/posts/2024/lontananza/ /posts/lontananza/ 301
+/posts/2024/war-declaration-to-boredom /posts/war-declaration-to-boredom/ 301
+/posts/2024/war-declaration-to-boredom/ /posts/war-declaration-to-boredom/ 301
+/posts/2025/terminology /posts/terminology/ 301
+/posts/2025/terminology/ /posts/terminology/ 301
+/posts/2025-04-10-Defined-by-Archive /posts/defined-by-archive/ 301
+/posts/2025-04-10-Defined-by-Archive/ /posts/defined-by-archive/ 301
+/posts/2025/defined-by-archive /posts/defined-by-archive/ 301
+/posts/2025/defined-by-archive/ /posts/defined-by-archive/ 301
+/posts/2025/gpt4o-talks-shit /posts/gpt4o-talks-shit/ 301
+/posts/2025/gpt4o-talks-shit/ /posts/gpt4o-talks-shit/ 301
+/posts/2025/the-house-of-qsd /posts/the-house-of-qsd/ 301
+/posts/2025/the-house-of-qsd/ /posts/the-house-of-qsd/ 301
+/posts/2026/shihuqiao /posts/shihuqiao/ 301
+/posts/2026/shihuqiao/ /posts/shihuqiao/ 301
+/about.html /about/ 301
+/resume /cv/ 301
+/resume/ /cv/ 301
+/year-archive /posts/ 301
+/year-archive/ /posts/ 301

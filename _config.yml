@@ -15,7 +15,6 @@ url                      : https://qsdqsb.com
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "QSDQSB/qsdqsb.github.io"
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
-breadcrumbs              : false # true, false (default)
 words_per_minute         : 230 # English reading pace (_includes/read-time.html)
 cjk_chars_per_minute     : 400 # Chinese reading pace, counted in characters
 future                   : false
@@ -66,7 +65,7 @@ author:
 
 # Reading Files
 include:
-  - .htaccess
+  - _redirects
   - _pages
   - files
 exclude:
@@ -139,7 +138,6 @@ collections:
     sitemap: true
   voyage:
     output: true
-    # permalink: /voyage/:path/
     sitemap: true
   subvoyage:
     output: true
@@ -168,6 +166,9 @@ defaults:
       path: ""
       type: posts
     values:
+      permalink: /posts/:slug/ # the filename after its date is the address: _posts/2022-03-01-day-one.md → /posts/day-one/
+      masthead_back_url: /posts/
+      masthead_back_label: Back to QSD's Posts
       layout: single
       author_profile: true
       read_time: true
@@ -213,15 +214,13 @@ sass:
   sourcemap: never
 
 # Outputting
-permalink: /:categories/:title/
+permalink: pretty
 timezone: Europe/London # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins
 plugins:
-  - jekyll-sitemap
   - jekyll-feed
-  - jekyll-redirect-from
   - jekyll-include-cache
 
 
@@ -231,7 +230,7 @@ plugins:
 #  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
 #  Path (examples)
 #  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
+#    expect broken links
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/my-awesome-category/index.html ~> path: /
 tag_archive:

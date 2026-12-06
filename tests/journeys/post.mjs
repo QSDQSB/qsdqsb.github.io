@@ -1,10 +1,13 @@
 import { must } from './_lib.mjs';
 
 export default { id: 'post', name: 'A post opens from the archive, its contents list points at real headings, and a tag under it leads to its list on the tag page', async run({ page, go }) {
-  await go('/year-archive/');
+  await go('/posts/');
   const href = await page.locator('a.card[href*="/posts/"]').first().getAttribute('href');
   must(href, 'the archive lists no posts');
   await go(href);
+  // The masthead's way back from a post is the posts' index, and the Posts room is its location, not this page.
+  must(await page.locator('a.masthead__back[href="/posts/"]').count() === 1, `${href} has no way back to /posts/`);
+  must(await page.locator('.greedy-nav a[href="/posts/"][aria-current="true"]').count() >= 1, `${href} does not mark Posts as its location`);
   must((await page.locator('.page__content').innerText()).trim().length > 200, `${href} has no body text`);
   const dead = await page.locator('.toc__menu a[href^="#"]').evaluateAll((as) => as.map((a) => decodeURIComponent(a.getAttribute('href').slice(1))).filter((id) => id && !document.getElementById(id)));
   must(dead.length === 0, `contents links with no heading: ${dead.slice(0, 3).join(', ')}`);

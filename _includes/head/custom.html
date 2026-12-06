@@ -108,7 +108,7 @@
 <!-- Leaflet + map renderer — only on pages that show a map.
      Gate matches _includes/map.html: a map appears whenever the page
      declares `subgalleries: true` (gallery.html auto-derives `voyage-<slug>`)
-     OR `map_dataset` (used directly by _portfolio/voyage.html for the global
+     OR `map_dataset` (used directly by _pages/voyage.html for the global
      atlas). Skipping these on the other ~96% of pages saves ~180 KB of
      render-blocking JS+CSS. -->
 {% if page.map_dataset or page.subgalleries %}

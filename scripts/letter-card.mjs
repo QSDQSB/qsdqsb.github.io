@@ -26,7 +26,7 @@
 
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
@@ -124,6 +124,11 @@ export const plainLine = (s) => String(s || '').replace(/(\*{1,3}|_{1,3})(\S(?:.
 // above the words, which stay at the foot on the left, as every voyage card sets its line.
 const COVER_HEIGHT = 420;
 
+/** A post's address, as _config.yml makes it: /posts/ and the filename after its date (a `slug:` wins). */
+export function postAddress(postPath, fm = {}) {
+  return `/posts/${String(fm.slug || basename(postPath).slice(11).replace(/\.md$/, '')).toLowerCase()}/`;
+}
+
 /** The voyage page's (or a post's) own words and pictures, read from the repository as the build reads them. */
 export function voyageCardData(voyagePath, { root = ROOT } = {}) {
   const yaml = require('js-yaml');
@@ -137,7 +142,7 @@ export function voyageCardData(voyagePath, { root = ROOT } = {}) {
     const img = String(fm.header?.overlay_image || '');
     if (!img) throw new Error(`${voyagePath} has no header.overlay_image, so it has no card: pass --no-card`);
     return {
-      title: String(fm.title || ''), parent: '', excerpt: plainLine(fm.excerpt), path: String(fm.permalink || ''), gallery: null,
+      title: String(fm.title || ''), parent: '', excerpt: plainLine(fm.excerpt), path: postAddress(voyagePath, fm), gallery: null,
       cover: img.includes('://') || img.startsWith('/') ? img : `/images/${img}`,
       pos: fm.header.overlay_position || '50% 50%', dim: Number(fm.header.overlay_filter) || 0, palette: [],
     };

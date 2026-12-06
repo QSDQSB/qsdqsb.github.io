@@ -1,7 +1,6 @@
 ---
 title: "Who Consoles the Counsellor"
 date: 2026-11-22
-permalink: /posts/who-consoles-the-counsellor/
 excerpt: "A cage went in search of a bird."
 seo_description: "A dialogue in Chinese between QSD and a counsellor friend over drinks: understanding that brings no relief, the observing self, the five QSDs a reader might infer, and who comforts the one who comforts."
 

@@ -77,11 +77,6 @@ layout: compress
 
   {% include page__hero.html facts=parts_facts %}
 
-  {% if page.url != "/" and site.breadcrumbs %}
-    {% unless paginator %}
-      {% include breadcrumbs.html %}
-    {% endunless %}
-  {% endif %}
 
   <div id="main" role="main">
     {% include sidebar.html %}

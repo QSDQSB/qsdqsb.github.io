@@ -115,6 +115,7 @@ if [ "$mode" = "full" ]; then
     run "Layout and pieces"        npm run --silent visual:diff
     run "Reader journeys"          node scripts/check-journeys.mjs
     run "Only the site is served"  node scripts/check-served-files.mjs
+    run "Links land in one step"   node scripts/check-internal-links.mjs
     run "iPhone overflow (WebKit)" node scripts/check-mobile-overflow.mjs --base "http://127.0.0.1:${port}"
     collect
     kill "$server_pid" 2>/dev/null; wait "$server_pid" 2>/dev/null

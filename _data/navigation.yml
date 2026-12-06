@@ -3,8 +3,8 @@
 # also: other paths that belong to the section, for the current-section hairline (masthead-intent.js).
 main:
   - title: "Posts"
-    url: /year-archive/
-    also: /posts/ /tags/
+    url: /posts/
+    also: /tags/
 
   - title: "Voyage"
     url: /voyage/

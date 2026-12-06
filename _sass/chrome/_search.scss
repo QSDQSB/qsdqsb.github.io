@@ -61,6 +61,7 @@ body:has(.search-content.is--visible) .tarot { pointer-events: none; }
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
+  overscroll-behavior: contain; // the end of the results is not the page's to scroll on
   padding: 0 1rem 1rem;
   transform: translate3d(0, -0.45rem, 0);
   transition:
@@ -98,31 +99,80 @@ body:has(.search-content.is--visible) .tarot { pointer-events: none; }
     margin-bottom: 0;
   }
 
-  .search-input {
-    display: block;
-    width: 100%;
-    margin-bottom: 0;
-    padding: 0.6rem 0.9rem;
+  // The field, and before its words the tags the results are narrowed to: one box, lit in brass while
+  // the reader is in it (the ring a keyboard would bring).
+  .search-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.5rem;
     border: 1px solid var(--line);
     border-radius: $radius-soft;
-    box-shadow: none;
     background-color: $code-background-color;
+    transition: border-color 0.24s $cubic-bezier-smooth;
+    html.motion-off & { transition: none; }
+
+    &:focus-within { border-color: var(--search-field-lit, #{$brass}); } // the paper search sets its own brass
+  }
+
+  .search-input {
+    display: block;
+    flex: 1 1 10rem;
+    min-width: 0;
+    margin-bottom: 0;
+    padding: 0.3rem 0.4rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none; // the box round it is lit while the reader is in it (.search-field)
+    background: none;
     color: $primary-color;
     font: 400 list.slash($type-prose, 1.3) $barlow-font-family;
     letter-spacing: 0.01em;
-    transition: border-color 0.24s $cubic-bezier-smooth;
-    html.motion-off & { transition: none; }
 
     &::placeholder {
       color: var(--ink-3);
       opacity: 1;
     }
+  }
 
-    // Where the reader is typing: the brass hairline, which is the ring a keyboard would bring.
-    &:focus-visible {
-      outline: none;
-      border-color: var(--search-field-lit, #{$brass}); // the paper search sets its own brass
-    }
+  .search-filters {
+    display: contents;
+
+    &[hidden] { display: none; }
+  }
+
+  // A tag the results are narrowed to: a tag, edged in brass because it is on, and its cross to let it go.
+  .search-filter {
+    @include tag;
+    border-color: var(--search-field-lit, #{$brass});
+    color: var(--ink);
+    cursor: pointer;
+
+    svg { @include line-icon(11px); }
+  }
+
+  // The kinds the results are of, each with how many; the one they are narrowed to is on, in brass.
+  .search-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+
+    &[hidden] { display: none; }
+  }
+
+  .search-kind {
+    @include tag;
+    cursor: pointer;
+
+    &[aria-pressed="true"] { color: var(--ink); border-color: var(--search-field-lit, #{$brass}); }
+  }
+
+  .search-kind__count {
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
   }
 
   &.is--visible {
@@ -143,6 +193,37 @@ body:has(.search-content.is--visible) .tarot { pointer-events: none; }
     @include eyebrow;
     margin: 1rem 0 0.9rem;
     color: var(--ink-3);
+  }
+
+  // A result is one thing to open: its title's link covers the whole row, and the row answers the pointer
+  // and the keyboard as a whole. Its tags stand above that cover, to narrow the results.
+  .list__item {
+    position: relative;
+    padding: 0.75rem 0.85rem 0.1rem;
+    border-radius: $radius-soft;
+    transition: background-color $duration-fast $cubic-bezier-standard;
+    html.motion-off & { transition: none; }
+
+    @include responsive-hover {
+      &:hover { background-color: var(--control-soft); }
+    }
+    &:has(.search-result__link:focus-visible) {
+      background-color: var(--control-soft);
+      @include brass-focus;
+      outline-offset: 0;
+    }
+  }
+
+  .search-result__link {
+    outline: none; // the row is ringed instead
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
   }
 
   .archive__item {
@@ -245,63 +326,58 @@ body:has(.search-content.is--visible) .tarot { pointer-events: none; }
     gap: 0.45rem;
   }
 
+  // The places in a voyage the words name, each opening its first photograph. Positioned after the cover in the row, it paints above it.
+  .search-result__places {
+    position: relative;
+    margin: 0.3rem 0 0;
+    color: var(--ink-3);
+    font: 500 list.slash($type-text, 1.5) $barlow-font-family;
+    letter-spacing: 0.01em;
+
+    a {
+      color: var(--ink-2);
+      @include link-line(rgba($primary-color, 0.25));
+    }
+  }
+
+  // A hex's own colour before it (the posts' colour figures do the same).
+  .search-result__dot {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.4em;
+    border-radius: $radius-round;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    vertical-align: 0.05em;
+  }
+
   .page__taxonomy {
+    position: relative; // after the row's cover, so above it
     margin-top: 0.55rem;
+  }
+
+  .page__taxonomy-item {
+    cursor: pointer;
+
+    &[aria-pressed="true"] { color: var(--ink); border-color: var(--search-field-lit, #{$brass}); }
   }
 }
 
+// The tags a reader may narrow to as they type, drawn as every tag in the panel is.
 .search-suggestions {
   display: none;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   margin-top: 1rem;
 
   &.is--visible {
-    display: grid;
+    display: flex;
   }
 }
 
 .search-suggestion {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  width: 100%;
-  padding: 0.72rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: $radius-soft;
-  background: transparent;
-  color: $text-color;
+  @include tag;
   cursor: pointer;
-  overflow: hidden;
-  text-align: left;
-  transition:
-    border-color 0.24s $cubic-bezier-smooth,
-    background-color 0.24s $cubic-bezier-smooth;
-
-  &:hover,
-  &:focus-visible {
-    border-color: rgba($primary-color, 0.2);
-    background-color: var(--control);
-  }
-}
-
-.search-suggestion__label,
-.search-suggestion__meta {
-  position: relative;
-  z-index: 1;
-}
-
-.search-suggestion__label {
-  min-width: 0;
-  font: 400 $type-prose $global-font-family; // a page's title: the serif
-  color: $primary-color;
-}
-
-.search-suggestion__meta {
-  flex: 0 0 auto;
-  @include eyebrow;
-  color: var(--ink-3);
 }
 
 .search-highlight {
@@ -333,23 +409,17 @@ body.fable-page .search-content {
   --ink-3: var(--fable-ink-3);
   --line: color-mix(in srgb, var(--fable-ink) 22%, transparent);
   --control: color-mix(in srgb, var(--fable-ink) 8%, transparent);
-  --search-field-lit: var(--fable-brass); // the field's brass hairline where the reader types (.search-input, above)
+  --search-field-lit: var(--fable-brass); // brass where something is on, and the field's ring (.search-field, above)
 
   .search-content__inner-wrap { @include paper-card; }
 
-  .search-input {
-    background-color: color-mix(in srgb, #fff 45%, var(--fable-ground));
-    color: var(--fable-ink);
-  }
+  .search-field { background-color: color-mix(in srgb, #fff 45%, var(--fable-ground)); }
+  .search-input { color: var(--fable-ink); }
 
   .archive__item-title a:hover,
   .archive__item-title a:focus-visible { color: var(--fable-ink); }
 
-  .archive__item-excerpt,
-  .search-suggestion,
-  .search-suggestion__label { color: var(--fable-ink); }
-
-  .search-suggestion:hover { border-color: color-mix(in srgb, var(--fable-ink) 40%, transparent); }
+  .archive__item-excerpt { color: var(--fable-ink); }
 
   :focus-visible { outline-color: var(--fable-brass); } // the house's brass is too pale on paper
 }

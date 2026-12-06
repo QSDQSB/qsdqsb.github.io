@@ -2,9 +2,6 @@
 title: "减肥日记@QSB"
 date: 2022-03-02
 updated: 2026-04-23
-permalink: /posts/jianfei-diary/
-redirect_from:
-  - /posts/2022/03/jianfei-diary/
 excerpt: "屡战屡败，屡败屡战。"
 tags:
   - 📘Diary

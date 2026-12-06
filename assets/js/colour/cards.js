@@ -28,7 +28,7 @@ export const shadeFor = (h) => {
 export const REVERIE = new URL('../../../reverie/', import.meta.url).pathname;
 export const reverieOf = (g, slug, hex = null) => `${REVERIE}?${[hex ? `c=${hex.slice(1).toLowerCase()}` : '', g ? `from=${encodeURIComponent(`${g}/${slug}`)}` : ''].filter(Boolean).join('&')}`;
 
-/** The essay on how the colours came by their names (_posts/2026-09-30-In-the-Naming-of-Light.md),
+/** The essay on how the colours came by their names (_posts/2026-09-30-in-the-naming-of-light.md),
  *  among a colour page's ways on (QSD's Palette, Reverie). */
 export const ESSAY = `<a href="${new URL('../../../posts/in-the-naming-of-light/', import.meta.url).pathname}">In the Naming of Light</a>`;
 
