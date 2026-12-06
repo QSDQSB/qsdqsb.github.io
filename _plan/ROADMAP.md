@@ -22,7 +22,7 @@ Last reviewed: 2026-12-03.
 | 12 | [Inside a voyage](stages/12-inside-a-voyage.md) | The book as picked: marked full-width prints, a data plate, a print at eye level, an ending on the sign-off (batch 2) | planned (answered 2026-11-27) | 2, answered |
 | 13 | [Home](stages/13-home.md) | What is new before the rooms, true counts, a clear hint to scroll (batch 4) | planned (answered 2026-11-27) | 2, answered |
 | 14 | [The shell and the small pages](stages/14-shell-and-small-pages.md) | One ending, one hero, one focus ring; About, CV and Terms in the site's grammar (batch 6) | planned (answered 2026-11-27) | 2, answered; 0, 1 |
-| 15 | [The stylesheet in modules](stages/15-stylesheet-modules.md) | Nothing visible: the same pages, from stylesheets in folders a session can read in parts, with a guard on what may load what | building | 0 |
+| 15 | [The stylesheet in modules](stages/15-stylesheet-modules.md) | Nothing visible: the same pages, from stylesheets in folders a session can read in parts, with a guard on what may load what | **done** 2026-12-06 | 0 |
 
 ## The six batches of 2026-11-27
 
