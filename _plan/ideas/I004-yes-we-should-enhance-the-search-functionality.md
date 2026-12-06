@@ -28,6 +28,8 @@ all; a hex is a row to Reverie at that colour; a voyage's 334 photographed place
 found is a link under its voyage that opens the photograph. The store grew about 15 KB raw for the places
 and lost about 95 KB of per-tag addresses. The "before" is the audit walk of 2026-12-05 (scratchpad),
 not stage 3's walks: the owner asked for the rework directly. Prints stay parked.
+Chinese, which this idea left "as now" (bigrams on `cjk_terms`), was reworked the same day at the owner's
+request: it is looked for as written in the store's text; the bigram index is gone.
 
 ## Since it was raised (2026-10-19)
 

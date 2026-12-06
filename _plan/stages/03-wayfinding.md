@@ -83,9 +83,10 @@ The walks become journeys in `scripts/check-journeys.mjs` once the routes are se
 - [ ] X20 · Tap targets under 24 px. Measured on 2026-11-27 (`design/audits/measured.md`, finding
       22); each batch of the sheets mends its own (stages 4, 6, 11, 12, 14). What is left after
       them is this task.
-- [ ] F067, F091 · Searching one Chinese character (光) finds nothing: the index holds a lone
+- [x] F067, F091 · Searching one Chinese character (光) finds nothing: the index holds a lone
       character only where it stands alone in the text. Two findings, one fault; with I004's
-      precision work. Tier 0.
+      precision work. Tier 0. Done 2026-12-06: Chinese is looked for as written in the store's
+      text, not indexed (journey search).
 - [ ] F092 · Query words are stripped of marks at their edges and the index's are not, so "c++"
       searches "c*". No page names C++ today; with I004. Tier 0.
 

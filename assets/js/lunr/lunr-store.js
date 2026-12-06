@@ -137,40 +137,6 @@ function searchNormalizeKeywords(value) {
   return "";
 }
 
-function searchExtractCjkTerms(text) {
-  var cjkRuns = String(text || "").match(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+/g) || [];
-  var seen = {};
-  var terms = [];
-
-  cjkRuns.forEach(function(run) {
-    var value = String(run || "");
-    if (!value) return;
-
-    if (value.length === 1) {
-      if (!seen[value]) {
-        seen[value] = true;
-        terms.push(value);
-      }
-      return;
-    }
-
-    if (!seen[value]) {
-      seen[value] = true;
-      terms.push(value);
-    }
-
-    for (var index = 0; index < value.length - 1; index++) {
-      var bigram = value.slice(index, index + 2);
-      if (!seen[bigram]) {
-        seen[bigram] = true;
-        terms.push(bigram);
-      }
-    }
-  });
-
-  return terms;
-}
-
 // A page type's mark, as a search result shows it beside its word (the owner, 2026-12-02, I009).
 // The marks (_data/type_marks.yml, shared with Home's Recent Updates) are Phosphor Icons, bold weight (https://phosphoricons.com), under the MIT licence:
 // MIT License
@@ -237,16 +203,6 @@ for (var searchStoreIndex = 0; searchStoreIndex < store.length; searchStoreIndex
   var normalizedKeywords = searchNormalizeKeywords(searchEntry.search_keywords);
   searchEntry.search_keywords = normalizedKeywords;
 
-  var cjkSourceParts = [
-    searchEntry.title,
-    searchEntry.excerpt,
-    searchEntry.content_excerpt,
-    normalizedKeywords,
-    Array.isArray(searchEntry.tags) ? searchEntry.tags.join(" ") : searchEntry.tags,
-    Array.isArray(searchEntry.categories) ? searchEntry.categories.join(" ") : searchEntry.categories
-  ].filter(Boolean);
-
-  searchEntry.cjk_terms = searchExtractCjkTerms(cjkSourceParts.join(" ")).join(" ");
   searchEntry.result_type = searchGetResultTypeMeta(searchEntry.collection);
 }
 

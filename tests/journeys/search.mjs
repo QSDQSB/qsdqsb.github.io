@@ -1,6 +1,6 @@
 import { must } from './_lib.mjs';
 
-export default { id: 'search', name: 'Search opens, finds a voyage, a page of its own and a title of stop words, needs every word, marks each result with its type, narrows by a tag and by kind, finds a place in a voyage and a hex in Reverie, opens a result from anywhere on its row, walks by arrow keys, closes on Escape and when focus leaves, opens on "/", and comes back on Back from a result only', async run({ page, go }) {
+export default { id: 'search', name: 'Search opens, finds a voyage, a page of its own and a title of stop words, needs every word, marks each result with its type, narrows by a tag and by kind, finds Chinese as written, a place in a voyage and a hex in Reverie, opens a result from anywhere on its row, walks by arrow keys, closes on Escape and when focus leaves, opens on "/", and comes back on Back from a result only', async run({ page, go }) {
   await go('/posts/');
   // Search's scripts and its store are fetched when it is first opened, not with every page.
   must(await page.evaluate(() => typeof window.lunr === 'undefined' && typeof window.store === 'undefined'), 'search came with the page: lunr or its store is loaded before the panel is opened');
@@ -82,6 +82,23 @@ export default { id: 'search', name: 'Search opens, finds a voyage, a page of it
     await page.waitForSelector(`#results a[href="${url}"]`, { timeout: 20000 }).catch(() => {});
     must(await page.locator(`#results a[href="${url}"]`).count() >= 1, `searching "${q}" did not find ${url}`);
   }
+  // Chinese is found as written: one character finds every page holding it; a run mixed with Latin
+  // ("QSD战争") is looked for as both; characters that never stand together find nothing.
+  await page.locator('#search').fill('猫');
+  await page.waitForFunction(() => [...document.querySelectorAll('#results .list__item')].every((i) => i.textContent.includes('猫')) && document.querySelector('#results .list__item'), null, { timeout: 5000 }).catch(() => {});
+  const holding = await page.evaluate(() => store.filter((e) => [e.title, e.excerpt, e.content_excerpt, (e.tags || []).join(' ')].join(' ').includes('猫')).length);
+  must(holding > 0 && await page.locator('#results .list__item').count() === Math.min(holding, 30), `"猫" found ${await page.locator('#results .list__item').count()} pages of the ${holding} holding it`);
+  await page.locator('#search').fill('QSD战争');
+  await page.waitForFunction(() => /war declaration/i.test(document.querySelector('#results .archive__item-title')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
+  must(/war declaration/i.test(await page.locator('#results .archive__item-title').first().textContent().catch(() => '')), '"QSD战争" did not find the war declaration');
+  must(await page.locator('#results .search-result__snapshot mark', { hasText: '战争' }).count() >= 1, '"QSD战争" showed no passage with 战争 marked');
+  // A phrase as a reader would put it, not word for word in the text, still finds the page it describes.
+  await page.locator('#search').fill('巴伐利亚国王');
+  await page.waitForFunction(() => /war declaration/i.test(document.querySelector('#results .archive__item-title')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
+  must(/war declaration/i.test(await page.locator('#results .archive__item-title').first().textContent().catch(() => '')), '"巴伐利亚国王" did not find the war declaration');
+  await page.locator('#search').fill('谷灰烬');
+  await page.waitForFunction(() => /no results/i.test(document.getElementById('results')?.innerText || ''), null, { timeout: 5000 }).catch(() => {});
+  must(await page.locator('#results .list__item').count() === 0, 'characters that never stand together ("谷灰烬") found pages');
   // A hex is a colour: Reverie, asked for it.
   await page.locator('#search').fill('#8a3324');
   await page.waitForSelector('#results a[href*="/reverie/?c=8a3324"]', { timeout: 5000 }).catch(() => {});

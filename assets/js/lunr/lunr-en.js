@@ -21,7 +21,9 @@ var idx = null;
 var searchWhenReady = null;
 (function buildSearchIndex() {
   var SLICE_MS = 8;
-  // As lunr() sets a builder up, less the trimmer (it would strip CJK terms).
+  // As lunr() sets a builder up, less the trimmer (it cuts a word at its first letter outside A–Z:
+  // "café"). Chinese is not in the index: it has no spaces to cut words at, and is looked for as
+  // written, in the store's own text (searchHanHits).
   var builder = new lunr.Builder();
   builder.pipeline.add(lunr.stopWordFilter, lunr.stemmer);
   builder.searchPipeline.add(lunr.stemmer);
@@ -31,7 +33,6 @@ var searchWhenReady = null;
   builder.field('excerpt', { boost: 8 })
   builder.field('categories', { boost: 6 })
   builder.field('content_excerpt', { boost: 4 })
-  builder.field('cjk_terms', { boost: 14 })
   builder.field('places', { boost: 12 })
   builder.ref('id')
 
@@ -44,13 +45,12 @@ var searchWhenReady = null;
         ? rawTags.map(function(t) { return String(t || '').replace(/^[^\p{L}]+/u, ''); }).join(' ')
         : String(rawTags || '').replace(/^[^\p{L}]+/u, '');
       builder.add({
-        title: store[at].title,
-        excerpt: store[at].excerpt,
-        content_excerpt: store[at].content_excerpt,
+        title: searchWithoutHan(store[at].title),
+        excerpt: searchWithoutHan(store[at].excerpt),
+        content_excerpt: searchWithoutHan(store[at].content_excerpt),
         categories: store[at].categories,
-        tags: indexTags,
-        search_keywords: store[at].search_keywords,
-        cjk_terms: store[at].cjk_terms,
+        tags: searchWithoutHan(indexTags),
+        search_keywords: searchWithoutHan(store[at].search_keywords),
         places: (store[at].places || []).map(function(place) { return place[0] + ' ' + place[1]; }).join(' '),
         id: at
       })
@@ -70,38 +70,58 @@ function searchExtractHanRuns(value) {
   return String(value || "").match(SEARCH_HAN_RUN_PATTERN) || [];
 }
 
-function searchBuildCjkQueryTerms(value) {
-  var seen = {};
-  var terms = [];
-  var runs = searchExtractHanRuns(value);
+function searchWithoutHan(value) {
+  return String(value || "").replace(SEARCH_HAN_RUN_PATTERN, " ");
+}
 
-  runs.forEach(function(run) {
-    var text = String(run || "");
-    if (!text) return;
+// Where Chinese is looked for in a page, best first: its title, its tags, its line (and keywords),
+// its text. A run found in the title, tags or line counts once there; in the text, each time it
+// occurs, up to ten.
+var SEARCH_HAN_WEIGHTS = [60, 40, 25, 3];
+function searchHanFields(entry) {
+  if (!entry.han_fields) {
+    entry.han_fields = [
+      String(entry.title || ""),
+      searchTagsOf(entry).join(" "),
+      String(entry.excerpt || "") + " " + String(entry.search_keywords || ""),
+      String(entry.content_excerpt || "")
+    ];
+  }
+  return entry.han_fields;
+}
 
-    if (text.length === 1) {
-      if (!seen[text]) {
-        seen[text] = true;
-        terms.push(text);
-      }
-      return;
-    }
+function searchHanScore(entry, run) {
+  var fields = searchHanFields(entry);
+  var score = 0;
+  for (var field = 0; field < 3; field++) {
+    if (fields[field].indexOf(run) >= 0) score += SEARCH_HAN_WEIGHTS[field];
+  }
+  var times = 0;
+  for (var at = fields[3].indexOf(run); at >= 0 && times < 10; at = fields[3].indexOf(run, at + run.length)) times++;
+  return score + times * SEARCH_HAN_WEIGHTS[3];
+}
 
-    if (!seen[text]) {
-      seen[text] = true;
-      terms.push(text);
-    }
-
-    for (var index = 0; index < text.length - 1; index++) {
-      var bigram = text.slice(index, index + 2);
-      if (!seen[bigram]) {
-        seen[bigram] = true;
-        terms.push(bigram);
-      }
-    }
+// The pages holding a run of Chinese as written. Where none does, a run of three characters or more
+// (a phrase, as a reader would put it: 巴伐利亚国王) is found in the pages holding at least two thirds
+// of its pairs of characters, ranked low, by how many.
+function searchHanHits(run) {
+  var hits = [];
+  store.forEach(function(entry, ref) {
+    var score = searchHanScore(entry, run);
+    if (score) hits.push({ ref: String(ref), score: score });
   });
-
-  return terms;
+  if (hits.length || run.length < 3) return hits;
+  var pairs = [];
+  for (var index = 0; index < run.length - 1; index++) {
+    if (pairs.indexOf(run.slice(index, index + 2)) < 0) pairs.push(run.slice(index, index + 2));
+  }
+  var needed = Math.ceil(pairs.length * 2 / 3);
+  store.forEach(function(entry, ref) {
+    var all = searchHanFields(entry).join(" ");
+    var held = pairs.filter(function(pair) { return all.indexOf(pair) >= 0; }).length;
+    if (held >= needed) hits.push({ ref: String(ref), score: held });
+  });
+  return hits;
 }
 
 // A word as the index holds it: no emoji or mark at either edge. A tag picked from the suggestions
@@ -118,7 +138,7 @@ function searchEscapeRegExp(value) {
 function searchCollectHighlightTerms(query) {
   var seen = {};
   var terms = [];
-  var latinTerms = String(query || "")
+  var latinTerms = searchWithoutHan(query)
     .toLowerCase()
     .split(lunr.tokenizer.separator)
     .map(searchBareWord)
@@ -131,20 +151,9 @@ function searchCollectHighlightTerms(query) {
   });
 
   searchExtractHanRuns(query).forEach(function(run) {
-    if (!run) return;
-    if (!seen[run]) {
+    if (run && !seen[run]) {
       seen[run] = true;
       terms.push(run);
-    }
-
-    if (run.length > 1) {
-      for (var index = 0; index < run.length - 1; index++) {
-        var bigram = run.slice(index, index + 2);
-        if (!seen[bigram]) {
-          seen[bigram] = true;
-          terms.push(bigram);
-        }
-      }
     }
   });
 
@@ -166,14 +175,32 @@ function searchContextSnippet(text, terms, limit) {
   var meant = terms.filter(function(term) {
     return searchHasHanText(term) || !!lunr.stopWordFilter(new lunr.Token(term.toLowerCase()));
   });
-  (meant.length ? meant : terms).forEach(function(term) {
+  // Of the sentences holding one, the one that holds the most of them; between equals, the one found
+  // by the rarer word, then the earliest: for "QSD 战争", the sentence about the war, not the first of
+  // many that name QSD.
+  var chosen = meant.length ? meant : terms;
+  var lower = value.toLowerCase();
+  var best = -1;
+  var bestRarity = Infinity;
+  chosen.forEach(function(term) {
+    var rarity = lower.split(term.toLowerCase()).length - 1;
     var pattern = searchHasHanText(term)
-      ? new RegExp(searchEscapeRegExp(term))
-      : new RegExp("(^|[^\\p{L}\\p{N}])" + searchEscapeRegExp(term), "iu");
-    var match = value.match(pattern);
-    if (!match) return;
-    var index = match.index + (searchHasHanText(term) ? 0 : match[1].length);
-    if (at < 0 || index < at) { at = index; length = term.length; }
+      ? new RegExp(searchEscapeRegExp(term), "g")
+      : new RegExp("(^|[^\\p{L}\\p{N}])" + searchEscapeRegExp(term), "giu");
+    var match;
+    for (var seen = 0; seen < 20 && (match = pattern.exec(value)); seen++) {
+      var index = match.index + (searchHasHanText(term) ? 0 : match[1].length);
+      var from = index; // back to the sentence's start, by hand: a pattern anchored at the end is slow on a long text
+      while (from > 0 && !/[.!?。！？]/.test(lower.charAt(from - 1))) from--;
+      var to = index;
+      while (to < lower.length && !/[.!?。！？]/.test(lower.charAt(to))) to++;
+      var sentence = lower.slice(from, to);
+      var held = chosen.filter(function(other) { return sentence.indexOf(other.toLowerCase()) >= 0; }).length;
+      if (held > best || (held === best && (rarity < bestRarity || (rarity === bestRarity && index < at)))) {
+        best = held; bestRarity = rarity; at = index; length = term.length;
+      }
+      if (!match[0]) pattern.lastIndex++;
+    }
   });
   if (at < 0) return "";
 
@@ -314,11 +341,12 @@ var SEARCH_KINDS = [["post", "Posts"], ["voyage", "Voyages"], ["fable", "Fables"
 // whose title holds the query whole, stop words and all ("What Cannot Be Said", every word of which
 // the index drops), comes first.
 function searchMatch(query) {
-  var latin = query.split(lunr.tokenizer.separator).map(searchBareWord).filter(function(word) {
-    return word.length >= SEARCH_MIN_LATIN_LENGTH && !searchHasHanText(word);
+  // Chinese is set apart first, so that "QSD战争" is looked for as "qsd" and "战争".
+  var latin = searchWithoutHan(query).split(lunr.tokenizer.separator).map(searchBareWord).filter(function(word) {
+    return word.length >= SEARCH_MIN_LATIN_LENGTH;
   });
-  var cjk = searchBuildCjkQueryTerms(query);
-  if (!latin.length && !cjk.length) return { refs: [], partial: false }; // an emoji, a mark: nothing to look for
+  var runs = searchExtractHanRuns(query);
+  if (!latin.length && !runs.length) return { refs: [], partial: false }; // an emoji, a mark: nothing to look for
   var meant = latin.filter(function(word) { return !!lunr.stopWordFilter(new lunr.Token(word)); });
 
   var sets = meant.map(function(word) {
@@ -328,11 +356,7 @@ function searchMatch(query) {
       if (word.length >= 5) q.term(word, { usePipeline: false, editDistance: 1, boost: 1 });
     });
   });
-  if (cjk.length) {
-    sets.push(idx.query(function(q) {
-      cjk.forEach(function(term) { q.term(term, { fields: ['cjk_terms'], usePipeline: false, boost: 40 }); });
-    }));
-  }
+  runs.forEach(function(run) { sets.push(searchHanHits(run)); });
 
   var scores = {};
   var held = {};
