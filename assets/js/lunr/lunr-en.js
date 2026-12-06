@@ -2,7 +2,7 @@
 layout: none
 ---
 
-var SEARCH_DEBOUNCE_MS = 140;
+var SEARCH_DEBOUNCE_MS = 40; // a query takes well under a millisecond: the wait is only for a word being typed
 var SEARCH_MIN_LATIN_LENGTH = 2;
 var SEARCH_MIN_HAN_LENGTH = 1;
 var SEARCH_MAX_RENDERED_RESULTS = 30;
@@ -32,6 +32,7 @@ var searchWhenReady = null;
   builder.field('categories', { boost: 6 })
   builder.field('content_excerpt', { boost: 4 })
   builder.field('cjk_terms', { boost: 14 })
+  builder.field('places', { boost: 12 })
   builder.ref('id')
 
   var at = 0;
@@ -50,6 +51,7 @@ var searchWhenReady = null;
         tags: indexTags,
         search_keywords: store[at].search_keywords,
         cjk_terms: store[at].cjk_terms,
+        places: (store[at].places || []).map(function(place) { return place[0] + ' ' + place[1]; }).join(' '),
         id: at
       })
     }
@@ -215,15 +217,41 @@ function searchContextSnippet(text, terms, limit) {
 
 // Every word asked for marked in one pass over the text as written, then escaped. Marking one word at
 // a time over markup already marked put a later word inside an earlier mark ("light" in
-// class="search-highlight"), a Han bigram inside another's, a word inside an entity.
+// class="search-highlight"), a Han bigram inside another's, a word inside an entity. A Latin word is
+// marked only where a word begins, as it was found: "ox" in Oxford, never in "box".
 function searchHighlightText(text, terms) {
   var raw = String(text || "");
   if (!raw) return "";
   var words = (Array.isArray(terms) ? terms : []).filter(Boolean).map(searchEscapeRegExp);
   if (!words.length) return searchEscapeHtml(raw);
-  return raw.split(new RegExp("(" + words.join("|") + ")", "gi")).map(function(piece, index) {
-    return index % 2 ? '<mark class="search-highlight">' + searchEscapeHtml(piece) + '</mark>' : searchEscapeHtml(piece);
-  }).join("");
+  // The word's start is tested by hand: a lookbehind does not compile in Safari before 16.4.
+  var pattern = new RegExp(words.join("|"), "giu");
+  var out = "";
+  var last = 0;
+  var match;
+  while ((match = pattern.exec(raw))) {
+    if (!match[0]) { pattern.lastIndex++; continue; }
+    if (match.index > 0 && !searchHasHanText(match[0]) && searchIsWordChar(raw.charAt(match.index - 1))) {
+      pattern.lastIndex = match.index + 1;
+      continue;
+    }
+    out += searchEscapeHtml(raw.slice(last, match.index)) + '<mark class="search-highlight">' + searchEscapeHtml(match[0]) + '</mark>';
+    last = match.index + match[0].length;
+  }
+  return out + searchEscapeHtml(raw.slice(last));
+}
+
+function searchIsWordChar(character) {
+  return /[\p{L}\p{N}]/u.test(character || "");
+}
+
+// Whether `word` begins a word somewhere in `text`.
+function searchStartsAWord(text, word) {
+  var lower = String(text || "").toLowerCase();
+  for (var at = lower.indexOf(word); at >= 0; at = lower.indexOf(word, at + 1)) {
+    if (at === 0 || !searchIsWordChar(lower.charAt(at - 1))) return true;
+  }
+  return false;
 }
 
 // What the results say of themselves (a status, or how many were found), said
@@ -248,21 +276,182 @@ function searchRenderResultsFound(resultdiv, totalCount, renderedCount) {
   searchAnnounce(foundText);
 }
 
+
+// The places in a voyage whose names hold every word asked for (each where a word begins), as links
+// that open the first photograph taken there. Found by its city alone, a voyage is itself the answer.
+function searchPlacesFound(entry, words, terms) {
+  if (!entry.places || !words.length) return "";
+  var title = String(entry.title || "").toLowerCase();
+  var found = entry.places.filter(function(place) {
+    var name = String(place[0] || "");
+    return name.toLowerCase() !== title && words.every(function(word) { return searchStartsAWord(name, word); });
+  }).slice(0, 3);
+  if (!found.length) return "";
+  return '<p class="search-result__places"><span class="visually-hidden">Photographs at </span>' + found.map(function(place) {
+    return '<a href="' + searchEscapeHtml(entry.url + '#' + place[2]) + '">' + searchHighlightText(place[0], terms) + '</a>';
+  }).join('<span aria-hidden="true"> · </span>') + '</p>';
+}
+
+// A colour asked for by its hex: Reverie, which finds the photographs nearest it.
+function searchHexRow(query) {
+  var hex = (query.match(/^#?([0-9a-f]{6})$/i) || [])[1];
+  if (!hex) return "";
+  hex = hex.toLowerCase();
+  return '<div class="list__item"><article class="archive__item">' +
+    '<div class="search-result__header"><div class="search-result__heading"><h2 class="archive__item-title">' +
+      '<a class="search-result__link" href="{{ "/reverie/" | relative_url }}?c=' + hex + '"><span class="search-result__dot" style="background:#' + hex + '" aria-hidden="true"></span>#' + hex.toUpperCase() + ' in Reverie</a>' +
+    '</h2></div></div>' +
+    '<p class="archive__item-excerpt">The photographs nearest this colour.</p>' +
+  '</article></div>';
+}
+
+// The kinds a result can be, in the order the row of kinds names them (searchGetResultTypeMeta).
+var SEARCH_KINDS = [["post", "Posts"], ["voyage", "Voyages"], ["fable", "Fables"], ["portfolio", "Portfolio"], ["other", "Other"]];
+
+// What a query finds, best first. Every word that carries meaning must be found in a page (a word is
+// found as written, as its stem, as the start of a longer word, or, from five letters, one letter
+// off); where no page holds them all, the pages that hold some are given, said to be so. A page
+// whose title holds the query whole, stop words and all ("What Cannot Be Said", every word of which
+// the index drops), comes first.
+function searchMatch(query) {
+  var latin = query.split(lunr.tokenizer.separator).map(searchBareWord).filter(function(word) {
+    return word.length >= SEARCH_MIN_LATIN_LENGTH && !searchHasHanText(word);
+  });
+  var cjk = searchBuildCjkQueryTerms(query);
+  if (!latin.length && !cjk.length) return { refs: [], partial: false }; // an emoji, a mark: nothing to look for
+  var meant = latin.filter(function(word) { return !!lunr.stopWordFilter(new lunr.Token(word)); });
+
+  var sets = meant.map(function(word) {
+    return idx.query(function(q) {
+      q.term(word, { boost: 100 });
+      q.term(word, { usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING, boost: 10 });
+      if (word.length >= 5) q.term(word, { usePipeline: false, editDistance: 1, boost: 1 });
+    });
+  });
+  if (cjk.length) {
+    sets.push(idx.query(function(q) {
+      cjk.forEach(function(term) { q.term(term, { fields: ['cjk_terms'], usePipeline: false, boost: 40 }); });
+    }));
+  }
+
+  var scores = {};
+  var held = {};
+  sets.forEach(function(hits) {
+    hits.forEach(function(hit) {
+      scores[hit.ref] = (scores[hit.ref] || 0) + hit.score;
+      held[hit.ref] = (held[hit.ref] || 0) + 1;
+    });
+  });
+  var every = Object.keys(scores).filter(function(ref) { return held[ref] === sets.length; });
+  var partial = !every.length && Object.keys(scores).length > 0;
+  if (every.length) {
+    var kept = {};
+    every.forEach(function(ref) { kept[ref] = scores[ref]; });
+    scores = kept;
+  } else {
+    Object.keys(scores).forEach(function(ref) { scores[ref] += held[ref] * 1000; });
+  }
+
+  var phrase = query.replace(/\s+/g, " ").trim();
+  var titled = {};
+  store.forEach(function(entry, ref) {
+    var title = String(entry.title || "").toLowerCase();
+    var at = title.indexOf(phrase);
+    if (at < 0 || (at > 0 && !searchHasHanText(phrase) && /[\p{L}\p{N}]/u.test(title.charAt(at - 1)))) return;
+    titled[ref] = true;
+    scores[ref] = (scores[ref] || 0) + (title === phrase ? 3e6 : at === 0 ? 2e6 : 1e6);
+  });
+  // The whole query in a title outranks pages that hold only some of its words: those go.
+  if (partial && Object.keys(titled).length) {
+    Object.keys(scores).forEach(function(ref) { if (!titled[ref]) delete scores[ref]; });
+    partial = false;
+  }
+
+  return {
+    refs: Object.keys(scores).sort(function(a, b) { return scores[b] - scores[a]; }),
+    partial: partial
+  };
+}
+
 (function() {
   var searchInput = document.querySelector('input#search');
   if (!searchInput) return;
+  var resultdiv = document.getElementById('results');
+  var filtersDiv = document.getElementById('search-filters');
+  var kindsDiv = document.getElementById('search-kinds');
+  var panel = document.querySelector('.search-content');
 
-  var searchDebounceTimer = null;
+  // What narrows the results: the tags a page must carry, and one kind. Back to a page left from a
+  // result brings them again with the words (window.searchRestore, assets/js/_main.js).
+  var narrow = { tags: [], type: "" };
+  var restore = window.searchRestore;
+  if (restore && restore.q === searchInput.value) {
+    narrow.tags = Array.isArray(restore.tags) ? restore.tags : [];
+    narrow.type = restore.type || "";
+  }
+
+  var tagNames = {};
+  store.forEach(function(entry) {
+    entry.tag_keys = searchTagsOf(entry).map(function(tag) {
+      var key = searchTagKey(tag);
+      if (key && !tagNames[key]) tagNames[key] = tag;
+      return key;
+    });
+  });
+
+  var carriesTags = function(entry) {
+    return narrow.tags.every(function(key) { return entry.tag_keys.indexOf(key) >= 0; });
+  };
+
+  var renderFilters = function() {
+    if (!filtersDiv) return;
+    filtersDiv.innerHTML = narrow.tags.map(function(key) {
+      var name = String(tagNames[key] || key);
+      var bare = Array.from(name).slice(1).join("").replace(/\uFE0F/g, "").trim() || name;
+      return '<button type="button" class="search-filter" data-search-untag="' + searchEscapeHtml(key) + '" aria-label="' + searchEscapeHtml('Stop narrowing to ' + bare) + '">' +
+        '<span aria-hidden="true">' + searchEscapeHtml(Array.from(name)[0] || "") + '\uFE0F' + searchEscapeHtml(bare) + '</span>' +
+        '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/></svg>' +
+      '</button>';
+    }).join("");
+    filtersDiv.hidden = !narrow.tags.length;
+  };
+
+  var renderKinds = function(counts, total) {
+    if (!kindsDiv) return;
+    var present = SEARCH_KINDS.filter(function(kind) { return counts[kind[0]]; }).length;
+    if (present < 2 && !narrow.type) { // one kind only: the row would say it twice
+      kindsDiv.hidden = true;
+      kindsDiv.innerHTML = "";
+      return;
+    }
+    var button = function(type, label, count) {
+      return '<button type="button" class="search-kind" data-search-type="' + type + '" aria-pressed="' + (narrow.type === type) + '">' +
+        searchEscapeHtml(label) + ' <span class="search-kind__count">' + count + '</span></button>';
+    };
+    kindsDiv.innerHTML = button("", "All", total) + SEARCH_KINDS.filter(function(kind) {
+      return counts[kind[0]] || narrow.type === kind[0];
+    }).map(function(kind) { return button(kind[0], kind[1], counts[kind[0]] || 0); }).join("");
+    kindsDiv.hidden = false;
+  };
+
+  var remember = function() {
+    if (window.searchRemember) window.searchRemember({ q: searchInput.value, tags: narrow.tags, type: narrow.type });
+  };
+
   var runSearch = function(rawQuery) {
-    var resultdiv = document.getElementById('results');
     var normalizedQuery = String(rawQuery || "").trim().toLowerCase();
     var hasHan = searchHasHanText(normalizedQuery);
     var compactQueryLength = normalizedQuery.replace(/\s+/g, "").length;
+    var hasWords = !!normalizedQuery &&
+      (hasHan ? compactQueryLength >= SEARCH_MIN_HAN_LENGTH : compactQueryLength >= SEARCH_MIN_LATIN_LENGTH);
 
-    // Too little to look for: nothing under the field, whose own placeholder is the one prompt.
-    if (!normalizedQuery ||
-        (!hasHan && compactQueryLength < SEARCH_MIN_LATIN_LENGTH) || (hasHan && compactQueryLength < SEARCH_MIN_HAN_LENGTH)) {
+    remember();
+    renderFilters();
+
+    // Nothing asked yet: only the field.
+    if (!hasWords && !narrow.tags.length) {
       resultdiv.innerHTML = '';
+      renderKinds({}, 0);
       searchAnnounce('');
       return;
     }
@@ -275,69 +464,42 @@ function searchRenderResultsFound(resultdiv, totalCount, renderedCount) {
       return;
     }
 
-    var latinTerms = normalizedQuery
-      .split(lunr.tokenizer.separator)
-      .map(searchBareWord)
-      .filter(Boolean);
-    var cjkTerms = searchBuildCjkQueryTerms(normalizedQuery);
-    // Nothing left to look for (an emoji, a mark): lunr reads an empty query as "everything".
-    if (!latinTerms.length && !cjkTerms.length) {
-      searchRenderStatus(
-        resultdiv,
-        '{{ site.data.ui-text[site.locale].search_no_results | default: "No results found." }}'
-      );
-      return;
-    }
-    var result =
-      idx.query(function (q) {
-        latinTerms.forEach(function (term) {
-          if (!term || searchHasHanText(term)) return;
-          q.term(term, { boost: 100 })
-          if (normalizedQuery.lastIndexOf(" ") !== normalizedQuery.length - 1) {
-            q.term(term, { usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING, boost: 10 })
-          }
-          if (term.length >= SEARCH_MIN_LATIN_LENGTH) {
-            q.term(term, { usePipeline: false, editDistance: 1, boost: 1 })
-          }
-        })
-
-        cjkTerms.forEach(function(term) {
-          q.term(term, { fields: ['cjk_terms'], usePipeline: false, boost: 40 })
-        });
-      });
-
-    if (!result.length) {
-      searchRenderStatus(
-        resultdiv,
-        '{{ site.data.ui-text[site.locale].search_no_results | default: "No results found." }}'
-      );
+    var hexRow = narrow.tags.length ? "" : searchHexRow(normalizedQuery);
+    if (hexRow) {
+      renderKinds({}, 0);
+      resultdiv.innerHTML = hexRow;
+      searchRenderResultsFound(resultdiv, 1, 1);
       return;
     }
 
-    var highlightTerms = searchCollectHighlightTerms(normalizedQuery);
-    var renderedResults = result.slice(0, SEARCH_MAX_RENDERED_RESULTS);
+    var found = hasWords ? searchMatch(normalizedQuery) : { refs: store.map(function(entry, ref) { return String(ref); }), partial: false };
+    var pool = found.refs.filter(function(ref) { return store[ref] && carriesTags(store[ref]); });
+    var counts = {};
+    pool.forEach(function(ref) { var type = store[ref].result_type.className; counts[type] = (counts[type] || 0) + 1; });
+    var shown = narrow.type ? pool.filter(function(ref) { return store[ref].result_type.className === narrow.type; }) : pool;
+    renderKinds(counts, pool.length);
+
+    if (!shown.length) {
+      searchRenderStatus(resultdiv, '{{ site.data.ui-text[site.locale].search_no_results | default: "No results found." }}');
+      return;
+    }
+
+    var highlightTerms = hasWords ? searchCollectHighlightTerms(normalizedQuery) : [];
+    var placeWords = hasWords ? normalizedQuery.split(lunr.tokenizer.separator).map(searchBareWord).filter(function(word) {
+      return word.length >= SEARCH_MIN_LATIN_LENGTH && !searchHasHanText(word) && !!lunr.stopWordFilter(new lunr.Token(word));
+    }) : [];
+    var renderedResults = shown.slice(0, SEARCH_MAX_RENDERED_RESULTS);
 
     resultdiv.innerHTML = '';
-    searchRenderResultsFound(resultdiv, result.length, renderedResults.length);
-
     for (var itemIndex = 0; itemIndex < renderedResults.length; itemIndex++) {
-      var ref = renderedResults[itemIndex].ref;
-      var entry = store[ref];
-      if (!entry) continue;
+      var entry = store[renderedResults[itemIndex]];
 
       var safeUrl = searchEscapeHtml(entry.url || "#");
-      var safeTeaser = searchEscapeHtml(entry.teaser || "");
-      var visibleExcerpt = searchGetDisplayExcerpt(entry);
-      var trimmedExcerpt = searchTrimExcerpt(visibleExcerpt, 20);
-      var excerptContent = trimmedExcerpt || "";
+      var excerptContent = searchTrimExcerpt(searchGetDisplayExcerpt(entry), 20) || "";
       var excerptMarkup = excerptContent
-        ? '<p class="archive__item-excerpt" itemprop="description">' +
-            searchHighlightText(excerptContent, highlightTerms) +
-          '</p>'
+        ? '<p class="archive__item-excerpt" itemprop="description">' + searchHighlightText(excerptContent, highlightTerms) + '</p>'
         : '';
-      var tagsMarkup = searchRenderTags(entry);
-      var highlightedTitle = searchHighlightText(entry.title || "", highlightTerms);
-      var resultType = entry.result_type || searchGetResultTypeMeta(entry.collection);
+      var resultType = entry.result_type;
       var resultTypeLabel = searchEscapeHtml(resultType.label || "Other");
       var resultTypeClass = String(resultType.className || "other").replace(/[^a-z0-9_-]/gi, "").toLowerCase();
       // The type's mark and word, in the type's colour (lunr-store.js, searchTypeMarks; _search.scss).
@@ -353,42 +515,96 @@ function searchRenderResultsFound(resultdiv, totalCount, renderedCount) {
       var snapshotMarkup = snapshotText
         ? '<p class="search-result__snapshot" itemprop="abstract">' + searchHighlightText(snapshotText, highlightTerms) + '</p>'
         : '';
-      var teaserMarkup = entry.teaser
-        ? '<div class="archive__item-teaser"><img src="' + safeTeaser + '" alt=""></div>'
-        : '';
 
-      var searchitem =
+      // The whole row opens the page (its title's link covers it, _search.scss); its tags, above
+      // that cover, narrow the results instead.
+      resultdiv.insertAdjacentHTML('beforeend',
         '<div class="list__item">'+
           '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
             '<div class="search-result__header">'+
               '<div class="search-result__heading">'+
                 '<h2 class="archive__item-title" itemprop="headline">'+
-                  '<a href="' + safeUrl + '" rel="permalink">' + highlightedTitle + '</a>'+
+                  '<a class="search-result__link" href="' + safeUrl + '" rel="permalink">' + searchHighlightText(entry.title || "", highlightTerms) + '</a>'+
                 '</h2>'+
                 typeMarkup+
               '</div>'+
             '</div>'+
-            teaserMarkup+
             excerptMarkup+
+            searchPlacesFound(entry, placeWords, highlightTerms)+
             snapshotMarkup+
-            tagsMarkup+
+            searchRenderTags(entry, narrow.tags)+
           '</article>'+
-        '</div>';
-      resultdiv.insertAdjacentHTML('beforeend', searchitem);
+        '</div>');
+    }
+    if (found.partial) {
+      var someText = shown.length + (shown.length === 1 ? ' result' : ' results') + ' with some of the words';
+      resultdiv.insertAdjacentHTML('afterbegin', '<p class="results__found">' + searchEscapeHtml(someText) + '</p>');
+      searchAnnounce(someText);
+    } else {
+      searchRenderResultsFound(resultdiv, shown.length, renderedResults.length);
     }
   };
 
+  var searchDebounceTimer = null;
   var scheduleSearch = function(query) {
-    if (searchDebounceTimer) {
-      clearTimeout(searchDebounceTimer);
-    }
-    searchDebounceTimer = window.setTimeout(function() {
-      runSearch(query);
-    }, SEARCH_DEBOUNCE_MS);
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = window.setTimeout(function() { runSearch(query); }, SEARCH_DEBOUNCE_MS);
   };
+  var runNow = function() {
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    runSearch(searchInput.value);
+  };
+
+  var addTag = function(key) {
+    if (key && narrow.tags.indexOf(key) < 0) narrow.tags.push(key);
+  };
+  var dropTag = function(key) {
+    narrow.tags = narrow.tags.filter(function(tag) { return tag !== key; });
+  };
+
+  // A tag picked from the suggestions narrows to it; what was typed to find it goes.
+  window.searchNarrowToTag = function(label) {
+    addTag(searchTagKey(label));
+    searchInput.value = "";
+    runNow();
+  };
+  window.searchHasTag = function(label) { return narrow.tags.indexOf(searchTagKey(label)) >= 0; };
 
   searchInput.addEventListener('input', function () {
     scheduleSearch(this.value);
+  });
+
+  // Backspace in an empty field takes back the last tag, as it would the last letter.
+  searchInput.addEventListener('keydown', function(event) {
+    if (event.key === 'Backspace' && !searchInput.value && narrow.tags.length) {
+      narrow.tags.pop();
+      runNow();
+    }
+  });
+
+  // Focus stays with the reader as the controls are drawn again: on the same kind, or, for a tag that
+  // has gone, in the field (from the keyboard only: a tap there would raise a phone's keyboard).
+  if (panel) panel.addEventListener('click', function(event) {
+    var tag = event.target.closest('[data-search-tag]');
+    var untag = event.target.closest('[data-search-untag]');
+    var kind = event.target.closest('[data-search-type]');
+    if (!tag && !untag && !kind) return;
+    event.preventDefault();
+    if (tag) {
+      var key = tag.dataset.searchTag;
+      if (narrow.tags.indexOf(key) >= 0) dropTag(key); else addTag(key);
+    } else if (untag) {
+      dropTag(untag.dataset.searchUntag);
+    } else {
+      narrow.type = kind.dataset.searchType;
+    }
+    runNow();
+    if (kind) {
+      var again = kindsDiv && kindsDiv.querySelector('[data-search-type="' + narrow.type + '"]');
+      if (again) again.focus({ preventScroll: true });
+    } else if (event.detail === 0) {
+      searchInput.focus({ preventScroll: true });
+    }
   });
 
   runSearch(searchInput.value);

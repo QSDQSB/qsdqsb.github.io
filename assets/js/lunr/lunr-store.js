@@ -35,13 +35,6 @@ var store = [
         {%- assign teaser = site.teaser -%}
       {%- endif -%}
       {%- assign search_collection = doc.collection | default: "pages" -%}
-      {%- if search_collection == "posts" -%}
-        {%- assign tag_palette = site.data.tag_colours.post_tag_colours -%}
-        {%- assign tag_base_path = site.tag_archive.path | relative_url -%}
-      {%- else -%}
-        {%- assign tag_palette = site.data.tag_colours.voyage_tag_colours -%}
-        {%- assign tag_base_path = site.tag_voyage.path | relative_url -%}
-      {%- endif -%}
       {%- if search_entry_started -%},{%- endif -%}
       {
         "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
@@ -51,17 +44,24 @@ var store = [
         "categories": {{ doc.categories | jsonify }},
         "tags": {{ doc.tags | jsonify }},
         "search_keywords": {{ doc.search_keywords | jsonify }},
-        "search_tags": [
-          {%- for tag in doc.tags -%}
-            {%- assign tag_colour = tag_palette[tag] -%}
-            {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | url_encode | remove: "%EF%B8%8F" | url_decode | slugify }}{%- endcapture -%}
-            {
-              "label": {{ tag | jsonify }},
-              "url": {{ tag_url | jsonify }},
-              "color": {%- if tag_colour -%}{{ tag_colour | append: 'bf' | jsonify }}{%- else -%}""{%- endif -%}
-            }{%- unless forloop.last -%},{%- endunless -%}
+        {%- comment -%} A voyage's places, each named once, with the first frame taken there: [name, city,
+        frame], so a place found opens that photograph (the Photobook opens on a frame's #slug). {%- endcomment -%}
+        {%- if doc.gallery_name -%}
+          {%- assign photo_key = doc.gallery_name | replace: "/", "_" -%}
+          {%- assign seen_places = "|" -%}
+        "places": [
+          {%- for photo in site.data.photo_manifests[photo_key].photos -%}
+            {%- if photo.place.name -%}
+              {%- capture place_key -%}|{{ photo.place.name }}|{%- endcapture -%}
+              {%- unless seen_places contains place_key -%}
+                {%- unless seen_places == "|" -%},{%- endunless -%}
+                [{{ photo.place.name | jsonify }},{{ photo.place.city | default: "" | jsonify }},{{ photo.slug | jsonify }}]
+                {%- assign seen_places = seen_places | append: place_key -%}
+              {%- endunless -%}
+            {%- endif -%}
           {%- endfor -%}
         ],
+        {%- endif -%}
         "url": {{ doc.url | relative_url | jsonify }},
         "teaser": {{ teaser | relative_url | jsonify }}
       }
@@ -78,7 +78,7 @@ var store = [
     {%- assign last = doc.url | slice: -1 -%}
     {%- assign ext = doc.path | split: "." | last -%}
     {%- unless doc.search == false or last != "/" -%}
-    {%- capture display_excerpt -%}{{ doc.description | default: doc.excerpt | markdownify | strip_html }}{%- endcapture -%}
+    {%- capture display_excerpt -%}{{ doc.description | default: doc.excerpt | default: doc.seo_description | markdownify | strip_html }}{%- endcapture -%}
     {%- if doc.layout == "archive" or ext != "md" -%}
       {%- assign content_excerpt = "" -%}
     {%- else -%}
@@ -106,8 +106,6 @@ var store = [
       {%- assign teaser = site.teaser -%}
     {%- endif -%}
     {%- assign search_collection = "pages" -%}
-    {%- assign tag_palette = site.data.tag_colours.voyage_tag_colours -%}
-    {%- assign tag_base_path = site.tag_voyage.path | relative_url -%}
     {%- if search_entry_started -%},{%- endif -%}
     {
       "title": {{ doc.title | markdownify | strip_html | strip | jsonify }},
@@ -117,17 +115,6 @@ var store = [
       "categories": {{ doc.categories | jsonify }},
       "tags": {{ doc.tags | jsonify }},
       "search_keywords": {{ doc.search_keywords | jsonify }},
-      "search_tags": [
-        {%- for tag in doc.tags -%}
-          {%- assign tag_colour = tag_palette[tag] -%}
-          {%- capture tag_url -%}{{ tag_base_path }}#{{ tag | url_encode | remove: "%EF%B8%8F" | url_decode | slugify }}{%- endcapture -%}
-          {
-            "label": {{ tag | jsonify }},
-            "url": {{ tag_url | jsonify }},
-            "color": {%- if tag_colour -%}{{ tag_colour | append: 'bf' | jsonify }}{%- else -%}""{%- endif -%}
-          }{%- unless forloop.last -%},{%- endunless -%}
-        {%- endfor -%}
-      ],
       "url": {{ doc.url | relative_url | jsonify }},
       "teaser": {{ teaser | relative_url | jsonify }}
     }
@@ -289,30 +276,42 @@ function searchGetDisplayExcerpt(entry) {
   return entry.excerpt || entry.content_excerpt || "";
 }
 
-// As written: it is escaped where it is marked (searchHighlightText, lunr-en.js).
+// As written: it is escaped where it is marked (searchHighlightText, lunr-en.js). Chinese, which has no
+// spaces between its words, is cut at about as many characters as `limit` words would set.
 function searchTrimExcerpt(text, limit) {
   var words = String(text || "").trim().split(/\s+/).filter(Boolean);
   if (!words.length) return "";
-  if (words.length <= limit) return words.join(" ");
-  return words.slice(0, limit).join(" ") + "…";
+  var cut = words.length <= limit ? words.join(" ") : words.slice(0, limit).join(" ") + "…";
+  var chars = Array.from(cut);
+  var hanLimit = limit * 3;
+  if (/[\u3400-\u9FFF]/.test(cut) && chars.length > hanLimit) cut = chars.slice(0, hanLimit).join("") + "…";
+  return cut;
 }
 
-function searchRenderTags(entry) {
-  if (!entry || !Array.isArray(entry.search_tags) || !entry.search_tags.length) return "";
+// A tag as a reader names it: its words without the emoji before them ("🐮Ox" is "ox"). A tag is found
+// by this, whichever way it was written.
+function searchTagKey(tag) {
+  return String(tag || "").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+}
 
-  // As a post's tags are (_includes/tag-list.html): the emoji (the tag's first character) for the eye,
-  // the bare name for the ear, in the one ink every tag wears; no box round them (each keeps its hairline) and no mark before.
-  var items = entry.search_tags.map(function(tag) {
-    var chars = Array.from(String(tag.label || ""));
+function searchTagsOf(entry) {
+  return Array.isArray(entry && entry.tags) ? entry.tags : (entry && entry.tags ? [entry.tags] : []);
+}
+
+// As a post's tags are drawn (_includes/tag-list.html): the emoji for the eye, the bare name for the ear.
+// In search a tag narrows the results to the pages that carry it (lunr-en.js), pressed while it does.
+function searchRenderTags(entry, active) {
+  var tags = searchTagsOf(entry);
+  if (!tags.length) return "";
+  var items = tags.map(function(tag) {
+    var chars = Array.from(String(tag || ""));
     var emoji = chars.shift() || "";
     var name = chars.join("").replace(/\uFE0F/g, "").trim();
-    return '<a href="' + searchEscapeHtml(tag.url) + '" class="page__taxonomy-item" rel="tag">' +
+    var key = searchTagKey(tag);
+    return '<button type="button" class="page__taxonomy-item" data-search-tag="' + searchEscapeHtml(key) + '" aria-pressed="' + (active.indexOf(key) >= 0) + '">' +
       '<span class="page__taxonomy-emoji" aria-hidden="true">' + searchEscapeHtml(emoji) + '\uFE0F</span>' +
       searchEscapeHtml(name) +
-      '</a>';
+      '</button>';
   }).join('<span class="sep"> </span>');
-
-  return '<div class="page__taxonomy"><span itemprop="keywords">' +
-    items +
-    '</span></div>';
+  return '<div class="page__taxonomy" role="group" aria-label="Narrow to a tag">' + items + '</div>';
 }

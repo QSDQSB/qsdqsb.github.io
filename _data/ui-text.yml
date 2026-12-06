@@ -24,6 +24,9 @@ en: &DEFAULT_EN
   recent_posts               : "Recent Posts"
   undefined_wpm              : "Undefined parameter words_per_minute at _config.yml"
   loading_label              : "Loading..."
+  search_label_text          : "Search the site"
+  search_placeholder_text    : "Search"
+  search_no_results          : "No results."
 en-US:
   <<: *DEFAULT_EN
 en-CA:
