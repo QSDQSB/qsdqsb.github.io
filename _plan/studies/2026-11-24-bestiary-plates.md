@@ -6,6 +6,11 @@ full), an ink-and-wash sketch of Sassolungo over Alpe di Siusi, and a dark oil o
 at dusk with the plate on its stone. **Status: the lead's draft.** Every rule below is a proposal until
 the owner keeps it; the medium is the owner's call, and the first plate arrives as a choice.
 
+**Overtaken in part (2026-12-06).** The Bestiary turned to paper and its heroes print each cover in one
+ink onto the map (2026-12-01), so the case for the dark oil below (it "falls into the page") no longer
+holds, the phone hero is nearly square rather than 4:3, and rule 8 is moot. The rules as they stand
+after the print are in [I006](../ideas/I006-bestiary-an-illustration-for-each-fable-or-creat.md).
+
 ## What the references showed, set in the pages
 
 Each was put in place of the photographs on the built pages (the door's cards and a fable's hero),
