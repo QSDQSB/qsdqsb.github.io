@@ -114,6 +114,17 @@ test('kindred frames come from other voyages only, nearest first', async () => {
   assert.ok(!k.b.some(([h]) => h === 'a'));
 });
 
+test('a photograph close to a whole crowd is not everyone\'s nearest', async () => {
+  const { paletteOf } = await lib();
+  const { kindredOf } = await atlas();
+  const pal = (t) => paletteOf(frame(48, 48, [t, 0, -t]), 48, 48).palette;
+  const items = [['x', 20], ['hub', 28], ['lone', 11], ['c1', 30], ['c2', 31], ['c3', 32], ['c4', 33]].map(([hash, t]) => ({ hash, gallery: hash, palette: pal(t) }));
+  const k = kindredOf(items, { k: 3 });
+  const d = Object.fromEntries(k.x);
+  assert.ok(d.hub < d.lone, 'the crowd\'s photograph is the nearer by colour alone');
+  assert.equal(k.x[0][0], 'lone', 'yet the lone one leads: the crowd has neighbours enough');
+});
+
 test('the atlas keeps each photograph and its kindred, and is nothing without colours', async () => {
   const { atlasOf } = await atlas();
   const ph = (slug, alt, sw) => ({ slug, hash: slug, url: `u/${slug}`, ratio: 1.5, light: { alt, phase: 'day', text: 'x' }, strip: ['#111111', '#222222', '#333333'], swatches: sw });

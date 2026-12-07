@@ -7,7 +7,7 @@
  *
  *   kindredOf   nearest photos by colour, other voyages only: a shortlist by
  *               the 32-anchor vector (χ²), then the exact earth mover's
- *               distance. Slow enough (seconds) to be computed offline and
+ *               distance, scaled by how crowded both ends are. Slow enough (seconds) to be computed offline and
  *               cached by content hash (scripts/photos/palettes.mjs).
  *   atlasOf     the compact records the pages read, from the booked
  *               manifests and that cache
@@ -57,7 +57,8 @@ export const voyageOf = (gallery) => String(gallery).split('/')[0];
 
 /**
  * @param {Array<{hash:string, gallery:string, palette:string}>} items
- * @returns {Record<string, Array<[string, number]>>} hash → [[hash, ΔE], …] nearest first
+ * @returns {Record<string, Array<[string, number]>>} hash → [[hash, ΔE], …], nearest first by the
+ *   distance scaled to how crowded both ends are (a photograph near everything counts for less)
  */
 export function kindredOf(items, { k = 12, shortlist = 36 } = {}) {
   const xs = items.map(x => { const P = parsePalette(x.palette); return { ...x, P, V: vectorOf(P), voyage: voyageOf(x.gallery) }; });
@@ -67,11 +68,13 @@ export function kindredOf(items, { k = 12, shortlist = 36 } = {}) {
     if (!memo.has(key)) memo.set(key, emd(a.P, b.P));
     return memo.get(key);
   };
+  const near = new Map(xs.map(a => [a, xs.filter(b => b.voyage !== a.voyage).map(b => ({ b, c: chi2(a.V, b.V) })).sort((x, y) => x.c - y.c).slice(0, shortlist).map(({ b }) => ({ b, d: d(a, b) })).sort((x, y) => x.d - y.d).slice(0, 2 * k)]));
+  // A photograph close to everything would be everyone's nearest, and every walk would end in it: each
+  // distance is measured against how crowded both ends are (the mean of their k nearest), so the
+  // lists keep their own neighbours and the crowd's favourites count for less.
+  const crowd = new Map([...near].map(([a, l]) => [a, l.slice(0, k).reduce((t, x) => t + x.d, 0) / (Math.min(k, l.length) || 1) || 1]));
   const out = {};
-  for (const a of xs) {
-    const near = xs.filter(b => b.voyage !== a.voyage).map(b => ({ b, c: chi2(a.V, b.V) })).sort((x, y) => x.c - y.c).slice(0, shortlist);
-    out[a.hash] = near.map(({ b }) => [b.hash, +d(a, b).toFixed(2)]).sort((x, y) => x[1] - y[1]).slice(0, k);
-  }
+  for (const [a, l] of near) out[a.hash] = l.map(({ b, d: e }) => ({ b, e, s: e / Math.sqrt(crowd.get(a) * crowd.get(b)) })).sort((x, y) => x.s - y.s).slice(0, k).map(({ b, e }) => [b.hash, +e.toFixed(2)]);
   return out;
 }
 

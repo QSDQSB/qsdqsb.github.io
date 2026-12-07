@@ -17,7 +17,7 @@ import { vat, seedOf, oklab, glow, stillness as still } from './vat.js';
 import { crossfade } from '../photobook/wash.js';
 import { dyeHero } from './dye-hero.js';
 import { develop } from '../photobook/develop.js';
-import { esc, blocks, bar, card, kindred, dripper, reverieOf, ESSAY, place, ownScroll, cameFrom, measureCards, json } from './cards.js';
+import { esc, blocks, bar, card, kindred, dripper, reverieOf, driftOf, ESSAY, place, ownScroll, cameFrom, measureCards, json } from './cards.js';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* this visit only */ } } };
 
@@ -127,7 +127,7 @@ async function main() {
         <button type="button" aria-pressed="${order === 'colour'}" data-order="colour">Colour</button>
       </div>
       <h2 class="visually-hidden">The frames</h2>
-      <div class="palette-cards">${seq.map((i) => { const p = v.photos[i]; return card(p, { href: `${page.url}#${encodeURIComponent(p.slug)}`, i, from: p.slug === at, link: (h) => reverieOf(v.g, p.slug, h) }); }).join('')}</div>
+      <div class="palette-cards">${seq.map((i) => { const p = v.photos[i]; return card(p, { href: `${page.url}#${encodeURIComponent(p.slug)}`, i, from: p.slug === at, link: (h) => reverieOf(v.g, p.slug, h), drift: driftOf(v.g, p.slug) }); }).join('')}</div>
       <p class="colour-next">${next !== v ? `<a href="#${next.g}">Next by colour: ${esc(nameOf(next))}</a>` : ''}<a href="${page.url}">${esc(name)}, in its book</a>${ESSAY}</p>`;
     stage.querySelector('[data-vat]').replaceWith(vatBox);
     fillVat(v);

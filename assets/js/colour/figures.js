@@ -26,7 +26,7 @@ import { tips } from '../photobook/tip.js';
 import { develop } from '../photobook/develop.js';
 import { specsHTML } from '../photobook/specs.js';
 import { vat, seedOf } from './vat.js';
-import { esc, blocks, bar, card, kindred, dripper, reverieOf, shadeFor, measureCards, json } from './cards.js';
+import { esc, blocks, bar, card, kindred, dripper, reverieOf, driftOf, shadeFor, measureCards, json } from './cards.js';
 import { namer, opening, gather, pour, nearRow, countLine, prints, stirring, PALETTE } from './reverie-parts.js';
 
 // Each file fetched once, when a figure first wants it.
@@ -70,7 +70,7 @@ const draw = {
     el.innerHTML = `<article class="colour-plate">${head(v, page)}
       <details class="colour-frames">
         <summary><span class="colour-frames__strip">${strip}</span><span class="colour-frames__toggle"><span class="colour-frames__show">Show the ${shown.length} frames and their colours</span><span class="colour-frames__hide">Fold the frames away</span></span></summary>
-        <div class="palette-cards">${shown.map((i) => { const p = v.photos[i]; return card(p, { href: `${page.url}#${encodeURIComponent(p.slug)}`, i, link: (h) => reverieOf(v.g, p.slug, h) }); }).join('')}</div>
+        <div class="palette-cards">${shown.map((i) => { const p = v.photos[i]; return card(p, { href: `${page.url}#${encodeURIComponent(p.slug)}`, i, link: (h) => reverieOf(v.g, p.slug, h), drift: driftOf(v.g, p.slug) }); }).join('')}</div>
         ${hint('Each print opens in its book. Each colour opens its Reverie.')}
       </details></article>`;
     el.querySelector('details').addEventListener('toggle', () => measureCards(el));
