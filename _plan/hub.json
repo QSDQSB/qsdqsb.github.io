@@ -19,13 +19,14 @@
     "tag-five": "https://claude.ai/artifact/MXPMJ8CmFH4Ft1Fdj7JvNR",
     "tag-collections": "https://claude.ai/artifact/Lhh9FRuikYhAMJMhdubUwT",
     "tag-lines": "https://claude.ai/artifact/5A4rsBQyKwB6b4GvPRk5QD",
-    "tag-pages-2": "https://claude.ai/artifact/5EKjTzeSJAsvkWyFjeHngJ"
+    "tag-pages-2": "https://claude.ai/artifact/5EKjTzeSJAsvkWyFjeHngJ",
+    "i010-strip-reverie": "https://claude.ai/artifact/PV1VNXu9QS6zwqnRyNCk8V"
   },
   "daily_may_push": true,
   "daily_agents": false,
   "work_may_merge": true,
   "published": {
-    "date": "2026-12-06",
-    "hash": "6d583e309a68d736"
+    "date": "2026-12-07",
+    "hash": "27713ada144c51f1"
   }
 }
