@@ -98,7 +98,10 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
 
   // Opening adds one history entry and moving between frames replaces it, so Back closes the
   // lightbox instead of leaving the voyage; closing by any other way steps back over that entry.
-  let pushed = false, popping = false, stepping = false, returnTo = null, returnY = null, firstQuick = null;
+  // Only over an entry this page pushed: after a reload (or a phone dropping the tab) the entry is
+  // the lightbox's but the one behind it belongs to the old page, and stepping back would load the
+  // voyage again, from a shared link straight back into the same frame.
+  let pushed = false, ours = false, popping = false, stepping = false, returnTo = null, returnY = null, firstQuick = null;
   const settle = (el, y = null) => {
     if (y !== null) { window.scrollTo({ top: y, behavior: 'instant' }); el?.focus({ preventScroll: true }); return; }
     if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
@@ -109,8 +112,8 @@ export function lightbox(frames, { printOf = null, mark = null } = {}) {
     firstQuick = fromImg?.currentSrc || null;
     // Scroll restoration belongs to each entry: the one we will step back to must not restore its old scroll.
     history.scrollRestoration = 'manual';
-    if (!history.state?.photobook) history.pushState({ photobook: true }, '', location.href);
-    pushed = true;
+    if (!history.state?.photobook) { history.pushState({ photobook: true }, '', location.href); ours = true; }
+    pushed = ours;
     const at = Math.max(0, order.indexOf(i));
     const run = () => { lb.showModal(); buildRail(at); applySpecs(); show(at, { instant: true }); wake(); };
     if (document.startViewTransition && fromImg && !still()) {
