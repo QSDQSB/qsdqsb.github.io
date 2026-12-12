@@ -13,6 +13,16 @@ options as `- **A (recommended):** …`. A number is never reused: the command c
 
 ---
 
+### Q32 · When a reader clicks a colour on a photograph's strip, should Reverie be about the exact hex or the patch it stands for?
+
+Asked: 2026-12-07
+
+Built both (I010), shown on Kyoto's accent and Stoos's sky beside today. https://claude.ai/artifact/PV1VNXu9QS6zwqnRyNCk8V
+
+- **P:** the point, the photograph you came from shown honestly
+- **V (recommended):** the patch, matched patch against patch
+- **T:** as today
+
 ---
 
 ## Answered

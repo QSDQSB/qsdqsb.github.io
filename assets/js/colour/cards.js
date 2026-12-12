@@ -26,6 +26,8 @@ export const shadeFor = (h) => {
 /** A colour's Reverie: /reverie/?c=<hex>, and &from=<gallery>/<slug>, the frame it was found in (its
  *  first photograph, and the way back), when there is one. Without a colour, the frame's leading one. */
 export const REVERIE = new URL('../../../reverie/', import.meta.url).pathname;
+/** A frame's Drift: the wander by colour that sets out from it. */
+export const driftOf = (g, slug) => `${new URL('../../../drift/', import.meta.url).pathname}?from=${encodeURIComponent(`${g}/${slug}`)}`;
 export const reverieOf = (g, slug, hex = null) => `${REVERIE}?${[hex ? `c=${hex.slice(1).toLowerCase()}` : '', g ? `from=${encodeURIComponent(`${g}/${slug}`)}` : ''].filter(Boolean).join('&')}`;
 
 /** The essay on how the colours came by their names (_posts/2026-09-30-in-the-naming-of-light.md),
@@ -53,10 +55,10 @@ const strip = (cs, link) => `<div class="palette-card__strip">${cs.map(([h, pc])
 
 /** A frame as a card, a print with its colour strip: the print (to `href`, its place in the book), its
  *  colours as a strip tight under it, its place (`place`, when the cards come from many voyages), name
- *  and light, and a slot for its vat (`data-i`, `i`). `from`: the frame the reader came from. `plain`:
+ *  and light, and a slot for its vat (`data-i`, `i`), the door to its Drift (`drift`) when given. `from`: the frame the reader came from. `plain`:
  *  the print and its words alone. `label`: where the print leads, for a screen reader; `placeHref`:
  *  where the place's name leads. */
-export function card(p, { href, i, n = i, from = false, place = '', placeHref = null, label = 'in its book', link = null, plain = false }) {
+export function card(p, { href, i, n = i, from = false, place = '', placeHref = null, label = 'in its book', link = null, drift = null, plain = false }) {
   const size = p.sizes.find((s) => s >= 960) || p.sizes[p.sizes.length - 1] || 480, colours = !plain && p.sig?.length;
   // The print develops over its blurred placeholder (./thumbhash.js), as in the book (../photobook/develop.js).
   const ph = placeholder(p.th);
@@ -66,7 +68,7 @@ export function card(p, { href, i, n = i, from = false, place = '', placeHref = 
     <div class="palette-card__row"><div>
       ${place ? `<p class="palette-card__place">${placeHref ? `<a href="${placeHref}">${esc(place)}</a>` : esc(place)}</p>` : ''}
       <h3>${esc(p.name || '')}${p.light ? `<small>${esc(p.light)}</small>` : ''}</h3>
-    </div>${colours ? `<div class="palette-card__vat" data-i="${i}"></div>` : ''}</div>
+    </div>${colours ? (drift ? `<a class="palette-card__vat" data-i="${i}" href="${drift}" data-tip="Drift" data-tip-side="top" aria-label="Drift from ${esc(p.name || p.slug)}"></a>` : `<div class="palette-card__vat" data-i="${i}"></div>`) : ''}</div>
   </article>`;
 }
 

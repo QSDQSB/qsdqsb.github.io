@@ -439,7 +439,13 @@ settled"):
   the composition, the vat is the mood.
 - No glass panel on the palette page; the whole room is frosted. No voyage card there.
 - One viewer: full-screen viewers share the lightbox's grammar. Drift is the separate wander.
-- `/utils/` is reached by its address alone. Plain Drift has no door by choice.
+- `/utils/` is reached by its address alone.
+- **Drift is a photograph's colours, never one hex** (2026-12-07): a colour patch on a card's strip
+  opens Reverie for that hex; the photograph's vat beside it opens Drift from that photograph, which
+  starts on that vat. Reverie's way into Drift is "Drift from" the photograph the colour was found in.
+  The owner: "clicking colour bar goes to the reverie of the colour hex, clicking the dry vat of a
+  picture goes to […] the palette of the picture", "let's call the latter drift", "doesn't drift
+  start from a dry vat not an rgb?"; Reverie's "Drift in this colour" retired at their pick.
 
 ### Home
 - No full-screen logo or loading gate. The monogram animates inline in the hero (2026-07-19).

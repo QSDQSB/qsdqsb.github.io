@@ -1,6 +1,6 @@
 # Stage 15 · The stylesheet in modules
 
-**Status:** building (from 2026-12-03) · **Tier:** 0 throughout. Five tasks change tooling and are done in
+**Status:** done 2026-12-06 (building from 2026-12-03) · **Tier:** 0 throughout. Five tasks change tooling and are done in
 a session the owner opens, merged by the owner ([0010](../decisions/0010-the-merge-is-the-yes.md),
 [0011](../decisions/0011-unseen-work-merges-itself.md)).
 

@@ -583,6 +583,18 @@ $-palette-rail-gap: clamp(2rem, 3vw, 3.2rem);
     width: 100%;
     height: auto;
   }
+
+  // The door to the frame's Drift (cards.js): the vat itself, ringed under the pointer as a vat on
+  // the way is when it is on show.
+  &:is(a) {
+    border-radius: $radius-round; // the ring follows the disc: the door is the vat itself
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color $duration-base $cubic-bezier-smooth;
+
+    &:hover { outline-color: var(--ink-3); }
+    &:focus-visible { @include brass-focus; }
+  }
 }
 
 // Where a card's frame comes from, when the cards come from many voyages (Reverie).

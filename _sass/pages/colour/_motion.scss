@@ -17,7 +17,8 @@
   .ridgway-swatch,
   .ridgway-swatch :is(i, b, span),
   .palette-card__ph img { transition: none; }
-  .palette-voyages__list { animation: none; }
+  .palette-voyages__list,
+  .colour-drift__tool.is-timing::after { animation: none; }
   .palette-card.is-from .palette-card__print img { animation: none; outline-color: #fff; }
 }
 
